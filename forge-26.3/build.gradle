@@ -22,7 +22,7 @@ sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java'
         resources.srcDir '../common/src/main/resources'
-        if (project.hasProperty('devTools')) { java.srcDirs '../version-26/src/dev/java', 'src/dev/java' }
+        if (project.hasProperty('devTools')) { java.srcDirs '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", 'src/dev/java' }
     }
 }
 

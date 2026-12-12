@@ -1,0 +1,84 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+base.archivesName = "${mod_id}-forge-mc${minecraft_version}"
+version = mod_version
+group = mod_group
+
+// Mojang ships Java 25 to end users in 26.1+, so the mod targets Java 25.
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// common/ is plain Java, gui/ is Minecraft code identical on every version, version-26/ adapts it to 26.x.
+// Development tools (showcase screen, screenshot tour) only build with -PdevTools.
+sourceSets {
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+    main {
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java'
+        resources.srcDir '../common/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDirs '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", 'src/dev/java' }
+    }
+}
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+        }
+        register('client') {
+            if (project.hasProperty('windowSize')) {
+                args '--width', project.property('windowSize').split('x')[0], '--height', project.property('windowSize').split('x')[1]
+            }
+        }
+        register('gameTestServer') {
+            systemProperty 'barelycore.selftest', 'true'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Fills in mods.toml and pack.mcmeta from gradle.properties. Forge jars need the pack.mcmeta.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version: minecraft_version, forge_version: forge_version,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}

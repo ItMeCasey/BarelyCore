@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -49,7 +48,7 @@ public final class ShowcaseTour {
             minecraft.mouseHandler.releaseMouse();
         }
         if (!loading) {
-            if (minecraft.gui.overlay() == null && minecraft.level == null && minecraft.gui.screen() != null && ++idle > 20) {
+            if (!Mc.loadingOverlay(minecraft) && minecraft.level == null && Mc.screen(minecraft) != null && ++idle > 20) {
                 loading = true;
                 idle = 0;
                 createWorld(minecraft);
@@ -57,7 +56,7 @@ public final class ShowcaseTour {
             return;
         }
         if (!planned) {
-            if (minecraft.level != null && minecraft.player != null && minecraft.gui.screen() == null && ++idle > 40) {
+            if (minecraft.level != null && minecraft.player != null && Mc.screen(minecraft) == null && ++idle > 40) {
                 planned = true;
                 plan(minecraft);
             }
@@ -94,7 +93,7 @@ public final class ShowcaseTour {
         STEPS.add(() -> {
             Themes.select("light");
             screen = new ShowcaseScreen(minecraft.player.getInventory());
-            minecraft.gui.setScreen(screen);
+            Mc.setScreen(minecraft, screen);
         });
         STEPS.add(() -> shot("light"));
         STEPS.add(() -> {
@@ -134,7 +133,6 @@ public final class ShowcaseTour {
 
     private static void shot(String name) {
         Minecraft minecraft = Minecraft.getInstance();
-        Screenshot.grab(minecraft.gameDirectory, "barelycore_" + name + ".png", minecraft.gameRenderer.mainRenderTarget(), 1,
-                message -> LOGGER.info("BARELYCORE-SHOTS saved {}", name));
+        Mc.screenshot(minecraft, "barelycore_" + name + ".png", () -> LOGGER.info("BARELYCORE-SHOTS saved {}", name));
     }
 }
