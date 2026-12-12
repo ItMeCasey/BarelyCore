@@ -47,7 +47,16 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          # Java 8 is for Forge's server launcher; the last version listed runs Gradle.
+          java-version: |
+            8
+            ${{ matrix.java }}
+      - name: Gradle settings for CI
+        working-directory: .
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - run: chmod +x gradlew
       - run: ./gradlew build --no-daemon
       - name: Public API only grows
