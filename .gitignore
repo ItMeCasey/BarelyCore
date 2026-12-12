@@ -28,3 +28,6 @@ __pycache__/
 # Client tour logs
 build-*.log
 selftest-*.log
+
+# Jars for other mods on this PC
+local-maven/

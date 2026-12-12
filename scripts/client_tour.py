@@ -44,6 +44,9 @@ def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, w
     sets = "".join(f'set "{k}={v}"&& ' for k, v in extra_env.items())
     # One Gradle build at a time on this PC: the slot wrapper (Git bash, not WSL bash) waits for its turn before the client builds.
     gradle = '"C:\\Program Files\\Git\\usr\\bin\\bash.exe" /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew'
+    if re.search(r"-1\.2[01]", Path(folder).name):
+        # The Gradle versions of the 1.x builds cannot run on the PC's Java 25.
+        sets += f'set "JAVA_HOME={Path.home() / "tools" / "jdk-21"}"&& '
     command = f'cd /d "{folder}" && {sets}{gradle} {gradle_args}'
     launcher = subprocess.Popen(["powershell", "-NoProfile", "-File", ISOLATED, "-Run", "-Desktop", DESKTOP, "-WorkDir", str(ROOT),
                                  "-RunDir", str(Path(folder) / "run"), "-Command", command, "-WaitMinutes", str(wait_minutes)],
@@ -80,12 +83,12 @@ def tour(layer):
     folder = ROOT / layer
     run = folder / "run"
     run.mkdir(exist_ok=True)
-    (run / "options.txt").write_text(OPTIONS)
+    (run / "options.txt").write_text(OPTIONS + os.environ.get("BARELYCORE_OPTIONS", "").replace(",", "\n"))
     shots = run / "screenshots"
     if shots.exists():
         shutil.rmtree(shots)
     start = time.time()
-    log, timed_out = run_isolated(folder, "runClient --no-daemon -q -PdevTools", {"BARELYCORE_SHOTS": os.environ.get("BARELYCORE_SHOTS", "1")},
+    log, timed_out = run_isolated(folder, "runClient --no-daemon -q -PdevTools" + (f" -PdevMods={os.environ['BARELYCORE_MODS']}" if os.environ.get("BARELYCORE_MODS") else ""), {"BARELYCORE_SHOTS": os.environ.get("BARELYCORE_SHOTS", "1")},
                                   "BARELYCORE-SHOTS DONE")
     (run / "client_tour.log").write_text("\n".join(log), encoding="utf-8")
     names = sorted(p.name for p in shots.glob("*.png")) if shots.exists() else []

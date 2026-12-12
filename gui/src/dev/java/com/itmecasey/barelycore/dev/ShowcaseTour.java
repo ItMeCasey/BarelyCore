@@ -30,11 +30,19 @@ public final class ShowcaseTour {
     private ShowcaseTour() {
     }
 
+    private static boolean sized;
+
     public static void tick() {
         if (System.getenv("BARELYCORE_SHOTS") == null) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
+        // Gallery captures: the launcher's window is small, so the tour sizes it itself.
+        if (!sized && System.getenv("BARELYCORE_SIZE") != null) {
+            String[] size = System.getenv("BARELYCORE_SIZE").split("x");
+            minecraft.getWindow().setWindowed(Integer.parseInt(size[0]), Integer.parseInt(size[1]));
+            sized = true;
+        }
         if (minecraft.mouseHandler.isMouseGrabbed()) {
             minecraft.mouseHandler.releaseMouse();
         }

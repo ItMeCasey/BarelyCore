@@ -11,30 +11,26 @@ screen integration. It adds no blocks, items, recipes or menus of its own.
 |---|---|
 | Name / mod id / folder | Barely Core / `barelycore` / `BarelyCore` |
 | Package | `com.itmecasey.barelycore` |
-| Builds | Forge and NeoForge on 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 (ten) |
+| Builds | Fabric, Forge and NeoForge on 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 (fifteen) |
 | Side | Both (loads on dedicated servers; GUI classes are client only) |
 | License | MIT |
 | Distribution | Separate CurseForge project, required dependency. No jar-in-jar. |
 | Version | `YYYY.M.increment` |
 
-Not covered: Fabric and 1.19.x (TechLights, BarelySorts keep their own GUI code).
+Not covered: 1.19.x (TechLights and BarelySorts keep their own GUI code there). Fabric was added on 2026-12-12 at Casey's
+request; Fabric files need Fabric API.
 
 ## 2. Layout
 
 ```
 common/            plain Java: layouts, theme data, gauge and arrow math, unit tests
-version-1.20.1/    Minecraft code for 1.20.1, shared by both loaders
-version-1.21.1/    same for 1.21.1
-version-26/        Minecraft code shared by all three 26.x versions
-version-26.1.2/    only what differs (compat classes)
-version-26.2/      only what differs
-version-26.3/      only what differs
-<loader>-<mc>/     entry point, metadata, viewer plugins, Gradle build
-assets-src/        glyph sources
+gui/               Minecraft code identical on every version (widgets, REI and EMI plugins)
+version-26/        adapter shared by the 26.x versions (Canvas, widget bases, screens)
+version-1/         adapter shared by 1.20.1 and 1.21.1
+version-<mc>/      only what one version needs
+<loader>-<mc>/     entry point, metadata, Gradle build
+scripts/           glyph atlas, API check, local Maven, client tour
 ```
-
-`version-26/` exists so the three 26.x copies cannot drift. A class moves to the per-version folders only when a version
-really needs a different one.
 
 ## 3. Public API
 
@@ -54,30 +50,30 @@ Minecraft renamed most of the drawing and input API in 26.x. Consumers should no
 Widgets are still real vanilla `AbstractWidget` subclasses (focus and narration work), and each can be added to any
 screen, so the base screen is optional.
 
-### 3.2 Widget set, first release
+### 3.2 Widgets
 
-| Type | From | Change from today |
-|---|---|---|
-| `Panels` (raised, sunken, slot) | AeroFlux/Pipes `Panel` | colors come from the theme |
-| `Glyphs`, `Glyph` | Pipes `forge-26.3` (`drawIn` centering) | only generic glyphs; tier, mode and resource colors stay in each mod |
-| `GlyphButton`, `ToggleGlyphButton` | AeroFlux | `drawIn` centering added; no description or details lines |
-| `GhostSlot` | either | also a recipe-viewer drag target |
-| `HoverInfo` | either | unchanged |
-| `ProgressArrow` | AeroFlux | unit strings move to `barelycore` |
-| `Gauge` (energy or fluid) | AeroFlux `FluxGauge`, `FluidRenderUtil` | generic: fill fraction, color or fluid, name and value only |
-| `SidePanel` + `SidePanelLayout`, `GlyphSidePanelLayout`, `UpgradeStripLayout` | AeroFlux shared-core | dock left or right |
+The list is in [USING.md](USING.md). No hint text. Tooltips are a name, or a name and a value. A mod's own glyph is any
+`Glyph` with its own namespace.
 
-Later releases, each added when the first mod that needs it is retrofitted: `SideConfigPanel` (needs a generic face and
-mode model), `ScrollList` and scrollbar (Tinkered, Storage), tabs, `UpgradeSlots`, `RedstoneButton`.
-
-No hint text. Tooltips are a name, or a name and a value. A mod's own glyph is any `Identifier` it passes in.
+Look: square corners; no outline around a screen, only a 2 px accent bar on top; buttons are flat, 12 px, with a 1 px
+border (accent when selected). Side configuration buttons show their state in the border (import blue, export orange,
+both split, blocked red, unset gray) around the neighboring block.
 
 ### 3.3 Recipe viewers
 
-One integration in the core covers every dependent mod. `CoreContainerScreen` (or any screen implementing
-`SidePanelHost`) reports its extra areas and ghost drag targets; the core registers them with JEI, REI and EMI where
-that version and loader has them, all optional. BEI reads JEI-style extra areas through reflection only on the right side
-and has no native API for either feature; adding one to BEI is a separate change in the BEI repo.
+One integration in the core covers every dependent mod. A screen implementing `SidePanelHost` (both base screens do)
+reports its extra areas and ghost drag targets; the core's JEI, REI and EMI plugins register them, all optional. BEI runs
+JEI plugins, so the JEI one covers it.
+
+| Build | JEI | REI | EMI |
+|---|---|---|---|
+| 1.20.1 (both loaders), NeoForge 1.21.1 | yes | yes | yes |
+| NeoForge 26.x | yes | yes | no build |
+| Forge 1.21.1, Forge 26.x | yes | no build | no build |
+| Fabric 1.20.1, 1.21.1 | yes | yes | yes |
+| Fabric 26.x | yes | yes | no build |
+
+BEI has no Fabric build.
 
 ## 4. Theming
 
@@ -102,16 +98,8 @@ Version numbers carry no meaning about compatibility, so the rule is simple: **t
 
 ## 6. How mods depend on it
 
-**Dev builds** (private Maven, `Mod-Playbook\maven`):
-
-```gradle
-implementation "com.itmecasey:barelycore:<mc>-<loader>-<version>"
-```
-
-`publish_api.py` only accepts API-only jars today. It needs a `barelycore` entry that publishes the whole mod jar (classes
-limited to `com/itmecasey/barelycore/`), because dev clients must run the mod. Before a version is published, a consumer
-can use `-PlocalCore` to take the jar from `../BarelyCore/<loader>-<mc>/build/libs`. Each consumer commits the jar it needs
-in `libs/` as the fallback for builds without the Maven login, as the BEI API does now.
+**Dev builds** (private Maven, `Mod-Playbook\maven`): `com.itmecasey:barelycore:<mc>-<loader>-<version>`, the whole mod
+jar, published with `publish_api.py --artifact barelycore`. See [USING.md](USING.md).
 
 **Players** (CurseForge): each dependent file is uploaded with a `requiredDependency` relation to `barelycore`
 (`publish_curseforge.py` change in that mod), and its `mods.toml` lists `barelycore` as required on both sides. Barely

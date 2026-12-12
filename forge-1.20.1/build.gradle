@@ -1,0 +1,103 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group
+
+base {
+    archivesName = "${mod_id}-forge-mc${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// common/ is plain Java, gui/ is Minecraft code identical on every version, version-1/ and version-1.20.1/ adapt it.
+// Development tools (showcase screen, screenshot tour) only build with -PdevTools.
+sourceSets {
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+    main {
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.20.1/src/main/java'
+        resources.srcDir '../common/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-1/src/dev/java', '../version-1.20.1/src/dev/java', 'src/dev/java' }
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            if (project.hasProperty('devTools')) { property 'barelycore.dev', 'true' }
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+        }
+        gameTestServer {
+            property 'barelycore.selftest', 'true'
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.named('jar', Jar).configure {
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [minecraft_version: minecraft_version, mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description, forge_version_range: forge_version_range]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
+def devMods = (project.findProperty('devMods') ?: '').toString()
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    compileOnly fg.deobf("curse.maven:jei-238222:9394360")
+    if (devMods.contains("jei")) runtimeOnly fg.deobf("curse.maven:jei-238222:9394360")
+    compileOnly fg.deobf("curse.maven:roughly-enough-items-310111:5846923")
+    if (devMods.contains("rei")) runtimeOnly fg.deobf("curse.maven:roughly-enough-items-310111:5846923")
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
+    if (devMods.contains("rei")) runtimeOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
+    if (devMods.contains("rei")) runtimeOnly fg.deobf("curse.maven:cloth-config-348521:5729105")
+    compileOnly fg.deobf("curse.maven:emi-580555:8081375")
+    if (devMods.contains("emi")) runtimeOnly fg.deobf("curse.maven:emi-580555:8081375")
+}
+sourceSets.main.java.srcDir '../version-1/src/jei/java'
+sourceSets.main.java.srcDir '../version-1.20.1/src/jei/java'
+sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../gui/src/reiforge/java'
+sourceSets.main.java.srcDir '../gui/src/emi/java'

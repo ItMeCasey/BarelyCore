@@ -1,7 +1,6 @@
 package com.itmecasey.barelycore.api.client;
 
 import com.itmecasey.barelycore.api.gui.Glyph;
-import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme;
 import com.itmecasey.barelycore.internal.FluidLooks;
 import com.itmecasey.barelycore.internal.Ids;
@@ -20,7 +19,8 @@ import net.minecraft.world.level.material.Fluid;
 
 /** GUI drawing with the same names on every Minecraft version. Colors are ARGB. */
 public final class Canvas {
-    private static final int GLYPH = 16;
+    private static final int TILE = 16;
+    private static final ResourceLocation ATLAS = Ids.of("barelycore", "textures/gui/glyphs.png");
     private static final Map<Glyph, ResourceLocation> GLYPHS = new HashMap<>();
 
     private final GuiGraphics graphics;
@@ -83,6 +83,24 @@ public final class Canvas {
         graphics.renderFakeItem(stack, x, y);
     }
 
+    /** An item scaled into a square, such as a block shown small on a button. */
+    public void itemIn(ItemStack stack, int x, int y, int size) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.pose().scale(size / 16.0F, size / 16.0F, 1);
+        graphics.renderFakeItem(stack, 0, 0);
+        graphics.pose().popPose();
+    }
+
+    /** Half size text with a shadow, its bottom right corner on the given pixel; for counts over items. */
+    public void smallText(Component text, int right, int bottom, int color) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(right, bottom, 0);
+        graphics.pose().scale(0.5F, 0.5F, 1);
+        graphics.drawString(font(), text, -textWidth(text), -8, color, true);
+        graphics.pose().popPose();
+    }
+
     /** The count and durability bar over an item. */
     public void itemDecorations(ItemStack stack, int x, int y) {
         graphics.renderItemDecorations(font(), stack, x, y);
@@ -101,19 +119,33 @@ public final class Canvas {
         graphics.setColor((argb >> 16 & 0xFF) / 255F, (argb >> 8 & 0xFF) / 255F, (argb & 0xFF) / 255F, (argb >>> 24) / 255F);
     }
 
-    /** A glyph with its picture's middle pixel on the given pixel. */
-    public void glyph(Glyph glyph, int centerX, int centerY, int color) {
-        ResourceLocation texture = GLYPHS.computeIfAbsent(glyph, key -> Ids.of(key.namespace(),
-                "textures/gui/glyph/" + key.name() + ".png"));
+    /** A glyph, {@link Glyph#SIZE} pixels square, with its top left corner on the given pixel. */
+    public void glyph(Glyph glyph, int left, int top, int color) {
+        int size = Glyph.SIZE;
+        if (glyph.fixedColor() != 0) {
+            color = glyph.fixedColor();
+        }
+        int cell = glyph.atlasCell();
         tint(color);
-        graphics.blit(texture, centerX - GuiMath.GLYPH_MIDDLE, centerY - GuiMath.GLYPH_MIDDLE, 0, 0, GLYPH, GLYPH,
-                GLYPH, GLYPH);
+        if (cell >= 0) {
+            int u = cell % Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL;
+            int v = cell / Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL;
+            int rows = (Glyph.ATLAS.size() + Glyph.ATLAS_COLUMNS - 1) / Glyph.ATLAS_COLUMNS;
+            graphics.blit(ATLAS, left, top, size, size, u, v, Glyph.ATLAS_CELL, Glyph.ATLAS_CELL,
+                    Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL, rows * Glyph.ATLAS_CELL);
+        } else {
+            // Another mod's glyph: a single white picture of its own.
+            ResourceLocation texture = GLYPHS.computeIfAbsent(glyph, key -> Ids.of(key.namespace(),
+                    "textures/gui/glyph/" + key.name() + ".png"));
+            graphics.blit(texture, left, top, size, size, 0, 0, Glyph.ATLAS_CELL, Glyph.ATLAS_CELL,
+                    Glyph.ATLAS_CELL, Glyph.ATLAS_CELL);
+        }
         tint(0xFFFFFFFF);
     }
 
-    /** A glyph in the middle of a box; exact when both sizes are odd. */
+    /** A glyph in the middle of a box. */
     public void glyphIn(Glyph glyph, int x, int y, int width, int height, int color) {
-        glyph(glyph, GuiMath.middle(x, width), GuiMath.middle(y, height), color);
+        glyph(glyph, x + (width - Glyph.SIZE) / 2, y + (height - Glyph.SIZE) / 2, color);
     }
 
     /** A rectangle filled with a fluid's still sprite and tint, tiled from the bottom. */
@@ -124,9 +156,9 @@ public final class Canvas {
         TextureAtlasSprite sprite = FluidLooks.stillSprite(fluid);
         int tint = FluidLooks.tint(fluid);
         graphics.enableScissor(x, y, x + width, y + height);
-        for (int tileY = y + height - GLYPH; tileY > y - GLYPH; tileY -= GLYPH) {
-            for (int tileX = x; tileX < x + width; tileX += GLYPH) {
-                graphics.blit(tileX, tileY, 0, GLYPH, GLYPH, sprite, (tint >> 16 & 0xFF) / 255F, (tint >> 8 & 0xFF) / 255F,
+        for (int tileY = y + height - TILE; tileY > y - TILE; tileY -= TILE) {
+            for (int tileX = x; tileX < x + width; tileX += TILE) {
+                graphics.blit(tileX, tileY, 0, TILE, TILE, sprite, (tint >> 16 & 0xFF) / 255F, (tint >> 8 & 0xFF) / 255F,
                         (tint & 0xFF) / 255F, (tint >>> 24) / 255F);
             }
         }

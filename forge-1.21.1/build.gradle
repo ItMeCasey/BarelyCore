@@ -1,0 +1,91 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+
+version = mod_version
+group = mod_group
+
+base {
+    archivesName = "${mod_id}-forge-mc${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// common/ is plain Java, gui/ is Minecraft code identical on every version, version-1/ and version-1.21.1/ adapt it.
+// Development tools (showcase screen, screenshot tour) only build with -PdevTools.
+sourceSets {
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+    main {
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.21.1/src/main/java'
+        resources.srcDir '../common/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-1/src/dev/java', '../version-1.21.1/src/dev/java', 'src/dev/java' }
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
+        }
+        register('client')
+        register('server') {
+            args '--nogui'
+            systemProperty 'barelycore.selftest', 'true'
+        }
+        register('gameTestServer') {
+            systemProperty 'barelycore.selftest', 'true'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [minecraft_version: minecraft_version, mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description, forge_version_range: forge_version_range]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
+def devMods = (project.findProperty('devMods') ?: '').toString()
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+dependencies {
+    compileOnly "curse.maven:jei-238222:9393325"
+    if (devMods.contains("jei")) runtimeOnly "curse.maven:jei-238222:9393325"
+}
+sourceSets.main.java.srcDir '../version-1/src/jei/java'
+sourceSets.main.java.srcDir '../version-1.21.1/src/jei/java'

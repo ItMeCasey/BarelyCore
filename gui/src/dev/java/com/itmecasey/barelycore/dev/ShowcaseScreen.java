@@ -143,12 +143,12 @@ final class ShowcaseScreen extends ShowcaseBase {
         int y1 = y + 158;
         int y2 = y1 + 14;
         checkBox = addRenderableWidget(new CheckBox(x, y1, () -> checked, () -> checked = !checked,
-                Component.literal("Check")));
-        addRenderableWidget(new CheckBox(x, y2, () -> other, () -> other = !other, Component.literal("Check")));
+                Component.literal("Eject")));
+        addRenderableWidget(new CheckBox(x, y2, () -> other, () -> other = !other, Component.literal("Loop")));
         addRenderableWidget(new RadioButton(x + 56, y1, () -> choice == 0, () -> choice = 0,
-                Component.literal("Radio")));
+                Component.literal("Push")));
         secondChoice = addRenderableWidget(new RadioButton(x + 56, y2, () -> choice == 1, () -> choice = 1,
-                Component.literal("Radio")));
+                Component.literal("Pull")));
         slide = addRenderableWidget(new SlideSwitch(x + 112, y1, () -> slid, () -> slid = !slid,
                 Component.literal("On")));
         addRenderableWidget(new SlideSwitch(x + 112, y2, () -> other, () -> other = !other,

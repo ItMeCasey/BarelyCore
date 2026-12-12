@@ -57,4 +57,18 @@ final class Mc {
     static void click(Screen screen, double x, double y) {
         screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
     }
+
+    static void doubleClick(Screen screen, double x, double y) {
+        for (int i = 0; i < 2; i++) {
+            screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+            screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+        }
+    }
+
+    /** Presses, drags and lets go through the screen's own handlers. */
+    static void drag(Screen screen, double fromX, double fromY, double toX, double toY) {
+        screen.mouseClicked(fromX, fromY, InputConstants.MOUSE_BUTTON_LEFT);
+        screen.mouseDragged(toX, toY, InputConstants.MOUSE_BUTTON_LEFT, toX - fromX, toY - fromY);
+        screen.mouseReleased(toX, toY, InputConstants.MOUSE_BUTTON_LEFT);
+    }
 }

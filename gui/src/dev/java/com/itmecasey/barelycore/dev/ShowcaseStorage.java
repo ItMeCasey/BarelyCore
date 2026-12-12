@@ -18,6 +18,9 @@ import net.minecraft.world.level.material.Fluids;
 
 /** Development-only page with the scrolling widgets and the fluid filter. */
 final class ShowcaseStorage extends ShowcaseBase {
+    private static final String[] LOG = {"Imported 64 Iron Ingot", "Exported 16 Oak Log", "Imported 12 Diamond",
+            "Exported 64 Cobblestone", "Imported 8 Gold Ingot", "Exported 32 Redstone Dust"};
+
     int picked = -2;
     int line = -1;
     Fluid fluid = Fluids.WATER;
@@ -60,7 +63,7 @@ final class ShowcaseStorage extends ShowcaseBase {
             @Override
             public void draw(Canvas canvas, int left, int top, int width, int mouseX, int mouseY) {
                 for (int i = 0; i < 12; i++) {
-                    canvas.text(Component.literal("Line " + (i + 1)), left + 2, top + i * 10 + 1,
+                    canvas.text(Component.literal(LOG[i % LOG.length]), left + 2, top + i * 10 + 1,
                             canvas.color(i == line ? Color.ACCENT : Color.TEXT));
                 }
             }

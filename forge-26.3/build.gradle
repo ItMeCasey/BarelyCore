@@ -82,3 +82,14 @@ dependencies {
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
+
+// Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
+def devMods = (project.findProperty('devMods') ?: '').toString()
+repositories {
+    maven { name = 'BlameJared (JEI API)'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+dependencies {
+    compileOnly "mezz.jei:jei-26.3-common-api:31.17.0.109"
+}
+sourceSets.main.java.srcDir '../version-26/src/jei/java'
+sourceSets.main.java.srcDir '../version-26.3/src/jei/java'

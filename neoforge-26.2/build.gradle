@@ -78,3 +78,24 @@ dependencies {
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
+
+// Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
+def devMods = (project.findProperty('devMods') ?: '').toString()
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    compileOnly "curse.maven:jei-238222:9352384"
+    if (devMods.contains("jei")) localRuntime "curse.maven:jei-238222:9352384"
+    compileOnly "curse.maven:roughly-enough-items-310111:8271756"
+    if (devMods.contains("rei")) localRuntime "curse.maven:roughly-enough-items-310111:8271756"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly "curse.maven:architectury-api-419699:9111233"
+    if (devMods.contains("rei")) localRuntime "curse.maven:architectury-api-419699:9111233"
+    if (devMods.contains("rei")) localRuntime "curse.maven:cloth-config-348521:8269700"
+}
+sourceSets.main.java.srcDir '../version-26/src/jei/java'
+sourceSets.main.java.srcDir '../version-26.2/src/jei/java'
+sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../gui/src/reiforge/java'

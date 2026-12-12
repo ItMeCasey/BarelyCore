@@ -15,4 +15,12 @@ public abstract class ScreenBase<M extends AbstractContainerMenu> extends Abstra
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
+
+    /** The wheel over a widget; positive is up. Return whether it was used. */
+    protected abstract boolean wheelOnWidget(double x, double y, double amount);
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        return wheelOnWidget(x, y, scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
+    }
 }

@@ -1,0 +1,81 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'fabric-loom' version '1.9.2'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-mc${minecraft_version}"
+}
+version = mod_version
+group = mod_group
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    main {
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.21.1/src/main/java'
+        resources.srcDir '../common/src/main/resources'
+    }
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+}
+
+loom {
+    runs {
+        server {
+            vmArg '-Dbarelycore.selftest=true'
+            programArg '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+processResources {
+    var values = [version: mod_version, minecraft: minecraft_version, mod_name: mod_name, mod_license: mod_license,
+                  mod_authors: mod_authors, mod_description: mod_description]
+    inputs.properties values
+    filesMatching('fabric.mod.json') {
+        expand values
+    }
+}
+
+// Recipe viewers: compile only; each loads the plugin through its entry point in fabric.mod.json.
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    modCompileOnly "curse.maven:jei-238222:7361888"
+    modCompileOnly "curse.maven:roughly-enough-items-310111:6199139"
+    modCompileOnly "curse.maven:architectury-api-419699:9608862"
+    modCompileOnly "curse.maven:emi-580555:8081407"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+}
+sourceSets.main.java.srcDir '../version-1/src/jei/java'
+sourceSets.main.java.srcDir '../version-1.21.1/src/jei/java'
+sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../gui/src/emi/java'
