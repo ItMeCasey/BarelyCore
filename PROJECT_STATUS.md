@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-12
-Summary: Shared GUI library for Casey's mods, ported to fifteen Fabric, Forge and NeoForge builds; 2026.12.1 is on the private Maven; no GitHub repository and no CurseForge files yet.
+Summary: Shared GUI library for Casey's mods, ported to fifteen Fabric, Forge and NeoForge builds; 2026.12.1 is on the private Maven; public on GitHub, no CI and no CurseForge files yet.
 Spend: none
 
 ## Design
@@ -25,5 +25,6 @@ Spend: none
 - [x] Published to the private Maven; a mod compiles against it (NeoForge 26.3) (w:1)
 - [x] Branding and CurseForge page text (w:2)
 - [x] CurseForge project created, id 1870508 (w:1)
-- [ ] GitHub repository and CI (w:2)
+- [x] Public GitHub repository, ItMeCasey/BarelyCore (w:1)
+- [ ] CI build and release workflows (w:2)
 - [ ] First CurseForge release (w:2)
