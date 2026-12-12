@@ -26,5 +26,5 @@ Spend: none
 - [x] Branding and CurseForge page text (w:2)
 - [x] CurseForge project created, id 1870508 (w:1)
 - [x] Public GitHub repository, ItMeCasey/BarelyCore (w:1)
-- [x] CI build and release workflows; build proven on four of fifteen builds, release workflow not yet run (w:2)
+- [x] CI build and release workflows; all fifteen build in CI, release dry run passed (w:2)
 - [ ] First CurseForge release (w:2)
