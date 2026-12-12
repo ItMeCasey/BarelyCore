@@ -1,7 +1,6 @@
 package com.itmecasey.barelycore.api.client;
 
 import com.itmecasey.barelycore.api.gui.Glyph;
-import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme;
 import com.itmecasey.barelycore.internal.FluidLooks;
 import java.util.HashMap;
@@ -19,7 +18,9 @@ import net.minecraft.world.level.material.Fluid;
 
 /** GUI drawing with the same names on every Minecraft version. Colors are ARGB. */
 public final class Canvas {
-    private static final int GLYPH = 16;
+    private static final int TILE = 16;
+    private static final Identifier ATLAS =
+            Identifier.fromNamespaceAndPath("barelycore", "textures/gui/glyphs.png");
     private static final Map<Glyph, Identifier> GLYPHS = new HashMap<>();
 
     private final GuiGraphicsExtractor graphics;
@@ -68,6 +69,15 @@ public final class Canvas {
         graphics.text(font(), text, x, y, color, true);
     }
 
+    /** Half size text with a shadow, its bottom right corner on the given pixel; for counts over items. */
+    public void smallText(Component text, int right, int bottom, int color) {
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(right, bottom);
+        graphics.pose().scale(0.5F, 0.5F);
+        graphics.text(font(), text, -textWidth(text), -8, color, true);
+        graphics.pose().popMatrix();
+    }
+
     public int textWidth(Component text) {
         return font().width(text);
     }
@@ -79,6 +89,15 @@ public final class Canvas {
     /** An item that is not really there: no animation from holding it. */
     public void fakeItem(ItemStack stack, int x, int y) {
         graphics.fakeItem(stack, x, y);
+    }
+
+    /** An item scaled into a square, such as a block shown small on a button. */
+    public void itemIn(ItemStack stack, int x, int y, int size) {
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.pose().scale(size / 16.0F, size / 16.0F);
+        graphics.fakeItem(stack, 0, 0);
+        graphics.pose().popMatrix();
     }
 
     /** The count and durability bar over an item. */
@@ -93,17 +112,29 @@ public final class Canvas {
                 width, height, textureWidth, textureHeight, tint);
     }
 
-    /** A glyph with its picture's middle pixel on the given pixel. */
-    public void glyph(Glyph glyph, int centerX, int centerY, int color) {
+    /** A glyph, {@link Glyph#SIZE} pixels square, with its top left corner on the given pixel. */
+    public void glyph(Glyph glyph, int left, int top, int color) {
+        int size = Glyph.SIZE;
+        if (glyph.fixedColor() != 0) {
+            color = glyph.fixedColor();
+        }
+        int cell = glyph.atlasCell();
+        if (cell >= 0) {
+            int side = Glyph.ATLAS_CELL;
+            int rows = (Glyph.ATLAS.size() + Glyph.ATLAS_COLUMNS - 1) / Glyph.ATLAS_COLUMNS;
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ATLAS, left, top, cell % Glyph.ATLAS_COLUMNS * side,
+                    cell / Glyph.ATLAS_COLUMNS * side, size, size, side, side, Glyph.ATLAS_COLUMNS * side,
+                    rows * side, color);
+            return;
+        }
         Identifier texture = GLYPHS.computeIfAbsent(glyph, key -> Identifier.fromNamespaceAndPath(key.namespace(),
                 "textures/gui/glyph/" + key.name() + ".png"));
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, centerX - GuiMath.GLYPH_MIDDLE,
-                centerY - GuiMath.GLYPH_MIDDLE, 0, 0, GLYPH, GLYPH, GLYPH, GLYPH, color);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, left, top, 0, 0, size, size, size, size, color);
     }
 
-    /** A glyph in the middle of a box; exact when both sizes are odd. */
+    /** A glyph in the middle of a box. */
     public void glyphIn(Glyph glyph, int x, int y, int width, int height, int color) {
-        glyph(glyph, GuiMath.middle(x, width), GuiMath.middle(y, height), color);
+        glyph(glyph, x + (width - Glyph.SIZE) / 2, y + (height - Glyph.SIZE) / 2, color);
     }
 
     /** A rectangle filled with a fluid's still sprite and tint, tiled from the bottom. */
@@ -114,9 +145,9 @@ public final class Canvas {
         TextureAtlasSprite sprite = FluidLooks.stillSprite(fluid);
         int tint = FluidLooks.tint(fluid);
         graphics.enableScissor(x, y, x + width, y + height);
-        for (int tileY = y + height - GLYPH; tileY > y - GLYPH; tileY -= GLYPH) {
-            for (int tileX = x; tileX < x + width; tileX += GLYPH) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tileX, tileY, GLYPH, GLYPH, tint);
+        for (int tileY = y + height - TILE; tileY > y - TILE; tileY -= TILE) {
+            for (int tileX = x; tileX < x + width; tileX += TILE) {
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tileX, tileY, TILE, TILE, tint);
             }
         }
         graphics.disableScissor();
@@ -133,6 +164,10 @@ public final class Canvas {
     /** Draws what follows above everything drawn so far, items included. */
     public void nextLayer() {
         graphics.nextStratum();
+    }
+
+    /** Call when done drawing with a canvas you made with {@link #of}; widgets and screens do it for you. */
+    public void finish() {
     }
 
     /** Shows a tooltip after everything else is drawn. */

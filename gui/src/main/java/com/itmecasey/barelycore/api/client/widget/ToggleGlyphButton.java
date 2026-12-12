@@ -9,7 +9,7 @@ import java.util.function.BooleanSupplier;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 
-/** A raised glyph button for a two-state setting. It shows the current state's glyph and names it in the tooltip. */
+/** A glyph button for a two-state setting. It shows the current state's glyph and names it in the tooltip. */
 public class ToggleGlyphButton extends CoreButton {
     private final BooleanSupplier on;
     private final Glyph onGlyph;
@@ -55,10 +55,7 @@ public class ToggleGlyphButton extends CoreButton {
         }
         int x = getX();
         int y = getY();
-        Panels.raised(canvas, x, y, width, height);
-        if (isHovered()) {
-            canvas.fill(x + 2, y + 2, x + width - 2, y + height - 2, canvas.color(Color.HOVER));
-        }
+        Panels.button(canvas, x, y, width, height, isHovered(), false);
         canvas.glyphIn(state ? onGlyph : offGlyph, x, y, width, height, canvas.color(Color.TEXT));
     }
 }

@@ -23,7 +23,7 @@ public final class SelfTest {
         check("dock", Dock.beside(300, 176, 0, 96, 16).left());
         check("theme", Theme.DARK.color(Theme.Color.TEXT) != Theme.LIGHT.color(Theme.Color.TEXT));
         check("lang", resource("assets/barelycore/lang/en_us.json"));
-        check("glyph", resource("assets/barelycore/textures/gui/glyph/energy.png"));
+        check("glyph", resource("assets/barelycore/textures/gui/glyphs.png"));
         LOGGER.info("SELFTEST DONE failures={}", failures);
         server.halt(false);
     }

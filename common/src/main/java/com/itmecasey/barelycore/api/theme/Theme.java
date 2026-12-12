@@ -11,8 +11,7 @@ import java.util.Map;
  */
 public final class Theme {
     public enum Color {
-        PANEL, PANEL_LIGHT, PANEL_SHADOW, EDGE, SLOT, SLOT_LIGHT, SLOT_SHADOW, TEXT, TEXT_MUTED, HOVER, SLOT_HOVER,
-        TRACK, TRACK_EDGE, GAUGE_FRAME, GAUGE_GLASS, GAUGE_TICK, ACCENT;
+        PANEL, BORDER, BUTTON, SLOT, SLOT_BORDER, TEXT, TEXT_MUTED, HOVER, ACCENT, TRACK;
 
         /** The name in theme files, such as {@code panel_light}. */
         public String key() {
@@ -44,14 +43,14 @@ public final class Theme {
     }
 
     public static final Theme LIGHT = of("light",
-            0xFFC6C6C6, 0xFFFFFFFF, 0xFF555555, 0xFF000000, 0xFF8B8B8B, 0xFFFFFFFF, 0xFF373737, 0xFF404040, 0xFF6B6B6B,
-            0x40FFFFFF, 0x80FFFFFF, 0xFF5A5A5A, 0xFF3A3A3A, 0xFF1B1B1B, 0xFF30303A, 0x80FFFFFF, 0xFFF2C94C);
+            0xFFE6E6EF, 0xFF8C8CA6, 0xFFCBCBDA, 0xFFC6C6D6, 0xFF9A9AB2, 0xFF1A1830, 0xFF5A5A76, 0x30FFFFFF,
+            0xFFC07F12, 0xFFB4B4C6);
     public static final Theme MEDIUM = of("medium",
-            0xFF76767C, 0xFF9C9CA2, 0xFF404046, 0xFF000000, 0xFF55555B, 0xFF9C9CA2, 0xFF26262A, 0xFFFFFFFF, 0xFFD8D8DC,
-            0x40FFFFFF, 0x60FFFFFF, 0xFF3E3E44, 0xFF28282C, 0xFF151515, 0xFF2A2A34, 0x80FFFFFF, 0xFFF2C94C);
+            0xFF55546E, 0xFF8583A4, 0xFF67668A, 0xFF3C3B52, 0xFF76749A, 0xFFF4F2FF, 0xFFC9C5E4, 0x28FFFFFF,
+            0xFFF2B33D, 0xFF33324A);
     public static final Theme DARK = of("dark",
-            0xFF2B2B30, 0xFF4A4A52, 0xFF141417, 0xFF000000, 0xFF1C1C20, 0xFF4A4A52, 0xFF0B0B0D, 0xFFE4E4E8, 0xFFA0A0A8,
-            0x30FFFFFF, 0x40FFFFFF, 0xFF45454C, 0xFF2A2A30, 0xFF000000, 0xFF18181E, 0x60FFFFFF, 0xFFF2C94C);
+            0xFF1A1830, 0xFF625C8E, 0xFF322E50, 0xFF0B0A14, 0xFF34304F, 0xFFF4F2FF, 0xFFA9A4C8, 0x22FFFFFF,
+            0xFFF2B33D, 0xFF3B3758);
 
     private static Theme of(String id, int... argb) {
         EnumMap<Color, Integer> map = new EnumMap<>(Color.class);

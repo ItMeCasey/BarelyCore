@@ -1,42 +1,39 @@
 package com.itmecasey.barelycore.api.client;
 
-import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 
-/** Plain-fill drawing in the theme's colors: raised panels, sunken slot frames and beveled color boxes. */
+/** Flat drawing in the theme's colors: square panels without outlines, and buttons with a one pixel border. */
 public final class Panels {
     public static final int SLOT = 18;
+    /** Height of the highlight bar along the top of a panel. */
+    public static final int BAR = 2;
 
     private Panels() {
     }
 
-    /** A raised panel with an outline. */
-    public static void raised(Canvas canvas, int x, int y, int width, int height) {
-        int right = x + width;
-        int bottom = y + height;
-        canvas.fill(x, y, right, bottom, canvas.color(Color.EDGE));
-        canvas.fill(x + 1, y + 1, right - 1, bottom - 1, canvas.color(Color.PANEL_LIGHT));
-        canvas.fill(x + 2, y + 2, right - 1, bottom - 1, canvas.color(Color.PANEL_SHADOW));
-        canvas.fill(x + 2, y + 2, right - 2, bottom - 2, canvas.color(Color.PANEL));
+    /** A screen panel: a plain fill with the highlight bar on top. */
+    public static void panel(Canvas canvas, int x, int y, int width, int height) {
+        canvas.fill(x, y, x + width, y + height, canvas.color(Color.PANEL));
+        canvas.fill(x, y, x + width, y + BAR, canvas.color(Color.ACCENT));
     }
 
-    /** The 18 pixel frame around a slot. */
+    /** A neutral button face; a selected one has an accent border. */
+    public static void button(Canvas canvas, int x, int y, int width, int height, boolean hovered, boolean selected) {
+        face(canvas, x, y, width, height, canvas.color(Color.BUTTON), hovered, selected);
+    }
+
+    /** A button face in any color. */
+    public static void face(Canvas canvas, int x, int y, int width, int height, int color, boolean hovered,
+                            boolean selected) {
+        canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, color);
+        if (hovered) {
+            canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, canvas.color(Color.HOVER));
+        }
+        canvas.outline(x, y, width, height, canvas.color(selected ? Color.ACCENT : Color.BORDER));
+    }
+
+    /** A slot: a flat square inside an 18 pixel cell, so neighbors keep a gap. */
     public static void slot(Canvas canvas, int x, int y) {
-        sunken(canvas, x, y, SLOT, SLOT, canvas.color(Color.SLOT));
-    }
-
-    /** A sunken frame of any size, filled with {@code face}. */
-    public static void sunken(Canvas canvas, int x, int y, int width, int height, int face) {
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT_SHADOW));
-        canvas.fill(x + 1, y + 1, x + width, y + height, canvas.color(Color.SLOT_LIGHT));
-        canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, face);
-    }
-
-    /** A solid colored square with a black edge, a lighter top and left and a darker bottom and right. */
-    public static void bevelBox(Canvas canvas, int x, int y, int size, int base) {
-        canvas.fill(x, y, x + size, y + size, canvas.color(Color.EDGE));
-        canvas.fill(x + 1, y + 1, x + size - 1, y + size - 1, GuiMath.shade(base, 1.2));
-        canvas.fill(x + 2, y + 2, x + size - 1, y + size - 1, GuiMath.shade(base, 0.72));
-        canvas.fill(x + 2, y + 2, x + size - 2, y + size - 2, base);
+        canvas.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, canvas.color(Color.SLOT));
     }
 }

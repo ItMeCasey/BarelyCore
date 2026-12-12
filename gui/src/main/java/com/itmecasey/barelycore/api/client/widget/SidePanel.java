@@ -16,8 +16,8 @@ import net.minecraft.network.chat.Component;
  * A window docked beside a screen, opened and closed by a square glyph button. What is inside comes from a
  * {@link Content}, which draws and takes clicks in window coordinates.
  */
-public class SidePanel extends CoreWidget implements HoverInfo {
-    public static final int TOGGLE = 16;
+public class SidePanel extends CoreWidget implements HoverInfo, ExtraArea {
+    public static final int TOGGLE = 12;
 
     /** The inside of a side panel. Coordinates are relative to the window's top left corner. */
     public interface Content {
@@ -39,13 +39,17 @@ public class SidePanel extends CoreWidget implements HoverInfo {
     private final Content content;
     private final Glyph glyph;
     private final Component name;
-    private final int toggleX;
-    private final int toggleY;
-    private final int windowX;
+    private int toggleX;
+    private int toggleY;
+    private int windowX;
+    private int windowY;
     private boolean open;
 
-    /** Use {@link Dock#beside} to work out where the panel goes. */
-    public SidePanel(Dock dock, int y, Glyph glyph, Component name, Content content) {
+    /**
+     * Use {@link Dock#beside} to work out where the panel goes. A screen made from the library's base class has
+     * {@code addSidePanel}, which also places the button in its column.
+     */
+    public SidePanel(Dock dock, int y, int windowY, Glyph glyph, Component name, Content content) {
         super(Math.min(dock.toggleX(), dock.windowX()), y, TOGGLE + content.width(),
                 Math.max(TOGGLE, content.height()), name);
         this.content = content;
@@ -54,6 +58,21 @@ public class SidePanel extends CoreWidget implements HoverInfo {
         this.toggleX = dock.toggleX();
         this.toggleY = y;
         this.windowX = dock.windowX();
+        this.windowY = windowY;
+    }
+
+    public int contentWidth() {
+        return content.width();
+    }
+
+    /** Moves the button and the window, for a screen that has moved. */
+    public void place(Dock dock, int buttonY, int newWindowY) {
+        toggleX = dock.toggleX();
+        toggleY = buttonY;
+        windowX = dock.windowX();
+        windowY = newWindowY;
+        setX(Math.min(toggleX, windowX));
+        setY(buttonY);
     }
 
     public boolean isOpen() {
@@ -69,10 +88,10 @@ public class SidePanel extends CoreWidget implements HoverInfo {
     }
 
     public Rect windowArea() {
-        return new Rect(windowX, toggleY, content.width(), content.height());
+        return new Rect(windowX, windowY, content.width(), content.height());
     }
 
-    /** What the panel covers right now: recipe viewers keep out of it and clicks in it stay in the screen. */
+    @Override
     public List<Rect> areas() {
         if (!visible) {
             return List.of();
@@ -93,14 +112,11 @@ public class SidePanel extends CoreWidget implements HoverInfo {
     @Override
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         Rect toggle = toggleArea();
-        Panels.raised(canvas, toggle.x(), toggle.y(), TOGGLE, TOGGLE);
-        if (toggle.contains(mouseX, mouseY)) {
-            canvas.fill(toggle.x() + 2, toggle.y() + 2, toggle.right() - 2, toggle.bottom() - 2, canvas.color(Color.HOVER));
-        }
-        canvas.glyphIn(glyph, toggle.x(), toggle.y(), TOGGLE, TOGGLE, canvas.color(Color.TEXT));
+        Panels.button(canvas, toggle.x(), toggle.y(), TOGGLE, TOGGLE, toggle.contains(mouseX, mouseY), open);
+        canvas.glyphIn(glyph, toggle.x(), toggle.y(), TOGGLE, TOGGLE, canvas.color(open ? Color.ACCENT : Color.TEXT));
         if (open) {
             Rect window = windowArea();
-            Panels.raised(canvas, window.x(), window.y(), window.width(), window.height());
+            Panels.panel(canvas, window.x(), window.y(), window.width(), window.height());
             content.draw(canvas, window.x(), window.y(), mouseX, mouseY);
         }
     }
@@ -115,7 +131,7 @@ public class SidePanel extends CoreWidget implements HoverInfo {
             return true;
         }
         // A click anywhere else in the window is the window's, whether or not the content uses it.
-        content.click(x - windowX, y - toggleY, key);
+        content.click(x - windowX, y - windowY, key);
         return true;
     }
 
@@ -125,7 +141,7 @@ public class SidePanel extends CoreWidget implements HoverInfo {
             return List.of(name);
         }
         if (open && windowArea().contains(mouseX, mouseY)) {
-            return content.tooltip(mouseX - windowX, mouseY - toggleY);
+            return content.tooltip(mouseX - windowX, mouseY - windowY);
         }
         return List.of();
     }

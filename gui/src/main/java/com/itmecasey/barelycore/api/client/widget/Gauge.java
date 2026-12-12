@@ -49,27 +49,26 @@ public class Gauge extends CoreWidget implements HoverInfo {
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int x = getX();
         int y = getY();
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.GAUGE_FRAME));
-        int innerX = x + 1;
-        int innerY = y + 1;
-        int innerWidth = width - 2;
-        int innerHeight = height - 2;
-        canvas.fill(innerX, innerY, innerX + innerWidth, innerY + innerHeight, canvas.color(Color.GAUGE_GLASS));
+        canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT));
+        int innerX = x + 2;
+        int innerWidth = width - 4;
+        int innerHeight = height - 4;
+        int bottom = y + height - 2;
 
         int filled = GuiMath.filled(amount, capacity, innerHeight);
-        if (filled > 0) {
-            if (fluid != null) {
-                canvas.fluid(fluid, innerX, innerY + innerHeight - filled, innerWidth, filled);
-            } else {
-                canvas.fill(innerX, innerY + innerHeight - filled, innerX + innerWidth, innerY + innerHeight, color);
+        if (fluid != null) {
+            if (filled > 0) {
+                canvas.fluid(fluid, innerX, bottom - filled, innerWidth, filled);
+                canvas.nextLayer();
+                canvas.fill(innerX, bottom - filled, innerX + innerWidth, bottom - filled + 1, 0xB0FFFFFF);
             }
-            canvas.nextLayer();
+            return;
         }
-
-        for (int tenth = 1; tenth < 10; tenth++) {
-            int tickY = innerY + innerHeight - innerHeight * tenth / 10;
-            int length = tenth == 5 ? 6 : 3;
-            canvas.fill(innerX, tickY, innerX + Math.min(length, innerWidth), tickY + 1, canvas.color(Color.GAUGE_TICK));
+        // Segments of two pixels with a one pixel gap; unlit ones show the track.
+        for (int offset = 0; offset < innerHeight; offset += 3) {
+            int top = bottom - Math.min(offset + 2, innerHeight);
+            canvas.fill(innerX, top, innerX + innerWidth, bottom - offset,
+                    offset < filled ? color : canvas.color(Color.TRACK));
         }
     }
 

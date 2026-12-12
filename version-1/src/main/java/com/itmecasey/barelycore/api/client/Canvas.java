@@ -1,0 +1,166 @@
+package com.itmecasey.barelycore.api.client;
+
+import com.itmecasey.barelycore.api.gui.Glyph;
+import com.itmecasey.barelycore.api.gui.GuiMath;
+import com.itmecasey.barelycore.api.theme.Theme;
+import com.itmecasey.barelycore.internal.FluidLooks;
+import com.itmecasey.barelycore.internal.Ids;
+import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+
+/** GUI drawing with the same names on every Minecraft version. Colors are ARGB. */
+public final class Canvas {
+    private static final int GLYPH = 16;
+    private static final Map<Glyph, ResourceLocation> GLYPHS = new HashMap<>();
+
+    private final GuiGraphics graphics;
+    private final Theme theme;
+    private int layers;
+
+    private Canvas(GuiGraphics graphics, Theme theme) {
+        this.graphics = graphics;
+        this.theme = theme;
+    }
+
+    /** A canvas over this version's drawing object, in the player's theme. */
+    public static Canvas of(GuiGraphics graphics) {
+        return new Canvas(graphics, Themes.current());
+    }
+
+    /** This version's own drawing object, for anything the canvas does not cover. */
+    public GuiGraphics raw() {
+        return graphics;
+    }
+
+    public Theme theme() {
+        return theme;
+    }
+
+    public int color(Theme.Color color) {
+        return theme.color(color);
+    }
+
+    public Font font() {
+        return Minecraft.getInstance().font;
+    }
+
+    public void fill(int x0, int y0, int x1, int y1, int color) {
+        graphics.fill(x0, y0, x1, y1, color);
+    }
+
+    public void outline(int x, int y, int width, int height, int color) {
+        graphics.renderOutline(x, y, width, height, color);
+    }
+
+    public void text(Component text, int x, int y, int color) {
+        graphics.drawString(font(), text, x, y, color, false);
+    }
+
+    public void shadowText(Component text, int x, int y, int color) {
+        graphics.drawString(font(), text, x, y, color, true);
+    }
+
+    public int textWidth(Component text) {
+        return font().width(text);
+    }
+
+    public void item(ItemStack stack, int x, int y) {
+        graphics.renderItem(stack, x, y);
+    }
+
+    /** An item that is not really there: no animation from holding it. */
+    public void fakeItem(ItemStack stack, int x, int y) {
+        graphics.renderFakeItem(stack, x, y);
+    }
+
+    /** The count and durability bar over an item. */
+    public void itemDecorations(ItemStack stack, int x, int y) {
+        graphics.renderItemDecorations(font(), stack, x, y);
+    }
+
+    /** A region of a texture, tinted. */
+    public void texture(String namespace, String path, int x, int y, int u, int v, int width, int height,
+                        int textureWidth, int textureHeight, int tint) {
+        tint(tint);
+        graphics.blit(Ids.of(namespace, path), x, y, u, v, width, height, textureWidth, textureHeight);
+        tint(0xFFFFFFFF);
+    }
+
+    private void tint(int argb) {
+        RenderSystem.enableBlend();
+        graphics.setColor((argb >> 16 & 0xFF) / 255F, (argb >> 8 & 0xFF) / 255F, (argb & 0xFF) / 255F, (argb >>> 24) / 255F);
+    }
+
+    /** A glyph with its picture's middle pixel on the given pixel. */
+    public void glyph(Glyph glyph, int centerX, int centerY, int color) {
+        ResourceLocation texture = GLYPHS.computeIfAbsent(glyph, key -> Ids.of(key.namespace(),
+                "textures/gui/glyph/" + key.name() + ".png"));
+        tint(color);
+        graphics.blit(texture, centerX - GuiMath.GLYPH_MIDDLE, centerY - GuiMath.GLYPH_MIDDLE, 0, 0, GLYPH, GLYPH,
+                GLYPH, GLYPH);
+        tint(0xFFFFFFFF);
+    }
+
+    /** A glyph in the middle of a box; exact when both sizes are odd. */
+    public void glyphIn(Glyph glyph, int x, int y, int width, int height, int color) {
+        glyph(glyph, GuiMath.middle(x, width), GuiMath.middle(y, height), color);
+    }
+
+    /** A rectangle filled with a fluid's still sprite and tint, tiled from the bottom. */
+    public void fluid(Fluid fluid, int x, int y, int width, int height) {
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+        TextureAtlasSprite sprite = FluidLooks.stillSprite(fluid);
+        int tint = FluidLooks.tint(fluid);
+        graphics.enableScissor(x, y, x + width, y + height);
+        for (int tileY = y + height - GLYPH; tileY > y - GLYPH; tileY -= GLYPH) {
+            for (int tileX = x; tileX < x + width; tileX += GLYPH) {
+                graphics.blit(tileX, tileY, 0, GLYPH, GLYPH, sprite, (tint >> 16 & 0xFF) / 255F, (tint >> 8 & 0xFF) / 255F,
+                        (tint & 0xFF) / 255F, (tint >>> 24) / 255F);
+            }
+        }
+        graphics.disableScissor();
+    }
+
+    public void enableScissor(int x0, int y0, int x1, int y1) {
+        graphics.enableScissor(x0, y0, x1, y1);
+    }
+
+    public void disableScissor() {
+        graphics.disableScissor();
+    }
+
+    /** Draws what follows above everything drawn so far, items included. */
+    public void nextLayer() {
+        graphics.flush();
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 200);
+        layers++;
+    }
+
+    /** Call when done drawing with a canvas you made with {@link #of}; widgets and screens do it for you. */
+    public void finish() {
+        while (layers > 0) {
+            graphics.pose().popPose();
+            layers--;
+        }
+    }
+
+    /** Shows a tooltip; here it is drawn at once, so call it last. */
+    public void tooltip(List<Component> lines, int mouseX, int mouseY) {
+        if (!lines.isEmpty()) {
+            graphics.renderComponentTooltip(font(), lines, mouseX, mouseY);
+        }
+    }
+}

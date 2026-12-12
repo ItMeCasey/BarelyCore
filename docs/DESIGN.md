@@ -145,3 +145,22 @@ No ModJS, KubeJS or SMWTI/Jade integration: the mod has no content, events or bl
 5. Others (BarelyCrafting, BarelyPowered, BarelyQuesting) when their screens are next worked on.
 
 New mods with screens use Barely Core from the start.
+
+## Glyph rules
+
+- Import is always the down arrow into the line, in blue. Export is always the up arrow out of the line, in orange.
+  `Glyph.fixedColor()` enforces both colors.
+
+## Button placement
+
+- Screen buttons sit in a column left of the GUI, 2 px from it, starting level with its top, with 2 px between them.
+- A screen with a settings menu has the hamburger button at the top, and the color mode button below it.
+- A screen without one has the color mode button at the top.
+- Side configuration is part of the settings menu, so the hamburger opens it. It has no button of its own.
+
+## Moving screens
+
+- The player drags a screen by the top 16 px of its panel, and double clicks there to put it back.
+- The offset from the middle is remembered per screen class in `config/barelycore-gui-positions.txt`.
+- A screen is kept on screen. Widgets move with `setX` and `setY`; one that keeps its own coordinates overrides them.
+- Slots, side windows and extra areas are computed from the panel's position, so recipe viewer exclusion areas follow.

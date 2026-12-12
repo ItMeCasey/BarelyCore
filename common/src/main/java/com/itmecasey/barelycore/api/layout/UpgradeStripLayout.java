@@ -10,7 +10,8 @@ public final class UpgradeStripLayout {
     public static final int SLOT = 18;
 
     private static final int PADDING = 4;
-    private static final int SLOTS_TOP = PADDING + SLOT + PADDING;
+    public static final int BUTTON = 12;
+    private static final int SLOTS_TOP = PADDING + BUTTON + PADDING;
 
     private final int x;
     private final int slotCount;
@@ -30,7 +31,7 @@ public final class UpgradeStripLayout {
     }
 
     public Rect button() {
-        return new Rect(x + PADDING, Y + PADDING, SLOT, SLOT);
+        return new Rect(x + (WIDTH - BUTTON) / 2, Y + PADDING, BUTTON, BUTTON);
     }
 
     /** The frame of an upgrade slot; the item sits one pixel inside it. */

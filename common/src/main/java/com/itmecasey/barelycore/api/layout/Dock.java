@@ -1,7 +1,13 @@
 package com.itmecasey.barelycore.api.layout;
 
-/** Where a side panel's toggle button and window go beside a screen: left of it, or right when there is no room. */
+/**
+ * Where things go beside a screen. Buttons are in a column left of it, {@link #GAP} pixels away. A side window opens
+ * left of that column, or right of the screen when there is no room.
+ */
 public record Dock(boolean left, int toggleX, int windowX) {
+    /** Between the screen, the button column and a window, and between buttons. */
+    public static final int GAP = 2;
+
     /**
      * @param panelLeft   the screen panel's left edge
      * @param panelWidth  the screen panel's width
@@ -10,11 +16,10 @@ public record Dock(boolean left, int toggleX, int windowX) {
      * @param toggle      the side of the square toggle button
      */
     public static Dock beside(int panelLeft, int panelWidth, int rightExtra, int windowWidth, int toggle) {
-        if (panelLeft >= windowWidth + toggle) {
-            int toggleX = panelLeft - toggle;
-            return new Dock(true, toggleX, toggleX - windowWidth);
+        int toggleX = panelLeft - GAP - toggle;
+        if (toggleX - GAP >= windowWidth) {
+            return new Dock(true, toggleX, toggleX - GAP - windowWidth);
         }
-        int toggleX = panelLeft + panelWidth + rightExtra;
-        return new Dock(false, toggleX, toggleX + toggle);
+        return new Dock(false, toggleX, panelLeft + panelWidth + rightExtra + GAP);
     }
 }

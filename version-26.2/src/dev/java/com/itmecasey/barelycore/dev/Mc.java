@@ -1,5 +1,19 @@
 package com.itmecasey.barelycore.dev;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.Screen;
@@ -23,5 +37,37 @@ final class Mc {
 
     static void screenshot(Minecraft minecraft, String file, Runnable saved) {
         Screenshot.grab(minecraft.gameDirectory, file, minecraft.gameRenderer.mainRenderTarget(), 1, message -> saved.run());
+    }
+
+    static void createFlatWorld(Minecraft minecraft, String name) {
+        LevelStorageSource source = minecraft.getLevelSource();
+        if (source.levelExists(name)) {
+            try (LevelStorageSource.LevelStorageAccess access = source.createAccess(name)) {
+                access.deleteLevel();
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        LevelSettings settings = new LevelSettings(name, GameType.SURVIVAL,
+                new LevelSettings.DifficultySettings(Difficulty.PEACEFUL, false, false), true, WorldDataConfiguration.DEFAULT);
+        minecraft.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(0L, false, false),
+                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value()
+                        .createWorldDimensions(), new TitleScreen());
+    }
+
+    static void click(Screen screen, double x, double y) {
+        screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
+    }
+
+    static void doubleClick(Screen screen, double x, double y) {
+        screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), true);
+    }
+
+    /** Presses, drags and lets go through the screen's own handlers. */
+    static void drag(Screen screen, double fromX, double fromY, double toX, double toY) {
+        MouseButtonInfo left = new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0);
+        screen.mouseClicked(new MouseButtonEvent(fromX, fromY, left), false);
+        screen.mouseDragged(new MouseButtonEvent(toX, toY, left), toX - fromX, toY - fromY);
+        screen.mouseReleased(new MouseButtonEvent(toX, toY, left));
     }
 }

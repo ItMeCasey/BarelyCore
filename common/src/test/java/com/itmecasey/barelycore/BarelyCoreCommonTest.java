@@ -17,6 +17,23 @@ import org.junit.jupiter.api.Test;
 
 class BarelyCoreCommonTest {
     @Test
+    void countsStayShort() {
+        assertEquals("950", GuiMath.compact(950));
+        assertEquals("1k", GuiMath.compact(1000));
+        assertEquals("1.2k", GuiMath.compact(1250));
+        assertEquals("34k", GuiMath.compact(34_999));
+        assertEquals("5.6M", GuiMath.compact(5_600_000));
+        assertEquals("9.2Q", GuiMath.compact(Long.MAX_VALUE));
+    }
+
+    @Test
+    void scrollThumbFitsItsTrack() {
+        assertEquals(100, GuiMath.thumbSize(100, 5, 3));
+        assertEquals(50, GuiMath.thumbSize(100, 5, 10));
+        assertEquals(8, GuiMath.thumbSize(100, 5, 10_000));
+    }
+
+    @Test
     void sidePanelPartsDoNotOverlapAndHitThemselves() {
         for (int tabs = 1; tabs <= 5; tabs++) {
             GlyphSidePanelLayout layout = new GlyphSidePanelLayout(tabs);
@@ -45,22 +62,21 @@ class BarelyCoreCommonTest {
     void panelDocksLeftWhenThereIsRoomAndRightOtherwise() {
         Dock left = Dock.beside(200, 176, 0, 96, 16);
         assertTrue(left.left());
-        assertEquals(184, left.toggleX());
-        assertEquals(88, left.windowX());
+        assertEquals(182, left.toggleX());
+        assertEquals(84, left.windowX());
         Dock right = Dock.beside(50, 176, 27, 96, 16);
         assertFalse(right.left());
-        assertEquals(253, right.toggleX());
-        assertEquals(269, right.windowX());
+        assertEquals(32, right.toggleX());
+        assertEquals(255, right.windowX());
     }
 
     @Test
-    void barsAndArrows() {
+    void barsAndColors() {
         assertEquals(0, GuiMath.filled(0, 100, 50));
         assertEquals(1, GuiMath.filled(1, 100_000, 50));
         assertEquals(50, GuiMath.filled(500, 100, 50));
         assertEquals(0.0, GuiMath.fraction(5, 0));
-        assertEquals(17 / 6, GuiMath.arrowHalfHeight(0, 24, 17));
-        assertEquals(1, GuiMath.arrowHalfHeight(23, 24, 17));
+        assertEquals(0xFF808080, GuiMath.mix(0xFF000000, 0xFFFFFFFF, 0.5));
     }
 
     @Test
@@ -71,7 +87,7 @@ class BarelyCoreCommonTest {
         assertNull(Theme.parseColor("#12345"));
         Theme changed = Theme.LIGHT.with("x", Map.of(Theme.Color.PANEL, 1));
         assertEquals(1, changed.color(Theme.Color.PANEL));
-        assertEquals(0xFFC6C6C6, Theme.LIGHT.color(Theme.Color.PANEL));
+        assertEquals(0xFFE6E6EF, Theme.LIGHT.color(Theme.Color.PANEL));
         for (Theme.Color color : Theme.Color.values()) {
             Theme.DARK.color(color);
             Theme.MEDIUM.color(color);

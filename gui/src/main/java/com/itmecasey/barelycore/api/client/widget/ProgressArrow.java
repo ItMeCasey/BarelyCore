@@ -31,15 +31,18 @@ public class ProgressArrow extends CoreWidget implements HoverInfo {
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int filled = (int) Math.round(GuiMath.fraction(progress, total) * width);
         int done = fill == 0 ? canvas.color(Color.ACCENT) : fill;
-        for (int column = 0; column < width; column++) {
-            int half = GuiMath.arrowHalfHeight(column, width, height);
-            int x = getX() + column;
-            int top = getY() + height / 2 - half;
-            int bottom = getY() + height / 2 + half;
-            canvas.fill(x, top, x + 1, bottom, column < filled ? done : canvas.color(Color.TRACK));
-            if (column >= filled) {
-                canvas.fill(x, top, x + 1, top + 1, canvas.color(Color.TRACK_EDGE));
-                canvas.fill(x, bottom - 1, x + 1, bottom, canvas.color(Color.TRACK_EDGE));
+        int half = height / 2;
+        int thickness = 4;
+        // A row of chevrons that light up from left to right.
+        for (int start = 0; start + half - 1 + thickness <= width; start += thickness + 3) {
+            for (int row = 0; row < 2 * half; row++) {
+                int depth = row < half ? row : 2 * half - 1 - row;
+                int left = start + depth;
+                int right = left + thickness;
+                int split = Math.max(left, Math.min(right, filled));
+                int y = getY() + row;
+                canvas.fill(getX() + left, y, getX() + split, y + 1, done);
+                canvas.fill(getX() + split, y, getX() + right, y + 1, canvas.color(Color.TRACK));
             }
         }
     }

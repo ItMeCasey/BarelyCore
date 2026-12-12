@@ -9,21 +9,21 @@ import java.util.List;
  * Reset buttons, and under them the Auto Import and Auto Export switches.
  */
 public final class GlyphSidePanelLayout {
-    public static final int WIDTH = 96;
-    public static final int HEIGHT = 152;
+    public static final int WIDTH = 68;
+    public static final int HEIGHT = 96;
     /** The side of the square button that opens and closes the window. */
-    public static final int TOGGLE = 16;
+    public static final int TOGGLE = 12;
     /** Distance between two faces of the cube; each face box is one pixel smaller. */
-    public static final int CELL = 22;
+    public static final int CELL = 13;
     /** The side of a face box. */
     public static final int FACE = CELL - 1;
     /** The side of the three square buttons under the cube. */
-    public static final int BUTTON = 22;
+    public static final int BUTTON = 12;
     /**
      * The largest a tab may be. Five tabs share the width at exactly this size; with fewer the
      * tabs keep this size and sit in the middle, so the cube and buttons still fit the window.
      */
-    public static final int MAX_TAB = 17;
+    public static final int MAX_TAB = 12;
 
     /** What a point on the window is over. */
     public enum Part {
@@ -37,9 +37,9 @@ public final class GlyphSidePanelLayout {
 
     private static final int PADDING = 4;
     private static final int TAB_Y = 4;
-    private static final int CUBE_GAP = 6;
-    private static final int BUTTON_GAP = 5;
-    private static final int BUTTON_PITCH = 26;
+    private static final int CUBE_GAP = 4;
+    private static final int BUTTON_GAP = 4;
+    private static final int BUTTON_PITCH = 16;
 
     private final int tabCount;
     private final int tabSize;
@@ -67,7 +67,7 @@ public final class GlyphSidePanelLayout {
 
     /** Left edge of the cube's three columns. */
     public int cubeX() {
-        return (WIDTH - 3 * CELL) / 2;
+        return (WIDTH - 2 * CELL - FACE) / 2;
     }
 
     /** Top edge of the cube, a little below the tabs. */

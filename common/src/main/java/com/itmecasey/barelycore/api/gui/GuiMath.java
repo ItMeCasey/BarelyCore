@@ -2,15 +2,7 @@ package com.itmecasey.barelycore.api.gui;
 
 /** Pixel arithmetic shared by the widgets. */
 public final class GuiMath {
-    /** The middle pixel of a glyph's picture, counted from its texture's corner. */
-    public static final int GLYPH_MIDDLE = 7;
-
     private GuiMath() {
-    }
-
-    /** The middle pixel of a box; odd box sizes center a glyph exactly. */
-    public static int middle(int start, int size) {
-        return start + size / 2;
     }
 
     /** A value as part of a whole, clamped to 0..1; 0 when the whole is not positive. */
@@ -27,17 +19,15 @@ public final class GuiMath {
         return fraction <= 0 ? 0 : Math.max(1, (int) Math.round(fraction * length));
     }
 
-    /**
-     * Half the height of a progress arrow at a column: a shaft a third of the height for the first two thirds of the
-     * width, then a head that narrows to a point.
-     */
-    public static int arrowHalfHeight(int column, int width, int height) {
-        int shaftEnd = width * 2 / 3;
-        if (column < shaftEnd) {
-            return Math.max(1, height / 6);
+    /** A color part of the way from {@code from} to {@code to}; {@code amount} is 0 to 1. */
+    public static int mix(int from, int to, double amount) {
+        int result = 0;
+        for (int shift = 0; shift <= 24; shift += 8) {
+            int a = from >>> shift & 0xFF;
+            int b = to >>> shift & 0xFF;
+            result |= (int) Math.round(a + (b - a) * amount) << shift;
         }
-        int headLength = width - shaftEnd;
-        return Math.max(1, (width - column) * (height / 2) / Math.max(1, headLength));
+        return result;
     }
 
     /** A color with each channel multiplied by {@code factor}, clamped to 255; alpha is kept. */
@@ -46,5 +36,29 @@ public final class GuiMath {
         int green = Math.min(255, (int) (((argb >> 8) & 0xFF) * factor));
         int blue = Math.min(255, (int) ((argb & 0xFF) * factor));
         return (argb & 0xFF000000) | red << 16 | green << 8 | blue;
+    }
+
+    /** Height of a scroll thumb on a track, for {@code view} units shown out of {@code content}. */
+    public static int thumbSize(int track, int view, int content) {
+        return Math.min(track, Math.max(8, track * view / Math.max(view, content)));
+    }
+
+    /** A count in at most four characters, such as 950, 1.2k, 34k or 5.6M. */
+    public static String compact(long count) {
+        if (count < 1000) {
+            return Long.toString(count);
+        }
+        String units = "kMBTqQ";
+        long value = count;
+        int unit = -1;
+        while (value >= 1000) {
+            long tenths = value / 100;
+            value /= 1000;
+            unit++;
+            if (value < 10 && tenths % 10 != 0) {
+                return value + "." + tenths % 10 + units.charAt(unit);
+            }
+        }
+        return Long.toString(value) + units.charAt(unit);
     }
 }

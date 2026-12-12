@@ -19,6 +19,36 @@ public abstract class CoreWidget extends AbstractWidget {
         return false;
     }
 
+    /** The pointer moved with the button held after {@link #click} used it. */
+    protected void drag(double x, double y) {
+    }
+
+    /** The button held since a click was let go. */
+    protected void release() {
+    }
+
+    /** The wheel over the widget; positive is up. Return whether it was used. */
+    protected boolean scroll(double amount) {
+        return false;
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        drag(event.x(), event.y());
+        return true;
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        release();
+        return false;
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        return visible && isMouseOver(x, y) && scroll(scrollY);
+    }
+
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         draw(Canvas.of(graphics), mouseX, mouseY, partialTick);
