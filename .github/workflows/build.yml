@@ -1,0 +1,70 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      builds:
+        description: Build folders to build, separated by spaces
+        default: neoforge-26.3
+
+jobs:
+  plan:
+    # Only the builds whose sources changed; docs, status, branding and workflow-only changes build nothing.
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/test_plan_matrix.py
+      - id: plan
+        env:
+          BUILDS: ${{ inputs.builds }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            python3 .github/scripts/plan_matrix.py build --files $(for b in $BUILDS; do echo "$b/build.gradle"; done)
+          else
+            python3 .github/scripts/plan_matrix.py build --before "${{ github.event.pull_request.base.sha || github.event.before }}" --sha "${{ github.sha }}"
+          fi
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - run: chmod +x gradlew
+      - run: ./gradlew build --no-daemon
+      - name: Public API only grows
+        working-directory: .
+        run: python3 scripts/api_check.py ${{ matrix.module }}
+      - name: Load it on a server
+        run: |
+          mkdir -p run
+          echo eula=true > run/eula.txt
+          printf 'server-ip=127.0.0.1\nlevel-name=selftest\nmax-tick-time=-1\n' > run/server.properties
+          # Forge's game test server exits non-zero when there are no game tests, so the log decides.
+          timeout 900 ./gradlew ${{ matrix.check }} --no-daemon 2>&1 | tee selftest.log || true
+          grep -q 'SELFTEST DONE failures=0' selftest.log
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.module }}
+          path: |
+            ${{ matrix.module }}/build/libs/*.jar
+            !${{ matrix.module }}/build/libs/*-sources.jar
+          if-no-files-found: error

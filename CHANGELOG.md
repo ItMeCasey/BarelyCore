@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026.12.1
+
+First release: the shared screen and widget library for Barely mods, for Fabric, Forge and NeoForge on Minecraft
+1.20.1, 1.21.1, 26.1.2, 26.2 and 26.3.
+
+- Screens with light, medium and dark color modes, movable by the top edge
+- Buttons, check boxes, radio buttons, switches, sliders, number boxes, drop-downs, color pickers, text and search boxes
+- Progress arrows and bars, energy and fluid gauges, filter slots, item grids, scrolling lists, tabs, upgrade slots,
+  side setup and confirm boxes
+- Recipe viewers keep clear of the parts beside a screen and can drag into filter slots

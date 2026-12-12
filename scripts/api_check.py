@@ -19,8 +19,10 @@ PREFIX = "com/itmecasey/barelycore/api/"
 
 def javap():
     home = os.environ.get("JAVA_HOME")
-    if home and (Path(home) / "bin" / "javap.exe").exists():
-        return str(Path(home) / "bin" / "javap.exe")
+    if home:
+        found = shutil.which("javap", path=str(Path(home) / "bin"))
+        if found:
+            return found
     found = shutil.which("javap")
     if not found:
         sys.exit("javap not found; set JAVA_HOME")

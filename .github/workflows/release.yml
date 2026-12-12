@@ -1,0 +1,104 @@
+name: release
+
+# Pushing a tag v<mod_version> builds and load-checks the builds that carry that version, makes a GitHub prerelease and
+# uploads the jars to CurseForge. A manual run builds the builds carrying the newest CHANGELOG version and, with
+# "dry_run", only checks the upload against CurseForge. Needs the repository secret CURSEFORGE_TOKEN.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: CurseForge release type
+        type: choice
+        options: [beta, alpha, release]
+        default: beta
+      dry_run:
+        description: Check the upload against CurseForge without uploading
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: version
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; else v=$(grep -m1 '^## ' CHANGELOG.md | awk '{print $2}'); fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - id: plan
+        run: python3 .github/scripts/plan_matrix.py release --tag "${{ steps.version.outputs.version }}"
+      - name: Something must carry the version
+        if: steps.plan.outputs.any != 'true'
+        run: exit 1
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - run: chmod +x gradlew
+      - run: ./gradlew build --no-daemon
+      - name: Public API only grows
+        working-directory: .
+        run: python3 scripts/api_check.py ${{ matrix.module }}
+      - name: Load it on a server
+        run: |
+          mkdir -p run
+          echo eula=true > run/eula.txt
+          printf 'server-ip=127.0.0.1\nlevel-name=selftest\nmax-tick-time=-1\n' > run/server.properties
+          # Forge's game test server exits non-zero when there are no game tests, so the log decides.
+          timeout 900 ./gradlew ${{ matrix.check }} --no-daemon 2>&1 | tee selftest.log || true
+          grep -q 'SELFTEST DONE failures=0' selftest.log
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.module }}
+          path: |
+            ${{ matrix.module }}/build/libs/*.jar
+            !${{ matrix.module }}/build/libs/*-sources.jar
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: jars
+      - name: Release notes from the changelog
+        run: |
+          awk -v v="$VERSION" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" jars/*/*.jar --title "Barely Core $VERSION" --notes-file notes.md --prerelease
+      - name: CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          python3 .github/scripts/publish_curseforge.py --jars jars --version "$VERSION" --changelog-file notes.md \
+            --release-type "${{ inputs.release_type || 'beta' }}" ${{ inputs.dry_run && '--dry-run' || '' }}
