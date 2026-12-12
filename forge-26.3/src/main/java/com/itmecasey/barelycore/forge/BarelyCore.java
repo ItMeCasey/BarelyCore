@@ -1,0 +1,23 @@
+package com.itmecasey.barelycore.forge;
+
+import com.itmecasey.barelycore.internal.SelfTest;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.slf4j.LoggerFactory;
+
+/** Entry point for Barely Core. The library needs no registration; this only starts the development tools. */
+@Mod("barelycore")
+public final class BarelyCore {
+    public BarelyCore() {
+        if (Boolean.getBoolean("barelycore.selftest")) {
+            ServerStartedEvent.BUS.addListener((ServerStartedEvent event) -> SelfTest.run(event.getServer()));
+        }
+        if (Boolean.getBoolean("barelycore.dev")) {
+            try {
+                Class.forName("com.itmecasey.barelycore.forge.dev.DevHooks").getMethod("install").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                LoggerFactory.getLogger("barelycore").warn("This build has no development tools", e);
+            }
+        }
+    }
+}

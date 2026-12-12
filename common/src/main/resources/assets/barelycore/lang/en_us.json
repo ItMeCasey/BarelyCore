@@ -1,0 +1,11 @@
+{
+  "gui.barelycore.progress.name": "Progress",
+  "gui.barelycore.progress.percent": "%s%%",
+  "gui.barelycore.progress.left": "%ss left",
+  "gui.barelycore.gauge.empty": "Empty",
+  "gui.barelycore.gauge.amount": "%s / %s %s",
+  "gui.barelycore.theme.light": "Light",
+  "gui.barelycore.theme.medium": "Medium",
+  "gui.barelycore.theme.dark": "Dark",
+  "gui.barelycore.panel": "Panel"
+}
