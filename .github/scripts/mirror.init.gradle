@@ -24,7 +24,22 @@ allprojects {
         if (ours) ourMaven(delegate)
     }
     repositories {
-        if (ours) ourMaven(delegate)
+        if (ours) {
+            maven {
+                name = 'ItMeCasey mirror'
+                url = 'https://itmecasey.com/maven'
+                credentials { username = imcUser; password = imcPass }
+                content {
+                    // Game files stay with the loaders' and Mojang's servers, which the build tools add themselves.
+                    excludeGroupByRegex 'net\\.(minecraft|minecraftforge|neoforged|fabricmc)(\\..*)?'
+                    excludeGroup 'cpw.mods'
+                    excludeGroup 'org.quiltmc'
+                    excludeGroup 'org.parchmentmc'
+                    excludeGroup 'com.mojang'
+                    excludeVersionByRegex('org.lwjgl', '.*', '.*mojang.*')
+                }
+            }
+        }
     }
     if (ours) {
         afterEvaluate { project ->
