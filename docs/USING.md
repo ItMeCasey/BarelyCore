@@ -48,6 +48,30 @@ The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Player
 
 On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.3" }`.
 
+## Which Core class for what (use these, do not rewrite them against the loader)
+
+| You need | Use (package `com.itmecasey.barelycore.api...`) |
+|---|---|
+| Packets, client and server | `network.BarelyCorePayloads` |
+| Item, fluid and energy storage, moving between them | `storage.BarelyCoreStorages`, `BarelyCoreTank`, `BarelyCoreBattery`, `BarelyCoreHeld`; `compat.BarelyCoreItemStorage`, `BarelyCoreFluidStorage`, `BarelyCoreEnergyStorage`, `BarelyCoreTransfers`, `BarelyCoreFluidStack` |
+| Register blocks, items, block entities, anything | `registration.BarelyCoreRegistrations`, `registration.ResourceIds` |
+| Creative tab | `registration.BarelyCoreTabs` |
+| A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` |
+| Config values | `config.BarelyCoreConfigs` |
+| Menu with extra data, opening it | `menu.BarelyCoreMenu`, `inventory.MenuTransfers`, `PlayerInventorySlots`, `SlotRange` |
+| A screen | `client.screen.CoreContainerScreen`, `CoreScreen` |
+| Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
+| Register a screen, a key mapping, a client tick | `client.BarelyCoreClient` |
+| Server events (commands, player join, server start and stop, tick) | `event.BarelyCoreEvents` |
+| Overlays on blocks | `client.overlay.BlockOverlays` |
+| Material items and their textures | `material.MaterialItems`, `MaterialAssets`, `MaterialSprites` |
+| Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
+| Which other mods are loaded | `compat.BarelyCoreMods` |
+
+The exact methods per build are in `docs/api/<loader>-<mc>-v2.txt`. If something is missing, add it to Core (all builds, API lists
+updated), release Core, and raise the mod's required Core version. Do not write a private copy in the mod. A mod's CI runs
+`scripts/check_core_usage.py` (source: `Mod-Playbook\\core-usage`) to catch the rewrites.
+
 ## 2. Write a screen
 
 Extend `CoreContainerScreen<YourMenu>` (or `CoreScreen` for a screen without an inventory). It draws the panel and the
