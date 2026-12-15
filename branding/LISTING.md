@@ -15,7 +15,7 @@ Everything for the project form. Files are in `branding/icon/` and `branding/ban
 | Class | Mods |
 | Main category | API and Library |
 | Loaders | Fabric, Forge and NeoForge |
-| Game versions | 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3, one jar per loader and version; set on each uploaded file |
+| Game versions | 1.19.2, 1.19.4, 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3, 26.4, one jar per loader and version; set on each uploaded file |
 | Environment | Client and Server |
 | License | MIT |
 | Source | https://github.com/ItMeCasey/BarelyCore (not created yet) |

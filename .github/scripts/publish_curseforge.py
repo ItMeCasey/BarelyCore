@@ -19,7 +19,8 @@ from pathlib import Path
 PROJECT_ID = 1870508
 API = "https://minecraft.curseforge.com/api"
 LOADERS = {"fabric": "Fabric", "forge": "Forge", "neoforge": "NeoForge"}
-JAVA = {"1.20.1": "Java 17", "1.21.1": "Java 21", "26.1.2": "Java 25", "26.2": "Java 25", "26.3": "Java 25"}
+JAVA = {"1.19.2": "Java 17", "1.19.4": "Java 17", "1.20.1": "Java 17", "1.21.1": "Java 21", "26.1.2": "Java 25", "26.2": "Java 25",
+        "26.3": "Java 25", "26.4": "Java 25"}
 
 
 def request(url, data=None, headers=None):

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.2
 
 - A loader-neutral API for storage, energy, fluids, menus, payloads, config, events, creative tabs, materials and block
   overlays, so one mod's code works on Fabric, Forge and NeoForge.
