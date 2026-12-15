@@ -58,7 +58,13 @@ jobs:
           cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
           echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - run: chmod +x gradlew
-      - run: ./gradlew build --no-daemon
+      - name: Build (Gradle downloads its plugins from third-party servers, so a failed start is tried again)
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon && exit 0
+            echo "build attempt $attempt failed"; sleep 20
+          done
+          exit 1
       - name: Public API only grows
         working-directory: .
         run: python3 scripts/api_check.py ${{ matrix.module }}
