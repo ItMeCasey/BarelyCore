@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'net.minecraftforge.gradle' version '6.0.54'
 }
 
 // NeoForge 47.1 keeps Forge's packages and obfuscated names, so this builds against Forge 47.1 and reobfuscates, as
