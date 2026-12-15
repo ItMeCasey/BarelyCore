@@ -68,6 +68,20 @@ public final class ForgeClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public void configScreen(String modId, java.util.function.Function<Screen, Screen> factory) {
+        net.minecraftforge.fml.ModList.get().getModContainerById(modId)
+                .orElseThrow(() -> new IllegalArgumentException("No loaded mod with ID " + modId))
+                .registerExtensionPoint(net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                        () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> factory.apply(parent)));
+    }
+
+    @Override
+    public String modName(String modId) {
+        return net.minecraftforge.fml.ModList.get().getModContainerById(modId)
+                .map(container -> container.getModInfo().getDisplayName()).orElse(modId);
+    }
+
+    @Override
     public void keyMapping(KeyMapping mapping) {
         synchronized (KEYS) {
             KEYS.add(mapping);

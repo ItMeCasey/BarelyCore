@@ -32,6 +32,9 @@
   "gui.barelycore.upgrades": "Upgrades",
   "gui.barelycore.settings": "Settings",
   "gui.barelycore.close": "Close",
+  "gui.barelycore.previous": "Previous",
+  "gui.barelycore.next": "Next",
+  "gui.barelycore.reset": "Reset",
   "gui.barelycore.items": "Items",
   "gui.barelycore.scroll": "Scroll bar",
   "gui.barelycore.search": "Search"

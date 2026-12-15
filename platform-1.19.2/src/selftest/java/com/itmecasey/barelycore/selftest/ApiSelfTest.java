@@ -27,9 +27,14 @@ import net.minecraft.world.level.block.Block;
 
 /** Exercises the BarelyCore API on whichever loader is running; built only when the self-test property is present. */
 public final class ApiSelfTest {
+    private enum SelfMode { ALPHA, BETA }
+
     private static final String MOD_ID = "barelycore";
     private final Supplier<Boolean> configured;
     private final Supplier<Integer> ranged;
+    private final Supplier<SelfMode> mode;
+    private final Supplier<Double> scale;
+    private final Supplier<String> label;
     private final Supplier<Item> item;
     private final BarelyCoreFluid fluid;
     private boolean configLoaded;
@@ -44,7 +49,10 @@ public final class ApiSelfTest {
         this.hooks = hooks;
         var config = BarelyCoreConfigs.builder(MOD_ID, BarelyCoreConfigs.Side.LOCAL, "barelycore-selftest.toml");
         configured = config.define("fixtureEnabled", true);
-        ranged = config.comment("A ranged value").push("section").define("fixtureRange", 4, 1, 8);
+        ranged = config.push("section").comment("A ranged value").define("fixtureRange", 4, 1, 8);
+        mode = config.translation("barelycore.config.fixture_mode").define("fixtureMode", SelfMode.BETA);
+        scale = config.define("fixtureScale", 1.5, 0.5, 4.0);
+        label = config.define("fixtureLabel", "core", text -> !text.isBlank());
         config.pop().onChange(() -> configLoaded = true).register();
         item = BarelyCoreRegistrations.register(MOD_ID, Registry.ITEM_REGISTRY, "selftest_item",
                 id -> new Item(new Item.Properties()));
@@ -59,6 +67,37 @@ public final class ApiSelfTest {
         tab = BarelyCoreTabs.register(MOD_ID, "selftest", Component.literal("Self test"), item, output -> output.accept(item.get()));
     }
 
+    /** The values above as the config screen lists them, and changing them through the entries. */
+    private void configEntries() {
+        var entries = BarelyCoreConfigs.entries(MOD_ID);
+        boolean listed = entries.size() == 5 && entries.get(0).path().isEmpty()
+                && entries.get(1).path().equals(java.util.List.of("section"))
+                && "A ranged value".equals(entries.get(1).comment())
+                && entries.get(1).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.INT
+                && entries.get(1).max().intValue() == 8
+                && "barelycore.config.fixture_mode".equals(entries.get(2).translationKey())
+                && entries.get(2).options().equals(java.util.List.of("ALPHA", "BETA"))
+                && entries.get(3).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.DOUBLE
+                && entries.get(4).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.STRING
+                && entries.stream().allMatch(com.itmecasey.barelycore.api.config.ConfigEntry::editable);
+        SelfTest.check("api_config_entries", listed);
+        boolean wrote = false;
+        if (listed) {
+            entries.get(0).set(false);
+            entries.get(1).set(6);
+            entries.get(2).set("ALPHA");
+            entries.get(3).set(2.5);
+            entries.get(4).set("changed");
+            wrote = !configured.get() && ranged.get() == 6 && mode.get() == SelfMode.ALPHA && scale.get() == 2.5
+                    && label.get().equals("changed") && entries.get(1).value().equals(6)
+                    && !entries.get(1).accepts(9) && !entries.get(4).accepts(" ");
+            entries.forEach(com.itmecasey.barelycore.api.config.ConfigEntry::reset);
+            wrote &= configured.get() && ranged.get() == 4 && mode.get() == SelfMode.BETA && scale.get() == 1.5
+                    && label.get().equals("core");
+        }
+        SelfTest.check("api_config_entries_write", wrote);
+    }
+
     public void run(ServerLevel level) {
         SelfTestMachine.run(level, hooks);
         blockLookup(level);
@@ -66,6 +105,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_events", started && commandRegistered);
         SelfTest.check("api_creative_tab", tab.get().getIconItem().is(item.get()));
         SelfTest.check("api_config_loaded", configured.get() && ranged.get() == 4 && configLoaded);
+        configEntries();
         SelfTest.check("api_registration", Registry.ITEM.get(
                 new ResourceLocation(MOD_ID, "selftest_item")) == item.get());
         SelfTest.check("api_mod_lookup", BarelyCoreMods.isLoaded(MOD_ID) && !BarelyCoreMods.isLoaded("not_a_mod"));

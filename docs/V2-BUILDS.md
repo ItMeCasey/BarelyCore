@@ -37,3 +37,14 @@ all of them; the differences below come from Minecraft itself.
 - `scripts/client_tour.py <build>`: screens, overlays and, on 26.x, the consumer test mod, in a real client.
 - `scripts/neoforge_26_3_loopback.py <build>`: a separate server and client, 26.x only. 1.x builds have no consumer
   test mod.
+
+## Config screen per build
+
+`BarelyCoreClient.configScreen(modId)` registers the screen where the loader has a mod-list Config button.
+
+| Build | What it does |
+|---|---|
+| NeoForge 26.1.2, 26.2, 26.3, 26.4, 1.21.1 | `ModContainer.registerExtensionPoint(IConfigScreenFactory.class, ...)`; the values are `ModConfigSpec` values and are set and saved through the spec |
+| Forge 26.1.2, 26.2, 26.3, 26.4, 1.21.1, 1.20.1, 1.19.4, 1.19.2 | `registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, ...)`; `ForgeConfigSpec` values |
+| NeoForge 1.20.1 | same as Forge 1.20.1 (it uses the Forge classes) |
+| Fabric (all 8) | no mod list: Mod Menu's `getProvidedConfigScreenFactories` through a `modmenu` entrypoint (Mod Menu is `compileOnly` and optional); without Mod Menu use `createConfigScreen` from a button. Values are Core's own TOML file; a change rewrites the file |

@@ -78,7 +78,7 @@ public final class FabricPlatform implements Platform {
     @Override
     public BarelyCoreConfigs.Builder config(String modId, BarelyCoreConfigs.Side side, String fileName) {
         if (!isModLoaded(modId)) throw new IllegalArgumentException("No loaded mod with ID " + modId);
-        return new FabricConfigs(side, fileName);
+        return new FabricConfigs(modId, side, fileName);
     }
 
     @Override

@@ -10,6 +10,9 @@
   "license": "${mod_license}",
   "environment": "*",
   "entrypoints": {
+    "modmenu": [
+      "com.itmecasey.barelycore.fabric.ModMenuHook"
+    ],
     "main": [
       "com.itmecasey.barelycore.fabric.BarelyCore"
     ],

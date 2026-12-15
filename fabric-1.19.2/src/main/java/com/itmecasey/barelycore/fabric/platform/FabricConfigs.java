@@ -5,6 +5,7 @@ import com.itmecasey.barelycore.api.network.PayloadType;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import com.itmecasey.barelycore.api.network.BarelyCorePayload;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
+import com.itmecasey.barelycore.internal.config.ConfigRecorder;
 import com.itmecasey.barelycore.internal.Events;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -42,7 +43,7 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
         }
     }
 
-    private static final class Value<T> {
+    private static final class Value<T> implements Supplier<T> {
         private final String section;
         private final String name;
         private final String comment;
@@ -57,6 +58,15 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
             this.fallback = fallback;
             this.parse = parse;
             this.current = fallback;
+        }
+
+        @Override
+        public T get() {
+            return current;
+        }
+
+        private void set(T value) {
+            current = value;
         }
 
         private String path() {
@@ -81,6 +91,7 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     private static final List<FabricConfigs> REGISTERED = new CopyOnWriteArrayList<>();
     private static int ticks;
 
+    private final ConfigRecorder recorder;
     private final BarelyCoreConfigs.Side side;
     private final String fileName;
     private final Path file;
@@ -91,7 +102,8 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     private FileTime seen;
     private boolean registered;
 
-    FabricConfigs(BarelyCoreConfigs.Side side, String fileName) {
+    FabricConfigs(String modId, BarelyCoreConfigs.Side side, String fileName) {
+        this.recorder = new ConfigRecorder(modId, fileName);
         this.side = side;
         this.fileName = fileName;
         this.file = FabricLoader.getInstance().getConfigDir().resolve(fileName);
@@ -139,18 +151,20 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     @Override
     public BarelyCoreConfigs.Builder comment(String text) {
         comment = Objects.requireNonNull(text, "comment");
+        recorder.comment(text);
         return this;
     }
 
     @Override
     public BarelyCoreConfigs.Builder translation(String key) {
-        // Fabric has no config screen of its own.
+        recorder.translation(key);
         return this;
     }
 
     @Override
     public BarelyCoreConfigs.Builder push(String section) {
         sections.add(Objects.requireNonNull(section, "section"));
+        recorder.push(section);
         comment = null;
         return this;
     }
@@ -158,52 +172,65 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     @Override
     public BarelyCoreConfigs.Builder pop() {
         sections.remove(sections.size() - 1);
+        recorder.pop();
         return this;
     }
 
-    private <T> Supplier<T> value(String name, T fallback, Function<String, T> parse) {
+    private <T> Value<T> value(String name, T fallback, Function<String, T> parse) {
         var value = new Value<>(String.join(".", sections), Objects.requireNonNull(name, "name"), comment,
                 Objects.requireNonNull(fallback, "defaultValue"), parse);
         comment = null;
         values.add(value);
-        return () -> value.current;
+        return value;
     }
 
     @Override
     public Supplier<Boolean> define(String name, boolean defaultValue) {
-        return value(name, defaultValue, raw -> raw.equals("true") ? Boolean.TRUE : raw.equals("false") ? Boolean.FALSE : null);
+        var value = value(name, defaultValue, raw -> raw.equals("true") ? Boolean.TRUE : raw.equals("false") ? Boolean.FALSE : null);
+        recorder.define(name, defaultValue, value, value::set);
+        return value;
     }
 
     @Override
     public Supplier<Integer> define(String name, int defaultValue, int min, int max) {
-        return value(name, defaultValue, raw -> {
+        var value = value(name, defaultValue, raw -> {
             int parsed = Integer.parseInt(raw);
             return parsed < min || parsed > max ? null : parsed;
         });
+        recorder.define(name, defaultValue, min, max, value, value::set);
+        return value;
     }
 
     @Override
     public Supplier<Double> define(String name, double defaultValue, double min, double max) {
-        return value(name, defaultValue, raw -> {
+        var value = value(name, defaultValue, raw -> {
             double parsed = Double.parseDouble(raw);
             return parsed >= min && parsed <= max ? parsed : null;
         });
+        recorder.define(name, defaultValue, min, max, value, value::set);
+        return value;
     }
 
     @Override
     public Supplier<String> define(String name, String defaultValue) {
-        return value(name, defaultValue, Function.identity());
+        var value = value(name, defaultValue, Function.identity());
+        recorder.define(name, defaultValue, text -> true, value, value::set);
+        return value;
     }
 
     @Override
     public <E extends Enum<E>> Supplier<E> define(String name, E defaultValue) {
         Class<E> type = defaultValue.getDeclaringClass();
-        return value(name, defaultValue, raw -> Enum.valueOf(type, raw));
+        var value = value(name, defaultValue, raw -> Enum.valueOf(type, raw));
+        recorder.define(name, defaultValue, value, value::set);
+        return value;
     }
 
     @Override
     public Supplier<String> define(String name, String defaultValue, Predicate<String> valid) {
-        return value(name, defaultValue, raw -> valid.test(raw) ? raw : null);
+        var value = value(name, defaultValue, raw -> valid.test(raw) ? raw : null);
+        recorder.define(name, defaultValue, valid, value, value::set);
+        return value;
     }
 
     @Override
@@ -218,6 +245,7 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
         registered = true;
         REGISTERED.add(this);
         reload();
+        recorder.finish(() -> true, this::write);
     }
 
     private String text() {
@@ -236,6 +264,18 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
 
     private void take(Map<String, String> raw) {
         set(raw);
+        listeners.forEach(Runnable::run);
+    }
+
+    /** Writes the current values, as when a config screen changes one. */
+    private void write() {
+        try {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, text());
+            seen = Files.getLastModifiedTime(file);
+        } catch (IOException exception) {
+            LoggerFactory.getLogger("barelycore").warn("Could not save config {}", file, exception);
+        }
         listeners.forEach(Runnable::run);
     }
 

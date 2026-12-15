@@ -1,6 +1,8 @@
 package com.itmecasey.barelycore.api.config;
 
+import com.itmecasey.barelycore.internal.config.ConfigRegistry;
 import com.itmecasey.barelycore.internal.platform.Platform;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -44,6 +46,14 @@ public final class BarelyCoreConfigs {
         Builder onChange(Runnable listener);
 
         void register();
+    }
+
+    /**
+     * The values a mod has registered, in the order it defined them, for building a screen. Empty before the mod has
+     * called {@link Builder#register()}.
+     */
+    public static List<ConfigEntry> entries(String modId) {
+        return ConfigRegistry.entries(Objects.requireNonNull(modId, "modId"));
     }
 
     public static Builder builder(String modId, Side side, String fileName) {

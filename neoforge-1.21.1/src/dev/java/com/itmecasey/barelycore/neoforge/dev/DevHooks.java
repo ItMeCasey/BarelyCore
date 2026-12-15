@@ -12,6 +12,7 @@ public final class DevHooks {
     }
 
     public static void install() {
+        com.itmecasey.barelycore.dev.ShowcaseTour.defineConfig();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
                 com.itmecasey.barelycore.dev.OverlayDemo.tick();

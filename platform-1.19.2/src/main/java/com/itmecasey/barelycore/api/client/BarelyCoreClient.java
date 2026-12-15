@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.client;
 
+import com.itmecasey.barelycore.api.client.screen.CoreConfigScreen;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.internal.Events;
 import com.itmecasey.barelycore.internal.platform.ClientPlatform;
@@ -49,6 +50,22 @@ public final class BarelyCoreClient {
         tick(client -> {
             while (mapping.consumeClick()) onPress.accept(client);
         });
+    }
+
+    /**
+     * Gives the mod a Config button in the loader's mod list that opens a screen of the values it defined through
+     * {@code BarelyCoreConfigs}. Call it after the mod's configs are registered. The Config button is in NeoForge's and
+     * Forge's mod list, and in Fabric's when Mod Menu is installed.
+     */
+    public static void configScreen(String modId) {
+        Objects.requireNonNull(modId, "modId");
+        ClientPlatform.get().configScreen(modId, parent -> createConfigScreen(modId, parent));
+    }
+
+    /** The screen of the values the mod defined through {@code BarelyCoreConfigs}, to open from a button of the mod's own. */
+    public static Screen createConfigScreen(String modId, Screen parent) {
+        Objects.requireNonNull(modId, "modId");
+        return new CoreConfigScreen(parent, modId, net.minecraft.network.chat.Component.literal(ClientPlatform.get().modName(modId)));
     }
 
     /** Runs at the end of every client tick. */

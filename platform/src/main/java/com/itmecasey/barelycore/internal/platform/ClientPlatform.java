@@ -27,6 +27,12 @@ public interface ClientPlatform {
 
     void keyMapping(KeyMapping mapping);
 
+    /** Has the loader's mod list open {@code factory} from the Config button of {@code modId}, where it has one. */
+    void configScreen(String modId, java.util.function.Function<Screen, Screen> factory);
+
+    /** The mod's name as the mod list shows it. */
+    String modName(String modId);
+
     final class Holder {
         private static final ClientPlatform INSTANCE = ServiceLoader
                 .load(ClientPlatform.class, ClientPlatform.class.getClassLoader()).findFirst()

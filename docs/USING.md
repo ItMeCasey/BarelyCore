@@ -58,6 +58,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Creative tab | `registration.BarelyCoreTabs` |
 | A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` |
 | Config values | `config.BarelyCoreConfigs` |
+| The screen where players edit them (the Config button in the mod list) | `client.BarelyCoreClient.configScreen`, `client.screen.CoreConfigScreen` |
 | Menu with extra data, opening it | `menu.BarelyCoreMenu`, `inventory.MenuTransfers`, `PlayerInventorySlots`, `SlotRange` |
 | A screen | `client.screen.CoreContainerScreen`, `CoreScreen` |
 | Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
@@ -116,3 +117,43 @@ The showcase screen (`gui/src/dev/java/com/itmecasey/barelycore/dev/Showcase*.ja
 
 All are in `com.itmecasey.barelycore.api.client.widget`. Recipe viewers keep clear of anything outside the panel, and can drag
 into ghost slots that set `onDrop`.
+
+## Config screen
+
+Values defined through `BarelyCoreConfigs` get an in-game screen with one call. Do not write a `ConfigurationScreen`,
+`ConfigScreenHandler`, `IConfigScreenFactory` or Mod Menu entry in the mod.
+
+```java
+// client entry point, after the mod's configs are registered
+BarelyCoreClient.configScreen(MOD_ID);
+```
+
+The screen lists every value of every file the mod registered, in definition order, grouped by section (`push`), a page at a
+time. It uses Core's own widgets and the current Core theme, and each change is written to the config file when it is made.
+
+| Value | Control |
+|---|---|
+| `boolean` | `CheckBox` |
+| `int` | `ValueSlider` for a range of 200 or less, otherwise a `TextField` |
+| `double`, `String` | `TextField`; what is typed is taken once it is allowed (in range, passes the check) |
+| enum | `Dropdown` |
+
+The label of a value is its `translation(key)` text when the key exists in a language file, otherwise its name split into
+words (`maxRange` becomes Max Range). Hovering the label shows `<key>.tooltip` when that exists, otherwise the value's
+`comment`. A reset button shows beside a value that is not its default. A value of a file that has not loaded yet (a `SYNCED`
+config before a world is joined) is listed but cannot be changed.
+
+| Build | The Config button |
+|---|---|
+| NeoForge 26.x and 1.21.1 | in the mod list, through `IConfigScreenFactory` |
+| Forge (all versions) and NeoForge 1.20.1 | in the mod list, through `ConfigScreenHandler.ConfigScreenFactory` |
+| Fabric | in Mod Menu when it is installed (Core compiles against it and does not require it). Fabric has no mod list of its own, so without Mod Menu there is no button: open the screen from the mod's own button |
+
+To open the screen from a button of your own, or on Fabric without Mod Menu:
+
+```java
+Minecraft.getInstance().setScreen(BarelyCoreClient.createConfigScreen(MOD_ID, parentScreen));
+```
+
+`BarelyCoreConfigs.entries(modId)` returns the same values as `ConfigEntry` objects (kind, section path, comment, translation
+key, range, options, current value, `set`, `reset`) for a mod that wants its own layout.

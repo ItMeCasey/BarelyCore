@@ -9,6 +9,7 @@ public final class DevHooks {
     }
 
     public static void install() {
+        com.itmecasey.barelycore.dev.ShowcaseTour.defineConfig();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             // The client check against a dedicated server drives its own screens.
             if (System.getenv("BARELYCORE_CONNECT") != null) return;

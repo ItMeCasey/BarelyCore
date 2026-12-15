@@ -49,6 +49,20 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public void configScreen(String modId, java.util.function.Function<Screen, Screen> factory) {
+        net.neoforged.fml.ModList.get().getModContainerById(modId)
+                .orElseThrow(() -> new IllegalArgumentException("No loaded mod with ID " + modId))
+                .registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                        (container, parent) -> factory.apply(parent));
+    }
+
+    @Override
+    public String modName(String modId) {
+        return net.neoforged.fml.ModList.get().getModContainerById(modId)
+                .map(container -> container.getModInfo().getDisplayName()).orElse(modId);
+    }
+
+    @Override
     public void keyMapping(KeyMapping mapping) {
         synchronized (KEYS) {
             KEYS.add(mapping);

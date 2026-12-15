@@ -125,6 +125,13 @@ public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft
 public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft.client.gui.components.EditBox :: public com.itmecasey.barelycore.api.client.TextField(int, int, int, net.minecraft.network.chat.Component, java.util.function.Consumer<java.lang.String>);
 public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft.client.gui.components.EditBox :: public void m_87963_(com.mojang.blaze3d.vertex.PoseStack, int, int, float);
 public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft.client.gui.components.EditBox :: public void renderWidget(com.itmecasey.barelycore.internal.GuiGraphics, int, int, float);
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void drawBackground(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void initWidgets();
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void updateWidgets();
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: public com.itmecasey.barelycore.api.client.screen.CoreConfigScreen(net.minecraft.client.gui.screens.Screen, java.lang.String, net.minecraft.network.chat.Component);
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: public java.lang.String modId();
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: public void m_7379_();
 public class com.itmecasey.barelycore.api.client.widget.CheckBox extends com.itmecasey.barelycore.api.client.widget.LabeledToggle
 public class com.itmecasey.barelycore.api.client.widget.CheckBox extends com.itmecasey.barelycore.api.client.widget.LabeledToggle :: protected void drawControl(com.itmecasey.barelycore.api.client.Canvas, int, int, boolean, boolean);
 public class com.itmecasey.barelycore.api.client.widget.CheckBox extends com.itmecasey.barelycore.api.client.widget.LabeledToggle :: public com.itmecasey.barelycore.api.client.widget.CheckBox(int, int, java.util.function.BooleanSupplier, java.lang.Runnable, net.minecraft.network.chat.Component);
@@ -316,6 +323,8 @@ public final class com.itmecasey.barelycore.api.client.BarelyCoreClient
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, D, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M, D>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(java.util.function.Supplier<net.minecraft.world.inventory.MenuType<M>>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity> void blockEntityRenderer(java.util.function.Supplier<? extends net.minecraft.world.level.block.entity.BlockEntityType<T>>, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static net.minecraft.client.gui.screens.Screen createConfigScreen(java.lang.String, net.minecraft.client.gui.screens.Screen);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void configScreen(java.lang.String);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void keyMapping(net.minecraft.client.KeyMapping, java.util.function.Consumer<net.minecraft.client.Minecraft>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void tick(java.util.function.Consumer<net.minecraft.client.Minecraft>);
 public final class com.itmecasey.barelycore.api.client.Canvas
@@ -514,12 +523,40 @@ public final class com.itmecasey.barelycore.api.compat.BarelyCoreTransfers :: pu
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreTransfers :: public static com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage items(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs :: public static com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder builder(java.lang.String, com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side, java.lang.String);
+public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs :: public static java.util.List<com.itmecasey.barelycore.api.config.ConfigEntry> entries(java.lang.String);
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side>
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side> :: public static com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side> :: public static com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side[] values();
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side> :: public static final com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side CLIENT;
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side> :: public static final com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side LOCAL;
 public final class com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side extends java.lang.Enum<com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side> :: public static final com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Side SYNCED;
+public final class com.itmecasey.barelycore.api.config.ConfigEntry
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public boolean accepts(java.lang.Object);
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public boolean editable();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public com.itmecasey.barelycore.api.config.ConfigEntry$Kind kind();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public com.itmecasey.barelycore.api.config.ConfigEntry(java.lang.String, java.lang.String, java.util.List<java.lang.String>, java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.config.ConfigEntry$Kind, java.lang.Object, java.lang.Number, java.lang.Number, java.util.List<java.lang.String>, java.util.function.Supplier<?>, java.util.function.Consumer<java.lang.Object>, java.util.function.Predicate<java.lang.Object>, com.itmecasey.barelycore.api.config.ConfigEntry$Backing);
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.Number max();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.Number min();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.Object defaultValue();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.Object value();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String comment();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String file();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String modId();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String name();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String toString();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.lang.String translationKey();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.util.List<java.lang.String> options();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public java.util.List<java.lang.String> path();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public void reset();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry :: public void set(java.lang.Object);
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind>
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static com.itmecasey.barelycore.api.config.ConfigEntry$Kind valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static com.itmecasey.barelycore.api.config.ConfigEntry$Kind[] values();
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind BOOLEAN;
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind DOUBLE;
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind ENUM;
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind INT;
+public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind STRING;
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void commands(java.util.function.BiConsumer<com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>, net.minecraft.commands.CommandBuildContext>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerJoin(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
@@ -1008,6 +1045,9 @@ public interface com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder :
 public interface com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder :: public abstract java.util.function.Supplier<java.lang.String> define(java.lang.String, java.lang.String);
 public interface com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder :: public abstract java.util.function.Supplier<java.lang.String> define(java.lang.String, java.lang.String, java.util.function.Predicate<java.lang.String>);
 public interface com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder :: public abstract void register();
+public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing
+public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract boolean loaded();
+public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract void save();
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S>
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S> :: public abstract boolean move(S, int, int, boolean);
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>

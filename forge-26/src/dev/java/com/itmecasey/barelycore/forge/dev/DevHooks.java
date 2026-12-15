@@ -12,6 +12,7 @@ public final class DevHooks {
     }
 
     public static void install() {
+        com.itmecasey.barelycore.dev.ShowcaseTour.defineConfig();
         if (FMLEnvironment.dist.isClient()) {
             TickEvent.ClientTickEvent.Post.BUS.addListener((TickEvent.ClientTickEvent.Post event) -> {
                 // The client check against a dedicated server drives its own screens.

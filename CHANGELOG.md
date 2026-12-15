@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Config screen: `BarelyCoreClient.configScreen(modId)` gives a mod a Config button in the mod list (NeoForge, Forge, and
+  Mod Menu on Fabric) that opens a screen of the values it defined through `BarelyCoreConfigs`, built from Core's own
+  widgets and saved through the loader's config. `BarelyCoreClient.createConfigScreen` returns the screen for a button of
+  the mod's own, `BarelyCoreConfigs.entries` lists the values, and `CoreConfigScreen` is the screen itself.
+
 ## 2026.12.3
 
 - 16 new glyphs: air, heat, pressure, depth, supply, eye_off, shirt, helmet, ring, necklace, backpack, belt, bracelet,

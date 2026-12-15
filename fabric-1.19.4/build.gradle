@@ -85,3 +85,9 @@ sourceSets.main.java.srcDir '../gui/src/emi/java'
 if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.19.4/src/dev/resources' }
 if (project.hasProperty('devTools')) { sourceSets.main.java.srcDirs '../gui/src/dev/java', '../version-1.19/src/dev/java', '../version-1.19.4/src/dev/java', 'src/dev/java' }
 if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.19.4/src/dev/java' }
+
+// Mod Menu: its API is compiled against so mods that call BarelyCoreClient.configScreen get a Config button there; it stays optional.
+dependencies {
+    modCompileOnly "curse.maven:modmenu-308702:5162830"
+}
+sourceSets.main.java.srcDir '../fabric-modmenu/src/main/java'

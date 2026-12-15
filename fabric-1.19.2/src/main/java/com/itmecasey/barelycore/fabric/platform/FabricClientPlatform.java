@@ -50,6 +50,17 @@ public final class FabricClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public void configScreen(String modId, java.util.function.Function<Screen, Screen> factory) {
+        com.itmecasey.barelycore.internal.ConfigScreens.add(modId, factory);
+    }
+
+    @Override
+    public String modName(String modId) {
+        return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(modId)
+                .map(container -> container.getMetadata().getName()).orElse(modId);
+    }
+
+    @Override
     public void keyMapping(KeyMapping mapping) {
         KeyBindingHelper.registerKeyBinding(mapping);
     }

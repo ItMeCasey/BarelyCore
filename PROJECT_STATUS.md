@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-14
+Updated: 2026-12-15
 Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs for Kitted and Hollow Crust.
 Spend: none
 
@@ -42,3 +42,10 @@ Spend: none
 - [x] CI matrix for 22 builds, run on GitHub (w:1)
 - [ ] Consumer test mod on the 1.x builds (w:2)
 - [x] Committed, tagged, on CurseForge (beta) and the private Maven as 2026.12.2 (w:2)
+
+## Config screen
+- [x] Config values listed with comment, translation key, range and setter on every loader (w:3)
+- [x] CoreConfigScreen from Core's widgets (w:3)
+- [x] Config button in the mod list: NeoForge, Forge, Mod Menu on Fabric (w:3)
+- [x] Self-test and API lists on all 22 builds; client screenshots on one build per loader and version family (w:3)
+- [ ] Released (w:1)

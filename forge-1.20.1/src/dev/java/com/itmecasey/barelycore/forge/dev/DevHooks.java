@@ -12,6 +12,7 @@ public final class DevHooks {
     }
 
     public static void install() {
+        com.itmecasey.barelycore.dev.ShowcaseTour.defineConfig();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
                 if (event.phase == TickEvent.Phase.END) {

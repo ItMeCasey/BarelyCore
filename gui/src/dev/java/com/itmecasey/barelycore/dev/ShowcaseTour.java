@@ -72,6 +72,28 @@ public final class ShowcaseTour {
         }
     }
 
+    /** Values for the config screen shot; called while the mod is being constructed. */
+    public static void defineConfig() {
+        var config = com.itmecasey.barelycore.api.config.BarelyCoreConfigs.builder("barelycore",
+                com.itmecasey.barelycore.api.config.BarelyCoreConfigs.Side.CLIENT, "barelycore-dev.toml");
+        config.comment("Shows the sounds toggle").define("playSounds", true);
+        config.comment("How far it reaches").define("maxRange", 8, 1, 16);
+        config.comment("Seconds between runs").define("interval", 600, 1, 100000);
+        config.comment("A fraction of the whole").define("opacity", 0.75, 0.0, 1.0);
+        config.comment("The name on the sign").define("signText", "Barely Core");
+        config.comment("How it is drawn").define("drawMode", DevMode.FILLED);
+        config.push("advancedSettings");
+        for (int i = 1; i <= 9; i++) {
+            config.comment("Advanced value " + i).define("advancedValue" + i, i, 0, 20);
+        }
+        config.pop();
+        config.register();
+        com.itmecasey.barelycore.api.client.BarelyCoreClient.configScreen("barelycore");
+    }
+
+    /** An enum for the config screen shot. */
+    public enum DevMode { OUTLINE, FILLED, STRIPED }
+
     private static void plan(Minecraft minecraft) {
         for (String theme : new String[] {"light", "medium", "dark"}) {
             STEPS.add(() -> {
@@ -140,6 +162,23 @@ public final class ShowcaseTour {
                 }
             });
         }
+        STEPS.add(() -> {
+            Themes.select("light");
+            Mc.setScreen(minecraft, com.itmecasey.barelycore.api.client.BarelyCoreClient.createConfigScreen("barelycore", null));
+        });
+        STEPS.add(() -> shot("core_config"));
+        STEPS.add(() -> {
+            var current = Mc.screen(minecraft);
+            check("config screen opens", current instanceof com.itmecasey.barelycore.api.client.screen.CoreConfigScreen);
+            var entries = com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries("barelycore");
+            check("config entries", entries.size() == 6 + 9);
+            entries.get(0).set(false);
+            check("config change", !((Boolean) entries.get(0).value()));
+            entries.get(0).reset();
+            var core = (com.itmecasey.barelycore.api.client.screen.CoreConfigScreen) current;
+            Mc.click(core, core.panelLeft() + 10 + 66 + 6, core.panelTop() + core.panelHeight() - 18 + 6);
+        });
+        STEPS.add(() -> shot("core_config_page2"));
         int[] home = new int[4];
         STEPS.add(() -> {
             Themes.select("light");
