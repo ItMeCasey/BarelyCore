@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.4
 
 - Config screen: `BarelyCoreClient.configScreen(modId)` gives a mod a Config button in the mod list (NeoForge, Forge, and
   Mod Menu on Fabric) that opens a screen of the values it defined through `BarelyCoreConfigs`, built from Core's own
