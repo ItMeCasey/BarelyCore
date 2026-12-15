@@ -10,6 +10,7 @@ When docs/api/<layer>-v2.txt exists it lists the unreleased API of that layer: t
 the jar in either direction, and --update rewrites it and leaves the released list alone.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +33,15 @@ def javap():
     return found
 
 
+# Forge 1.19.x jars name the position setters of the widget shims either way depending on the reobfuscation step, so they
+# are not part of what is compared. They only satisfy the stand-in LayoutElement interface.
+SHIM = re.compile(r"public void (setX|setY|m_94214_|m_94215_)\(int\);")
+
+
+def keep(line):
+    return not SHIM.search(line)
+
+
 def signatures(layer):
     properties = dict(line.split("=", 1) for line in (ROOT / layer / "gradle.properties").read_text().splitlines()
                       if "=" in line and not line.startswith("#"))
@@ -49,7 +59,7 @@ def signatures(layer):
             lines.add(owner)
         elif owner and line.endswith(";") and line.startswith(("public", "protected")):
             lines.add(f"{owner} :: {line}")
-    return sorted(lines)
+    return sorted(line for line in lines if keep(line))
 
 
 def main():
@@ -67,14 +77,14 @@ def main():
             print(f"API LIST {target.stem}: {len(current)} lines")
             continue
         # A build that has never been released has no released list.
-        released = listing.read_text(encoding="utf-8").splitlines() if listing.exists() else []
+        released = [l for l in listing.read_text(encoding="utf-8").splitlines() if keep(l)] if listing.exists() else []
         gone = sorted(set(released) - set(current))
         failed = failed or bool(gone)
         print(f"API {'FAIL' if gone else 'PASS'} {layer}")
         for line in gone:
             print("  removed or changed:", line)
         if pending.exists():
-            listed = set(pending.read_text(encoding="utf-8").splitlines())
+            listed = {l for l in pending.read_text(encoding="utf-8").splitlines() if keep(l)}
             stale = sorted(listed ^ set(current))
             failed = failed or bool(stale)
             print(f"API {'FAIL' if stale else 'PASS'} {pending.stem}" + (" (out of date; run with --update)" if stale else ""))
