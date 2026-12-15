@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ISOLATED = r"C:\Users\casey\.claude\tools\launch-isolated.ps1"
+ISOLATED = (__import__("os").path.expanduser("~") + '\\.claude\\tools\\launch-isolated.ps1')
 TIMEOUT = int(os.environ.get("BARELYCORE_TOUR_TIMEOUT", "240"))  # counted from when the build holds a Gradle slot
 OPTIONS = (
     "soundCategory_master:0.0\nmusic:0.0\npauseOnLostFocus:false\nonboardAccessibility:false\n"
@@ -70,7 +70,7 @@ def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, w
     start = GAME_LOG.stat().st_size if GAME_LOG.exists() else 0
     sets = "".join(f'set "{k}={v}"&& ' for k, v in extra_env.items())
     # One Gradle build at a time on this PC: the slot wrapper (Git bash, not WSL bash) waits for its turn before the client builds.
-    gradle = '"C:\\Program Files\\Git\\usr\\bin\\bash.exe" /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew'
+    gradle = ('"C:\\Program Files\\Git\\usr\\bin\\bash.exe" ' + __import__("os").path.expanduser("~").replace("\\", "/") + '/.claude/tools/gradle-slot.sh ./gradlew')
     if re.search(r"-1\.(19|2[01])", Path(folder).name):
         # The Gradle versions of the 1.x builds cannot run on the PC's Java 25.
         sets += f'set "JAVA_HOME={Path.home() / "tools" / "jdk-21"}"&& '

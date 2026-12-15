@@ -17,7 +17,7 @@ from client_tour import ROOT, OPTIONS
 PORT = 8766
 # Every Gradle build on this PC goes through the slot wrapper; the client side does the same inside client_tour.
 GIT_BASH = r"C:\Program Files\Git\usr\bin\bash.exe"
-GRADLE_SLOT = "/c/Users/casey/.claude/tools/gradle-slot.sh"
+GRADLE_SLOT = (__import__("os").path.expanduser("~").replace("\\", "/") + '/.claude/tools/gradle-slot.sh')
 
 
 def main():
