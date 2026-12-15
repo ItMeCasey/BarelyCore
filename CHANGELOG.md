@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.5
+
+- 3 new glyphs: leggings, boots and battery.
+
 ## 2026.12.4
 
 - Config screen: `BarelyCoreClient.configScreen(modId)` gives a mod a Config button in the mod list (NeoForge, Forge, and

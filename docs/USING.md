@@ -17,7 +17,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.4"
+    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.5"
 }
 ```
 
@@ -39,14 +39,14 @@ And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `
 [[dependencies.yourmod]]
 modId = "barelycore"
 type = "required"
-versionRange = "[2026.12.4,)"
+versionRange = "[2026.12.5,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
 
 The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Players need Barely Core from CurseForge.
 
-On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.4" }`.
+On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.5" }`.
 
 ## Which Core class for what (use these, do not rewrite them against the loader)
 

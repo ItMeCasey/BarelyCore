@@ -109,3 +109,6 @@ Glyph byName = Glyph.named("sort");
 | `Glyph.CHARM` | 94 |
 | `Glyph.CAPE` | 95 |
 | `Glyph.ACCESSORY` | 96 |
+| `Glyph.LEGGINGS` | 97 |
+| `Glyph.BOOTS` | 98 |
+| `Glyph.BATTERY` | 99 |

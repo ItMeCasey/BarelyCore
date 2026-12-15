@@ -650,6 +650,27 @@ def accessory(p):
     p.line((1.6, 6), (14.4, 6), width=1.8)
 
 
+def leggings(p):
+    """Trousers: a waistband and two legs."""
+    p.line((3, 1.6), (13, 1.6), (14, 14.4), (9.6, 14.4), (8, 7), (6.4, 14.4), (2, 14.4), (3, 1.6), width=1.8)
+    p.line((3.2, 4.4), (12.8, 4.4), width=1.8)
+
+
+def boots(p):
+    """A pair of boots from the front, toes turned out."""
+    p.line((2.6, 4.4), (6.6, 4.4), (6.6, 14.2), (1, 14.2), (1, 11), (2.6, 9.8), (2.6, 4.4), width=1.8)
+    p.line((13.4, 4.4), (9.4, 4.4), (9.4, 14.2), (15, 14.2), (15, 11), (13.4, 9.8), (13.4, 4.4), width=1.8)
+
+
+def battery(p):
+    """A cell standing up: a terminal on top and two bars of charge."""
+    p.rect(3.2, 2.6, 12.8, 15.6, 2)
+    p.rect(5, 4.4, 11, 13.8, 0.8, fill=0)
+    p.rect(5.8, 0.4, 10.2, 3.2, 0.8)
+    p.rect(6.3, 6.2, 9.7, 8.4, 0.4)
+    p.rect(6.3, 9.7, 9.7, 11.9, 0.4)
+
+
 # The atlas, in cell order: names are part of the API, so append new ones and never reorder.
 ICONS = [
     ("action_all_off", all_off), ("action_copy", copy), ("action_reset", reset),
@@ -684,6 +705,9 @@ ICONS = [
     ("charm", charm),
     ("cape", cape),
     ("accessory", accessory),
+    ("leggings", leggings),
+    ("boots", boots),
+    ("battery", battery),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent

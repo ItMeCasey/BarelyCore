@@ -115,6 +115,9 @@ public record Glyph(String namespace, String name) {
     public static final Glyph CHARM = core("charm");
     public static final Glyph CAPE = core("cape");
     public static final Glyph ACCESSORY = core("accessory");
+    public static final Glyph LEGGINGS = core("leggings");
+    public static final Glyph BOOTS = core("boots");
+    public static final Glyph BATTERY = core("battery");
 
     /** The names in the atlas, in cell order. */
     public static final java.util.List<String> ATLAS = java.util.List.of(
@@ -134,7 +137,7 @@ public record Glyph(String namespace, String name) {
             "moon_half", "cloud", "rain", "air", "heat", "pressure",
             "depth", "supply", "eye_off", "shirt", "helmet", "ring",
             "necklace", "backpack", "belt", "bracelet", "charm", "cape",
-            "accessory");
+            "accessory", "leggings", "boots", "battery");
     // END GENERATED
 
     /** This library's glyph of that name; an unknown name is an error, so a typo never draws an empty button. */
