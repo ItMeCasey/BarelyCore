@@ -5,7 +5,9 @@
 
 Same layout and rules as Mod-Playbook/maven/publish_api.py: jar, pom, sha1 and md5 under com/itmecasey/barelycore/<version>/,
 a version that is already on the server is skipped and never overwritten, only classes under com/itmecasey/barelycore/ and no
-development tools. Uploads over ssh with the key in MAVEN_SSH_KEY_FILE to MAVEN_SSH_TARGET (user@host).
+development tools. Uploads over ssh with the key in MAVEN_SSH_KEY_FILE to MAVEN_SSH_TARGET (user@host). That key can only run
+/usr/local/bin/maven-ci-publish on the server, which takes "exists <version>" and "put <version>" (a tar of the files on stdin)
+and touches nothing outside com/itmecasey/barelycore/.
 """
 import argparse
 import glob
@@ -18,7 +20,6 @@ import sys
 import tarfile
 import zipfile
 
-REMOTE = '/var/www/maven'
 GROUP = 'com.itmecasey'
 ARTIFACT = 'barelycore'
 PREFIX = 'com/itmecasey/barelycore/'
@@ -71,14 +72,13 @@ def main():
         loader, mc, mod = m.groups()
         version = '%s-%s-%s' % (mc, loader, mod)
         name = '%s-%s' % (ARTIFACT, version)
-        rel_dir = '%s/%s/%s' % (GROUP.replace('.', '/'), ARTIFACT, version)
         with open(path, 'rb') as f:
             jar = f.read()
         classes = check_jar(jar)
         print('%s:%s:%s (%d classes, %d KiB)' % (GROUP, ARTIFACT, version, classes, len(jar) // 1024))
         if args.dry_run:
             continue
-        out = ssh('test -e %s/%s && echo yes || echo no' % (REMOTE, rel_dir))
+        out = ssh('exists ' + version)
         if out.returncode != 0:
             print('ssh failed: %s' % out.stderr.decode(errors='replace')[:300]); failed += 1; continue
         if out.stdout.decode().strip() == 'yes':
@@ -90,11 +90,10 @@ def main():
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode='w') as tar:
             for fname, data in files.items():
-                info = tarfile.TarInfo(rel_dir + '/' + fname)
+                info = tarfile.TarInfo(fname)
                 info.size = len(data); info.mode = 0o644
                 tar.addfile(info, io.BytesIO(data))
-        done = ssh('mkdir -p %s/%s && tar -C %s -k -xf - && chown -R www-data:www-data %s/com' % (REMOTE, rel_dir, REMOTE, REMOTE),
-                   data=buf.getvalue())
+        done = ssh('put ' + version, data=buf.getvalue())
         if done.returncode != 0:
             print('  upload failed: %s' % done.stderr.decode(errors='replace')[:300]); failed += 1
         else:
