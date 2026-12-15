@@ -99,6 +99,22 @@ public record Glyph(String namespace, String name) {
     public static final Glyph MOON_HALF = core("moon_half");
     public static final Glyph CLOUD = core("cloud");
     public static final Glyph RAIN = core("rain");
+    public static final Glyph AIR = core("air");
+    public static final Glyph HEAT = core("heat");
+    public static final Glyph PRESSURE = core("pressure");
+    public static final Glyph DEPTH = core("depth");
+    public static final Glyph SUPPLY = core("supply");
+    public static final Glyph EYE_OFF = core("eye_off");
+    public static final Glyph SHIRT = core("shirt");
+    public static final Glyph HELMET = core("helmet");
+    public static final Glyph RING = core("ring");
+    public static final Glyph NECKLACE = core("necklace");
+    public static final Glyph BACKPACK = core("backpack");
+    public static final Glyph BELT = core("belt");
+    public static final Glyph BRACELET = core("bracelet");
+    public static final Glyph CHARM = core("charm");
+    public static final Glyph CAPE = core("cape");
+    public static final Glyph ACCESSORY = core("accessory");
 
     /** The names in the atlas, in cell order. */
     public static final java.util.List<String> ATLAS = java.util.List.of(
@@ -115,7 +131,10 @@ public record Glyph(String namespace, String name) {
             "grid", "list", "height", "power", "eye", "cube",
             "dust", "signal_on", "signal_off", "info", "warning", "edit",
             "save", "star", "pin", "sun", "sun_half", "moon",
-            "moon_half", "cloud", "rain");
+            "moon_half", "cloud", "rain", "air", "heat", "pressure",
+            "depth", "supply", "eye_off", "shirt", "helmet", "ring",
+            "necklace", "backpack", "belt", "bracelet", "charm", "cape",
+            "accessory");
     // END GENERATED
 
     /** This library's glyph of that name; an unknown name is an error, so a typo never draws an empty button. */

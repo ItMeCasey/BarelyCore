@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.3
+
+- 16 new glyphs: air, heat, pressure, depth, supply, eye_off, shirt, helmet, ring, necklace, backpack, belt, bracelet,
+  charm, cape and accessory.
+
 ## 2026.12.2
 
 - A loader-neutral API for storage, energy, fluids, menus, payloads, config, events, creative tabs, materials and block

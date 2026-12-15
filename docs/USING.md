@@ -17,7 +17,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.1"
+    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.3"
 }
 ```
 
@@ -25,9 +25,9 @@ The version is `<mc>-<loader>-<mod version>`.
 
 | Build | Line |
 |---|---|
-| Fabric 1.20.1 and 1.21.1 | `modImplementation "com.itmecasey:barelycore:<mc>-fabric-<version>"` |
+| Fabric 1.19.2 to 1.21.1 | `modImplementation "com.itmecasey:barelycore:<mc>-fabric-<version>"` |
 | NeoForge 1.21.1 and 26.x, Forge 1.21.1 and 26.x, Fabric 26.x | `implementation "com.itmecasey:barelycore:<mc>-<loader>-<version>"` |
-| Forge 1.20.1 and NeoForge 1.20.1 (built with ForgeGradle) | `implementation fg.deobf("com.itmecasey:barelycore:1.20.1-<loader>-<version>")` |
+| Forge 1.19.x and 1.20.1, NeoForge 1.20.1 (built with ForgeGradle) | `implementation fg.deobf("com.itmecasey:barelycore:1.20.1-<loader>-<version>")` |
 
 To try a change before publishing it, build here without `-PdevTools`, run `python scripts/local_maven.py`, and add
 `maven { url = file('../../BarelyCore/local-maven') }` to the mod.
@@ -39,20 +39,19 @@ And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `
 [[dependencies.yourmod]]
 modId = "barelycore"
 type = "required"
-versionRange = "[2026.12.1,)"
+versionRange = "[2026.12.3,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
 
-The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Players need Barely Core on CurseForge, which it is
-not yet.
+The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Players need Barely Core from CurseForge.
 
-On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.1" }`.
+On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.3" }`.
 
 ## 2. Write a screen
 
 Extend `CoreContainerScreen<YourMenu>` (or `CoreScreen` for a screen without an inventory). It draws the panel and the
-frames of the menu's slots. The same source compiles on all fifteen builds.
+frames of the menu's slots. The same source compiles on all 22 builds.
 
 ```java
 public class CrusherScreen extends CoreContainerScreen<CrusherMenu> {

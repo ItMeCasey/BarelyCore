@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-14
-Summary: 2026.12.1 is released; the Core 2 API is built and tested (server self-test and client tour) on 22 builds from Minecraft 1.19.2 to 26.4, not yet committed or published.
+Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs for Kitted and Hollow Crust.
 Spend: none
 
 ## Design
@@ -39,6 +39,6 @@ Spend: none
 - [x] Server self-test and client screenshot tour pass on all 22 builds; separate server and client check on the 26.1 to 26.3 builds and 26.4 (w:3)
 - [x] API lists written; released lists unchanged (w:1)
 - [x] Barely Crafting on the API, eight builds, self-test and tour pass (w:2)
-- [~] CI matrix updated for the new builds; not run on GitHub (w:1)
+- [x] CI matrix for 22 builds, run on GitHub (w:1)
 - [ ] Consumer test mod on the 1.x builds (w:2)
-- [ ] Commit, version bump and publish to the private Maven (w:2)
+- [x] Committed, tagged, on CurseForge (beta) and the private Maven as 2026.12.2 (w:2)

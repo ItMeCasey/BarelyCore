@@ -139,8 +139,6 @@ public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.i
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void clickPopup(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void close();
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void drawPopup(com.itmecasey.barelycore.api.client.Canvas, int, int);
-public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void setX(int);
-public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void setY(int);
 public class com.itmecasey.barelycore.api.client.widget.Divider extends com.itmecasey.barelycore.api.client.CoreWidget
 public class com.itmecasey.barelycore.api.client.widget.Divider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.Divider extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.client.widget.Divider(int, int, int);
@@ -298,8 +296,6 @@ public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com
 public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.client.widget.UpgradeStrip(int, int, com.itmecasey.barelycore.api.layout.UpgradeStripLayout, java.util.function.IntPredicate, java.util.List<net.minecraft.world.item.ItemStack>);
 public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.layout.Rect area();
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public void setX(int);
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public void setY(int);
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean scroll(double);
@@ -553,14 +549,21 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public java.lang.String name();
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public java.lang.String namespace();
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static com.itmecasey.barelycore.api.gui.Glyph named(java.lang.String);
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACCESSORY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACTION_ALL_OFF;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACTION_COPY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACTION_RESET;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph AIR;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_DOWN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_LEFT;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_RIGHT;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_UP;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BACKPACK;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BALANCE;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BELT;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BRACELET;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CAPE;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CHARM;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CHECK;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CHEST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CHEVRON_DOWN;
@@ -573,6 +576,7 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CROSS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CUBE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph DENSE_ME;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph DEPTH;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph DIST_FIRST_TO_LAST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph DIST_LAST_TO_FIRST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph DIST_RANDOM;
@@ -582,13 +586,16 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ENCODE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ENERGY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph EYE;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph EYE_OFF;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph FILTER;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph FILTER_BLACKLIST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph FILTER_WHITELIST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph FLUID;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph GAS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph GRID;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph HEAT;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph HEIGHT;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph HELMET;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph INFO;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ITEMS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph LIST;
@@ -604,20 +611,24 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph MODE_OPEN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph MOON;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph MOON_HALF;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph NECKLACE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PAUSE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PIN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PLAY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PLUS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph POWER;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PRESSURE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PRIORITY_DOWN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph PRIORITY_UP;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph RAIN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph REDSTONE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph REFILL;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph RING;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ROTATE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SAVE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SEARCH;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SETTINGS;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SHIRT;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SIGNAL_OFF;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SIGNAL_ON;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SORT;
@@ -626,6 +637,7 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph STORAGE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SUN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SUN_HALF;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SUPPLY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph SYNC;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph TAG;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph TICKS;
