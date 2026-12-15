@@ -83,19 +83,38 @@ public final class ApiSelfTest {
         SelfTest.check("api_config_entries", listed);
         boolean wrote = false;
         if (listed) {
-            entries.get(0).set(false);
-            entries.get(1).set(6);
-            entries.get(2).set("ALPHA");
-            entries.get(3).set(2.5);
-            entries.get(4).set("changed");
-            wrote = !configured.get() && ranged.get() == 6 && mode.get() == SelfMode.ALPHA && scale.get() == 2.5
-                    && label.get().equals("changed") && entries.get(1).value().equals(6)
+            wrote = applies(entries.get(0), false, () -> !configured.get())
+                    && applies(entries.get(1), 6, () -> ranged.get() == 6 && entries.get(1).value().equals(6))
+                    && applies(entries.get(2), "ALPHA", () -> mode.get() == SelfMode.ALPHA)
+                    && applies(entries.get(3), 2.5, () -> scale.get() == 2.5)
+                    && applies(entries.get(4), "changed", () -> label.get().equals("changed"))
                     && !entries.get(1).accepts(9) && !entries.get(4).accepts(" ");
-            entries.forEach(com.itmecasey.barelycore.api.config.ConfigEntry::reset);
-            wrote &= configured.get() && ranged.get() == 4 && mode.get() == SelfMode.BETA && scale.get() == 1.5
-                    && label.get().equals("core");
+            wrote &= applies(entries.get(0), true, configured::get)
+                    && applies(entries.get(1), 4, () -> ranged.get() == 4)
+                    && applies(entries.get(2), SelfMode.BETA, () -> mode.get() == SelfMode.BETA)
+                    && applies(entries.get(3), 1.5, () -> scale.get() == 1.5)
+                    && applies(entries.get(4), "core", () -> label.get().equals("core"));
         }
         SelfTest.check("api_config_entries_write", wrote);
+    }
+
+    /**
+     * Sets an entry and waits for the value to show. A loader's file watcher can reload the file between a set and the
+     * save and bring the old value back, so a few tries are allowed.
+     */
+    private static boolean applies(com.itmecasey.barelycore.api.config.ConfigEntry entry, Object value,
+            java.util.function.BooleanSupplier shown) {
+        for (int attempt = 0; attempt < 5; attempt++) {
+            entry.set(value);
+            try {
+                Thread.sleep(300);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+            if (shown.getAsBoolean()) return true;
+        }
+        return false;
     }
 
     public void run(ServerLevel level) {

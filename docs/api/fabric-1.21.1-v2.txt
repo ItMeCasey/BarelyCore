@@ -1,4 +1,3 @@
-class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$1
 class com.itmecasey.barelycore.api.client.screen.CoreContainerScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target
 class com.itmecasey.barelycore.api.client.screen.CoreContainerScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int left();
 class com.itmecasey.barelycore.api.client.screen.CoreContainerScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int panelHeight();
@@ -39,18 +38,6 @@ class com.itmecasey.barelycore.api.compat.BarelyCoreFabric$3 implements com.itme
 class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout$1
 class com.itmecasey.barelycore.api.material.MaterialData$1
 class com.itmecasey.barelycore.api.material.MaterialSprites$1
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$ResetButton extends com.itmecasey.barelycore.api.client.CoreButton
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$ResetButton extends com.itmecasey.barelycore.api.client.CoreButton :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$ResetButton extends com.itmecasey.barelycore.api.client.CoreButton :: protected void press();
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record :: public com.itmecasey.barelycore.api.config.ConfigEntry entry();
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record :: public final boolean equals(java.lang.Object);
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record :: public final int hashCode();
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record :: public final java.lang.String toString();
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Row extends java.lang.Record :: public java.lang.String header();
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$RowLabel extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$RowLabel extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
-final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$RowLabel extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public java.util.List<net.minecraft.class_2561> tooltip(int, int);
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264 :: protected abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264 :: protected abstract void press();
