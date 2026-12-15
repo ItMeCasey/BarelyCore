@@ -1,7 +1,7 @@
 name: release
 
 # Pushing a tag v<mod_version> builds and load-checks the builds that carry that version, makes a GitHub prerelease and
-# uploads the jars to CurseForge. A manual run builds the builds carrying the newest CHANGELOG version and, with
+# uploads the jars to CurseForge and our Maven (needs MAVEN_SSH_KEY, MAVEN_SSH_TARGET and MAVEN_SSH_KNOWN_HOSTS; skipped with a warning without them). A manual run builds the builds carrying the newest CHANGELOG version and, with
 # "dry_run", only checks the upload against CurseForge. Needs the repository secret CURSEFORGE_TOKEN.
 on:
   push:
@@ -114,6 +114,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" jars/*/*.jar --title "Barely Core $VERSION" --notes-file notes.md --prerelease
+      - name: Our Maven
+        if: github.ref_type == 'tag'
+        env:
+          MAVEN_SSH_KEY: ${{ secrets.MAVEN_SSH_KEY }}
+          MAVEN_SSH_TARGET: ${{ secrets.MAVEN_SSH_TARGET }}
+          MAVEN_SSH_KNOWN_HOSTS: ${{ secrets.MAVEN_SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$MAVEN_SSH_KEY" ] || [ -z "$MAVEN_SSH_TARGET" ] || [ -z "$MAVEN_SSH_KNOWN_HOSTS" ]; then
+            echo "::warning::MAVEN_SSH_KEY, MAVEN_SSH_TARGET or MAVEN_SSH_KNOWN_HOSTS is not set; the jars are not on our Maven. Run Mod-Playbook/maven/publish_api.py."
+            exit 0
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$MAVEN_SSH_KEY" > ~/.ssh/maven_key && chmod 600 ~/.ssh/maven_key
+          printf '%s\n' "$MAVEN_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          MAVEN_SSH_KEY_FILE=~/.ssh/maven_key python3 .github/scripts/publish_maven.py --jars jars --version "$VERSION"
       - name: CurseForge
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
