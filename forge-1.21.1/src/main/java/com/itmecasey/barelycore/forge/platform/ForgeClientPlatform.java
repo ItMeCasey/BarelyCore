@@ -1,0 +1,75 @@
+package com.itmecasey.barelycore.forge.platform;
+
+import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.platform.ClientPlatform;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** The Forge client half: queues what mods register and hands it to the events that take it. */
+public final class ForgeClientPlatform implements ClientPlatform {
+    private static final List<Runnable> SCREENS = new ArrayList<>();
+    private static final List<Consumer<EntityRenderersEvent.RegisterRenderers>> RENDERERS = new ArrayList<>();
+    private static final List<KeyMapping> KEYS = new ArrayList<>();
+
+    public static void install(IEventBus modBus) {
+        ForgeOverlayHooks.install(modBus);
+        modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
+            synchronized (SCREENS) {
+                SCREENS.forEach(Runnable::run);
+            }
+        }));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            synchronized (RENDERERS) {
+                RENDERERS.forEach(renderer -> renderer.accept(event));
+            }
+        });
+        modBus.addListener((RegisterKeyMappingsEvent event) -> {
+            synchronized (KEYS) {
+                KEYS.forEach(event::register);
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) ->
+                Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance())));
+    }
+
+    @Override
+    public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
+            MenuScreens.ScreenConstructor<M, U> factory) {
+        synchronized (SCREENS) {
+            SCREENS.add(() -> MenuScreens.register(type.get(), factory));
+        }
+    }
+
+    @Override
+    public <T extends BlockEntity> void blockEntityRenderer(Supplier<? extends BlockEntityType<T>> type,
+            BlockEntityRendererProvider<T> renderer) {
+        synchronized (RENDERERS) {
+            RENDERERS.add(event -> event.registerBlockEntityRenderer(type.get(), renderer));
+        }
+    }
+
+    @Override
+    public void keyMapping(KeyMapping mapping) {
+        synchronized (KEYS) {
+            KEYS.add(mapping);
+        }
+    }
+}

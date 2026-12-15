@@ -1,0 +1,44 @@
+package com.itmecasey.barelycore.fabric.platform;
+
+import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
+import com.itmecasey.barelycore.internal.platform.Platform;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
+
+/** Registers the parts of a fluid. From 26.4 one fluid object is both the source and the flowing form. */
+final class FabricFluids {
+    private FabricFluids() {
+    }
+
+    static BarelyCoreFluid create(Platform platform, String modId, String name, boolean withBucket) {
+        var parts = new FabricFluid.Parts();
+        parts.fluid = platform.<Fluid, FlowingFluid>register(modId, Registries.FLUID, name, id -> {
+            var properties = Fluid.Properties.of().soundEvent(SoundEvents.BUCKET_FILL).explosionResistance(100.0F);
+            if (withBucket) {
+                properties.bucketItem(ResourceKey.create(Registries.ITEM,
+                        Identifier.fromNamespaceAndPath(modId, name + "_bucket")));
+            }
+            return new FabricFluid(properties, parts);
+        });
+        parts.block = platform.register(modId, Registries.BLOCK, name, id -> new LiquidBlock(parts.fluid.get(),
+                BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(ResourceKey.create(Registries.BLOCK, id))));
+        Supplier<Item> bucket = null;
+        if (withBucket) {
+            bucket = platform.<Item, Item>register(modId, Registries.ITEM, name + "_bucket",
+                    id -> new BucketItem(parts.fluid.get(), new Item.Properties()
+                            .setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1).craftRemainder(Items.BUCKET)));
+        }
+        return new BarelyCoreFluid(parts.fluid, parts.fluid, parts.block, bucket);
+    }
+}

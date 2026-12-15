@@ -2,16 +2,32 @@ package com.itmecasey.barelycore.neoforge;
 
 import com.itmecasey.barelycore.internal.SelfTest;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import com.itmecasey.barelycore.selftest.ApiSelfTest;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import org.slf4j.LoggerFactory;
 
-/** Entry point for Barely Core. The library needs no registration; this only starts the development tools. */
+/** Registers Barely Core recipes and starts optional development tools. */
 @Mod("barelycore")
 public final class BarelyCore {
-    public BarelyCore() {
+    public BarelyCore(IEventBus modBus) {
+        var recipes = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "barelycore");
+        recipes.register("shaped_sided", () -> com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe.SERIALIZER);
+        recipes.register(modBus);
+        com.itmecasey.barelycore.internal.HeldComponents.register();
+        com.itmecasey.barelycore.neoforge.platform.NeoForgeEvents.install(modBus);
+        modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerPayloads);
+        modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerCapabilities);
         if (Boolean.getBoolean("barelycore.selftest")) {
-            NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> SelfTest.run(event.getServer()));
+            var apiTests = new ApiSelfTest(new NeoForgeSelfTestHooks());
+            NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+                NeoForgeTransferSelfTest.run();
+                apiTests.run(event.getServer().overworld());
+                SelfTest.run(event.getServer());
+            });
         }
         if (Boolean.getBoolean("barelycore.dev")) {
             try {

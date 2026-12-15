@@ -153,7 +153,7 @@ final class ShowcaseScreen extends ShowcaseBase {
                 Component.literal("On")));
         addRenderableWidget(new SlideSwitch(x + 112, y2, () -> other, () -> other = !other,
                 Component.literal("Off")));
-        addRenderableOnly(strip);
+        decoration(strip);
         addExtraArea(strip::area);
         var button = new UpgradeStripLayout(panelWidth(), 3).button();
         addRenderableWidget(new RedstoneButton(panelLeft() + button.x(), panelTop() + button.y(), button.width(),

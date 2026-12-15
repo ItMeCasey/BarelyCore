@@ -1,0 +1,15 @@
+{
+  "type": "barelycore:shaped_sided",
+  "pattern": [
+    "Z ",
+    " Z"
+  ],
+  "key": {
+    "Z": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "item": "minecraft:gold_ingot"
+  }
+}

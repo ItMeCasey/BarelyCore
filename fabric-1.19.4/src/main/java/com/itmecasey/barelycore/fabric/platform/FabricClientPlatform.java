@@ -1,0 +1,56 @@
+package com.itmecasey.barelycore.fabric.platform;
+
+import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.platform.ClientPlatform;
+import java.util.function.Supplier;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.minecraft.client.KeyMapping;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+/** The Fabric client half; registers as soon as a mod asks. */
+public final class FabricClientPlatform implements ClientPlatform {
+    public static void install() {
+        FabricOverlayHooks.install();
+        ClientTickEvents.END_CLIENT_TICK.register(client ->
+                Events.CLIENT_TICK.forEach(listener -> listener.accept(client)));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FabricConfigs.restore());
+    }
+
+    static void fluidModel(Fluid source, Fluid flowing, int tint) {
+        FluidRenderHandlerRegistry.INSTANCE.register(source, flowing, new SimpleFluidRenderHandler(
+                new ResourceLocation("block/water_still"),
+                new ResourceLocation("block/water_flow"),
+                new ResourceLocation("block/water_overlay"), 0xFF000000 | tint));
+    }
+
+    @Override
+    public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
+            MenuScreens.ScreenConstructor<M, U> factory) {
+        MenuScreens.register(type.get(), factory);
+    }
+
+    @Override
+    public <T extends BlockEntity> void blockEntityRenderer(Supplier<? extends BlockEntityType<T>> type,
+            BlockEntityRendererProvider<T> renderer) {
+        BlockEntityRenderers.register(type.get(), renderer);
+    }
+
+    @Override
+    public void keyMapping(KeyMapping mapping) {
+        KeyBindingHelper.registerKeyBinding(mapping);
+    }
+}

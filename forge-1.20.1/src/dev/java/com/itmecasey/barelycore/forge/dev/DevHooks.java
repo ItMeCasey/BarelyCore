@@ -15,7 +15,8 @@ public final class DevHooks {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
                 if (event.phase == TickEvent.Phase.END) {
-                    ShowcaseTour.tick();
+                    { com.itmecasey.barelycore.dev.OverlayDemo.tick();
+                    if (com.itmecasey.barelycore.dev.OverlayAcceptance.ready()) ShowcaseTour.tick(); }
                 }
             });
         }

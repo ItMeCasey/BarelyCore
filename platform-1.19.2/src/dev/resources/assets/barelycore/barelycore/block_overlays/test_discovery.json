@@ -1,0 +1,6 @@
+{
+  "block": "minecraft:diamond_block",
+  "range": 12,
+  "y": 0.8,
+  "elements": [{"type":"text","text":"Resource pack overlay","color":"#40F0FE"}]
+}

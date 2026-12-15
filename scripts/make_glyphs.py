@@ -3,8 +3,8 @@
 Usage: python scripts/make_glyphs.py
 
 Each icon is drawn on a 16 by 16 design grid that it fills from 0 to 16, supersampled, then scaled down to a 32 pixel
-cell. In game a cell is drawn 8 GUI pixels wide, so a 12 pixel button has 2 pixels of padding on every side. The order
-of ICONS must match Glyph.ATLAS.
+cell. In game a cell is drawn 8 GUI pixels wide, so a 12 pixel button has 2 pixels of padding on every side. This
+script is the one list of glyphs: it also writes the constants in Glyph.java and the sheet in docs/GLYPHS.md.
 """
 import math
 from pathlib import Path
@@ -226,23 +226,392 @@ def speed(p):
     p.line((8.5, 2.5), (14, 8), (8.5, 13.5))
 
 
-ICONS = [all_off, copy, reset, first_to_last, last_to_first, random, round_robin, energy, blacklist, whitelist, fluid,
-         gas, items, blocked, export, import_, off, open_, priority_down, priority_up, redstone, ticks, capacity, speed, arrow_left, arrow_right, menu, plus, minus, trash]
+def lock(p):
+    p.arc(180, 360, radius=3.7, width=STROKE, center=(8, 6.1))
+    p.line((4.3, 6.1), (4.3, 8.1))
+    p.line((11.7, 6.1), (11.7, 8.1))
+    p.rect(2.1, 7.4, 13.9, 15.8, 1.4)
+    p.rect(4.5, 9.6, 11.5, 13.6, 0.7, fill=0)
+    p.dot(8, 10.8, .7)
+    p.line((8, 11.4), (8, 12.8), width=1.8)
+
+
+def unlock(p):
+    p.arc(180, 323, radius=3.7, width=STROKE, center=(8, 6.1))
+    p.line((4.3, 6.1), (4.3, 8.1))
+    p.rect(2.1, 7.4, 13.9, 15.8, 1.4)
+    p.rect(4.5, 9.6, 11.5, 13.6, 0.7, fill=0)
+    p.dot(8, 10.8, .7)
+    p.line((8, 11.4), (8, 12.8), width=1.8)
+
+
+def balance(p):
+    p.line((8, 2), (8, 13.5), width=2)
+    p.line((2, 3.5), (14, 3.5), width=2)
+    p.line((5, 14.5), (11, 14.5), width=2.2)
+    for x in (3, 13):
+        p.poly((x - 2.8, 8), (x + 2.8, 8), (x + 1.6, 10.6), (x - 1.6, 10.6))
+        p.line((x, 4), (x, 8), width=1.2)
+
+
+def mirror(p):
+    p.line((8, 1), (8, 15), width=1.6)
+    p.poly((0.5, 13), (5.8, 3), (5.8, 13))
+    p.poly((15.5, 13), (10.2, 3), (10.2, 13))
+
+
+def rotate(p):
+    p.arc(-90, 190)
+    p.head(8.4, 1.7, 0)
+
+
+def refill(p):
+    p.line((8, 1.5), (8, 7.5))
+    p.line((4.6, 5), (8, 8.6), (11.4, 5))
+    p.line((2, 9), (2, 14.5), (14, 14.5), (14, 9))
+
+
+def clear(p):
+    """An eraser over a line."""
+    p.poly((9.5, 1), (15, 6.5), (8.5, 13), (3, 13), (1, 11), (1, 9.5))
+    p.line((5.2, 6), (10.8, 11.6), width=1.4, fill=0)
+    p.line((1.5, 15), (14.5, 15), width=2)
+
+
+def craft_all(p):
+    for x in (1, 6.2, 11.4):
+        for y in (1, 6.2, 11.4):
+            p.rect(x, y, x + 3.6, y + 3.6, 0.6)
+
+
+def chest(p):
+    p.rect(1, 2, 15, 14.5, 2)
+    p.line((1, 7), (15, 7), width=1.4, fill=0)
+    p.rect(6.4, 5.4, 9.6, 10, 0.4, fill=0)
+    p.rect(7.2, 6.2, 8.8, 9.2)
+
+
+def storage(p):
+    for y in (0.8, 6.2, 11.6):
+        p.rect(1, y, 15, y + 3.8, 1)
+        p.dot(4, y + 1.9, 0.9, fill=0)
+
+
+def me(p):
+    p.line((1.5, 13), (1.5, 3), (4.75, 8), (8, 3), (8, 13), width=1.8)
+    p.line((15, 3), (10.8, 3), (10.8, 13), (15, 13), width=1.8)
+    p.line((11, 8), (14, 8), width=1.8)
+
+
+def dense_me(p):
+    p.line((1.5, 10), (1.5, 2), (4.75, 6), (8, 2), (8, 10), width=1.8)
+    p.line((15, 2), (10.8, 2), (10.8, 10), (15, 10), width=1.8)
+    p.line((11, 6), (14, 6), width=1.8)
+    p.line((1.5, 14.5), (15, 14.5), width=2.4)
+
+
+def sort(p):
+    for y, x in ((3, 14.5), (8, 10.5), (13, 6.5)):
+        p.line((1.6, y), (x, y))
+
+
+def search(p):
+    p.arc(0, 360, radius=4.6, center=(6.6, 6.6))
+    p.line((10.2, 10.2), (14.4, 14.4), width=3)
+
+
+def settings(p):
+    for k in range(8):
+        a = math.radians(45 * k)
+        p.line((8 + 3 * math.cos(a), 8 + 3 * math.sin(a)), (8 + 6.8 * math.cos(a), 8 + 6.8 * math.sin(a)), width=2.6)
+    p.dot(8, 8, 5)
+    p.dot(8, 8, 2.2, fill=0)
+
+
+def cross(p):
+    p.line((3, 3), (13, 13))
+    p.line((13, 3), (3, 13))
+
+
+def check(p):
+    p.line((2, 8.5), (6, 12.5), (14, 3.5))
+
+
+def arrow_up(p):
+    p.line((8, 14.5), (8, 2))
+    p.line((2.6, 7.2), (8, 1.8), (13.4, 7.2))
+
+
+def arrow_down(p):
+    p.line((8, 1.5), (8, 14))
+    p.line((2.6, 8.8), (8, 14.2), (13.4, 8.8))
+
+
+def chevron_left(p):
+    p.line((10.5, 2), (4.5, 8), (10.5, 14))
+
+
+def chevron_right(p):
+    p.line((5.5, 2), (11.5, 8), (5.5, 14))
+
+
+def chevron_up(p):
+    p.line((2, 10.5), (8, 4.5), (14, 10.5))
+
+
+def chevron_down(p):
+    p.line((2, 5.5), (8, 11.5), (14, 5.5))
+
+
+def play(p):
+    p.poly((3, 1.5), (14.5, 8), (3, 14.5))
+
+
+def pause(p):
+    p.rect(2.5, 1.5, 6.5, 14.5, 0.6)
+    p.rect(9.5, 1.5, 13.5, 14.5, 0.6)
+
+
+def stop(p):
+    p.rect(2.5, 2.5, 13.5, 13.5, 1)
+
+
+def sync(p):
+    p.arc(200, 330)
+    p.arc(20, 150)
+    p.head(13.6, 5.2, 70, 3.4)
+    p.head(2.4, 10.8, 250, 3.4)
+
+
+def filter_(p):
+    p.poly((0.8, 1.5), (15.2, 1.5), (9.6, 8), (9.6, 14.5), (6.4, 12.5), (6.4, 8))
+
+
+def tag(p):
+    p.poly((1, 1), (8.5, 1), (15, 7.5), (7.5, 15), (1, 8.5))
+    p.dot(4.6, 4.6, 1.5, fill=0)
+
+
+def encode(p):
+    """A written sheet: a page with lines on it."""
+    p.rect(2.5, 0.5, 13.5, 15.5, 1)
+    for y in (4, 7.5, 11):
+        p.line((5, y), (11, y), width=1.4, fill=0)
+
+
+def grid(p):
+    for x in (1.5, 9.5):
+        for y in (1.5, 9.5):
+            p.rect(x, y, x + 5, y + 5, 0.8)
+
+
+def list_(p):
+    for y in (3, 8, 13):
+        p.dot(2.4, y, 1.5)
+        p.line((6, y), (14.5, y), width=2.2)
+
+
+def height(p):
+    p.line((8, 3), (8, 13), width=2)
+    p.head(8, 3, -90)
+    p.head(8, 13, 90)
+
+
+def power(p):
+    p.arc(-55, 235, radius=6.2)
+    p.line((8, 0.8), (8, 7.5), width=3)
+
+
+def eye(p):
+    p.line((1, 8), (4.5, 4), (8, 3), (11.5, 4), (15, 8), (11.5, 12), (8, 13), (4.5, 12), (1, 8), width=1.8)
+    p.dot(8, 8, 2.8)
+
+
+def cube(p):
+    p.line((8, 1), (14.5, 4.5), (14.5, 11.5), (8, 15), (1.5, 11.5), (1.5, 4.5), (8, 1), width=1.8)
+    p.line((1.5, 4.5), (8, 8), (14.5, 4.5), width=1.8)
+    p.line((8, 8), (8, 15), width=1.8)
+
+
+def dust(p):
+    for x, y, r in ((8, 3.4, 2.2), (3.4, 8.4, 2), (12.4, 8.8, 2.4), (7.4, 11.8, 2.8), (8.4, 7.2, 1.4)):
+        p.poly((x, y - r), (x + r, y), (x, y + r), (x - r, y))
+
+
+def signal_on(p):
+    for x, top in ((2.5, 11), (8, 7), (13.5, 2)):
+        p.line((x, 14), (x, top), width=3)
+
+
+def signal_off(p):
+    for x, top in ((2.5, 11), (8, 7), (13.5, 2)):
+        p.line((x, 14), (x, top), width=1.2)
+    p.line((1.5, 1.5), (14.5, 12), width=1.8)
+
+
+def info(p):
+    p.arc(0, 360, radius=6.8, width=1.8)
+    p.dot(8, 4.8, 1.4)
+    p.line((8, 7.8), (8, 11.6), width=2.4)
+
+
+def warning(p):
+    p.poly((8, 0.8), (15.6, 14.6), (0.4, 14.6))
+    p.line((8, 5.6), (8, 9.4), width=2, fill=0)
+    p.dot(8, 12.2, 1.1, fill=0)
+
+
+def edit(p):
+    p.poly((11, 0.8), (15.2, 5), (6, 14.2), (1.8, 10))
+    p.poly((1.2, 11.2), (4.8, 14.8), (0.6, 15.4))
+
+
+def save(p):
+    p.poly((1, 1), (11.5, 1), (15, 4.5), (15, 15), (1, 15))
+    p.rect(4, 2.5, 10.5, 6, fill=0)
+    p.rect(3.5, 8.5, 12.5, 13.5, fill=0)
+
+
+def star(p):
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + 36 * k)
+        r = 7.6 if k % 2 == 0 else 3.3
+        pts.append((8 + r * math.cos(a), 8.4 + r * math.sin(a)))
+    p.poly(*pts)
+
+
+def pin(p):
+    p.rect(4.5, 1, 11.5, 3.4, 0.6)
+    p.rect(5.8, 3, 10.2, 8)
+    p.poly((3, 10), (5, 7.6), (11, 7.6), (13, 10))
+    p.line((8, 10), (8, 15), width=1.6)
+
+
+def sun(p):
+    p.dot(8, 8, 3.6)
+    for k in range(8):
+        a = math.radians(45 * k)
+        p.line((8 + 5.6 * math.cos(a), 8 + 5.6 * math.sin(a)), (8 + 7 * math.cos(a), 8 + 7 * math.sin(a)), width=1.8)
+
+
+def sun_half(p):
+    """The sun on the horizon."""
+    p.d.pieslice((3.5 * SUPER, 6 * SUPER, 12.5 * SUPER, 15 * SUPER), 180, 360, fill=255)
+    for k in range(180, 361, 45):
+        a = math.radians(k)
+        p.line((8 + 6.2 * math.cos(a), 10.5 + 6.2 * math.sin(a)), (8 + 7.2 * math.cos(a), 10.5 + 7.2 * math.sin(a)), width=1.8)
+    p.line((1, 13), (15, 13), width=2)
+
+
+def moon(p):
+    p.dot(8, 8, 6.8)
+    p.dot(11.4, 5.4, 5.6, fill=0)
+
+
+def moon_half(p):
+    """The moon on the horizon."""
+    p.dot(8, 6.6, 5.6)
+    p.dot(10.8, 4.4, 4.6, fill=0)
+    p.line((1, 14), (15, 14), width=2)
+
+
+def cloud(p):
+    p.dot(4.6, 10, 3.6)
+    p.dot(8.4, 7.4, 4.4)
+    p.dot(12, 10.2, 3.4)
+    p.rect(4.6, 9, 12, 13.6)
+
+
+def rain(p):
+    p.dot(4.6, 6.6, 3)
+    p.dot(8.4, 4.6, 3.8)
+    p.dot(11.8, 6.8, 2.8)
+    p.rect(4.6, 6, 11.8, 9.6)
+    for x in (4, 8, 12):
+        p.line((x + 0.6, 11.6), (x - 0.6, 14.8), width=1.6)
+
+
+# The atlas, in cell order: names are part of the API, so append new ones and never reorder.
+ICONS = [
+    ("action_all_off", all_off), ("action_copy", copy), ("action_reset", reset),
+    ("dist_first_to_last", first_to_last), ("dist_last_to_first", last_to_first), ("dist_random", random),
+    ("dist_round_robin", round_robin), ("energy", energy), ("filter_blacklist", blacklist),
+    ("filter_whitelist", whitelist), ("fluid", fluid), ("gas", gas), ("items", items), ("mode_blocked", blocked),
+    ("mode_export", export), ("mode_import", import_), ("mode_off", off), ("mode_open", open_),
+    ("priority_down", priority_down), ("priority_up", priority_up), ("redstone", redstone), ("ticks", ticks),
+    ("upgrade_capacity", capacity), ("upgrade_speed", speed), ("arrow_left", arrow_left),
+    ("arrow_right", arrow_right), ("menu", menu), ("plus", plus), ("minus", minus), ("trash", trash),
+    ("lock", lock), ("unlock", unlock),
+    ("balance", balance), ("mirror", mirror), ("rotate", rotate), ("refill", refill), ("clear", clear),
+    ("craft_all", craft_all), ("chest", chest), ("storage", storage), ("me", me), ("dense_me", dense_me),
+    ("sort", sort), ("search", search), ("settings", settings), ("cross", cross), ("check", check),
+    ("arrow_up", arrow_up), ("arrow_down", arrow_down), ("chevron_left", chevron_left),
+    ("chevron_right", chevron_right), ("chevron_up", chevron_up), ("chevron_down", chevron_down),
+    ("play", play), ("pause", pause), ("stop", stop), ("sync", sync), ("filter", filter_), ("tag", tag),
+    ("encode", encode), ("grid", grid), ("list", list_), ("height", height), ("power", power),
+    ("eye", eye), ("cube", cube), ("dust", dust), ("signal_on", signal_on), ("signal_off", signal_off),
+    ("info", info), ("warning", warning), ("edit", edit), ("save", save), ("star", star), ("pin", pin),
+    ("sun", sun), ("sun_half", sun_half), ("moon", moon), ("moon_half", moon_half), ("cloud", cloud),
+    ("rain", rain),
+]
+
+ROOT = Path(__file__).resolve().parent.parent
+JAVA = ROOT / "common/src/main/java/com/itmecasey/barelycore/api/gui/Glyph.java"
+BEGIN = "    // BEGIN GENERATED by scripts/make_glyphs.py\n"
+END = "    // END GENERATED\n"
+
+
+def write_java():
+    names = [name for name, _ in ICONS]
+    constants = "".join(f'    public static final Glyph {n.upper()} = core("{n}");\n' for n in names)
+    listed = ",\n            ".join(", ".join(f'"{n}"' for n in names[i:i + 6]) for i in range(0, len(names), 6))
+    block = (BEGIN + constants + "\n    /** The names in the atlas, in cell order. */\n"
+             f"    public static final java.util.List<String> ATLAS = java.util.List.of(\n            {listed});\n" + END)
+    text = JAVA.read_text(encoding="utf-8")
+    start, end = text.index(BEGIN), text.index(END) + len(END)
+    JAVA.write_text(text[:start] + block + text[end:], encoding="utf-8", newline="\n")
+
+
+def write_sheet(cells):
+    """A labeled picture of every glyph, and the page that shows it, so nobody has to guess what exists."""
+    width, row_height, columns = 150, 56, 6
+    rows = (len(ICONS) + columns - 1) // columns
+    sheet = Image.new("RGB", (columns * width, rows * row_height), (48, 48, 52))
+    draw = ImageDraw.Draw(sheet)
+    for i, ((name, _), cell) in enumerate(zip(ICONS, cells)):
+        x, y = i % columns * width, i // columns * row_height
+        sheet.paste((255, 255, 255), (x + (width - CELL) // 2, y + 6), cell)
+        draw.text((x + width // 2, y + 42), name.upper(), fill=(200, 200, 205), anchor="ma")
+    sheet.save(ROOT / "docs/glyphs.png")
+    table = "".join(f"| `Glyph.{name.upper()}` | {i} |\n" for i, (name, _) in enumerate(ICONS))
+    (ROOT / "docs/GLYPHS.md").write_text(
+        "# Glyphs\n\nGenerated by `scripts/make_glyphs.py`. **Use these before drawing a new icon.** If one is missing "
+        "and another mod could use it, add it to that script and run it; only an icon that means something in one mod "
+        "alone belongs in that mod, at `assets/<modid>/textures/gui/glyph/<name>.png` with `new Glyph(modid, name)`.\n\n"
+        "```java\ncanvas.glyphIn(Glyph.ROTATE, x, y, 12, 12, color);\nGlyphButton.plain(x, y, 12, Glyph.SORT, "
+        "() -> false, this::sort, name);\nGlyph byName = Glyph.named(\"sort\");\n```\n\n![Every glyph](glyphs.png)\n\n"
+        "| Constant | Cell |\n| --- | --- |\n" + table, encoding="utf-8", newline="\n")
 
 
 def main():
     rows = (len(ICONS) + COLUMNS - 1) // COLUMNS
     alpha = Image.new("L", (COLUMNS * CELL, rows * CELL), 0)
-    for i, icon in enumerate(ICONS):
+    cells = []
+    for i, (_, icon) in enumerate(ICONS):
         pen = Pen()
         icon(pen)
-        alpha.paste(pen.image.resize((CELL, CELL), Image.BOX), (i % COLUMNS * CELL, i // COLUMNS * CELL))
+        cell = pen.image.resize((CELL, CELL), Image.BOX)
+        cells.append(cell)
+        alpha.paste(cell, (i % COLUMNS * CELL, i // COLUMNS * CELL))
     atlas = Image.new("RGBA", alpha.size, (255, 255, 255, 0))
     atlas.putalpha(alpha)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
     # Linear filtering keeps the edges smooth when the cell is drawn smaller than 32 screen pixels.
     Path(f"{OUT}.mcmeta").write_text('{\n  "texture": {\n    "blur": true\n  }\n}\n', encoding="utf-8", newline="\n")
+    write_java()
+    write_sheet(cells)
     print(f"{len(ICONS)} icons, {atlas.width}x{atlas.height}")
 
 

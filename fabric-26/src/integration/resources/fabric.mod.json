@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "barelycore_fixture",
+  "version": "1",
+  "name": "Barely Core Integration Fixture",
+  "entrypoints": {
+    "main": ["com.itmecasey.barelycore.fixture.FabricFixture"],
+    "client": ["com.itmecasey.barelycore.fixture.FabricFixtureClient"]
+  },
+  "depends": {
+    "barelycore": "*"
+  }
+}

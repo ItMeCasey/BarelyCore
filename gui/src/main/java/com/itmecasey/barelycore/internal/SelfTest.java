@@ -32,7 +32,7 @@ public final class SelfTest {
         return SelfTest.class.getClassLoader().getResource(path) != null;
     }
 
-    private static void check(String name, boolean ok) {
+    public static void check(String name, boolean ok) {
         if (!ok) {
             failures++;
         }

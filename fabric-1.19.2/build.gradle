@@ -1,0 +1,101 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'fabric-loom' version '1.9.2'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-mc${minecraft_version}"
+}
+version = mod_version
+group = mod_group
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+
+// 1.19.2 lacks a few classes the shared screen code uses; point it at Core's own while copying it.
+def screens119 = tasks.register('screens1192Sources', Sync) {
+    def own = file('../version-1.19.2/src/main/java')
+    from('../gui/src/main/java')
+    from('../version-1.19/src/main/java') { exclude { detail -> !detail.directory && new File(own, detail.relativePath.pathString).exists() } }
+    into layout.buildDirectory.dir('screens-1.19.2')
+    filter { String line -> line
+            .replace('import net.minecraft.client.gui.components.Tooltip;', 'import com.itmecasey.barelycore.internal.Tooltip;')
+            .replace('import net.minecraft.client.gui.layouts.LayoutElement;', 'import com.itmecasey.barelycore.internal.LayoutElement;')
+            .replace('import net.minecraft.client.gui.components.Renderable;', 'import net.minecraft.client.gui.components.Widget;')
+            .replace('extends Renderable>', 'extends Widget>').replace('(T renderable)', '(T renderable)')
+            .replace('stack.copyWithCount(1)', 'com.itmecasey.barelycore.internal.Stacks.one(stack)') }
+}
+
+sourceSets {
+    main {
+        java.srcDirs '../common/src/main/java', screens119, '../version-1.19.2/src/main/java', '../platform-1.19.2/src/main/java', '../platform-1.19.2/src/selftest/java'
+        resources.srcDir '../common/src/main/resources'
+    }
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+}
+
+loom {
+    runs {
+        server {
+            vmArg '-Dbarelycore.selftest=true'
+            programArg '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modImplementation "teamreborn:energy:2.3.0"
+    include "teamreborn:energy:2.3.0"
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+processResources {
+    var values = [version: mod_version, minecraft: minecraft_version, mod_name: mod_name, mod_license: mod_license,
+                  mod_authors: mod_authors, mod_description: mod_description]
+    inputs.properties values
+    filesMatching('fabric.mod.json') {
+        expand values
+    }
+}
+
+// Recipe viewers: compile only; each loads the plugin through its entry point in fabric.mod.json.
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    modCompileOnly "curse.maven:jei-238222:5846857"
+    modCompileOnly "curse.maven:roughly-enough-items-310111:5846922"
+    modCompileOnly "curse.maven:architectury-api-419699:5137941"
+    modCompileOnly "curse.maven:emi-580555:8081372"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+}
+sourceSets.main.java.srcDir '../version-1.19.2/src/jei/java'
+sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../gui/src/emi/java'
+
+if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.19.2/src/dev/resources' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDirs '../gui/src/dev/java', '../version-1.19/src/dev/java', '../version-1.19.2/src/dev/java', 'src/dev/java' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.19.2/src/dev/java' }

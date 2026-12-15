@@ -1,17 +1,47 @@
 package com.itmecasey.barelycore.forge;
 
-import com.itmecasey.barelycore.internal.SelfTest;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.MinecraftForge;
+import com.itmecasey.barelycore.forge.platform.ForgeClientPlatform;
+import com.itmecasey.barelycore.forge.platform.ForgeEvents;
+import com.itmecasey.barelycore.forge.platform.ForgeHeld;
+import com.itmecasey.barelycore.forge.platform.ForgePlatform;
+import com.itmecasey.barelycore.internal.HeldComponents;
+import com.itmecasey.barelycore.internal.SelfTest;
+import com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe;
+import com.itmecasey.barelycore.selftest.ApiSelfTest;
+import net.minecraft.core.registries.Registries;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.DeferredRegister;
 import org.slf4j.LoggerFactory;
 
-/** Entry point for Barely Core. The library needs no registration; this only starts the development tools. */
+/** Registers Barely Core recipes, installs the platform's listeners and starts optional development tools. */
 @Mod("barelycore")
 public final class BarelyCore {
-    public BarelyCore() {
+    public BarelyCore(FMLJavaModLoadingContext context) {
+        var modBus = context.getModEventBus();
+        var recipes = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "barelycore");
+        recipes.register("shaped_sided", () -> SidedShapedRecipe.SERIALIZER);
+        recipes.register(modBus);
+        HeldComponents.register();
+        ForgeEvents.install(modBus);
+        ForgeHeld.install();
+        ForgePlatform.install();
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ForgePlatform::buildChannels));
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ForgeClientPlatform.install(modBus);
+            }
         if (Boolean.getBoolean("barelycore.selftest")) {
-            MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> SelfTest.run(event.getServer()));
+            var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());
+            MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+                apiTests.run(event.getServer().overworld());
+                SelfTest.run(event.getServer());
+            });
         }
         if (Boolean.getBoolean("barelycore.dev")) {
             try {

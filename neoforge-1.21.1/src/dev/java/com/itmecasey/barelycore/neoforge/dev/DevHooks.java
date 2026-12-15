@@ -13,7 +13,10 @@ public final class DevHooks {
 
     public static void install() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> ShowcaseTour.tick());
+            NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
+                com.itmecasey.barelycore.dev.OverlayDemo.tick();
+                if (com.itmecasey.barelycore.dev.OverlayAcceptance.ready()) ShowcaseTour.tick();
+            });
         }
     }
 }

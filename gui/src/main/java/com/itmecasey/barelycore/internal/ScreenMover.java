@@ -93,7 +93,8 @@ public final class ScreenMover {
             if (element instanceof SidePanel side) {
                 Dock dock = Dock.beside(target.left(), target.panelWidth(), target.rightExtra(), side.contentWidth(),
                         SidePanel.TOGGLE);
-                side.place(dock, side.toggleArea().y() + dy, target.top());
+                Dock moved = new Dock(dock.left(), side.toggleArea().x() + dx, dock.windowX());
+                side.place(moved, side.toggleArea().y() + dy, target.top());
             } else {
                 element.setX(element.getX() + dx);
                 element.setY(element.getY() + dy);

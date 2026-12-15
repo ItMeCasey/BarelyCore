@@ -14,11 +14,22 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 sourceSets {
     main {
-        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java', '../version-26.2/src/main/java'
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java', '../version-26.2/src/main/java', '../platform/src/main/java', '../platform/src/selftest/java'
         resources.srcDir '../common/src/main/resources'
     }
     test {
         java.srcDir '../common/src/test/java'
+    }
+}
+
+// The loader code is the same on every 26.x version; it lives in fabric-26/.
+sourceSets {
+    main {
+        java.srcDir '../fabric-26/src/main/java'
+        resources.srcDir '../fabric-26/src/main/resources'
+    }
+    test {
+        java.srcDir '../fabric-26/src/test/java'
     }
 }
 
@@ -40,9 +51,56 @@ dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // Fabric has no energy standard of its own; this is the one mods use. It ships inside Core's jar.
+    implementation "teamreborn:energy:5.0.0"
+    include "teamreborn:energy:5.0.0"
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+// The consumer mod of the client check, shared with NeoForge; only with -PdevTools.
+if (project.hasProperty('devTools')) {
+    def fixture = sourceSets.create('integration')
+    fixture.java.srcDir '../platform/src/fixture/java'
+    fixture.java.srcDir "../version-${minecraft_version}/src/fixture/java"
+    fixture.java.srcDir '../fabric-26/src/integration/java'
+    fixture.resources.srcDir '../fabric-26/src/integration/resources'
+    fixture.resources.srcDir '../platform/src/fixture/resources'
+    fixture.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    fixture.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+
+    def generated = layout.buildDirectory.dir('generated/integration-assets')
+    def materialAssets = tasks.register('generateIntegrationMaterialAssets', JavaExec) {
+        dependsOn tasks.named(fixture.compileJavaTaskName)
+        mainClass = 'com.itmecasey.barelycore.fixture.GenerateAssets'
+        classpath = files(fixture.output.classesDirs, fixture.compileClasspath)
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+        args generated.get().asFile.absolutePath
+        outputs.dir(generated)
+        inputs.files(fixture.output.classesDirs, sourceSets.main.output)
+    }
+    fixture.resources.srcDir(materialAssets)
+
+    loom {
+        mods {
+            barelycore { sourceSet sourceSets.main }
+            barelycore_fixture { sourceSet fixture }
+        }
+        runs {
+            integrationClient {
+                client()
+                source fixture
+                runDir 'run'
+            }
+            integrationServer {
+                server()
+                source fixture
+                runDir 'build/run-integration-server'
+                programArg '--nogui'
+            }
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -76,3 +134,10 @@ dependencies {
 sourceSets.main.java.srcDir '../version-26/src/jei/java'
 sourceSets.main.java.srcDir '../version-26.2/src/jei/java'
 sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../version-26.2/src/main/java'
+
+// The overlay demo and its in-world checks, and the shared unit tests.
+sourceSets.test.java.srcDir '../platform/src/test/java'
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform/src/dev/java' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDirs '../gui/src/dev/java', '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", '../fabric-26/src/dev/java' }
+if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform/src/dev/resources' }

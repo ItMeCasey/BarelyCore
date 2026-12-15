@@ -1,0 +1,85 @@
+package com.itmecasey.barelycore.neoforge.platform;
+
+import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.platform.ClientPlatform;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+/** The NeoForge client half: queues what mods register and hands it to the events that take it. */
+@EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT)
+public final class NeoForgeClientPlatform implements ClientPlatform {
+    private static final List<Consumer<RegisterEvent>> SCREENS = new ArrayList<>();
+    private static final List<Consumer<RegisterEvent>> RENDERERS = new ArrayList<>();
+    private static final List<KeyMapping> KEYS = new ArrayList<>();
+
+    @Override
+    public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
+            MenuScreens.ScreenConstructor<M, U> factory) {
+        synchronized (SCREENS) {
+            SCREENS.add(event -> event.register(ClientRegistries.MENU_SCREEN,
+                    BuiltInRegistries.MENU.getKey(type.get()), () -> factory));
+        }
+    }
+
+    @Override
+    public <T extends BlockEntity, S extends BlockEntityRenderState> void blockEntityRenderer(
+            Supplier<? extends BlockEntityType<T>> type, BlockEntityRendererProvider<T, S> renderer) {
+        synchronized (RENDERERS) {
+            RENDERERS.add(event -> event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
+                    BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get()), () -> renderer));
+        }
+    }
+
+    @Override
+    public void keyMapping(KeyMapping mapping) {
+        synchronized (KEYS) {
+            KEYS.add(mapping);
+        }
+    }
+
+    /** Screens and block entity renderers are client registry entries from 26.4. */
+    @SubscribeEvent
+    public static void clientRegistries(RegisterEvent event) {
+        synchronized (SCREENS) {
+            // Only during this registry: the menu and block entity types are not there yet in the others.
+                if (event.getRegistryKey().equals(ClientRegistries.MENU_SCREEN)) SCREENS.forEach(screen -> screen.accept(event));
+        }
+        synchronized (RENDERERS) {
+            // Only during this registry: the menu and block entity types are not there yet in the others.
+                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) RENDERERS.forEach(renderer -> renderer.accept(event));
+        }
+    }
+
+    @SubscribeEvent
+    public static void keys(RegisterKeyMappingsEvent event) {
+        synchronized (KEYS) {
+            KEYS.forEach(event::register);
+        }
+    }
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance()));
+    }
+}

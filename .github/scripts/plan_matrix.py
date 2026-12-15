@@ -15,9 +15,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-JAVA = {"1.20.1": 17, "1.21.1": 21, "26.1.2": 25, "26.2": 25, "26.3": 25}
-# These run a real server for the load check; the others use the game test server.
-RUN_SERVER = {"neoforge-1.21.1", "forge-1.21.1"}
+JAVA = {"1.19.2": 17, "1.19.4": 17, "1.20.1": 17, "1.21.1": 21, "26.1.2": 25, "26.2": 25, "26.3": 25, "26.4": 25}
+# Forge and NeoForge before 26.x run a real server for the load check: their game test server fails without game tests.
+RUN_SERVER = {f"{loader}-{mc}" for loader in ("forge", "neoforge") for mc in ("1.19.2", "1.19.4", "1.20.1", "1.21.1")}
 TEST_BUILD = "neoforge-26.3"  # the one build for a change to the unit tests alone
 # Never part of a jar.
 NOTHING = re.compile(r"^(docs|branding|curseforge|scripts|\.github)/|^[^/]*\.md$|^(LICENSE|\.gitignore)$"

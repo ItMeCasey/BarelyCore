@@ -31,3 +31,7 @@ selftest-*.log
 
 # Jars for other mods on this PC
 local-maven/
+
+# Local previews and handoff notes
+live-preview/
+HANDOFF-*.md

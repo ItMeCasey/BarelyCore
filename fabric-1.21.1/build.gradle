@@ -14,7 +14,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 sourceSets {
     main {
-        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.21.1/src/main/java'
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.21.1/src/main/java', '../platform-1.21.1/src/main/java', '../platform-1.21.1/src/selftest/java'
         resources.srcDir '../common/src/main/resources'
     }
     test {
@@ -41,6 +41,8 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modImplementation "teamreborn:energy:4.1.0"
+    include "teamreborn:energy:4.1.0"
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
@@ -79,3 +81,7 @@ sourceSets.main.java.srcDir '../version-1/src/jei/java'
 sourceSets.main.java.srcDir '../version-1.21.1/src/jei/java'
 sourceSets.main.java.srcDir '../gui/src/rei/java'
 sourceSets.main.java.srcDir '../gui/src/emi/java'
+
+if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.21.1/src/dev/resources' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDirs '../gui/src/dev/java', '../version-1/src/dev/java', '../version-1.21.1/src/dev/java', 'src/dev/java' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.21.1/src/dev/java' }

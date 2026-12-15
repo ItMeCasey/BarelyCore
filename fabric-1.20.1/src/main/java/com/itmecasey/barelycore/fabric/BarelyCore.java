@@ -1,15 +1,29 @@
 package com.itmecasey.barelycore.fabric;
 
+import com.itmecasey.barelycore.fabric.platform.FabricEvents;
+import com.itmecasey.barelycore.fabric.platform.FabricSelfTestHooks;
 import com.itmecasey.barelycore.internal.SelfTest;
+import com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe;
+import com.itmecasey.barelycore.selftest.ApiSelfTest;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 
-/** Entry point for Barely Core. The library needs no registration. */
+/** Entry point for Barely Core: its recipe serializer, item components and event forwarding. */
 public final class BarelyCore implements ModInitializer {
     @Override
     public void onInitialize() {
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
+                new ResourceLocation("barelycore", "shaped_sided"), SidedShapedRecipe.SERIALIZER);
+        FabricEvents.install();
         if (Boolean.getBoolean("barelycore.selftest")) {
-            ServerLifecycleEvents.SERVER_STARTED.register(SelfTest::run);
+            var tests = new ApiSelfTest(new FabricSelfTestHooks());
+            ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+                tests.run(server.overworld());
+                SelfTest.run(server);
+            });
         }
     }
 }

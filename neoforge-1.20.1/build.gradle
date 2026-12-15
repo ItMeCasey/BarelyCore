@@ -22,9 +22,10 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
-        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.20.1/src/main/java'
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-1/src/main/java', '../version-1.20.1/src/main/java', '../platform-1.20.1/src/main/java', '../platform-1.20.1/src/selftest/java', '../forge-1.20.1/src/main/java'
         resources.srcDir '../common/src/main/resources'
-        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-1/src/dev/java', '../version-1.20.1/src/dev/java', 'src/dev/java' }
+        resources.srcDir '../forge-1.20.1/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-1/src/dev/java', '../version-1.20.1/src/dev/java', '../forge-1.20.1/src/dev/java' }
     }
 }
 
@@ -103,3 +104,6 @@ sourceSets.main.java.srcDir '../version-1.20.1/src/jei/java'
 sourceSets.main.java.srcDir '../gui/src/rei/java'
 sourceSets.main.java.srcDir '../gui/src/reiforge/java'
 sourceSets.main.java.srcDir '../gui/src/emi/java'
+
+if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.20.1/src/dev/resources' }
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.20.1/src/dev/java' }

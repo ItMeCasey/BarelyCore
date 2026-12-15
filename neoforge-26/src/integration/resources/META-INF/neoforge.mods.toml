@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="barelycore_fixture"
+version="1"
+displayName="Barely Core Integration Fixture"
+[[dependencies.barelycore_fixture]]
+modId="barelycore"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

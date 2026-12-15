@@ -1,0 +1,255 @@
+package com.itmecasey.barelycore.fabric.platform;
+
+import com.itmecasey.barelycore.api.network.BarelyCorePayload;
+import com.itmecasey.barelycore.api.network.PayloadCodec;
+import com.itmecasey.barelycore.api.network.PayloadType;
+import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFabric;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
+import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
+import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
+import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
+import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
+import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import com.itmecasey.barelycore.internal.platform.Platform;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuConstructor;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import team.reborn.energy.api.EnergyStorage;
+
+/** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
+public final class FabricPlatform implements Platform {
+    private static boolean client() {
+        return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
+    }
+
+    @Override
+    public boolean isModLoaded(String modId) {
+        return FabricLoader.getInstance().isModLoaded(modId);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T, I extends T> Supplier<I> register(String modId, ResourceKey<? extends Registry<T>> registry, String name,
+            Function<ResourceLocation, ? extends I> factory) {
+        Registry<T> target = (Registry<T>) BuiltInRegistries.REGISTRY.get(registry.location());
+        if (target == null) throw new IllegalArgumentException("Unknown registry: " + registry.location());
+        ResourceLocation id = new ResourceLocation(modId, name);
+        I value = Registry.register(target, id, factory.apply(id));
+        return () -> value;
+    }
+
+    @Override
+    public BarelyCoreConfigs.Builder config(String modId, BarelyCoreConfigs.Side side, String fileName) {
+        if (!isModLoaded(modId)) throw new IllegalArgumentException("No loaded mod with ID " + modId);
+        return new FabricConfigs(side, fileName);
+    }
+
+    /** The codec each payload type was registered with. */
+    private static final java.util.Map<PayloadType<?>, PayloadCodec<?>> CODECS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    @Override
+    public <T extends BarelyCorePayload> void playToServer(PayloadType<T> type,
+            PayloadCodec<T> codec, BiConsumer<T, ServerPlayer> handler) {
+        CODECS.put(type, codec);
+        ServerPlayNetworking.registerGlobalReceiver(type.id(), (server, player, listener, buffer, sender) -> {
+            T payload = codec.decode(buffer);
+            server.execute(() -> handler.accept(payload, player));
+        });
+    }
+
+    @Override
+    public <T extends BarelyCorePayload> void playToClient(PayloadType<T> type,
+            PayloadCodec<T> codec, BiConsumer<T, Player> handler, boolean optional) {
+        CODECS.put(type, codec);
+        if (client()) FabricClientNetworking.receive(type, codec, handler);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public void sendToServer(BarelyCorePayload payload) {
+        FabricClientNetworking.send((PayloadType<BarelyCorePayload>) payload.type(),
+                (PayloadCodec<BarelyCorePayload>) codec(payload), payload);
+    }
+
+    @Override
+    public void sendToPlayer(ServerPlayer player, BarelyCorePayload payload) {
+        ServerPlayNetworking.send(player, payload.type().id(), write(payload));
+    }
+
+    @Override
+    public void sendToTracking(ServerLevel level, BlockPos pos, BarelyCorePayload payload) {
+        for (ServerPlayer player : PlayerLookup.tracking(level, pos)) sendToPlayer(player, payload);
+    }
+
+    private static PayloadCodec<?> codec(BarelyCorePayload payload) {
+        var codec = CODECS.get(payload.type());
+        if (codec == null) throw new IllegalStateException("Unregistered payload " + payload.type().id());
+        return codec;
+    }
+
+    @SuppressWarnings("unchecked")
+    static net.minecraft.network.FriendlyByteBuf write(BarelyCorePayload payload) {
+        var buffer = net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
+        ((PayloadCodec<BarelyCorePayload>) codec(payload)).encode(buffer, payload);
+        return buffer;
+    }
+
+    @Override
+    public void protocolVersion(String namespace, String version) {
+        // Fabric payloads carry no version.
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityType<T> blockEntityType(
+            java.util.function.BiFunction<BlockPos, net.minecraft.world.level.block.state.BlockState, ? extends T> factory,
+            java.util.Set<net.minecraft.world.level.block.Block> blocks) {
+        return net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+                .<T>create(factory::apply, blocks.toArray(net.minecraft.world.level.block.Block[]::new)).build();
+    }
+
+    @Override
+    public BarelyCoreItemStorage items(Level level, BlockPos pos, Direction side) {
+        var storage = ItemStorage.SIDED.find(level, pos, side);
+        return storage == null ? null : BarelyCoreFabric.items(storage);
+    }
+
+    @Override
+    public BarelyCoreFluidStorage fluids(Level level, BlockPos pos, Direction side) {
+        var storage = FluidStorage.SIDED.find(level, pos, side);
+        return storage == null ? null : BarelyCoreFabric.fluids(storage);
+    }
+
+    @Override
+    public BarelyCoreEnergyStorage energy(Level level, BlockPos pos, Direction side) {
+        var storage = EnergyStorage.SIDED.find(level, pos, side);
+        return storage == null ? null : BarelyCoreFabric.energy(storage);
+    }
+
+    @Override
+    public BarelyCoreEnergyStorage heldEnergy(Player player, InteractionHand hand) {
+        var storage = ContainerItemContext.forPlayerInteraction(player, hand).find(EnergyStorage.ITEM);
+        return storage == null ? null : BarelyCoreFabric.energy(storage);
+    }
+
+    @Override
+    public BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand) {
+        var storage = ContainerItemContext.forPlayerInteraction(player, hand).find(FluidStorage.ITEM);
+        return storage == null ? null : BarelyCoreFabric.fluids(storage);
+    }
+
+    @Override
+    public void exposeHeldEnergy(Supplier<? extends Item> item, int capacity, int maxInsert, int maxExtract) {
+        EnergyStorage.ITEM.registerForItems((stack, context) ->
+                new FabricStorageViews.HeldEnergy(context, capacity, maxInsert, maxExtract), item.get());
+    }
+
+    @Override
+    public void exposeHeldFluid(Supplier<? extends Item> item, int capacity) {
+        FluidStorage.ITEM.registerForItems((stack, context) ->
+                new FabricStorageViews.HeldFluid(context, capacity), item.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeItems(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends Container> storage) {
+        ItemStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            Container container = storage.apply(entity, side);
+            return container == null ? null : InventoryStorage.of(container, side);
+        }, type.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeFluids(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, BarelyCoreTank> storage) {
+        FluidStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreTank tank = storage.apply(entity, side);
+            return tank == null ? null : tank.view(FabricStorageViews.Tank::new);
+        }, type.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, BarelyCoreBattery> storage) {
+        EnergyStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreBattery battery = storage.apply(entity, side);
+            return battery == null ? null : battery.view(FabricStorageViews.Battery::new);
+        }, type.get());
+    }
+
+    @Override
+    public <M extends AbstractContainerMenu, D> Supplier<MenuType<M>> menu(String modId, String name,
+            PayloadCodec<D> codec, BarelyCoreMenu.Factory<M, D> factory) {
+        return this.<MenuType<?>, MenuType<M>>register(modId, Registries.MENU, name,
+                id -> new ExtendedScreenHandlerType<M>((containerId, inventory, buffer) ->
+                        factory.create(containerId, inventory, codec.decode(buffer))));
+    }
+
+    @Override
+    public <D> void openMenu(ServerPlayer player, Component title, PayloadCodec<D> codec,
+            D data, MenuConstructor server) {
+        player.openMenu(new ExtendedScreenHandlerFactory() {
+            @Override
+            public void writeScreenOpeningData(ServerPlayer opening, net.minecraft.network.FriendlyByteBuf buffer) {
+                codec.encode(buffer, data);
+            }
+
+            @Override
+            public Component getDisplayName() {
+                return title;
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int containerId, net.minecraft.world.entity.player.Inventory inventory, Player opener) {
+                return server.createMenu(containerId, inventory, opener);
+            }
+        });
+    }
+
+    @Override
+    public CreativeModeTab.Builder creativeTab() {
+        return FabricItemGroup.builder();
+    }
+
+    @Override
+    public BarelyCoreFluid fluid(String modId, String name, int rgbTint, boolean withBucket) {
+        var fluid = FabricFluids.create(this, modId, name, withBucket);
+        if (client()) FabricClientPlatform.fluidModel(fluid.source().get(), fluid.flowing().get(), rgbTint);
+        return fluid;
+    }
+}

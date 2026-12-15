@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ISOLATED = r"C:\Users\casey\.claude\tools\launch-isolated.ps1"
-TIMEOUT = 420
+TIMEOUT = int(os.environ.get("BARELYCORE_TOUR_TIMEOUT", "240"))  # counted from when the build holds a Gradle slot
 OPTIONS = (
     "soundCategory_master:0.0\nmusic:0.0\npauseOnLostFocus:false\nonboardAccessibility:false\n"
     "skipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\nfullscreen:false\nguiScale:3\nlang:en_us\n"
@@ -27,6 +27,29 @@ OPTIONS = (
 DESKTOP = "BCoreTest"
 STATE = Path(os.environ.get("LOCALAPPDATA", "")) / "launch-isolated"
 GAME_LOG = STATE / f"{DESKTOP}.log"
+
+
+def leftovers(folder):
+    """Process ids of a client still running for this build. Never a server: the loopback check's runs beside it."""
+    query = ("Get-CimInstance Win32_Process -Filter \"Name='java.exe'\" | Where-Object { $_.CommandLine -and "
+             "($_.CommandLine.Replace('/', '\\') -like ('*' + $env:BC_LAYER + '\\*'))  -and ($_.CommandLine -notmatch 'runServer|runIntegrationServer|userdev_server|serverRun|KnotServer|dli.env=server') } | ForEach-Object { $_.ProcessId }")
+    found = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True,
+                           env={**os.environ, "BC_LAYER": str(Path(folder))})
+    return [int(line) for line in found.stdout.split() if line.isdigit()]
+
+
+def clean_up(folder):
+    """Stops the hidden desktop's run and every process left over from this build, and checks they are gone."""
+    subprocess.run(["powershell", "-NoProfile", "-File", ISOLATED, "-Kill", "-Desktop", DESKTOP, "-WorkDir", str(ROOT)],
+                   capture_output=True)
+    for attempt in range(5):
+        running = leftovers(folder)
+        if not running:
+            return
+        for pid in running:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True)
+        time.sleep(2)
+    raise RuntimeError(f"Could not stop processes {leftovers(folder)} of {folder}")
 
 
 def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, wait_minutes=60):
@@ -40,11 +63,15 @@ def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, w
     state_file = STATE / f"{DESKTOP}.json"
     if state_file.exists():
         state_file.unlink()
+    clean_up(folder)
+    # A log left by the previous run must never be read as this one.
+    if GAME_LOG.exists():
+        GAME_LOG.unlink()
     start = GAME_LOG.stat().st_size if GAME_LOG.exists() else 0
     sets = "".join(f'set "{k}={v}"&& ' for k, v in extra_env.items())
     # One Gradle build at a time on this PC: the slot wrapper (Git bash, not WSL bash) waits for its turn before the client builds.
     gradle = '"C:\\Program Files\\Git\\usr\\bin\\bash.exe" /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew'
-    if re.search(r"-1\.2[01]", Path(folder).name):
+    if re.search(r"-1\.(19|2[01])", Path(folder).name):
         # The Gradle versions of the 1.x builds cannot run on the PC's Java 25.
         sets += f'set "JAVA_HOME={Path.home() / "tools" / "jdk-21"}"&& '
     command = f'cd /d "{folder}" && {sets}{gradle} {gradle_args}'
@@ -67,15 +94,22 @@ def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, w
     done = False
     while time.time() - began < timeout:
         time.sleep(2)
-        if any(done_marker in line for line in lines()):
+        current = lines()
+        if current and "slots busy" in current[-1]:
+            began = time.time()
+        if any(done_marker in line for line in current):
             done = True
+            break
+        # A failed build or a crashed game never prints the marker; waiting out the timeout only wastes the slot.
+        if any(line.startswith("BUILD FAILED") or "Mixin apply failed" in line or "ModLoadingException: Loading errors" in line for line in current):
+            time.sleep(5)
             break
     if done:
         time.sleep(15)  # the tour quits the game itself; give it a moment before anything is stopped
     out = lines()
-    subprocess.run(["powershell", "-NoProfile", "-File", ISOLATED, "-Kill", "-Desktop", DESKTOP, "-WorkDir", str(ROOT)], capture_output=True)
     if launcher.poll() is None:
         launcher.kill()
+    clean_up(folder)
     return out, not done
 
 

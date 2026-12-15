@@ -13,6 +13,9 @@
     "main": [
       "com.itmecasey.barelycore.fabric.BarelyCore"
     ],
+    "client": [
+      "com.itmecasey.barelycore.fabric.BarelyCoreClientInit"
+    ],
     "jei_mod_plugin": [
       "com.itmecasey.barelycore.compat.jei.BarelyCoreJeiPlugin"
     ],

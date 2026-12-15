@@ -1,0 +1,251 @@
+package com.itmecasey.barelycore.fabric.platform;
+
+import com.itmecasey.barelycore.api.storage.BarelyCoreHeld;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
+import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
+import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import team.reborn.energy.api.EnergyStorage;
+
+/** Core's tank, battery and item storage seen as Fabric transfer storages. */
+final class FabricStorageViews {
+    /** Fabric counts 81000 droplets to a bucket; the BarelyCore API counts 1000 millibuckets. */
+    static final long DROPLETS = 81;
+
+    private FabricStorageViews() {}
+
+    static int millibuckets(long droplets) {
+        return (int) Math.min(Integer.MAX_VALUE, droplets / DROPLETS);
+    }
+
+    static FluidVariant variant(BarelyCoreFluidStack stack) {
+        return stack.isEmpty() ? FluidVariant.blank() : FluidVariant.of(stack.fluid(), stack.tag());
+    }
+
+    static final class Tank extends SnapshotParticipant<BarelyCoreFluidStack>
+            implements SingleSlotStorage<FluidVariant> {
+        private final BarelyCoreTank tank;
+
+        Tank(BarelyCoreTank tank) {
+            this.tank = tank;
+        }
+
+        @Override
+        protected BarelyCoreFluidStack createSnapshot() {
+            return tank.getStack(0);
+        }
+
+        @Override
+        protected void readSnapshot(BarelyCoreFluidStack snapshot) {
+            tank.set(snapshot);
+        }
+
+        @Override
+        public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            int amount = millibuckets(maxAmount);
+            if (resource.isBlank() || amount <= 0) return 0;
+            updateSnapshots(transaction);
+            return tank.insert(new BarelyCoreFluidStack(resource.getFluid(), resource.copyOrCreateNbt(), amount),
+                    false) * DROPLETS;
+        }
+
+        @Override
+        public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            int amount = millibuckets(maxAmount);
+            if (amount <= 0 || !resource.equals(getResource())) return 0;
+            updateSnapshots(transaction);
+            return tank.extract(0, amount, false).amount() * DROPLETS;
+        }
+
+        @Override
+        public boolean isResourceBlank() {
+            return tank.getStack(0).isEmpty();
+        }
+
+        @Override
+        public FluidVariant getResource() {
+            return variant(tank.getStack(0));
+        }
+
+        @Override
+        public long getAmount() {
+            return tank.getStack(0).amount() * DROPLETS;
+        }
+
+        @Override
+        public long getCapacity() {
+            return tank.capacity() * DROPLETS;
+        }
+    }
+
+    static final class Battery extends SnapshotParticipant<Integer> implements EnergyStorage {
+        private final BarelyCoreBattery battery;
+
+        Battery(BarelyCoreBattery battery) {
+            this.battery = battery;
+        }
+
+        @Override
+        protected Integer createSnapshot() {
+            return battery.amount();
+        }
+
+        @Override
+        protected void readSnapshot(Integer snapshot) {
+            battery.set(snapshot);
+        }
+
+        @Override
+        public long insert(long maxAmount, TransactionContext transaction) {
+            if (maxAmount <= 0) return 0;
+            updateSnapshots(transaction);
+            return battery.insert((int) Math.min(Integer.MAX_VALUE, maxAmount), false);
+        }
+
+        @Override
+        public long extract(long maxAmount, TransactionContext transaction) {
+            if (maxAmount <= 0) return 0;
+            updateSnapshots(transaction);
+            return battery.extract((int) Math.min(Integer.MAX_VALUE, maxAmount), false);
+        }
+
+        @Override
+        public long getAmount() {
+            return battery.amount();
+        }
+
+        @Override
+        public long getCapacity() {
+            return battery.capacity();
+        }
+    }
+
+    /** Swaps one item of the context for a changed copy; the context undoes it if the transfer is cancelled. */
+    private static boolean change(ContainerItemContext context, Consumer<ItemStack> edit, TransactionContext transaction) {
+        ItemStack stack = context.getItemVariant().toStack(1);
+        edit.accept(stack);
+        return context.exchange(ItemVariant.of(stack), 1, transaction) == 1;
+    }
+
+    static final class HeldEnergy implements EnergyStorage {
+        private final ContainerItemContext context;
+        private final Item item;
+        private final int capacity;
+        private final int maxInsert;
+        private final int maxExtract;
+
+        HeldEnergy(ContainerItemContext context, int capacity, int maxInsert, int maxExtract) {
+            this.context = context;
+            this.item = context.getItemVariant().getItem();
+            this.capacity = capacity;
+            this.maxInsert = maxInsert;
+            this.maxExtract = maxExtract;
+        }
+
+        private int stored() {
+            return context.getItemVariant().isOf(item)
+                    ? BarelyCoreHeld.energy(context.getItemVariant().toStack(1)) : 0;
+        }
+
+        private boolean store(int value, TransactionContext transaction) {
+            return context.getItemVariant().isOf(item) && change(context, stack -> {
+                BarelyCoreHeld.setEnergy(stack, value);
+            }, transaction);
+        }
+
+        @Override
+        public long insert(long wanted, TransactionContext transaction) {
+            int current = stored();
+            int accepted = (int) Math.max(0, Math.min(wanted, Math.min(maxInsert, capacity - current)));
+            return accepted > 0 && store(current + accepted, transaction) ? accepted : 0;
+        }
+
+        @Override
+        public long extract(long wanted, TransactionContext transaction) {
+            int current = stored();
+            int taken = (int) Math.max(0, Math.min(wanted, Math.min(maxExtract, current)));
+            return taken > 0 && store(current - taken, transaction) ? taken : 0;
+        }
+
+        @Override
+        public long getAmount() {
+            return stored() * context.getAmount();
+        }
+
+        @Override
+        public long getCapacity() {
+            return capacity * context.getAmount();
+        }
+    }
+
+    static final class HeldFluid implements SingleSlotStorage<FluidVariant> {
+        private final ContainerItemContext context;
+        private final Item item;
+        private final int capacity;
+
+        HeldFluid(ContainerItemContext context, int capacity) {
+            this.context = context;
+            this.item = context.getItemVariant().getItem();
+            this.capacity = capacity;
+        }
+
+        private BarelyCoreFluidStack stored() {
+            return context.getItemVariant().isOf(item) ? BarelyCoreHeld.fluid(context.getItemVariant().toStack(1)) : BarelyCoreFluidStack.EMPTY;
+        }
+
+        private boolean store(BarelyCoreFluidStack value, TransactionContext transaction) {
+            return context.getItemVariant().isOf(item) && change(context, stack -> {
+                BarelyCoreHeld.setFluid(stack, value);
+            }, transaction);
+        }
+
+        @Override
+        public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            var current = stored();
+            if (resource.isBlank() || (!current.isEmpty() && !variant(current).equals(resource))) return 0;
+            int accepted = Math.min(millibuckets(maxAmount), capacity - current.amount());
+            if (accepted <= 0) return 0;
+            var next = new BarelyCoreFluidStack(resource.getFluid(), resource.copyOrCreateNbt(),
+                    current.amount() + accepted);
+            return store(next, transaction) ? accepted * DROPLETS : 0;
+        }
+
+        @Override
+        public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            var current = stored();
+            if (current.isEmpty() || !variant(current).equals(resource)) return 0;
+            int taken = Math.min(millibuckets(maxAmount), current.amount());
+            if (taken <= 0) return 0;
+            var next = new BarelyCoreFluidStack(current.fluid(), current.tag(), current.amount() - taken);
+            return store(next, transaction) ? taken * DROPLETS : 0;
+        }
+
+        @Override
+        public boolean isResourceBlank() {
+            return stored().isEmpty();
+        }
+
+        @Override
+        public FluidVariant getResource() {
+            return variant(stored());
+        }
+
+        @Override
+        public long getAmount() {
+            return stored().amount() * DROPLETS;
+        }
+
+        @Override
+        public long getCapacity() {
+            return capacity * DROPLETS;
+        }
+    }
+}

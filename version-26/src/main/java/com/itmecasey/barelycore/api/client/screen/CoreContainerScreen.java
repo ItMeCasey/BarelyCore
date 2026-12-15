@@ -46,7 +46,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         implements SidePanelHost {
     private final List<Supplier<Rect>> areas = new ArrayList<>();
     private CoreWidget pressed;
-    private int buttonY;
+    private boolean hasSettings;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
         @Override
         public int screenWidth() {
@@ -99,10 +99,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         super(menu, inventory, title, width, height);
     }
 
-    /**
-     * The inside of this screen's settings menu, or null for none. With one, a hamburger button tops the column left of
-     * the screen and the color mode button goes under it; without, the color mode button is on top.
-     */
+    /** The contents of the optional settings menu in the title bar. */
     protected SidePanel.Content settings() {
         return null;
     }
@@ -143,12 +140,6 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         return true;
     }
 
-    private int nextButtonY() {
-        int y = buttonY;
-        buttonY += SidePanel.TOGGLE + Dock.GAP;
-        return y;
-    }
-
     /** Add widgets here; {@link #panelLeft()} and {@link #panelTop()} are set. */
     protected void initWidgets() {
     }
@@ -169,7 +160,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     /** The title; coordinates are relative to the panel. */
     protected void drawLabels(Canvas canvas, int mouseX, int mouseY) {
-        canvas.text(title, titleLabelX, titleLabelY, canvas.color(Color.TEXT));
+        canvas.text(title, titleLabelX + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), titleLabelY, canvas.color(Color.TEXT));
     }
 
     /** A click no widget used, before the slots see it. */
@@ -246,15 +237,18 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         areas.clear();
         ThemeStore.reload();
         mover.restore();
-        buttonY = topPos;
+        int headerY = topPos + 4;
+        int closeX = leftPos + imageWidth - GlyphButton.SIZE - 3;
         SidePanel.Content settings = settings();
-        if (settings != null) {
-            Dock dock = Dock.beside(leftPos, imageWidth, rightExtra(), settings.width(), SidePanel.TOGGLE);
-            addRenderableWidget(new SidePanel(dock, nextButtonY(), topPos, Glyph.MENU,
+        hasSettings = settings != null;
+        if (hasSettings) {
+            Dock window = Dock.beside(leftPos, imageWidth, rightExtra(), settings.width(), SidePanel.TOGGLE);
+            Dock dock = new Dock(window.left(), leftPos + 4, window.windowX());
+            addRenderableWidget(new SidePanel(dock, headerY, topPos, Glyph.MENU,
                     Component.translatable("gui.barelycore.settings"), settings));
         }
-        addRenderableWidget(new ThemeButton(leftPos - Dock.GAP - SidePanel.TOGGLE, nextButtonY(), SidePanel.TOGGLE));
-        addRenderableWidget(GlyphButton.plain(leftPos + imageWidth - GlyphButton.SIZE - 3, topPos + 4, GlyphButton.SIZE,
+        addRenderableWidget(new ThemeButton(closeX - Dock.GAP - GlyphButton.SIZE, headerY, GlyphButton.SIZE));
+        addRenderableWidget(GlyphButton.plain(closeX, headerY, GlyphButton.SIZE,
                 Glyph.MODE_BLOCKED, () -> false, this::onClose, Component.translatable("gui.barelycore.close")));
         initWidgets();
     }

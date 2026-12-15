@@ -1,0 +1,6 @@
+{
+  "block": "#barelycore:fixture_marker",
+  "range": 12,
+  "y": 1.1,
+  "elements": [{"type":"text","text":"Tag-selected overlay","color":"#40F0FE"}]
+}

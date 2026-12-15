@@ -37,7 +37,7 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     private final int panelHeight;
     private int left;
     private int top;
-    private int buttonY;
+    private boolean hasSettings;
     private CoreWidget pressed;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
         @Override
@@ -109,7 +109,7 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     /** The panel and title; call super and draw on top. Screen coordinates. */
     protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         Panels.panel(canvas, left, top, panelWidth, panelHeight);
-        canvas.text(title, left + 8, top + 6, canvas.color(Color.TEXT));
+        canvas.text(title, left + 8 + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), top + 6, canvas.color(Color.TEXT));
     }
 
     public final int panelLeft() {
@@ -160,12 +160,6 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         return super.addRenderableOnly(renderable);
     }
 
-    private int nextButtonY() {
-        int y = buttonY;
-        buttonY += SidePanel.TOGGLE + Dock.GAP;
-        return y;
-    }
-
     @Override
     protected void init() {
         mover.clear();
@@ -173,15 +167,18 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         left = (width - panelWidth) / 2;
         top = (height - panelHeight) / 2;
         mover.restore();
-        buttonY = top;
+        int headerY = top + 4;
+        int closeX = left + panelWidth - GlyphButton.SIZE - 3;
         SidePanel.Content settings = settings();
-        if (settings != null) {
-            Dock dock = Dock.beside(left, panelWidth, 0, settings.width(), SidePanel.TOGGLE);
-            addRenderableWidget(new SidePanel(dock, nextButtonY(), top, Glyph.MENU,
+        hasSettings = settings != null;
+        if (hasSettings) {
+            Dock window = Dock.beside(left, panelWidth, 0, settings.width(), SidePanel.TOGGLE);
+            Dock dock = new Dock(window.left(), left + 4, window.windowX());
+            addRenderableWidget(new SidePanel(dock, headerY, top, Glyph.MENU,
                     Component.translatable("gui.barelycore.settings"), settings));
         }
-        addRenderableWidget(new ThemeButton(left - Dock.GAP - SidePanel.TOGGLE, nextButtonY(), SidePanel.TOGGLE));
-        addRenderableWidget(GlyphButton.plain(left + panelWidth - GlyphButton.SIZE - 3, top + 4, GlyphButton.SIZE,
+        addRenderableWidget(new ThemeButton(closeX - Dock.GAP - GlyphButton.SIZE, headerY, GlyphButton.SIZE));
+        addRenderableWidget(GlyphButton.plain(closeX, headerY, GlyphButton.SIZE,
                 Glyph.MODE_BLOCKED, () -> false, this::onClose, Component.translatable("gui.barelycore.close")));
         initWidgets();
     }

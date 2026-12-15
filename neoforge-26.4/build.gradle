@@ -1,0 +1,173 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group
+
+base {
+    archivesName = "${mod_id}-neoforge-mc${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// common/ is plain Java, gui/ is Minecraft code identical on every version, version-26/ adapts it to 26.x.
+// Development tools (showcase screen, screenshot tour) only build with -PdevTools.
+// This version replaces some of the shared loader files with its own, so it compiles a filtered copy of the rest.
+def sharedLoader = tasks.register('sharedLoaderSources', Sync) {
+    def own = fileTree('src/main/java')
+    from('../neoforge-26/src/main/java') { exclude { detail -> !detail.directory && file("src/main/java/${detail.relativePath}").exists() } }
+    into layout.buildDirectory.dir('shared-loader')
+    inputs.files(own)
+}
+
+sourceSets {
+    test {
+        java.srcDir '../common/src/test/java'
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+    main {
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../platform/src/main/java', '../platform/src/selftest/java'
+        resources.srcDir '../common/src/main/resources'
+        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', "../version-${minecraft_version}/src/dev/java", '../neoforge-26/src/dev/java'; resources.srcDir '../platform/src/dev/resources' }
+    }
+}
+
+// The loader code is the same on every 26.x version; it lives in neoforge-26/.
+sourceSets {
+    main {
+        java.srcDir sharedLoader
+        resources.srcDir '../neoforge-26/src/main/resources'
+    }
+    test {
+        java.srcDir '../neoforge-26/src/test/java'
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        configureEach {
+            gameDirectory = layout.projectDirectory.dir('run')
+            if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
+        }
+        client {
+            client()
+        }
+        if (project.hasProperty('devTools')) {
+            integrationServer {
+                server()
+                gameDirectory = layout.projectDirectory.dir('build/run-integration-server')
+                programArgument '--nogui'
+            }
+        }
+        gameTestServer {
+            server()
+            programArgument '--nogui'
+            systemProperty 'barelycore.selftest', 'true'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+        neo_version_range: neo_version_range, loader_version_range: loader_version_range,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from '../neoforge-26/src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
+def devMods = (project.findProperty('devMods') ?: '').toString()
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    compileOnly "curse.maven:jei-238222:9453343"
+    if (devMods.contains("jei")) localRuntime "curse.maven:jei-238222:9453343"
+    compileOnly "curse.maven:roughly-enough-items-310111:9090699"
+    if (devMods.contains("rei")) localRuntime "curse.maven:roughly-enough-items-310111:9090699"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly "curse.maven:architectury-api-419699:9111315"
+    if (devMods.contains("rei")) localRuntime "curse.maven:architectury-api-419699:9111315"
+    if (devMods.contains("rei")) localRuntime "me.shedaniel.cloth:cloth-config-neoforge:26.3.159"
+}
+sourceSets.main.java.srcDir '../version-26/src/jei/java'
+sourceSets.main.java.srcDir '../version-26.4/src/jei/java'
+sourceSets.main.java.srcDir '../gui/src/rei/java'
+sourceSets.main.java.srcDir '../gui/src/reiforge/java'
+
+if (project.hasProperty('devTools')) {
+    def fixture = sourceSets.create('integration')
+    fixture.compileClasspath += sourceSets.main.output
+    fixture.runtimeClasspath += sourceSets.main.output
+    neoForge.addModdingDependenciesTo(fixture)
+    neoForge.mods.create('barelycore_fixture') { sourceSet(fixture) }
+
+    fixture.java.srcDir '../platform/src/fixture/java'
+    fixture.java.srcDir "../version-${minecraft_version}/src/fixture/java"
+    fixture.java.srcDir '../neoforge-26/src/integration/java'
+    fixture.resources.srcDir '../neoforge-26/src/integration/resources'
+    fixture.resources.srcDir '../platform/src/fixture/resources'
+
+    def generated = layout.buildDirectory.dir('generated/integration-assets')
+    def materialAssets = tasks.register('generateIntegrationMaterialAssets', JavaExec) {
+        dependsOn tasks.named(fixture.compileJavaTaskName)
+        mainClass = 'com.itmecasey.barelycore.fixture.GenerateAssets'
+        classpath = files(fixture.output.classesDirs, fixture.compileClasspath)
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+        args generated.get().asFile.absolutePath
+        outputs.dir(generated)
+        inputs.files(fixture.output.classesDirs, sourceSets.main.output)
+    }
+    fixture.resources.srcDir(materialAssets)
+    tasks.register('integrationFixtureJar', Jar) {
+        archiveClassifier = 'integration-fixture'
+        from fixture.output
+    }
+}
+
+tasks.named('runGameTestServer').configure {
+    doLast {
+        def log = layout.projectDirectory.file('run/logs/latest.log').asFile
+        if (!log.isFile() || !log.getText('UTF-8').contains('SELFTEST DONE failures=0')) {
+            throw new GradleException("Barely Core self-tests did not pass. See " + log)
+        }
+    }
+}
+sourceSets.main.java.srcDir '../version-26.4/src/main/java'
+
+// The overlay demo and its in-world checks, and the shared unit tests.
+sourceSets.test.java.srcDir '../platform/src/test/java'
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform/src/dev/java' }

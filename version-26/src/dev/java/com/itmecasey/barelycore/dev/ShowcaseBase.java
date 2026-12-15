@@ -15,4 +15,9 @@ abstract class ShowcaseBase extends CoreContainerScreen<AbstractContainerMenu> {
     boolean outside(double x, double y) {
         return hasClickedOutside(x, y, panelLeft(), panelTop());
     }
+
+    /** Draws a widget that takes no input. */
+    void decoration(net.minecraft.client.gui.components.AbstractWidget widget) {
+        addRenderableOnly(widget);
+    }
 }

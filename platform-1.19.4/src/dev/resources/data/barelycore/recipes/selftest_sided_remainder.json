@@ -1,0 +1,19 @@
+{
+  "type": "barelycore:shaped_sided",
+  "pattern": [
+    "W ",
+    " S"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "S": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "item": "minecraft:gold_nugget",
+    "count": 2
+  }
+}

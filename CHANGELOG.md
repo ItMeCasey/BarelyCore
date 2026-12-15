@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- A loader-neutral API for storage, energy, fluids, menus, payloads, config, events, creative tabs, materials and block
+  overlays, so one mod's code works on Fabric, Forge and NeoForge.
+- New builds for Minecraft 1.19.2, 1.19.4 and 26.4.
+- More glyphs.
+
 ## 2026.12.1
 
 First release: the shared screen and widget library for Barely mods, for Fabric, Forge and NeoForge on Minecraft

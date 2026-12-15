@@ -20,9 +20,10 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
-        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java'
+        java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java', '../platform/src/main/java', '../platform/src/selftest/java', '../forge-26/src/main/java'
+        resources.srcDir '../forge-26/src/main/resources'
         resources.srcDir '../common/src/main/resources'
-        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", 'src/dev/java' }
+        if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", '../forge-26/src/dev/java' }
     }
 }
 
@@ -32,11 +33,17 @@ minecraft {
             workingDir = layout.projectDirectory.dir('run')
             if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            args '--mixin.config=barelycore.mixins.json'
         }
         register('client') {
             if (project.hasProperty('windowSize')) {
                 args '--width', project.property('windowSize').split('x')[0], '--height', project.property('windowSize').split('x')[1]
             }
+        }
+        // -Pintegration: the dedicated server of the client check, in its own folder.
+        register('server') {
+            if (project.hasProperty('integration')) { workingDir = layout.projectDirectory.dir('build/run-integration-server') }
+            args '--nogui'
         }
         register('gameTestServer') {
             systemProperty 'barelycore.selftest', 'true'
@@ -93,3 +100,55 @@ dependencies {
 }
 sourceSets.main.java.srcDir '../version-26/src/jei/java'
 sourceSets.main.java.srcDir '../version-26.2/src/jei/java'
+sourceSets.main.java.srcDir '../version-26.2/src/main/java'
+
+// The test server has no game tests and exits non-zero either way, so the self-test's log line decides.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    ignoreExitValue = true
+    def log = layout.projectDirectory.file('run/logs/latest.log').asFile
+    doFirst { log.delete() }
+    doLast {
+        if (!log.isFile() || !log.getText('UTF-8').contains('SELFTEST DONE failures=0')) {
+            throw new GradleException("Barely Core self-tests did not pass. See " + log)
+        }
+    }
+}
+
+// The consumer mod of the client check. Forge loads it as a jar from the run folder's mods.
+if (project.hasProperty('devTools')) {
+    def fixture = sourceSets.create('integration')
+    fixture.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    fixture.java.srcDir '../platform/src/fixture/java'
+    fixture.java.srcDir "../version-${minecraft_version}/src/fixture/java"
+    fixture.java.srcDir '../forge-26/src/integration/java'
+    fixture.resources.srcDir '../platform/src/fixture/resources'
+    fixture.resources.srcDir '../forge-26/src/integration/resources'
+
+    def generated = layout.buildDirectory.dir('generated/integration-assets')
+    def materialAssets = tasks.register('generateIntegrationMaterialAssets', JavaExec) {
+        dependsOn tasks.named(fixture.compileJavaTaskName)
+        mainClass = 'com.itmecasey.barelycore.fixture.GenerateAssets'
+        classpath = files(fixture.output.classesDirs, fixture.compileClasspath)
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+        args generated.get().asFile.absolutePath
+        outputs.dir(generated)
+        inputs.files(fixture.output.classesDirs, sourceSets.main.output)
+    }
+    fixture.resources.srcDir(materialAssets)
+    tasks.register('integrationFixtureJar', Jar) {
+        archiveClassifier = 'integration-fixture'
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        from fixture.output
+        from 'src/main/templates/pack.mcmeta'
+    }
+}
+
+// The overlay demo and its in-world checks, and the shared unit tests.
+sourceSets.test.java.srcDir '../platform/src/test/java'
+if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform/src/dev/java' }
+
+// Forge finds mixins by this manifest entry; without it none of them load.
+tasks.named('jar', Jar) {
+    manifest { attributes('MixinConfigs': 'barelycore.mixins.json') }
+}
+if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform/src/dev/resources' }
