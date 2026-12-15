@@ -35,11 +35,15 @@ def request(url, data=None, headers=None):
         sys.exit(f"CurseForge answered {error.code} for {url}: {error.read().decode('utf-8', 'replace')[:500]}")
 
 
-def resolve(versions, name):
-    for version in versions:
-        if version["name"] == name:
-            return version["id"]
-    sys.exit(f"CurseForge has no game version named '{name}'")
+def resolve(versions, name, types=None):
+    """The id of a game version. A Minecraft version name can also exist under "Addons" and others; the Minecraft one wins."""
+    matches = [v for v in versions if v["name"] == name]
+    if types:
+        minecraft = [v for v in matches if types.get(v["gameVersionTypeID"], "").startswith("minecraft")]
+        matches = minecraft or matches
+    if not matches:
+        sys.exit(f"CurseForge has no game version named '{name}'")
+    return matches[0]["id"]
 
 
 def multipart(metadata, path):
@@ -67,9 +71,10 @@ def main():
         sys.exit(f"No jar of version {args.version} in {args.jars}")
 
     versions = request(f"{API}/game/versions")
+    types = {t["id"]: t["slug"] for t in request(f"{API}/game/version-types")}
     changelog = args.changelog_file.read_text(encoding="utf-8")
     for minecraft, loader, path in jars:
-        ids = [resolve(versions, n) for n in (minecraft, LOADERS[loader], "Client", "Server", JAVA[minecraft])]
+        ids = [resolve(versions, minecraft, types)] + [resolve(versions, n) for n in (LOADERS[loader], "Client", "Server", JAVA[minecraft])]
         metadata = {"changelog": changelog, "changelogType": "markdown", "gameVersions": ids,
                     "releaseType": args.release_type,
                     "displayName": f"Barely Core {args.version} ({LOADERS[loader]} {minecraft})"}
