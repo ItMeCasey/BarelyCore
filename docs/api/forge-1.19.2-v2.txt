@@ -615,7 +615,9 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_UP;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BACKPACK;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BALANCE;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BATTERY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BELT;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BOOTS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph BRACELET;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CAPE;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph CHARM;
@@ -653,6 +655,7 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph HELMET;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph INFO;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ITEMS;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph LEGGINGS;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph LIST;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph LOCK;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ME;

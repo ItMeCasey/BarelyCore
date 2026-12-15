@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.5 adds 3 glyphs.
+Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs.
 Spend: none
 
 ## Design
@@ -49,4 +49,4 @@ Spend: none
 - [x] Config button in the mod list: NeoForge, Forge, Mod Menu on Fabric (w:3)
 - [x] Self-test and API lists on all 22 builds; client screenshots on one build per loader and version family (w:3)
 - [x] Released as 2026.12.4 (w:1)
-- [~] Leggings, boots and battery glyphs, released as 2026.12.5 (w:1)
+- [~] Leggings, boots and battery glyphs, released as 2026.12.6 (w:1)

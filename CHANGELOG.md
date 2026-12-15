@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12.5
+## 2026.12.6
 
 - 3 new glyphs: leggings, boots and battery.
 
