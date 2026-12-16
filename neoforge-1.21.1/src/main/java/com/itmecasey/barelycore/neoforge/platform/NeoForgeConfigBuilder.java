@@ -110,6 +110,10 @@ final class NeoForgeConfigBuilder implements BarelyCoreConfigs.Builder {
         registered = true;
         var spec = builder.build();
         recorder.finish(spec::isLoaded, spec::save);
+        if (side == BarelyCoreConfigs.Side.SYNCED) {
+            WorldConfigs.add(fileName);
+            recorder.synced(true, () -> WorldConfigs.own(fileName));
+        }
         var bus = java.util.Objects.requireNonNull(container.getEventBus(), "mod event bus");
         bus.addListener((ModConfigEvent.Loading event) -> changed(spec, event));
         bus.addListener((ModConfigEvent.Reloading event) -> changed(spec, event));

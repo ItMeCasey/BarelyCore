@@ -2,6 +2,10 @@ package com.itmecasey.barelycore.fabric.platform;
 
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.internal.config.ConfigRecorder;
+import com.itmecasey.barelycore.internal.config.ConfigViews;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
 import com.itmecasey.barelycore.internal.Events;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -28,7 +32,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * A config backed by a TOML file in the config folder. It loads during {@code register}, is re-read when the file
- * changes, and for {@code SYNCED} configs the server's values are used by clients while they are connected.
+ * changes, and for {@code SYNCED} configs the server's values are used by clients while they are connected. In single
+ * player a world can have its own copy of a synced file, in its {@code serverconfig} folder.
  */
 final class FabricConfigs implements BarelyCoreConfigs.Builder {
     record Sync(String file, String text) implements CustomPacketPayload {
@@ -89,11 +94,14 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
 
     private static final List<FabricConfigs> REGISTERED = new CopyOnWriteArrayList<>();
     private static int ticks;
+    /** The single player server that is running, or null. */
+    private static volatile MinecraftServer running;
 
     private final ConfigRecorder recorder;
     private final BarelyCoreConfigs.Side side;
     private final String fileName;
-    private final Path file;
+    private final Path shared;
+    private volatile Path file;
     private final List<Value<?>> values = new ArrayList<>();
     private final List<Runnable> listeners = new ArrayList<>();
     private final List<String> sections = new ArrayList<>();
@@ -105,7 +113,8 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
         this.recorder = new ConfigRecorder(modId, fileName);
         this.side = side;
         this.fileName = fileName;
-        this.file = FabricLoader.getInstance().getConfigDir().resolve(fileName);
+        this.shared = FabricLoader.getInstance().getConfigDir().resolve(fileName);
+        this.file = shared;
     }
 
     static void install() {
@@ -117,8 +126,54 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
                 }
             }
         });
+        ServerLifecycleEvents.SERVER_STARTING.register(FabricConfigs::worldStarting);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> worldStopped());
         Events.SERVER_TICK.add(server -> poll());
         Events.CLIENT_TICK.add(client -> poll());
+    }
+
+    private static synchronized void worldStarting(MinecraftServer server) {
+        if (server.isDedicatedServer()) return;
+        running = server;
+        boolean fresh = !server.getWorldData().overworldData().isInitialized();
+        for (FabricConfigs config : REGISTERED) {
+            if (config.side != BarelyCoreConfigs.Side.SYNCED) continue;
+            Path own = config.worldFile(server);
+            Path defaults = ConfigViews.defaultsFolder(FabricLoader.getInstance().getGameDir()).resolve(config.fileName);
+            if (fresh && !Files.exists(own) && Files.isRegularFile(defaults)) {
+                try {
+                    Files.createDirectories(own.getParent());
+                    Files.copy(defaults, own);
+                } catch (IOException exception) {
+                    LoggerFactory.getLogger("barelycore").warn("Could not give the world its own config {}", own, exception);
+                }
+            }
+            if (Files.exists(own)) {
+                config.file = own;
+                config.reload();
+            }
+        }
+    }
+
+    private static synchronized void worldStopped() {
+        if (running == null) return;
+        running = null;
+        for (FabricConfigs config : REGISTERED) {
+            if (!config.file.equals(config.shared)) {
+                config.file = config.shared;
+                config.reload();
+            }
+        }
+    }
+
+    private Path worldFile(MinecraftServer server) {
+        return server.getWorldPath(LevelResource.ROOT).resolve("serverconfig").resolve(fileName);
+    }
+
+    /** Before a synced value is changed in a single player world: what is saved from now on is that world's file. */
+    private void own() {
+        MinecraftServer server = running;
+        if (server != null && file.equals(shared)) file = worldFile(server);
     }
 
     static void apply(Sync sync) {
@@ -245,6 +300,7 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
         REGISTERED.add(this);
         reload();
         recorder.finish(() -> true, this::write);
+        if (side == BarelyCoreConfigs.Side.SYNCED) recorder.synced(true, this::own);
     }
 
     private String text() {

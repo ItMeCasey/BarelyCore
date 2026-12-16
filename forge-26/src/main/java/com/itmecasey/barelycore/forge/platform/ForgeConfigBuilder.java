@@ -110,6 +110,7 @@ final class ForgeConfigBuilder implements BarelyCoreConfigs.Builder {
         registered = true;
         var spec = builder.build();
         recorder.finish(spec::isLoaded, spec::save);
+        if (side == BarelyCoreConfigs.Side.SYNCED) recorder.synced(false, () -> {});
         var bus = container.getModBusGroup();
         ModConfigEvent.Loading.getBus(bus).addListener(event -> changed(spec, event.getConfig()));
         ModConfigEvent.Reloading.getBus(bus).addListener(event -> changed(spec, event.getConfig()));
