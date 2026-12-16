@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.8
 
 - Barely GUI, a button in Minecraft's Video Settings: players choose how every screen drawn through Core looks. Barely or
   Vanilla style, color mode, any accent color, panel opacity, noise (range, density, grain size) and a gradient (intensity

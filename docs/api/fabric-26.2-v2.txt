@@ -1046,6 +1046,7 @@ public interface com.itmecasey.barelycore.api.config.BarelyCoreConfigs$Builder :
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract boolean loaded();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract void save();
+public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public default void beforeChange();
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S>
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S> :: public abstract boolean move(S, int, int, boolean);
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget.
+Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen.
 Spend: none
 
 ## Design
@@ -54,7 +54,8 @@ Spend: none
 ## Player appearance and synced configs
 - [x] Config screen: synced values editable from the title screen (new worlds) and per world (w:4)
 - [x] Barely GUI settings in Video Settings: style, color mode, accent, opacity, noise, gradient (w:4)
-- [~] Both on all 22 builds: self-tests, API lists, client checks per loader and version family (w:4)
+- [x] Both on all 22 builds: client checks on every loader and version family (w:4)
+- [~] Self-tests and API lists on 2026.12.8 in CI (w:2)
 - [ ] Read only synced values seen in a client joined to a separate server (w:1)
 - [ ] Released, when Casey says (w:1)
 
