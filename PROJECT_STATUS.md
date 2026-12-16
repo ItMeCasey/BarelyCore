@@ -55,9 +55,11 @@ Spend: none
 - [x] Config screen: synced values editable from the title screen (new worlds) and per world (w:4)
 - [x] Barely GUI settings in Video Settings: style, color mode, accent, opacity, noise, gradient (w:4)
 - [x] Both on all 22 builds: client checks on every loader and version family (w:4)
-- [~] Self-tests and API lists on 2026.12.8 in CI (w:2)
+- [x] Self-tests and API lists on 2026.12.8 in CI (w:2)
 - [ ] Read only synced values seen in a client joined to a separate server (w:1)
-- [ ] Released, when Casey says (w:1)
+- [x] Released as 2026.12.8: GitHub prerelease, our Maven, 22 files uploaded to CurseForge as beta (w:1)
+- [~] Wiki pages (GUI appearance, Config screen) written and baked; not deployed (w:1)
+- [ ] CurseForge files approved (w:1)
 
 ## Color wheel
 - [x] ColorWheel widget on all 22 builds, with showcase page and tour checks (w:3)
