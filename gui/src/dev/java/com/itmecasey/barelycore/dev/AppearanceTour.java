@@ -20,7 +20,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Development-only checks of the GUI appearance settings ({@code BARELYCORE_SHOTS=appearance}): the button on the
- * Options screen at several GUI scales, the settings screen in each look, a mod screen in those looks, and that
+ * Video Settings screen at several GUI scales, the settings screen in each look, a mod screen in those looks, and that
  * patterned panels are not generated again every frame.
  */
 final class AppearanceTour {
@@ -80,17 +80,17 @@ final class AppearanceTour {
                 minecraft.getWindow().setWindowed(size[0], size[1]);
                 minecraft.options.guiScale().set(size[2]);
             });
-            STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+            STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
             STEPS.add(() -> {
                 checkButton(minecraft, name);
-                shot("options_" + size[0] + "_scale" + size[2]);
+                shot("video_" + size[0] + "_scale" + size[2]);
             });
         }
         STEPS.add(() -> {
             minecraft.getWindow().setWindowed(1280, 720);
             minecraft.options.guiScale().set(3);
         });
-        STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+        STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
         STEPS.add(() -> {
             AbstractWidget button = button(Mc.screen(minecraft));
             if (button != null) {
@@ -98,7 +98,7 @@ final class AppearanceTour {
             }
         });
         STEPS.add(() -> {
-            check("the Options button opens the appearance screen", Mc.screen(minecraft) instanceof AppearanceScreen);
+            check("the Video Settings button opens the appearance screen", Mc.screen(minecraft) instanceof AppearanceScreen);
             shot("appearance_default");
         });
         STEPS.add(() -> AppearanceStore.set(new Appearance(false, 0x2FB5A8, 100, true, 14, 100, 1, 0, 0)));
@@ -136,10 +136,10 @@ final class AppearanceTour {
     }
 
     private static void world(Minecraft minecraft) {
-        STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+        STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
         STEPS.add(() -> {
             checkButton(minecraft, "in a world");
-            shot("options_in_world");
+            shot("video_in_world");
         });
         mod(minecraft, "mod_barely", "light", Appearance.DEFAULT);
         mod(minecraft, "mod_vanilla", "light", Appearance.DEFAULT.withVanilla(true));
@@ -176,10 +176,12 @@ final class AppearanceTour {
         List<AbstractWidget> found = new ArrayList<>();
         if (parent instanceof ContainerEventHandler container) {
             for (GuiEventListener child : container.children()) {
-                if (child instanceof AbstractWidget widget && !(child instanceof ContainerEventHandler)) {
+                // A scrolling list counts as itself: its rows keep positions while scrolled out of sight.
+                if (child instanceof AbstractWidget widget) {
                     found.add(widget);
+                } else {
+                    found.addAll(widgets(child));
                 }
-                found.addAll(widgets(child));
             }
         }
         return found;
@@ -188,7 +190,7 @@ final class AppearanceTour {
     private static void checkButton(Minecraft minecraft, String name) {
         Screen screen = Mc.screen(minecraft);
         AbstractWidget mine = button(screen);
-        check("Options has the button, " + name, mine != null);
+        check("Video Settings has the button, " + name, mine != null);
         if (mine == null) {
             return;
         }

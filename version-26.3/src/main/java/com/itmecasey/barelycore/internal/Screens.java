@@ -7,9 +7,9 @@ import net.minecraft.client.gui.screens.Screen;
 public final class Screens {
     private Screens() {}
 
-    /** Whether this is Minecraft's own Options screen. */
-    public static boolean isOptions(Screen screen) {
-        return screen instanceof net.minecraft.client.gui.screens.options.OptionsScreen;
+    /** Whether this is Minecraft's own Video Settings screen. */
+    public static boolean isVideoSettings(Screen screen) {
+        return screen instanceof net.minecraft.client.gui.screens.options.VideoSettingsScreen;
     }
 
     /** One of Minecraft's own buttons, 20 high. */
