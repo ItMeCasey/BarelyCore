@@ -47,6 +47,10 @@ public final class ShowcaseTour {
         if (minecraft.mouseHandler.isMouseGrabbed()) {
             minecraft.mouseHandler.releaseMouse();
         }
+        if (System.getenv("BARELYCORE_SHOTS").startsWith("config-")) {
+            ConfigTour.tick(minecraft, System.getenv("BARELYCORE_SHOTS").equals("config-new"));
+            return;
+        }
         if (!loading) {
             if (!Mc.loadingOverlay(minecraft) && minecraft.level == null && Mc.screen(minecraft) != null && ++idle > 20) {
                 loading = true;
@@ -75,6 +79,16 @@ public final class ShowcaseTour {
 
     /** Values for the config screen shot; called while the mod is being constructed. */
     public static void defineConfig() {
+        var synced = com.itmecasey.barelycore.api.config.BarelyCoreConfigs.builder("barelycore",
+                com.itmecasey.barelycore.api.config.BarelyCoreConfigs.Side.SYNCED, "barelycore-dev-synced.toml");
+        synced.push("farming");
+        synced.comment("Crops grow back").define("replant", true);
+        synced.comment("Blocks a harvest reaches").define("harvestRange", 3, 1, 9);
+        synced.comment("Growth speed").define("growthSpeed", 1.5, 0.1, 10.0);
+        synced.comment("What it plants first").define("firstCrop", "minecraft:wheat");
+        synced.comment("How it works").define("workMode", DevMode.FILLED);
+        synced.pop();
+        synced.register();
         var config = com.itmecasey.barelycore.api.config.BarelyCoreConfigs.builder("barelycore",
                 com.itmecasey.barelycore.api.config.BarelyCoreConfigs.Side.CLIENT, "barelycore-dev.toml");
         config.comment("Shows the sounds toggle").define("playSounds", true);
@@ -182,10 +196,10 @@ public final class ShowcaseTour {
             var current = Mc.screen(minecraft);
             check("config screen opens", current instanceof com.itmecasey.barelycore.api.client.screen.CoreConfigScreen);
             var entries = com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries("barelycore");
-            check("config entries", entries.size() == 6 + 9);
-            entries.get(0).set(false);
-            check("config change", !((Boolean) entries.get(0).value()));
-            entries.get(0).reset();
+            check("config entries", entries.size() == 5 + 6 + 9);
+            entries.get(5).set(false);
+            check("config change", !((Boolean) entries.get(5).value()));
+            entries.get(5).reset();
             var core = (com.itmecasey.barelycore.api.client.screen.CoreConfigScreen) current;
             Mc.click(core, core.panelLeft() + 10 + 66 + 6, core.panelTop() + core.panelHeight() - 18 + 6);
         });

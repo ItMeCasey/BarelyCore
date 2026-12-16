@@ -13,17 +13,21 @@ import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelycore.internal.ConfigWidgets;
 import com.itmecasey.barelycore.internal.Screens;
-import com.itmecasey.barelycore.internal.config.ConfigRegistry;
 import com.itmecasey.barelycore.internal.config.ConfigText;
+import com.itmecasey.barelycore.internal.config.ConfigViews;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.Screen;
 
 /**
  * The screen of the values a mod defined through {@code BarelyCoreConfigs}: one control per value, grouped by section,
- * a page at a time. A change is written to the config file when it is made. Open it from a mod's own button, or have
- * the loader's Config button open it with {@code BarelyCoreClient.configScreen}.
+ * a page at a time. A change is written to the config file when it is made. A {@code SYNCED} value is the default for
+ * new worlds on the title screen, the world's own in a single player world, and read only on someone else's server.
+ * Open it from a mod's own button, or have the loader's Config button open it with
+ * {@code BarelyCoreClient.configScreen}.
  */
 public class CoreConfigScreen extends CoreScreen {
     private static final int WIDTH = 320;
@@ -45,29 +49,43 @@ public class CoreConfigScreen extends CoreScreen {
         super(title, WIDTH, HEIGHT);
         this.parent = parent;
         this.modId = modId;
-        paginate(ConfigRegistry.entries(modId));
+        Minecraft minecraft = Minecraft.getInstance();
+        ConfigViews.Place place = minecraft.level == null ? ConfigViews.Place.MENU
+                : minecraft.getSingleplayerServer() == null ? ConfigViews.Place.SERVER : ConfigViews.Place.WORLD;
+        Path game = minecraft.gameDirectory.toPath();
+        paginate(ConfigViews.of(modId, place, game, game.resolve("config")));
     }
 
-    private void paginate(List<ConfigEntry> entries) {
+    private void paginate(List<ConfigViews.View> views) {
         List<ConfigWidgets.Row> current = new ArrayList<>();
-        List<String> shown = null;
-        for (ConfigEntry entry : entries) {
-            boolean header = !entry.path().isEmpty() && !entry.path().equals(shown);
+        String shown = null;
+        for (ConfigViews.View view : views) {
+            String title = header(view);
+            boolean header = !title.isEmpty() && !title.equals(shown);
             if (current.size() + (header ? 2 : 1) > ROWS) {
                 pages.add(current);
                 current = new ArrayList<>();
-                shown = null;
-                header = !entry.path().isEmpty();
+                header = !title.isEmpty();
             }
             if (header) {
-                current.add(new ConfigWidgets.Row(String.join(" / ", entry.path().stream().map(ConfigText::humanize).toList()), null));
+                current.add(new ConfigWidgets.Row(title, null));
             }
-            shown = entry.path();
-            current.add(new ConfigWidgets.Row(null, entry));
+            shown = title;
+            current.add(new ConfigWidgets.Row(null, view.entry()));
         }
         if (!current.isEmpty()) {
             pages.add(current);
         }
+    }
+
+    private static String header(ConfigViews.View view) {
+        String section = String.join(" / ", view.entry().path().stream().map(ConfigText::humanize).toList());
+        if (view.scope() == ConfigViews.Scope.OWN) {
+            return section;
+        }
+        String scope = Component.translatable(view.scope() == ConfigViews.Scope.SERVER
+                ? "gui.barelycore.config.server" : "gui.barelycore.config.new_worlds").getString();
+        return section.isEmpty() ? scope : section + " (" + scope + ")";
     }
 
     @Override
@@ -111,26 +129,23 @@ public class CoreConfigScreen extends CoreScreen {
         int resetX = panelLeft() + panelWidth() - MARGIN - RESET;
         int controlX = resetX - 4 - CONTROL;
         Component name = ConfigWidgets.label(entry);
-        boolean toggle = entry.kind() == ConfigEntry.Kind.BOOLEAN && entry.editable();
-        if (!entry.editable()) {
-            addRenderableWidget(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, true));
-            return;
-        }
         ConfigEntry.Kind kind = entry.kind();
+        boolean toggle = kind == ConfigEntry.Kind.BOOLEAN;
+        boolean editable = entry.editable();
         if (kind == ConfigEntry.Kind.BOOLEAN) {
             addRenderableWidget(new CheckBox(left, y, () -> (Boolean) entry.value(),
-                    () -> entry.set(!(Boolean) entry.value()), name));
+                    () -> entry.set(!(Boolean) entry.value()), name)).active = editable;
         } else if (kind == ConfigEntry.Kind.INT && (long) entry.max().intValue() - entry.min().intValue() <= SLIDER_SPAN) {
             addRenderableWidget(new ValueSlider(controlX, y, CONTROL, entry.min().intValue(), entry.max().intValue(),
-                    () -> (Integer) entry.value(), entry::set, name));
+                    () -> (Integer) entry.value(), entry::set, name)).active = editable;
         } else if (kind == ConfigEntry.Kind.ENUM) {
             List<Component> options = entry.options().stream()
                     .map(option -> (Component) Component.literal(ConfigText.humanize(option))).toList();
             addRenderableWidget(new Dropdown(controlX, y, CONTROL, options,
                     () -> entry.options().indexOf(((Enum<?>) entry.value()).name()),
-                    index -> entry.set(entry.options().get(index)), name));
+                    index -> entry.set(entry.options().get(index)), name)).active = editable;
         } else {
-            text(entry, controlX, y, name);
+            text(entry, controlX, y, name, editable);
         }
         addRenderableWidget(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, !toggle));
         ConfigWidgets.ResetButton reset = addRenderableWidget(new ConfigWidgets.ResetButton(resetX, y, entry));
@@ -139,15 +154,17 @@ public class CoreConfigScreen extends CoreScreen {
     }
 
     /** A text box for a string or a number; what is typed is taken once it is a value the entry allows. */
-    private void text(ConfigEntry entry, int x, int y, Component name) {
+    private void text(ConfigEntry entry, int x, int y, Component name, boolean editable) {
         TextField field = new TextField(x, y, CONTROL, name, typed -> {
             Object parsed = parse(entry, typed);
-            if (parsed != null && entry.accepts(parsed) && !parsed.equals(entry.value())) {
+            if (parsed != null && entry.editable() && entry.accepts(parsed) && !parsed.equals(entry.value())) {
                 entry.set(parsed);
             }
         });
         field.setMaxLength(256);
         field.setValue(String.valueOf(entry.value()));
+        field.setEditable(editable);
+        field.active = editable;
         addRenderableWidget(field);
     }
 

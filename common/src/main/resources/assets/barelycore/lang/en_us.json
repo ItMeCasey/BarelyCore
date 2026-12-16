@@ -31,6 +31,8 @@
   "gui.barelycore.list": "List",
   "gui.barelycore.upgrades": "Upgrades",
   "gui.barelycore.settings": "Settings",
+  "gui.barelycore.config.new_worlds": "New Worlds",
+  "gui.barelycore.config.server": "Server",
   "gui.barelycore.close": "Close",
   "gui.barelycore.previous": "Previous",
   "gui.barelycore.next": "Next",

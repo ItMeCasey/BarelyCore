@@ -80,7 +80,7 @@ public final class ConfigWidgets {
         }
 
         public void sync() {
-            visible = !entry.value().equals(entry.defaultValue());
+            visible = entry.editable() && !entry.value().equals(entry.defaultValue());
         }
 
         @Override

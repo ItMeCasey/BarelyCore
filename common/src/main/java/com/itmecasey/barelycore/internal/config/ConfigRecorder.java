@@ -23,10 +23,16 @@ public final class ConfigRecorder {
     private String translation;
     private BooleanSupplier loaded = () -> false;
     private Runnable save = () -> {};
+    private Runnable beforeChange = () -> {};
     private final ConfigEntry.Backing backing = new ConfigEntry.Backing() {
         @Override
         public boolean loaded() {
             return loaded.getAsBoolean();
+        }
+
+        @Override
+        public void beforeChange() {
+            beforeChange.run();
         }
 
         @Override
@@ -97,6 +103,15 @@ public final class ConfigRecorder {
                 value -> set.accept(value instanceof Enum<?> constant ? type.cast(constant)
                         : Enum.valueOf(type, (String) value)),
                 value -> type.isInstance(value) || value instanceof String text && names.contains(text));
+    }
+
+    /**
+     * Marks the file as a synced one. {@code sharedFile} is true where worlds without a file of their own read the
+     * file in the config folder; {@code beforeChange} runs before a value is set, so the world can get its own file.
+     */
+    public void synced(boolean sharedFile, Runnable beforeChange) {
+        this.beforeChange = Objects.requireNonNull(beforeChange, "beforeChange");
+        ConfigRegistry.markSynced(modId, file, sharedFile);
     }
 
     /** Called when the mod registers the file: {@code loaded} says whether values can be changed, {@code save} writes. */

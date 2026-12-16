@@ -80,6 +80,9 @@ public class ValueSlider extends CoreWidget {
 
     @Override
     protected boolean scroll(double amount) {
+        if (!active) {
+            return false;
+        }
         choose(value.getAsInt() + (int) Math.signum(amount));
         return true;
     }

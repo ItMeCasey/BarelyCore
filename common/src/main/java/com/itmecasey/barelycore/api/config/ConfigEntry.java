@@ -31,6 +31,10 @@ public final class ConfigEntry {
         /** True once the file has loaded and values can be changed. */
         boolean loaded();
 
+        /** Runs before a value is changed, while it still has its old value. */
+        default void beforeChange() {
+        }
+
         /** Writes the file. */
         void save();
     }
@@ -151,6 +155,7 @@ public final class ConfigEntry {
         if (!editable()) {
             throw new IllegalStateException("Config " + file + " is not loaded");
         }
+        backing.beforeChange();
         setter.accept(value);
         backing.save();
     }

@@ -10,7 +10,23 @@ import java.util.Map;
 public final class ConfigRegistry {
     private static final Map<String, List<ConfigEntry>> BY_MOD = new LinkedHashMap<>();
 
+    private static final Map<String, Boolean> SYNCED = new LinkedHashMap<>();
+
     private ConfigRegistry() {}
+
+    static synchronized void markSynced(String modId, String file, boolean sharedFile) {
+        SYNCED.put(modId + '\n' + file, sharedFile);
+    }
+
+    /** Whether the file is a {@code SYNCED} one. */
+    public static synchronized boolean synced(String modId, String file) {
+        return SYNCED.containsKey(modId + '\n' + file);
+    }
+
+    /** Whether worlds without a file of their own read this one from the config folder (NeoForge and Fabric). */
+    public static synchronized boolean sharedFile(String modId, String file) {
+        return SYNCED.getOrDefault(modId + '\n' + file, false);
+    }
 
     static synchronized void add(String modId, List<ConfigEntry> entries) {
         BY_MOD.computeIfAbsent(modId, id -> new ArrayList<>()).addAll(entries);

@@ -24,7 +24,7 @@ OPTIONS = (
 )
 
 
-DESKTOP = "BCoreTest"
+DESKTOP = os.environ.get("BARELYCORE_DESKTOP", "BCoreTest")
 STATE = Path(os.environ.get("LOCALAPPDATA", "")) / "launch-isolated"
 GAME_LOG = STATE / f"{DESKTOP}.log"
 
