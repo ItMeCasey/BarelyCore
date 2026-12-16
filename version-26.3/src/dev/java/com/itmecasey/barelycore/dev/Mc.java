@@ -55,6 +55,22 @@ final class Mc {
                         .createWorldDimensions(), new TitleScreen());
     }
 
+    static void press(Screen screen, double x, double y) {
+        screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
+    }
+
+    static void move(Screen screen, double x, double y) {
+        screen.mouseDragged(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), 0, 0);
+    }
+
+    static void release(Screen screen, double x, double y) {
+        screen.mouseReleased(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)));
+    }
+
+    static void type(Screen screen, String text) {
+        text.codePoints().forEach(c -> screen.charTyped(new net.minecraft.client.input.CharacterEvent(c)));
+    }
+
     static void click(Screen screen, double x, double y) {
         screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
     }

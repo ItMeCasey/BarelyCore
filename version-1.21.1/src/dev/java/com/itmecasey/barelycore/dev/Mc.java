@@ -54,6 +54,24 @@ final class Mc {
                         .createWorldDimensions(), new TitleScreen());
     }
 
+    static void press(Screen screen, double x, double y) {
+        screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    static void move(Screen screen, double x, double y) {
+        screen.mouseDragged(x, y, InputConstants.MOUSE_BUTTON_LEFT, 0, 0);
+    }
+
+    static void release(Screen screen, double x, double y) {
+        screen.mouseReleased(x, y, InputConstants.MOUSE_BUTTON_LEFT);
+    }
+
+    static void type(Screen screen, String text) {
+        for (char c : text.toCharArray()) {
+            screen.charTyped(c, 0);
+        }
+    }
+
     static void click(Screen screen, double x, double y) {
         screen.mouseClicked(x, y, InputConstants.MOUSE_BUTTON_LEFT);
     }

@@ -112,6 +112,12 @@ public final class Canvas {
                 width, height, textureWidth, textureHeight, tint);
     }
 
+    /** A whole square texture, {@code textureSize} pixels a side, scaled into a rectangle and tinted. */
+    public void image(String namespace, String path, int x, int y, int width, int height, int textureSize, int tint) {
+        graphics.blit(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath(namespace, path), x, y, 0, 0, width,
+                height, textureSize, textureSize, textureSize, textureSize, tint);
+    }
+
     /** A glyph, {@link Glyph#SIZE} pixels square, with its top left corner on the given pixel. */
     public void glyph(Glyph glyph, int left, int top, int color) {
         int size = Glyph.SIZE;

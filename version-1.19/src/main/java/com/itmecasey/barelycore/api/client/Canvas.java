@@ -119,6 +119,14 @@ public final class Canvas {
         graphics.setColor((argb >> 16 & 0xFF) / 255F, (argb >> 8 & 0xFF) / 255F, (argb & 0xFF) / 255F, (argb >>> 24) / 255F);
     }
 
+    /** A whole square texture, {@code textureSize} pixels a side, scaled into a rectangle and tinted. */
+    public void image(String namespace, String path, int x, int y, int width, int height, int textureSize, int tint) {
+        tint(tint);
+        graphics.blit(Ids.of(namespace, path), x, y, width, height, 0, 0, textureSize, textureSize, textureSize,
+                textureSize);
+        tint(0xFFFFFFFF);
+    }
+
     /** A glyph, {@link Glyph#SIZE} pixels square, with its top left corner on the given pixel. */
     public void glyph(Glyph glyph, int left, int top, int color) {
         int size = Glyph.SIZE;

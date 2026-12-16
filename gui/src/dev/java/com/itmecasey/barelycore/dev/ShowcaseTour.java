@@ -21,6 +21,7 @@ public final class ShowcaseTour {
     private static ShowcaseScreen screen;
     private static ShowcaseControls controls;
     private static ShowcaseStorage storage;
+    private static ShowcaseColors colors;
     private static ShowcaseConfig config;
     private static int idle;
     private static int wait;
@@ -141,6 +142,16 @@ public final class ShowcaseTour {
                 Mc.click(controls, controls.delete.getX() + 6, controls.delete.getY() + 6);
             });
             STEPS.add(() -> shot(theme + "_confirm"));
+            STEPS.add(() -> {
+                colors = new ShowcaseColors(minecraft.player.getInventory());
+                Mc.setScreen(minecraft, colors);
+            });
+            STEPS.add(() -> {
+                if (theme.equals("light")) {
+                    wheelChecks();
+                }
+            });
+            STEPS.add(() -> shot(theme + "_wheel"));
             STEPS.add(() -> {
                 storage = new ShowcaseStorage(minecraft.player.getInventory());
                 Mc.setScreen(minecraft, storage);
@@ -310,6 +321,30 @@ public final class ShowcaseTour {
         check("confirm yes", controls.deleted && !controls.confirm.isOpen());
         Mc.click(controls, controls.colors.getX() + 13 * 3 + 6, controls.colors.getY() + 13 + 6);
         check("color picker", controls.dye == 11);
+    }
+
+    private static void wheelChecks() {
+        int x = colors.wheel.getX();
+        int y = colors.wheel.getY();
+        Mc.click(colors, x + 40, y + 40);
+        Mc.release(colors, x + 40, y + 40);
+        check("wheel click", colors.picks == 1);
+        Mc.press(colors, x + 40, y + 40);
+        for (int step = 1; step <= 8; step++) {
+            Mc.move(colors, x + 40 + step * 5, y + 40);
+        }
+        check("wheel quiet while dragging", colors.picks == 1);
+        Mc.release(colors, x + 80, y + 40);
+        check("wheel picks on release", colors.picks == 2 && (colors.color >> 8 & 0xFF) < 16
+                && (colors.color & 0xFF) < 16 && (colors.color >> 16 & 0xFF) > 150);
+        Mc.drag(colors, x + 88, y + 40, x + 88, y + 200);
+        check("wheel brightness", colors.picks == 3 && colors.color == 0);
+        int row = y + 80 + 4 + 6;
+        Mc.click(colors, x + 60, row);
+        Mc.release(colors, x + 60, row);
+        colors.wheel.field().setValue("");
+        Mc.type(colors, "3fe08a");
+        check("wheel hex field", colors.picks == 4 && colors.color == 0x3FE08A);
     }
 
     private static void click(double x, double y) {
