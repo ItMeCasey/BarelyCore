@@ -1,5 +1,4 @@
 {
-  "forbidden_in_jar": "/dev/",
   "id": "barelycore",
   "name": "Barely Core",
   "curseforge": {
@@ -66,5 +65,7 @@
         "task": "runServer"
       }
     }
-  }
+  },
+  "strip_from_jar": "^com/itmecasey/barelycore/(?!(.*/)?selftest/SelfTestHooks\\.class$).*SelfTest[^/]*\\.class$",
+  "forbidden_in_jar": "/dev/|ShotTour|SelfTest(?!Hooks\\.class$)"
 }
