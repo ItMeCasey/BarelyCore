@@ -101,6 +101,13 @@ public class CrusherScreen extends CoreContainerScreen<CrusherMenu> {
 
 The showcase screen (`gui/src/dev/java/com/itmecasey/barelycore/dev/Showcase*.java`) uses every widget; copy from it.
 
+## How it looks
+
+Players pick the style (Barely or Vanilla), color mode, accent, panel opacity, noise and gradient under Video Settings,
+Barely GUI. A mod gets all of it by drawing through Core: take colors from `canvas.color(...)`, draw panels with
+`Panels.panel`, slots with `Panels.slot` and buttons with `Panels.button`. A screen that fills its own background with
+`Color.PANEL` will not follow the style, opacity, noise or gradient.
+
 ## Widgets
 
 | Class | What it is |
@@ -141,8 +148,20 @@ time. It uses Core's own widgets and the current Core theme, and each change is 
 
 The label of a value is its `translation(key)` text when the key exists in a language file, otherwise its name split into
 words (`maxRange` becomes Max Range). Hovering the label shows `<key>.tooltip` when that exists, otherwise the value's
-`comment`. A reset button shows beside a value that is not its default. A value of a file that has not loaded yet (a `SYNCED`
-config before a world is joined) is listed but cannot be changed.
+`comment`. A reset button shows beside a value that is not its default.
+
+What a `SYNCED` value's control changes depends on where the screen is opened. `LOCAL` and `CLIENT` values are the same
+everywhere.
+
+| Opened | A `SYNCED` value |
+|---|---|
+| Title screen | The default for worlds created afterward, saved in `defaultconfigs/<file>` |
+| Single player world | That world's value, saved in the world's folder. Other worlds and the default do not change |
+| Someone else's server | The server's value, read only |
+
+The world's file is `<world>/serverconfig/<file>`, or `<world>/syncedconfig/<file>` on NeoForge 26.3 and 26.4. On NeoForge
+and Fabric a world that has no file of its own reads `config/<file>`; Core gives it one the first time a value is changed
+in it. A dedicated server is not affected.
 
 | Build | The Config button |
 |---|---|

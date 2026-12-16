@@ -136,6 +136,8 @@ final class AppearanceTour {
     }
 
     private static void world(Minecraft minecraft) {
+        // Older versions need a screen to come back to.
+        STEPS.add(() -> Mc.setScreen(minecraft, new AppearanceScreen(null)));
         STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
         STEPS.add(() -> {
             checkButton(minecraft, "in a world");
@@ -176,6 +178,10 @@ final class AppearanceTour {
         List<AbstractWidget> found = new ArrayList<>();
         if (parent instanceof ContainerEventHandler container) {
             for (GuiEventListener child : container.children()) {
+                // Rows of a list keep old positions while scrolled out of sight, and the list starts below the header.
+                if (child instanceof net.minecraft.client.gui.components.AbstractSelectionList) {
+                    continue;
+                }
                 // A scrolling list counts as itself: its rows keep positions while scrolled out of sight.
                 if (child instanceof AbstractWidget widget) {
                     found.add(widget);

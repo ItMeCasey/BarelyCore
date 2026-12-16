@@ -51,6 +51,13 @@ Spend: none
 - [x] Released as 2026.12.4 (w:1)
 - [~] Leggings, boots and battery glyphs, released as 2026.12.6 (w:1)
 
+## Player appearance and synced configs
+- [x] Config screen: synced values editable from the title screen (new worlds) and per world (w:4)
+- [x] Barely GUI settings in Video Settings: style, color mode, accent, opacity, noise, gradient (w:4)
+- [~] Both on all 22 builds: self-tests, API lists, client checks per loader and version family (w:4)
+- [ ] Read only synced values seen in a client joined to a separate server (w:1)
+- [ ] Released, when Casey says (w:1)
+
 ## Color wheel
 - [x] ColorWheel widget on all 22 builds, with showcase page and tour checks (w:3)
 - [x] Released as 2026.12.7: GitHub prerelease, CurseForge beta, our Maven (w:1)

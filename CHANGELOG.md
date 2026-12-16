@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Barely GUI, a button in Minecraft's Video Settings: players choose how every screen drawn through Core looks. Barely or
+  Vanilla style, color mode, any accent color, panel opacity, noise (range, density, grain size) and a gradient (intensity
+  and direction). Mods need no changes. Noise is off until a player turns it on.
+- Config screen: `SYNCED` values have their controls on the title screen, where they set the defaults for new worlds. In a
+  single player world they change that world only. On someone else's server they are read only.
+- A world can have its own copy of a `SYNCED` file on Fabric, in its `serverconfig` folder.
+- `ConfigEntry.Backing.beforeChange` runs before an entry's value is set.
+
 ## 2026.12.7
 
 - `ColorWheel` widget: any color, from a hue and saturation wheel, a brightness slider and a hex field. It reports the
