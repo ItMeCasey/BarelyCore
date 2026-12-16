@@ -34,6 +34,18 @@ final class Mc {
         Screenshot.grab(minecraft.gameDirectory, file, minecraft.getMainRenderTarget(), message -> saved.run());
     }
 
+    static Screen videoSettings(Minecraft minecraft) {
+        return new net.minecraft.client.gui.screens.VideoSettingsScreen(screen(minecraft), minecraft.options);
+    }
+
+    static int left(net.minecraft.client.gui.components.AbstractWidget widget) {
+        return widget.x;
+    }
+
+    static int top(net.minecraft.client.gui.components.AbstractWidget widget) {
+        return widget.y;
+    }
+
     static void createFlatWorld(Minecraft minecraft, String name) {
         LevelStorageSource source = minecraft.getLevelSource();
         if (source.levelExists(name)) {

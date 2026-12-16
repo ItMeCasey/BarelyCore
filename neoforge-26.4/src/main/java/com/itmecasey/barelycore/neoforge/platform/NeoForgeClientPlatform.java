@@ -93,6 +93,12 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     }
 
     @SubscribeEvent
+    public static void options(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
+        var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(event.getScreen());
+        if (button != null) event.addListener(button);
+    }
+
+    @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance()));
     }

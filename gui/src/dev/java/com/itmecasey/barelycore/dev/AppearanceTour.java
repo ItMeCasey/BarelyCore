@@ -94,7 +94,7 @@ final class AppearanceTour {
         STEPS.add(() -> {
             AbstractWidget button = button(Mc.screen(minecraft));
             if (button != null) {
-                Mc.click(Mc.screen(minecraft), button.getX() + 5, button.getY() + 5);
+                Mc.click(Mc.screen(minecraft), Mc.left(button) + 5, Mc.top(button) + 5);
             }
         });
         STEPS.add(() -> {
@@ -194,11 +194,11 @@ final class AppearanceTour {
         if (mine == null) {
             return;
         }
-        Rect area = new Rect(mine.getX(), mine.getY(), mine.getWidth(), mine.getHeight());
+        Rect area = new Rect(Mc.left(mine), Mc.top(mine), mine.getWidth(), mine.getHeight());
         List<String> hits = new ArrayList<>();
         for (AbstractWidget other : widgets(screen)) {
-            if (other != mine && other.visible && other.getX() < area.right() && other.getX() + other.getWidth() > area.x()
-                    && other.getY() < area.bottom() && other.getY() + other.getHeight() > area.y()) {
+            if (other != mine && Mc.left(other) < area.right() && Mc.left(other) + other.getWidth() > area.x()
+                    && Mc.top(other) < area.bottom() && Mc.top(other) + other.getHeight() > area.y()) {
                 hits.add(other.getMessage().getString());
             }
         }

@@ -29,6 +29,10 @@ public final class FabricClientPlatform implements ClientPlatform {
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(client)));
         FabricClientNetworking.receive(FabricConfigs.Sync.TYPE, (payload, player) -> FabricConfigs.apply(payload));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FabricConfigs.restore());
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+            var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(screen);
+            if (button != null) net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(button);
+        });
     }
 
     static void fluidModel(Fluid source, Fluid flowing, int tint) {

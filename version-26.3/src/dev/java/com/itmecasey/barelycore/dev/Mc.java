@@ -40,7 +40,16 @@ final class Mc {
     }
 
     static Screen videoSettings(Minecraft minecraft) {
-        return new net.minecraft.client.gui.screens.options.VideoSettingsScreen(screen(minecraft), minecraft, minecraft.options);
+        return new net.minecraft.client.gui.screens.options.VideoSettingsScreen(screen(minecraft), minecraft,
+                minecraft.options);
+    }
+
+    static int left(net.minecraft.client.gui.components.AbstractWidget widget) {
+        return widget.getX();
+    }
+
+    static int top(net.minecraft.client.gui.components.AbstractWidget widget) {
+        return widget.getY();
     }
 
     static void createFlatWorld(Minecraft minecraft, String name) {

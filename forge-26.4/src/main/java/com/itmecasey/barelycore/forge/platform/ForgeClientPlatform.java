@@ -64,6 +64,11 @@ public final class ForgeClientPlatform implements ClientPlatform {
                 event.register(fluid.flowing().get(), model);
             }
         });
+        net.minecraftforge.client.event.ScreenEvent.Init.Post.BUS.addListener(
+                (net.minecraftforge.client.event.ScreenEvent.Init.Post event) -> {
+            var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(event.getScreen());
+            if (button != null) event.addListener(button);
+        });
         TickEvent.ClientTickEvent.Post.BUS.addListener((TickEvent.ClientTickEvent.Post event) ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance())));
     }
