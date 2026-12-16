@@ -6,6 +6,7 @@ import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.client.Themes;
 import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.layout.Rect;
+import com.itmecasey.barelycore.internal.AppearanceStore;
 import java.util.List;
 import net.minecraft.client.gui.components.Tooltip;
 
@@ -20,6 +21,8 @@ public class ThemeButton extends CoreButton implements ExtraArea {
     public ThemeButton(int x, int y, int size) {
         super(x, y, size, size, Themes.name(Themes.current()));
         setTooltip(Tooltip.create(getMessage()));
+        // The vanilla style has no color modes.
+        visible = !AppearanceStore.get().vanilla();
     }
 
     @Override

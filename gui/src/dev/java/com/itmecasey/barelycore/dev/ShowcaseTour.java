@@ -47,6 +47,10 @@ public final class ShowcaseTour {
         if (minecraft.mouseHandler.isMouseGrabbed()) {
             minecraft.mouseHandler.releaseMouse();
         }
+        if (System.getenv("BARELYCORE_SHOTS").equals("appearance")) {
+            AppearanceTour.tick(minecraft);
+            return;
+        }
         if (System.getenv("BARELYCORE_SHOTS").startsWith("config-")) {
             ConfigTour.tick(minecraft, System.getenv("BARELYCORE_SHOTS").equals("config-new"));
             return;

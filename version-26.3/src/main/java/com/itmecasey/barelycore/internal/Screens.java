@@ -7,6 +7,18 @@ import net.minecraft.client.gui.screens.Screen;
 public final class Screens {
     private Screens() {}
 
+    /** Whether this is Minecraft's own Options screen. */
+    public static boolean isOptions(Screen screen) {
+        return screen instanceof net.minecraft.client.gui.screens.options.OptionsScreen;
+    }
+
+    /** One of Minecraft's own buttons, 20 high. */
+    public static net.minecraft.client.gui.components.AbstractWidget button(net.minecraft.network.chat.Component name,
+            int x, int y, int width, Runnable press) {
+        return net.minecraft.client.gui.components.Button.builder(name, button -> press.run())
+                .bounds(x, y, width, 20).build();
+    }
+
     public static void open(Screen screen) {
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.gui.setScreen(screen);

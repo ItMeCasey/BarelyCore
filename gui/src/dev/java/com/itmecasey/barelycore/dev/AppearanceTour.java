@@ -1,0 +1,215 @@
+package com.itmecasey.barelycore.dev;
+
+import com.itmecasey.barelycore.api.client.Themes;
+import com.itmecasey.barelycore.api.layout.Rect;
+import com.itmecasey.barelycore.internal.AppearanceScreen;
+import com.itmecasey.barelycore.internal.AppearanceStore;
+import com.itmecasey.barelycore.internal.PanelTextures;
+import com.itmecasey.barelycore.internal.appearance.Appearance;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Development-only checks of the GUI appearance settings ({@code BARELYCORE_SHOTS=appearance}): the button on the
+ * Options screen at several GUI scales, the settings screen in each look, a mod screen in those looks, and that
+ * patterned panels are not generated again every frame.
+ */
+final class AppearanceTour {
+    private static final Deque<Runnable> STEPS = new ArrayDeque<>();
+    private static boolean started;
+    private static boolean loading;
+    private static boolean planned;
+    private static int idle;
+    private static int wait;
+    private static int made;
+
+    private AppearanceTour() {
+    }
+
+    static void tick(Minecraft minecraft) {
+        if (!loading) {
+            if (Mc.loadingOverlay(minecraft) || Mc.screen(minecraft) == null || ++idle < 20) {
+                return;
+            }
+            if (!started) {
+                started = true;
+                title(minecraft);
+            }
+            run();
+            return;
+        }
+        if (!planned) {
+            if (minecraft.level != null && minecraft.player != null && ++idle > 220) {
+                Mc.setScreen(minecraft, null);
+                planned = true;
+                world(minecraft);
+            }
+            return;
+        }
+        run();
+    }
+
+    private static void run() {
+        if (--wait > 0) {
+            return;
+        }
+        Runnable step = STEPS.poll();
+        if (step != null) {
+            wait = 15;
+            step.run();
+        }
+    }
+
+    private static void title(Minecraft minecraft) {
+        AppearanceStore.set(Appearance.DEFAULT);
+        Themes.select("light");
+        // Small to large: 640x480 at scale 2 is the smallest GUI Minecraft allows, 320x240.
+        int[][] sizes = {{640, 480, 2}, {854, 480, 1}, {854, 480, 2}, {1280, 720, 1}, {1280, 720, 2}, {1280, 720, 3}};
+        for (int[] size : sizes) {
+            String name = size[0] + "x" + size[1] + " scale " + size[2];
+            STEPS.add(() -> {
+                minecraft.getWindow().setWindowed(size[0], size[1]);
+                minecraft.options.guiScale().set(size[2]);
+            });
+            STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+            STEPS.add(() -> {
+                checkButton(minecraft, name);
+                shot("options_" + size[0] + "_scale" + size[2]);
+            });
+        }
+        STEPS.add(() -> {
+            minecraft.getWindow().setWindowed(1280, 720);
+            minecraft.options.guiScale().set(3);
+        });
+        STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+        STEPS.add(() -> {
+            AbstractWidget button = button(Mc.screen(minecraft));
+            if (button != null) {
+                Mc.click(Mc.screen(minecraft), button.getX() + 5, button.getY() + 5);
+            }
+        });
+        STEPS.add(() -> {
+            check("the Options button opens the appearance screen", Mc.screen(minecraft) instanceof AppearanceScreen);
+            shot("appearance_default");
+        });
+        STEPS.add(() -> AppearanceStore.set(new Appearance(false, 0x2FB5A8, 100, true, 14, 100, 1, 0, 0)));
+        STEPS.add(() -> {
+            made = PanelTextures.made();
+            check("noise is drawn from a texture", made > 0);
+            shot("appearance_noise");
+            wait = 120;
+        });
+        STEPS.add(() -> {
+            check("frames do not generate textures", PanelTextures.made() == made);
+            Themes.select("dark");
+            AppearanceStore.set(new Appearance(false, 0xD0508A, 80, true, 26, 65, 3, 55, 55));
+        });
+        STEPS.add(() -> shot("appearance_dark_gradient"));
+        STEPS.add(() -> {
+            Themes.select("medium");
+            AppearanceStore.set(new Appearance(false, 0x7A6CF0, 100, false, 14, 100, 1, 70, 90));
+        });
+        STEPS.add(() -> shot("appearance_medium"));
+        STEPS.add(() -> {
+            AppearanceStore.set(Appearance.DEFAULT.withVanilla(true));
+            Mc.setScreen(minecraft, new AppearanceScreen(null));
+        });
+        STEPS.add(() -> shot("appearance_vanilla"));
+        STEPS.add(() -> {
+            AppearanceStore.set(Appearance.DEFAULT);
+            Themes.select("light");
+            Mc.setScreen(minecraft, null);
+            loading = true;
+            minecraft.options.pauseOnLostFocus = false;
+            idle = 0;
+            Mc.createFlatWorld(minecraft, "barelycore_shots");
+        });
+    }
+
+    private static void world(Minecraft minecraft) {
+        STEPS.add(() -> Mc.setScreen(minecraft, Mc.options(minecraft)));
+        STEPS.add(() -> {
+            checkButton(minecraft, "in a world");
+            shot("options_in_world");
+        });
+        mod(minecraft, "mod_barely", "light", Appearance.DEFAULT);
+        mod(minecraft, "mod_vanilla", "light", Appearance.DEFAULT.withVanilla(true));
+        mod(minecraft, "mod_dark_noise", "dark", new Appearance(false, 0x2FB5A8, 90, true, 18, 100, 2, 40, 45));
+        STEPS.add(() -> {
+            AppearanceStore.set(Appearance.DEFAULT);
+            AppearanceStore.save();
+            Themes.select("light");
+            LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS DONE");
+            minecraft.stop();
+        });
+    }
+
+    private static void mod(Minecraft minecraft, String name, String mode, Appearance look) {
+        STEPS.add(() -> {
+            Themes.select(mode);
+            AppearanceStore.set(look);
+            Mc.setScreen(minecraft, ShowcaseScreen.page(minecraft.player.getInventory(), false));
+        });
+        STEPS.add(() -> shot(name));
+    }
+
+    private static AbstractWidget button(Screen screen) {
+        String name = Component.translatable("gui.barelycore.appearance").getString();
+        for (AbstractWidget widget : widgets(screen)) {
+            if (widget.getMessage().getString().equals(name)) {
+                return widget;
+            }
+        }
+        return null;
+    }
+
+    private static List<AbstractWidget> widgets(GuiEventListener parent) {
+        List<AbstractWidget> found = new ArrayList<>();
+        if (parent instanceof ContainerEventHandler container) {
+            for (GuiEventListener child : container.children()) {
+                if (child instanceof AbstractWidget widget && !(child instanceof ContainerEventHandler)) {
+                    found.add(widget);
+                }
+                found.addAll(widgets(child));
+            }
+        }
+        return found;
+    }
+
+    private static void checkButton(Minecraft minecraft, String name) {
+        Screen screen = Mc.screen(minecraft);
+        AbstractWidget mine = button(screen);
+        check("Options has the button, " + name, mine != null);
+        if (mine == null) {
+            return;
+        }
+        Rect area = new Rect(mine.getX(), mine.getY(), mine.getWidth(), mine.getHeight());
+        List<String> hits = new ArrayList<>();
+        for (AbstractWidget other : widgets(screen)) {
+            if (other != mine && other.visible && other.getX() < area.right() && other.getX() + other.getWidth() > area.x()
+                    && other.getY() < area.bottom() && other.getY() + other.getHeight() > area.y()) {
+                hits.add(other.getMessage().getString());
+            }
+        }
+        boolean inside = area.x() >= 0 && area.right() <= screen.width;
+        check("the button overlaps nothing, " + name + " (" + screen.width + "x" + screen.height + ", width "
+                + mine.getWidth() + ") " + hits, hits.isEmpty() && inside && mine.getWidth() >= 50);
+    }
+
+    private static void check(String name, boolean ok) {
+        LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS {} {}", ok ? "PASS" : "FAIL", name);
+    }
+
+    private static void shot(String name) {
+        Mc.screenshot(Minecraft.getInstance(), "barelycore_" + name + ".png", () -> {});
+    }
+}

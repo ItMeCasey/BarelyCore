@@ -33,7 +33,7 @@ public final class ThemeStore {
         if (selected == null) {
             selected = read();
         }
-        return LOADED.computeIfAbsent(selected, ThemeStore::load);
+        return AppearanceStore.apply(LOADED.computeIfAbsent(selected, ThemeStore::load));
     }
 
     public static void select(String id) {
@@ -48,7 +48,8 @@ public final class ThemeStore {
     }
 
     public static void cycle() {
-        String now = current().id();
+        current();
+        String now = selected;
         var themes = Themes.all();
         for (int i = 0; i < themes.size(); i++) {
             if (themes.get(i).id().equals(now)) {

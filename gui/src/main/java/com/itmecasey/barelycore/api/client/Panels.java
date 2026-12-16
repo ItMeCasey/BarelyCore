@@ -1,20 +1,49 @@
 package com.itmecasey.barelycore.api.client;
 
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.AppearanceStore;
+import com.itmecasey.barelycore.internal.PanelTextures;
+import com.itmecasey.barelycore.internal.appearance.Appearance;
 
-/** Flat drawing in the theme's colors: square panels without outlines, and buttons with a one pixel border. */
+/**
+ * Drawing in the theme's colors and the player's style: flat panels without outlines and buttons with a one pixel
+ * border, or vanilla's beveled panels and inset slots.
+ */
 public final class Panels {
     public static final int SLOT = 18;
     /** Height of the highlight bar along the top of a panel. */
     public static final int BAR = 2;
 
+    private static final int LIGHT_EDGE = 0xFFFFFFFF;
+    private static final int PANEL_SHADE = 0xFF555555;
+    private static final int SLOT_SHADE = 0xFF373737;
+
     private Panels() {
     }
 
-    /** A screen panel: a plain fill with the highlight bar on top. */
+    /** A screen panel: a fill with the highlight bar on top, or vanilla's outlined and beveled panel. */
     public static void panel(Canvas canvas, int x, int y, int width, int height) {
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.PANEL));
-        canvas.fill(x, y, x + width, y + BAR, canvas.color(Color.ACCENT));
+        Appearance look = AppearanceStore.get();
+        int color = canvas.color(Color.PANEL);
+        if (look.patterned()) {
+            PanelTextures.draw(canvas, look, color, x, y, width, height);
+        } else {
+            canvas.fill(x, y, x + width, y + height, look.faded(color));
+        }
+        if (look.vanilla()) {
+            canvas.outline(x, y, width, height, look.faded(0xFF000000));
+            bevel(canvas, x + 1, y + 1, width - 2, height - 2, 2, look.faded(LIGHT_EDGE), look.faded(PANEL_SHADE));
+        } else {
+            canvas.fill(x, y, x + width, y + BAR, canvas.color(Color.ACCENT));
+        }
+    }
+
+    private static void bevel(Canvas canvas, int x, int y, int width, int height, int size, int topLeft,
+                              int bottomRight) {
+        canvas.fill(x, y, x + width - size, y + size, topLeft);
+        canvas.fill(x, y + size, x + size, y + height - size, topLeft);
+        canvas.fill(x + size, y + height - size, x + width, y + height, bottomRight);
+        canvas.fill(x + width - size, y + size, x + width, y + height - size, bottomRight);
     }
 
     /** A neutral button face; a selected one has an accent border. */
@@ -25,15 +54,23 @@ public final class Panels {
     /** A button face in any color. */
     public static void face(Canvas canvas, int x, int y, int width, int height, int color, boolean hovered,
                             boolean selected) {
+        boolean vanilla = AppearanceStore.get().vanilla();
         canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, color);
+        if (vanilla) {
+            bevel(canvas, x + 1, y + 1, width - 2, height - 2, 1, LIGHT_EDGE, PANEL_SHADE);
+        }
         if (hovered) {
             canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, canvas.color(Color.HOVER));
         }
-        canvas.outline(x, y, width, height, canvas.color(selected ? Color.ACCENT : Color.BORDER));
+        canvas.outline(x, y, width, height, selected ? canvas.color(Color.ACCENT)
+                : vanilla ? 0xFF000000 : canvas.color(Color.BORDER));
     }
 
-    /** A slot: a flat square inside an 18 pixel cell, so neighbors keep a gap. */
+    /** A slot: a flat square inside an 18 pixel cell, so neighbors keep a gap; inset in the vanilla style. */
     public static void slot(Canvas canvas, int x, int y) {
         canvas.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, canvas.color(Color.SLOT));
+        if (AppearanceStore.get().vanilla()) {
+            bevel(canvas, x, y, SLOT, SLOT, 1, SLOT_SHADE, LIGHT_EDGE);
+        }
     }
 }
