@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-15
+Updated: 2026-12-16
 Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget.
 Spend: none
 
@@ -53,4 +53,4 @@ Spend: none
 
 ## Color wheel
 - [x] ColorWheel widget on all 22 builds, with showcase page and tour checks (w:3)
-- [ ] Release it (Casey decides when) (w:1)
+- [x] Released as 2026.12.7: GitHub prerelease, CurseForge beta, our Maven (w:1)
