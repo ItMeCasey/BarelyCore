@@ -85,9 +85,8 @@ public abstract class FieldWidget extends CoreWidget {
     @Override
     public void setFocused(boolean focused) {
         super.setFocused(focused);
-        if (!focused) {
-            field.setFocused(false);
-        }
+        // A screen can take the focus away and give it back within one click, so the box follows both ways.
+        field.setFocused(focused && inField);
     }
 
     @Override

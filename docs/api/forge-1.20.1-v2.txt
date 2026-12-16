@@ -138,6 +138,16 @@ public class com.itmecasey.barelycore.api.client.widget.ColorPicker extends com.
 public class com.itmecasey.barelycore.api.client.widget.ColorPicker extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.ColorPicker extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public com.itmecasey.barelycore.api.client.widget.ColorPicker(int, int, java.util.function.IntSupplier, java.util.function.IntConsumer, net.minecraft.network.chat.Component);
 public class com.itmecasey.barelycore.api.client.widget.ColorPicker extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public java.util.List<net.minecraft.network.chat.Component> tooltip(int, int);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected int fieldLeft();
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected int fieldTop();
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected void drag(double, double);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: protected void release();
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: public com.itmecasey.barelycore.api.client.widget.ColorWheel(int, int, int, java.util.function.IntSupplier, java.util.function.IntConsumer, net.minecraft.network.chat.Component);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: public static int heightFor(int);
+public class com.itmecasey.barelycore.api.client.widget.ColorWheel extends com.itmecasey.barelycore.internal.FieldWidget :: public static int widthFor(int);
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.ConfirmBox extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public boolean isOpen();
@@ -340,6 +350,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void fin
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void fluid(net.minecraft.world.level.material.Fluid, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void glyph(com.itmecasey.barelycore.api.gui.Glyph, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void glyphIn(com.itmecasey.barelycore.api.gui.Glyph, int, int, int, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void image(java.lang.String, java.lang.String, int, int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void item(net.minecraft.world.item.ItemStack, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemDecorations(net.minecraft.world.item.ItemStack, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemIn(net.minecraft.world.item.ItemStack, int, int, int);

@@ -17,7 +17,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.6"
+    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.7"
 }
 ```
 
@@ -39,14 +39,14 @@ And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `
 [[dependencies.yourmod]]
 modId = "barelycore"
 type = "required"
-versionRange = "[2026.12.6,)"
+versionRange = "[2026.12.7,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
 
 The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Players need Barely Core from CurseForge.
 
-On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.6" }`.
+On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.7" }`.
 
 ## Which Core class for what (use these, do not rewrite them against the loader)
 
@@ -109,6 +109,7 @@ The showcase screen (`gui/src/dev/java/com/itmecasey/barelycore/dev/Showcase*.ja
 | `ThemeButton`, `RedstoneButton` | color mode; redstone control |
 | `CheckBox`, `RadioButton`, `SlideSwitch` | square form controls with a label |
 | `ValueSlider`, `NumberStepper`, `Dropdown`, `ColorPicker`, `TextField`, `SearchBox` | input |
+| `ColorWheel` | any color as `0xRRGGBB`: hue and saturation wheel, brightness slider, hex field; `onPick` fires on release or a typed code, not while dragging, so it can send a packet |
 | `ProgressArrow`, `ProgressBar`, `Gauge` | progress, energy and fluid |
 | `GhostSlot`, `GhostFluidSlot`, `ItemGrid` | filters and storage |
 | `ScrollList`, `ScrollArea`, `ScrollBar` | scrolling |

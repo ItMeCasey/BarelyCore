@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.7
+
+- `ColorWheel` widget: any color, from a hue and saturation wheel, a brightness slider and a hex field. It reports the
+  color when the mouse is let go or six hex digits are typed, not while dragging.
+- `Canvas.image` draws a whole square texture scaled into a rectangle, tinted.
+
 ## 2026.12.6
 
 - 3 new glyphs: leggings, boots and battery.
