@@ -1,11 +1,7 @@
 name: release
-
-# Pushing a tag v<mod_version> builds and load-checks the builds that carry that version, makes a GitHub prerelease and
-# uploads the jars to CurseForge and our Maven (needs MAVEN_SSH_KEY, MAVEN_SSH_TARGET and MAVEN_SSH_KNOWN_HOSTS; skipped with a warning without them). A manual run builds the builds carrying the newest CHANGELOG version and, with
-# "dry_run", only checks the upload against CurseForge. Needs the repository secret CURSEFORGE_TOKEN.
 on:
   push:
-    tags: ['v*']
+    tags: ['v20*', '20*']
   workflow_dispatch:
     inputs:
       release_type:
@@ -13,125 +9,22 @@ on:
         type: choice
         options: [beta, alpha, release]
         default: beta
-      dry_run:
-        description: Check the upload against CurseForge without uploading
+      publish:
+        description: Upload to CurseForge
         type: boolean
-        default: true
-
+        default: false
+      dry_run:
+        description: Print the CurseForge upload plan, uploading nothing
+        type: boolean
+        default: false
 permissions:
   contents: write
-
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      any: ${{ steps.plan.outputs.any }}
-      version: ${{ steps.version.outputs.version }}
-    steps:
-      - uses: actions/checkout@v5
-      - id: version
-        run: |
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; else v=$(grep -m1 '^## ' CHANGELOG.md | awk '{print $2}'); fi
-          echo "version=$v" >> "$GITHUB_OUTPUT"
-      - id: plan
-        run: python3 .github/scripts/plan_matrix.py release --tag "${{ steps.version.outputs.version }}"
-      - name: Something must carry the version
-        if: steps.plan.outputs.any != 'true'
-        run: exit 1
-
-  build:
-    needs: plan
-    if: needs.plan.outputs.any == 'true'
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
-    runs-on: ubuntu-latest
-    env:
-      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
-      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
-    defaults:
-      run:
-        working-directory: ${{ matrix.module }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          # Java 8 is for Forge's server launcher; the last version listed runs Gradle.
-          java-version: |
-            8
-            ${{ matrix.java }}
-      - name: Gradle settings for CI
-        working-directory: .
-        run: |
-          mkdir -p ~/.gradle/init.d
-          cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
-          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
-      - run: chmod +x gradlew
-      - name: Build (Gradle downloads its plugins from third-party servers, so a failed start is tried again)
-        run: |
-          for attempt in 1 2 3; do
-            ./gradlew build --no-daemon && exit 0
-            echo "build attempt $attempt failed"; sleep 20
-          done
-          exit 1
-      - name: Public API only grows
-        working-directory: .
-        run: python3 scripts/api_check.py ${{ matrix.module }}
-      - name: Load it on a server
-        run: |
-          mkdir -p run
-          echo eula=true > run/eula.txt
-          printf 'server-ip=127.0.0.1\nlevel-name=selftest\nmax-tick-time=-1\n' > run/server.properties
-          # Forge's game test server exits non-zero when there are no game tests, so the log decides.
-          timeout 900 ./gradlew ${{ matrix.check }} --no-daemon 2>&1 | tee selftest.log || true
-          grep -q 'SELFTEST DONE failures=0' selftest.log
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.module }}
-          path: |
-            ${{ matrix.module }}/build/libs/*.jar
-            !${{ matrix.module }}/build/libs/*-sources.jar
-          if-no-files-found: error
-
-  publish:
-    needs: [plan, build]
-    runs-on: ubuntu-latest
-    env:
-      VERSION: ${{ needs.plan.outputs.version }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v7
-        with:
-          path: jars
-      - name: Release notes from the changelog
-        run: |
-          awk -v v="$VERSION" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
-          test -s notes.md
-      - name: GitHub release
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" jars/*/*.jar --title "Barely Core $VERSION" --notes-file notes.md --prerelease
-      - name: Our Maven
-        if: github.ref_type == 'tag'
-        env:
-          MAVEN_SSH_KEY: ${{ secrets.MAVEN_SSH_KEY }}
-          MAVEN_SSH_TARGET: ${{ secrets.MAVEN_SSH_TARGET }}
-          MAVEN_SSH_KNOWN_HOSTS: ${{ secrets.MAVEN_SSH_KNOWN_HOSTS }}
-        run: |
-          if [ -z "$MAVEN_SSH_KEY" ] || [ -z "$MAVEN_SSH_TARGET" ] || [ -z "$MAVEN_SSH_KNOWN_HOSTS" ]; then
-            echo "::warning::MAVEN_SSH_KEY, MAVEN_SSH_TARGET or MAVEN_SSH_KNOWN_HOSTS is not set; the jars are not on our Maven. Run Mod-Playbook/maven/publish_api.py."
-            exit 0
-          fi
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$MAVEN_SSH_KEY" > ~/.ssh/maven_key && chmod 600 ~/.ssh/maven_key
-          printf '%s\n' "$MAVEN_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          MAVEN_SSH_KEY_FILE=~/.ssh/maven_key python3 .github/scripts/publish_maven.py --jars jars --version "$VERSION"
-      - name: CurseForge
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: |
-          python3 .github/scripts/publish_curseforge.py --jars jars --version "$VERSION" --changelog-file notes.md \
-            --release-type "${{ inputs.release_type || 'beta' }}" ${{ inputs.dry_run && '--dry-run' || '' }}
+  ci:
+    uses: ItMeCasey/mod-ci/.github/workflows/release.yml@v2026.12.9
+    with:
+      ci_ref: v2026.12.9
+      release_type: ${{ inputs.release_type || 'beta' }}
+      publish: ${{ inputs.publish || false }}
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit

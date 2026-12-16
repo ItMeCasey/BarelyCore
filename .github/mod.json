@@ -1,0 +1,70 @@
+{
+  "forbidden_in_jar": "/dev/",
+  "id": "barelycore",
+  "name": "Barely Core",
+  "curseforge": {
+    "project_id": 1870508,
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
+  },
+  "after_build": [
+    "python3 scripts/api_check.py \"$MODULE\""
+  ],
+  "selftest": {
+    "task": "runGameTestServer",
+    "timeout": 900,
+    "modules": {
+      "fabric-1.19.2": {
+        "task": "runServer"
+      },
+      "fabric-1.19.4": {
+        "task": "runServer"
+      },
+      "fabric-1.20.1": {
+        "task": "runServer"
+      },
+      "fabric-1.21.1": {
+        "task": "runServer"
+      },
+      "fabric-26.1.2": {
+        "task": "runServer"
+      },
+      "fabric-26.2": {
+        "task": "runServer"
+      },
+      "fabric-26.3": {
+        "task": "runServer"
+      },
+      "fabric-26.4": {
+        "task": "runServer"
+      },
+      "forge-1.19.2": {
+        "task": "runServer"
+      },
+      "forge-1.19.4": {
+        "task": "runServer"
+      },
+      "forge-1.20.1": {
+        "task": "runServer"
+      },
+      "forge-1.21.1": {
+        "task": "runServer"
+      },
+      "neoforge-1.19.2": {
+        "task": "runServer"
+      },
+      "neoforge-1.19.4": {
+        "task": "runServer"
+      },
+      "neoforge-1.20.1": {
+        "task": "runServer"
+      },
+      "neoforge-1.21.1": {
+        "task": "runServer"
+      }
+    }
+  }
+}
