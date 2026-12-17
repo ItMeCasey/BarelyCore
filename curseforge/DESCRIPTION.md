@@ -1,5 +1,7 @@
 ![Barely Core](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/EnAZDF2xdd)
+
 **The screens and widgets that Barely mods share.**
 
 Barely Core is a library. It adds no blocks, items or recipes. Install it when a mod you want asks for it: that mod's screens are built from it, so they look and work the same as each other.
