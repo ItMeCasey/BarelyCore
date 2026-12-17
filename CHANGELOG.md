@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Forge and NeoForge 1.20.1: fixed joining a server sometimes hanging on "Connecting to the server..." for 30 seconds and then
+  disconnecting. A bug in the loader could leave the client not reading from the server at the start of the login.
+
 ## 2026.12.8
 
 - Barely GUI, a button in Minecraft's Video Settings: players choose how every screen drawn through Core looks. Barely or
