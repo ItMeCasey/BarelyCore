@@ -1,0 +1,133 @@
+{
+  "name": "Barely Core",
+  "jar": "../BarelyHeard/neoforge-1.21.1/build/libs/barelyheard-neoforge-mc1.21.1-2026.*[0-9].jar",
+  "with": [
+    "neoforge-1.21.1/build/libs/barelycore-neoforge-mc1.21.1-2026.*[0-9].jar"
+  ],
+  "preset": "homestead",
+  "setup": [
+    {
+      "cmd": "gamerule doDaylightCycle false"
+    },
+    {
+      "cmd": "gamerule doWeatherCycle false"
+    },
+    {
+      "cmd": "gamerule doMobSpawning false"
+    },
+    {
+      "cmd": "gamerule announceAdvancements false"
+    },
+    {
+      "cmd": "difficulty easy"
+    },
+    {
+      "cmd": "time set 4200"
+    },
+    {
+      "cmd": "weather clear"
+    },
+    {
+      "cmd": "kill @e[type=!player]"
+    },
+    {
+      "cmd": "clear @s"
+    },
+    {
+      "cmd": "fill -4 -60 6 4 -56 6 minecraft:spruce_planks"
+    },
+    {
+      "cmd": "fill -1 -60 6 1 -59 6 minecraft:dark_oak_planks"
+    },
+    {
+      "cmd": "fill -3 -58 6 -2 -57 6 minecraft:glass"
+    },
+    {
+      "cmd": "fill 2 -58 6 3 -57 6 minecraft:glass"
+    },
+    {
+      "hud": true
+    },
+    {
+      "cmd": "tp @s 0.5 -60 -7 0 -3"
+    },
+    {
+      "wait": 30
+    }
+  ],
+  "shots": [
+    {
+      "file": "core_screens.gif",
+      "record": "settings",
+      "title": "One look for every mod",
+      "description": "Tabs, sliders, lists and search come from Core, so every mod built on it works the same way. Shown here in Barely Heard.",
+      "zoom": 1.2,
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "steps": [
+        {
+          "cmd": "tp @s 0.5 -60 -7 0 -3"
+        },
+        {
+          "gui_scale": 3
+        },
+        {
+          "wait": 100
+        },
+        {
+          "press": "key.barelyheard.open"
+        },
+        {
+          "wait": 20
+        },
+        {
+          "record": "settings"
+        },
+        {
+          "wait": 18
+        },
+        {
+          "click": "Sounds"
+        },
+        {
+          "wait": 26
+        },
+        {
+          "click": "Groups"
+        },
+        {
+          "wait": 26
+        },
+        {
+          "click": "Mods"
+        },
+        {
+          "wait": 26
+        },
+        {
+          "click": "Visualizer"
+        },
+        {
+          "wait": 30
+        },
+        {
+          "click": "Types"
+        },
+        {
+          "wait": 26
+        },
+        {
+          "record": null
+        },
+        {
+          "close": true
+        },
+        {
+          "wait": 5
+        }
+      ]
+    }
+  ]
+}
