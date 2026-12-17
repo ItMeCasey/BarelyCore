@@ -7,6 +7,7 @@
   "authors": [
     "${mod_authors}"
   ],
+  "icon": "barelycore_logo.png",
   "license": "${mod_license}",
   "environment": "*",
   "entrypoints": {
