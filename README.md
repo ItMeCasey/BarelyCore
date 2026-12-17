@@ -1,5 +1,7 @@
 # Barely Core
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/EnAZDF2xdd)
+
 Shared GUI library for Barely mods: drawing that is the same on every Minecraft version, widgets, side panels and themes.
 It adds no blocks, items or recipes. Design: [docs/DESIGN.md](docs/DESIGN.md). Using it in a mod: [docs/USING.md](docs/USING.md).
 
