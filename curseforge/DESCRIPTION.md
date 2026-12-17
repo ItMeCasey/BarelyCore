@@ -1,45 +1,36 @@
 ![Barely Core](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/banner.png)
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/EnAZDF2xdd)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/EnAZDF2xdd) [![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/barelycore/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/BarelyCore)
 
 **The screens and widgets that Barely mods share.**
 
-Barely Core is a library. It adds no blocks, items or recipes. Install it when a mod you want asks for it: that mod's screens are built from it, so they look and work the same as each other.
+Barely Core is a library. It adds no blocks, items or recipes. You want it when another mod asks for it, and that mod's screens will look and work like the other Barely mods.
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_features.png)
 
-- **Three color modes:** light, medium and dark. One button switches, and every Barely Core screen follows.
-- **Movable screens:** drag a screen by its top edge. It remembers where you put it, and a double click puts it back.
-- **Side setup:** each face of a machine shows the block next to it, with a colored border for import, export, both, blocked or unset.
-- **Recipe viewers:** JEI, REI, EMI and BEI keep clear of side panels, and you can drag items and fluids from them into filter slots.
-- **Close button** on every screen.
-
-![Side setup and lists](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/gallery_machine.png)
-
-![Color modes](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/gallery_themes.png)
+- **Three color modes:** light, medium and dark, switched with one button.
+- **Movable screens:** drag a screen by its top edge. It remembers where you put it.
+- **Side setup:** each face of a machine shows the block next to it and what it is set to do.
+- **Recipe viewers:** JEI, REI, EMI and BEI stay clear of side panels, and you can drag items and fluids into filter slots.
 
 ![Widgets](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_widgets.png)
 
-Buttons, check boxes, radio buttons, switches, sliders, number boxes, drop-downs, color pickers, text and search boxes, progress arrows and bars, energy and fluid gauges, filter slots, item grids, scrolling lists, tabs, upgrade slots and confirm boxes.
+Buttons, switches, sliders, drop-downs, color pickers, text and search boxes, progress bars, energy and fluid gauges, filter slots, item grids, scrolling lists, tabs and upgrade slots.
 
-![Controls and storage](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/gallery_controls.png)
+![For modders](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_modders.png)
 
-![Screens and popups](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/gallery_popups.png)
-
-![Modders](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_modders.png)
-
-The same screen code builds for Fabric, Forge and NeoForge on every supported Minecraft version. Drawing and input differences are handled inside the library. The source and a guide to using it are on [GitHub](https://github.com/ItMeCasey/BarelyCore).
+One set of screen code for every supported version. The source and a guide to using it are on [GitHub](https://github.com/ItMeCasey/BarelyCore).
 
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_faq.png)
 
 **Does it do anything on its own?** No. It is only there for other mods.
 
-**Does it need another mod?** On Fabric it needs Fabric API. Recipe viewers are optional.
-
 **Does it need to be on the server?** Yes, on the server and on every client.
 
-**Can I change the colors?** Yes. A resource pack can replace the three color themes and the button pictures.
+**Can I change the colors?** Yes, with a resource pack.
 
-**Can I use it in my modpack?** Yes. It is MIT licensed.
+**Can I use it in my modpack?** Yes.
 
-Made by ItMeCasey Studios.
+![More Barely mods](https://raw.githubusercontent.com/ItMeCasey/BarelyCore/main/branding/banners/h_more.png)
+
+<a href="https://www.curseforge.com/minecraft/mc-mods/barely-crafting"><img src="https://raw.githubusercontent.com/ItMeCasey/BarelyCrafting/main/branding/thumbnail/thumbnail.png" alt="Barely Crafting" width="230"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.curseforge.com/minecraft/mc-mods/barelystorage"><img src="https://raw.githubusercontent.com/ItMeCasey/BarelyStorage/main/branding/thumbnail/thumbnail.png" alt="Barely Storage" width="230"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.curseforge.com/minecraft/mc-mods/barely-questing"><img src="https://raw.githubusercontent.com/ItMeCasey/BarelyQuesting/main/branding/thumbnail/thumbnail.png" alt="Barely Questing" width="230"></a>

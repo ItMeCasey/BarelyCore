@@ -156,7 +156,7 @@ function el(tag, attrs = {}, ...kids) {
 function iconImg(px) { return el("img", {class: "icon", src: "../icon/icon_512.png", width: px, height: px}); }
 
 // ---------- the mod's own glyphs, from the atlas in the jar ----------
-const ATLAS = "../../common/src/main/resources/assets/barelycore/textures/gui/glyphs.png";
+const ATLAS = "glyphs.png"; // pinned copy for the banners: the atlas in the jar gets rearranged, which garbles these
 const CELLS = ["action_all_off","action_copy","action_reset","dist_first_to_last","dist_last_to_first","dist_random",
   "dist_round_robin","energy","filter_blacklist","filter_whitelist","fluid","gas","items","mode_blocked","mode_export",
   "mode_import","mode_off","mode_open","priority_down","priority_up","redstone","ticks","upgrade_capacity",
