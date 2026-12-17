@@ -204,17 +204,14 @@ const ASSETS = {
     r.append(iconImg(104));
     r.append(el("div", {style: "display:flex;flex-direction:column;align-items:flex-start;gap:11px;flex:1"},
       half(pixelText("BarelyCore", 8)),
-      el("div", {class: "tag", style: "font-size:16px"}, "The screen library for Barely mods. ", el("b", {}, "One look everywhere.")),
-      el("div", {class: "meta", style: "gap:6px"},
-        ...[["Forge", 1], ["NeoForge", 1], ["Fabric", 1], ["Three color modes", 0], ["Movable screens", 0]].map(([t, on]) =>
-          el("span", {class: "pill" + (on ? " on" : ""), style: "font-size:11px;padding:3px 9px"}, t)))));
-    r.append(buttonGrid(2.5, 4));
+      el("div", {class: "tag", style: "font-size:21px"}, "The screen library for Barely mods. ", el("b", {}, "One look everywhere."))));
+    const g = buttonGrid(2.5, 4); g.style.cssText += ";zoom:1.2"; r.append(g);
   }],
   social: [1280, 640, (r) => {
     r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center";
     r.append(iconImg(200));
     r.append(pixelText("BarelyCore", 9));
-    r.append(el("div", {class: "tag"}, "The screen library for Barely mods, for Forge, NeoForge and Fabric."));
+    r.append(el("div", {class: "tag"}, "The screen library for Barely mods."));
     r.append(buttonGrid(4, 12));
   }],
   features: [1920, 1080, (r) => {
@@ -229,7 +226,7 @@ const ASSETS = {
         el("div", {class: "cap", style: "margin:0;font-size:22px"}, text)));
     }
     r.append(grid);
-    r.append(pills([["Forge", 1], ["NeoForge", 1], ["Fabric", 1], ["JEI, REI, EMI and BEI"], ["MIT license"]]));
+    r.append(pills([["JEI, REI, EMI and BEI"]]));
   }],
 };
 for (const [k, label] of Object.entries({features: "Features", widgets: "Widgets", themes: "Color modes", modders: "Modders", faq: "FAQ"})) {
