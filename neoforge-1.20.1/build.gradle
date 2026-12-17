@@ -36,6 +36,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             if (project.hasProperty('devTools')) { property 'barelycore.dev', 'true' }
+            args '--mixin.config=barelycore.login.mixins.json'
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -54,7 +55,9 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
+// Forge finds mixins by this manifest entry; without it the login read fix does not load.
 tasks.named('jar', Jar).configure {
+    manifest { attributes('MixinConfigs': 'barelycore.login.mixins.json') }
     finalizedBy 'reobfJar'
 }
 
