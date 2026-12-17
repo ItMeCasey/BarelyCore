@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2026.12.9
 
 - Forge and NeoForge 1.20.1: fixed joining a server sometimes hanging on "Connecting to the server..." for 30 seconds and then
   disconnecting. A bug in the loader could leave the client not reading from the server at the start of the login.
+- Barely Core shows its icon in the in-game mod list.
 
 ## 2026.12.8
 
