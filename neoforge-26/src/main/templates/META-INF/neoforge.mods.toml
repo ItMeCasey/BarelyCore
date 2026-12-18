@@ -3,7 +3,7 @@ loaderVersion="${loader_version_range}"
 license="${mod_license}"
 
 [[mods]]
-logoFile = "barelycore_logo.png"
+iconFile = "barelycore_logo.png"
 logoBlur = false
 modId="${mod_id}"
 version="${mod_version}"
