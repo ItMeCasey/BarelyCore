@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.10
+
+- NeoForge 26.x: use `iconFile` instead of the deprecated `logoFile` property in `neoforge.mods.toml`, fixing the startup warning screen.
+- Barely Core shows its icon in the in-game mod list across all remaining builds.
+
 ## 2026.12.9
 
 - Forge and NeoForge 1.20.1: fixed joining a server sometimes hanging on "Connecting to the server..." for 30 seconds and then

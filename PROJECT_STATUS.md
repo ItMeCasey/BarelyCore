@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-17
-Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen.
+Updated: 2026-12-18
+Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen; 2026.12.9 fixes the 1.20.1 login stall; 2026.12.10 fixes the NeoForge 26.x iconFile warning and ships the mod list icon on all remaining builds.
 Spend: none
 
 ## Design
@@ -69,4 +69,4 @@ Spend: none
 - [x] Client fix for the 30 second login hang on Forge and NeoForge 1.20.1 (w:3)
 - [x] Forge 1.20.1 joins to a dedicated server, real 47.4.20 client with the reobfuscated jar: 40 of 40 with the fix (20 needed it), 4 of 20 stalled without it (w:2)
 - [x] NeoForge 1.20.1 joins, 47.1.106 dev client with the same mixin sources: 25 of 25 with the fix (11 needed it), 6 of 20 stalled without it (w:1)
-- [ ] Merged and released for Forge and NeoForge 1.20.1 (w:1)
+- [x] Merged and released for Forge and NeoForge 1.20.1 (w:1)
