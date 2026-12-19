@@ -161,8 +161,9 @@ final class SelfTestMachine extends BlockEntity {
             boolean filledBucket = bucketHeld != null
                     && bucketHeld.insert(new BarelyCoreFluidStack(Fluids.WATER, 1000), false) == 1000
                     && player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.WATER_BUCKET);
-            boolean drainedBucket = bucketHeld != null
-                    && bucketHeld.extract(0, 1000, false).amount() == 1000
+            var waterHeld = BarelyCoreTransfers.fluids(player, InteractionHand.MAIN_HAND);
+            boolean drainedBucket = waterHeld != null
+                    && waterHeld.extract(0, 1000, false).amount() == 1000
                     && player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET, 2));
             var stackedHeld = BarelyCoreTransfers.fluids(player, InteractionHand.MAIN_HAND);
