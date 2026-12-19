@@ -91,6 +91,42 @@ public final class NeoForgePlatform implements Platform {
 
     private static final Map<String, String> VERSIONS = new HashMap<>();
 
+    private static final List<Consumer<net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent>> ATTRIBUTES = new ArrayList<>();
+    private static final List<Consumer<net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent>> PLACEMENTS = new ArrayList<>();
+
+    /** Core's own mod bus listeners: hand over the attributes and spawn placements queued during mod construction. */
+    public static void registerEntities(IEventBus modBus) {
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) -> {
+            synchronized (ATTRIBUTES) {
+                ATTRIBUTES.forEach(entry -> entry.accept(event));
+            }
+        });
+        modBus.addListener((net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) -> {
+            synchronized (PLACEMENTS) {
+                PLACEMENTS.forEach(entry -> entry.accept(event));
+            }
+        });
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        synchronized (ATTRIBUTES) {
+            ATTRIBUTES.add(event -> event.put(type.get(), attributes.get().build()));
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        synchronized (PLACEMENTS) {
+            PLACEMENTS.add(event -> event.register(type.get(), placement, heightmap, rule,
+                    net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        }
+    }
+
     private static net.neoforged.neoforge.network.registration.PayloadRegistrar registrar(
             RegisterPayloadHandlersEvent event, CustomPacketPayload.Type<?> type) {
         synchronized (VERSIONS) {
@@ -362,5 +398,10 @@ public final class NeoForgePlatform implements Platform {
             FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint, bucketId));
         }
         return fluid;
+    }
+
+    @Override
+    public java.nio.file.Path gameDir() {
+        return net.neoforged.fml.loading.FMLPaths.GAMEDIR.get();
     }
 }

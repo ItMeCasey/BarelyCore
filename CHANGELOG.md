@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.12
+
+- Upgraded 32x32 material templates, variants (crystals, prisms, essences, two-tone seeds, two-tone column logs/tops, and 6 sapling styles), and animated material effects (`MaterialEffect`).
+- Loader-agnostic flora builders (`TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`), 24 default 32x32 flora templates (including 3-color flowers), `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, and `OreWorldgen`.
+- Runtime `BarelyCoreFlora` and `FloraBlocks` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`) across `1.20.1`, `1.21.1`, and `26.1.2`–`26.4` (note: on MC `26.3+`, `compostable` is a runtime no-op because vanilla replaced `ComposterBlock.COMPOSTABLES` with data-driven `DataComponents.COMPOSTABLE`).
+- `BarelyCoreEntities` (attributes, spawn placements, spawn eggs, entity renderers, and model layers) across all 22 builds.
+- New loader-agnostic events and client hooks (`BarelyCoreMods.gameDir`, `playerLeave`, `datapackSync`, `reloadListener`, `fallDamage`, `rightClickBlock`, `rightClickItem`, `blockBreak`, `livingDeath`, `playerRespawn`, `playerChangeDimension`, `blockTint`/`blockColor`, `hudLayer`, `clientLeave`, `itemTooltip`) across `1.20.1`, `1.21.1`, and `26.1.2`–`26.4`.
+
 ## 2026.12.11
 
 - `BarelyCoreTransfers.fluids(ItemStack)` for read-only inspection and simulation of fluid-holding item stacks without a player or hand.

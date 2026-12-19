@@ -35,9 +35,16 @@ class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$3 implements com.it
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$3 implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage :: public int capacity();
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$3 implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage :: public int extract(int, boolean);
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$3 implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage :: public int insert(int, boolean);
+class com.itmecasey.barelycore.api.flora.FloraWorldgen$1
 class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout$1
 class com.itmecasey.barelycore.api.material.MaterialData$1
 class com.itmecasey.barelycore.api.material.MaterialSprites$1
+final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock
+final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected net.minecraft.world.level.ItemLike getBaseSeedId();
+final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected net.minecraft.world.level.block.state.properties.IntegerProperty getAgeProperty();
+final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: public int getMaxAge();
+final class com.itmecasey.barelycore.api.flora.FloraIds
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton :: protected abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton :: protected abstract void press();
@@ -324,10 +331,17 @@ public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, D, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M, D>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(java.util.function.Supplier<net.minecraft.world.inventory.MenuType<M>>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <T extends net.minecraft.world.entity.Entity> void entityRenderer(java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>>, net.minecraft.client.renderer.entity.EntityRendererProvider<T>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntityRenderer(java.util.function.Supplier<? extends net.minecraft.world.level.block.entity.BlockEntityType<T>>, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static net.minecraft.client.gui.screens.Screen createConfigScreen(java.lang.String, net.minecraft.client.gui.screens.Screen);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void blockTint(java.util.List<net.minecraft.client.color.block.BlockTintSource>, java.util.List<java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void blockTint(net.minecraft.client.color.block.BlockTintSource, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>...);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void clientLeave(java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void configScreen(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void hudLayer(net.minecraft.resources.Identifier, java.util.function.BiConsumer<com.itmecasey.barelycore.api.client.Canvas, java.lang.Float>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void itemTooltip(com.itmecasey.barelycore.api.client.BarelyCoreClient$ItemTooltipListener);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void keyMapping(net.minecraft.client.KeyMapping, java.util.function.Consumer<net.minecraft.client.Minecraft>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation, java.util.function.Supplier<net.minecraft.client.model.geom.builders.LayerDefinition>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void tick(java.util.function.Consumer<net.minecraft.client.Minecraft>);
 public final class com.itmecasey.barelycore.api.client.Canvas
 public final class com.itmecasey.barelycore.api.client.Canvas :: public com.itmecasey.barelycore.api.theme.Theme theme();
@@ -512,6 +526,7 @@ public final class com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack exte
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack extends java.lang.Record :: public static final com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack EMPTY;
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreMods
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreMods :: public static boolean isLoaded(java.lang.String);
+public final class com.itmecasey.barelycore.api.compat.BarelyCoreMods :: public static java.nio.file.Path gameDir();
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge :: public static com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage energy(net.neoforged.neoforge.transfer.energy.EnergyHandler);
 public final class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge :: public static com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage fluids(net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.fluid.FluidResource>);
@@ -559,12 +574,401 @@ public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends 
 public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind ENUM;
 public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind INT;
 public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind STRING;
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.world.entity.LivingEntity> void attributes(java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>>, java.util.function.Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder>);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.world.entity.Mob> void spawnPlacement(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>>, net.minecraft.world.entity.SpawnPlacementType, net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.world.entity.SpawnPlacements$SpawnPredicate<T>);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static java.util.function.Supplier<net.minecraft.world.item.Item> spawnEgg(java.lang.String, java.lang.String, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>>, int, int);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void blockBreak(com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void commands(java.util.function.BiConsumer<com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>, net.minecraft.commands.CommandBuildContext>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.BiConsumer<net.minecraft.server.level.ServerPlayer, java.lang.Boolean>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void fallDamage(com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void livingDeath(java.util.function.BiConsumer<net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerChangeDimension(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerJoin(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerLeave(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerRespawn(java.util.function.BiConsumer<net.minecraft.server.level.ServerPlayer, java.lang.Boolean>);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void reloadListener(net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.PreparableReloadListener);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void rightClickBlock(com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickBlockListener);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void rightClickItem(com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickItemListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void serverStarted(java.util.function.Consumer<net.minecraft.server.MinecraftServer>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void serverStopping(java.util.function.Consumer<net.minecraft.server.MinecraftServer>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void serverTick(java.util.function.Consumer<net.minecraft.server.MinecraftServer>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop register(com.itmecasey.barelycore.api.flora.CropSpec);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, float);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant register(com.itmecasey.barelycore.api.flora.PlantSpec);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree register(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void compostable(java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike>, float);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void flammable(java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, int, int);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void registerOreSpawn(net.minecraft.resources.Identifier, com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void strippable(java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop(java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> seedItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> crop();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower(java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>, java.util.function.Supplier<net.minecraft.world.level.block.Block>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> item();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> flower();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> potted();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant(java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> item();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> plant();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree(java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>, java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>, java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>, java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>, java.util.function.Supplier<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> leavesItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> logItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> planksItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> saplingItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.item.Item> strippedLogItem();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> leaves();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> log();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> planks();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> sapling();
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree extends java.lang.Record :: public java.util.function.Supplier<net.minecraft.world.level.block.Block> strippedLog();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn count(int);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn extra(float, int);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn rarity(int);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn spread(int, int);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn(java.util.List<java.lang.String>, int, int, float, int, int, int);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public float extraChance();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public int count();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public int extraCount();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public int rarity();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public int spreadXZ();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public int spreadY();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public java.util.List<java.lang.String> biomes();
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public static com.itmecasey.barelycore.api.flora.BiomeSpawn inBiomes(java.lang.String...);
+public final class com.itmecasey.barelycore.api.flora.BiomeSpawn extends java.lang.Record :: public static com.itmecasey.barelycore.api.flora.BiomeSpawn treesInBiomes(java.lang.String...);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder cropColor(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder customSeed(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder dropCount(int, int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder dropItem(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder foliageColor(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder maxAge(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder modelType(com.itmecasey.barelycore.api.flora.PlantModel);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedColor(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedColor(int, int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedDisplayName(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedEffect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder seedVariant(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder spawnInBiomes(com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder stageEffect(int, com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder stageTexture(int, com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder stageTextures(com.itmecasey.barelycore.api.flora.TextureSource...);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder stages(int);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropBuilder style(com.itmecasey.barelycore.api.flora.CropStyle);
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public com.itmecasey.barelycore.api.flora.CropSpec build();
+public final class com.itmecasey.barelycore.api.flora.CropBuilder :: public static com.itmecasey.barelycore.api.flora.CropBuilder create(java.lang.String, java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn biomeSpawn();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.CropSpec(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.flora.CropStyle, int, int, int, int, com.itmecasey.barelycore.api.flora.PlantModel, java.lang.String, java.lang.String, int, int, int, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.flora.TextureSource, java.lang.String, int, int, java.util.Map<java.lang.Integer, com.itmecasey.barelycore.api.flora.TextureSource>, java.util.Map<java.lang.Integer, com.itmecasey.barelycore.api.material.MaterialEffect>, com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.CropStyle style();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.PlantModel modelType();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customSeed();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect seedEffect();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int cropColor();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int dropMax();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int dropMin();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int foliageColor();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int maxAge();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int seedColor();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int seedSecondaryColor();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int seedVariant();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int stages();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public int visualStageForAge(int);
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String displayName();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String dropItem();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String id();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String seedDisplayName();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.lang.String seedId();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.util.Map<java.lang.Integer, com.itmecasey.barelycore.api.flora.TextureSource> stageTextures();
+public final class com.itmecasey.barelycore.api.flora.CropSpec extends java.lang.Record :: public java.util.Map<java.lang.Integer, com.itmecasey.barelycore.api.material.MaterialEffect> stageEffects();
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle>
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public com.itmecasey.barelycore.api.flora.PlantModel defaultModel();
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public java.lang.String templateName();
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static com.itmecasey.barelycore.api.flora.CropStyle valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static com.itmecasey.barelycore.api.flora.CropStyle[] values();
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static final com.itmecasey.barelycore.api.flora.CropStyle BUSH;
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static final com.itmecasey.barelycore.api.flora.CropStyle GRAIN;
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static final com.itmecasey.barelycore.api.flora.CropStyle ROOT;
+public final class com.itmecasey.barelycore.api.flora.CropStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.CropStyle> :: public static final com.itmecasey.barelycore.api.flora.CropStyle VINE;
+public final class com.itmecasey.barelycore.api.flora.FloraAssets
+public final class com.itmecasey.barelycore.api.flora.FloraAssets :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.CropSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraAssets :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.FlowerSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraAssets :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.PlantSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraAssets :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraAssets :: public static void install(java.nio.file.Path, java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset>, boolean) throws java.io.IOException;
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks :: public static com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks createCrop(com.itmecasey.barelycore.api.flora.CropSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks :: public static com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks createFlower(com.itmecasey.barelycore.api.flora.FlowerSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks :: public static com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks createFlower(com.itmecasey.barelycore.api.flora.FlowerSpec, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, float);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks :: public static com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks createPlant(com.itmecasey.barelycore.api.flora.PlantSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks :: public static com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks createTree(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks(net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.resources.Identifier, net.minecraft.world.item.Item);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier cropId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier seedId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public net.minecraft.world.item.Item seedItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block crop();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$CropBlocks extends java.lang.Record :: public void registerAll(java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block>, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks(net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item, net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier flowerId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier pottedId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public net.minecraft.world.item.Item flowerItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block flower();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block potted();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$FlowerBlocks extends java.lang.Record :: public void registerAll(java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block>, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks(net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier plantId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public net.minecraft.world.item.Item plantItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block plant();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$PlantBlocks extends java.lang.Record :: public void registerAll(java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block>, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks(net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item, net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item, net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item, net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item, net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block, net.minecraft.world.item.Item);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier leavesId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier logId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier planksId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier saplingId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.resources.Identifier strippedLogId();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.item.Item leavesItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.item.Item logItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.item.Item planksItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.item.Item saplingItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.item.Item strippedLogItem();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block leaves();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block log();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block planks();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block sapling();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public net.minecraft.world.level.block.Block strippedLog();
+public final class com.itmecasey.barelycore.api.flora.FloraBlocks$TreeBlocks extends java.lang.Record :: public void registerAll(java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.level.block.Block>, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.item.Item>);
+public final class com.itmecasey.barelycore.api.flora.FloraData
+public final class com.itmecasey.barelycore.api.flora.FloraData :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.CropSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraData :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.FlowerSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraData :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.PlantSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraData :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraData :: public static void install(java.nio.file.Path, java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset>, boolean) throws java.io.IOException;
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.CropSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.FlowerSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.PlantSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.FloraWorldgen :: public static void install(java.nio.file.Path, java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset>, boolean) throws java.io.IOException;
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder accentColor(int);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder colors(int, int, int);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder customTexture(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder dyeOutput(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder effect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder petalColor(int);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder potted(boolean);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder spawnInBiomes(com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder stemColor(int);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerBuilder style(com.itmecasey.barelycore.api.flora.FlowerStyle);
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public com.itmecasey.barelycore.api.flora.FlowerSpec build();
+public final class com.itmecasey.barelycore.api.flora.FlowerBuilder :: public static com.itmecasey.barelycore.api.flora.FlowerBuilder create(java.lang.String, java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public boolean hasAccentColor();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public boolean potted();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn biomeSpawn();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FlowerSpec(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.flora.FlowerStyle, int, int, int, boolean, java.lang.String, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.FlowerStyle style();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customTexture();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect effect();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public int accentColor();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public int petalColor();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public int stemColor();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public java.lang.String displayName();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public java.lang.String dyeOutput();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public java.lang.String id();
+public final class com.itmecasey.barelycore.api.flora.FlowerSpec extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle>
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public java.lang.String templateName();
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static com.itmecasey.barelycore.api.flora.FlowerStyle valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static com.itmecasey.barelycore.api.flora.FlowerStyle[] values();
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static final com.itmecasey.barelycore.api.flora.FlowerStyle BLOSSOM;
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static final com.itmecasey.barelycore.api.flora.FlowerStyle CLUSTER;
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static final com.itmecasey.barelycore.api.flora.FlowerStyle STAR;
+public final class com.itmecasey.barelycore.api.flora.FlowerStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.FlowerStyle> :: public static final com.itmecasey.barelycore.api.flora.FlowerStyle TULIP;
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder colors(int, int);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder customTexture(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder effect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder primaryColor(int);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder secondaryColor(int);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder spawnInBiomes(com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantBuilder style(com.itmecasey.barelycore.api.flora.PlantStyle);
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public com.itmecasey.barelycore.api.flora.PlantSpec build();
+public final class com.itmecasey.barelycore.api.flora.PlantBuilder :: public static com.itmecasey.barelycore.api.flora.PlantBuilder create(java.lang.String, java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel>
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public java.lang.String parentModel();
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public java.lang.String textureKey();
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public static com.itmecasey.barelycore.api.flora.PlantModel valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public static com.itmecasey.barelycore.api.flora.PlantModel[] values();
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public static final com.itmecasey.barelycore.api.flora.PlantModel CROP;
+public final class com.itmecasey.barelycore.api.flora.PlantModel extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantModel> :: public static final com.itmecasey.barelycore.api.flora.PlantModel CROSS;
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn biomeSpawn();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.PlantSpec(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.flora.PlantStyle, int, int, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.PlantStyle style();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customTexture();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect effect();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public int primaryColor();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public int secondaryColor();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public java.lang.String displayName();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public java.lang.String id();
+public final class com.itmecasey.barelycore.api.flora.PlantSpec extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle>
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public java.lang.String templateName();
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static com.itmecasey.barelycore.api.flora.PlantStyle valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static com.itmecasey.barelycore.api.flora.PlantStyle[] values();
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static final com.itmecasey.barelycore.api.flora.PlantStyle FERN;
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static final com.itmecasey.barelycore.api.flora.PlantStyle MUSHROOM;
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static final com.itmecasey.barelycore.api.flora.PlantStyle REED;
+public final class com.itmecasey.barelycore.api.flora.PlantStyle extends java.lang.Enum<com.itmecasey.barelycore.api.flora.PlantStyle> :: public static final com.itmecasey.barelycore.api.flora.PlantStyle TUFT;
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public byte[] readBytes();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource(java.lang.ClassLoader, java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public java.lang.ClassLoader loader();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ClasspathResource extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public java.lang.String path();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public byte[] readBytes();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public com.itmecasey.barelycore.api.flora.TextureSource$ExistingId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$ExistingId extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public java.lang.String textureId();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public byte[] readBytes();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public com.itmecasey.barelycore.api.flora.TextureSource$FilePath(java.nio.file.Path);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$FilePath extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public java.nio.file.Path path();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public byte[] bytes();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public byte[] readBytes();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public com.itmecasey.barelycore.api.flora.TextureSource$PngBytes(byte[]);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.TextureSource$PngBytes extends java.lang.Record implements com.itmecasey.barelycore.api.flora.TextureSource :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder canopy(com.itmecasey.barelycore.api.flora.TreeCanopy);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder customLeaves(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder customLog(com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder customPlanks(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder customSapling(com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder customStrippedLog(com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder heartwoodColor(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder leafColor(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder leafEffect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder leafVariant(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder leavesId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder logColor(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder logEffect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder logId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder planksId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder saplingEffect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder saplingId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder saplingVariant(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder spawnInBiomes(com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder strippedLogId(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder trunkHeight(int, int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeBuilder woodVariant(int);
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public com.itmecasey.barelycore.api.flora.TreeSpec build();
+public final class com.itmecasey.barelycore.api.flora.TreeBuilder :: public static com.itmecasey.barelycore.api.flora.TreeBuilder create(java.lang.String, java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy>
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static com.itmecasey.barelycore.api.flora.TreeCanopy valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static com.itmecasey.barelycore.api.flora.TreeCanopy[] values();
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static final com.itmecasey.barelycore.api.flora.TreeCanopy ACACIA;
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static final com.itmecasey.barelycore.api.flora.TreeCanopy BIRCH;
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static final com.itmecasey.barelycore.api.flora.TreeCanopy CHERRY;
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static final com.itmecasey.barelycore.api.flora.TreeCanopy OAK;
+public final class com.itmecasey.barelycore.api.flora.TreeCanopy extends java.lang.Enum<com.itmecasey.barelycore.api.flora.TreeCanopy> :: public static final com.itmecasey.barelycore.api.flora.TreeCanopy SPRUCE;
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public boolean hasHeartwoodColor();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.BiomeSpawn biomeSpawn();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customLeaves();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customLogSide();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customLogTop();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customPlanks();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customSapling();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customStrippedLogSide();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TextureSource customStrippedLogTop();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TreeCanopy canopy();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.flora.TreeSpec(java.lang.String, java.lang.String, java.lang.String, int, int, int, int, int, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.material.MaterialEffect, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TextureSource, com.itmecasey.barelycore.api.flora.TreeCanopy, int, int, com.itmecasey.barelycore.api.flora.BiomeSpawn);
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect leafEffect();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect logEffect();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect saplingEffect();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int baseHeight();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int heartwoodColor();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int heightRand();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int leafColor();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int leafVariant();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int logColor();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int saplingVariant();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public int woodVariant();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String displayName();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String featureId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String leavesId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String logId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String planksId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String saplingId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String strippedLogId();
+public final class com.itmecasey.barelycore.api.flora.TreeSpec extends java.lang.Record :: public java.lang.String woodName();
 public final class com.itmecasey.barelycore.api.fluid.BarelyCoreFluid extends java.lang.Record
 public final class com.itmecasey.barelycore.api.fluid.BarelyCoreFluid extends java.lang.Record :: public com.itmecasey.barelycore.api.fluid.BarelyCoreFluid(java.util.function.Supplier<net.minecraft.world.level.material.FlowingFluid>, java.util.function.Supplier<net.minecraft.world.level.material.FlowingFluid>, java.util.function.Supplier<net.minecraft.world.level.block.LiquidBlock>, java.util.function.Supplier<net.minecraft.world.item.Item>);
 public final class com.itmecasey.barelycore.api.fluid.BarelyCoreFluid extends java.lang.Record :: public final boolean equals(java.lang.Object);
@@ -833,44 +1237,86 @@ public final class com.itmecasey.barelycore.api.material.MaterialAssets :: publi
 public final class com.itmecasey.barelycore.api.material.MaterialData
 public final class com.itmecasey.barelycore.api.material.MaterialData :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> createAll(java.lang.Iterable<com.itmecasey.barelycore.api.material.MaterialItem>);
 public final class com.itmecasey.barelycore.api.material.MaterialData :: public static void install(java.nio.file.Path, java.lang.Iterable<com.itmecasey.barelycore.api.material.MaterialItem>, boolean) throws java.io.IOException;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect>
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public boolean interpolate();
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public boolean isAnimated();
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public int frameTime();
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public int frames();
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static com.itmecasey.barelycore.api.material.MaterialEffect valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static com.itmecasey.barelycore.api.material.MaterialEffect[] values();
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect EMBERS;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect NONE;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect PULSE;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect SHIMMER;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect SPARKLE;
+public final class com.itmecasey.barelycore.api.material.MaterialEffect extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialEffect> :: public static final com.itmecasey.barelycore.api.material.MaterialEffect SPARKS;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm>
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public boolean isBlock();
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public boolean isColumnBlock();
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public boolean isCrossBlock();
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static com.itmecasey.barelycore.api.material.MaterialForm valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static com.itmecasey.barelycore.api.material.MaterialForm[] values();
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm BOLT;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm BRICKS;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm CLUMP;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm COIN;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm CRUSHED;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm CRYSTAL;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm CRYSTAL_BLOCK;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm DEEPSLATE_ORE;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm DIRTY_DUST;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm DUST;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm END_ORE;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm ESSENCE;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm FABRIC_ROLL;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm FIBERS;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm FOIL;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm GEAR;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm GEM;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm GRAVEL;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm INGOT;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm LEAVES;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm LOG;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm NETHER_ORE;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm NUGGET;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm ORE;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm PLANKS;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm PLATE;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm PRISM;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm RAW;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm RAW_BLOCK;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm RING;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm ROD;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SAND;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SAPLING;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SEED;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SHARD;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SMALL_DUST;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm SPRING;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm STORAGE_BLOCK;
+public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm STRIPPED_LOG;
 public final class com.itmecasey.barelycore.api.material.MaterialForm extends java.lang.Enum<com.itmecasey.barelycore.api.material.MaterialForm> :: public static final com.itmecasey.barelycore.api.material.MaterialForm WIRE;
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public boolean hasSecondaryColor();
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialEffect effect();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialForm form();
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem withEffect(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem withSecondaryColor(int);
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem withVariant(int);
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.material.MaterialForm, int);
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.material.MaterialForm, int, com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.material.MaterialForm, int, int, com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialItem(java.lang.String, java.lang.String, java.lang.String, com.itmecasey.barelycore.api.material.MaterialForm, int, int, com.itmecasey.barelycore.api.material.MaterialEffect, int);
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public final boolean equals(java.lang.Object);
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public final int hashCode();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public final java.lang.String toString();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public int color();
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public int secondaryColor();
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public int variant();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public java.lang.String displayName();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public java.lang.String id();
 public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.material.MaterialItem extends java.lang.Record :: public static final int NO_SECONDARY_COLOR;
 public final class com.itmecasey.barelycore.api.material.MaterialItems
 public final class com.itmecasey.barelycore.api.material.MaterialItems :: public static net.minecraft.world.item.Item create(com.itmecasey.barelycore.api.material.MaterialItem);
 public final class com.itmecasey.barelycore.api.material.MaterialItems :: public static net.minecraft.world.item.Item create(com.itmecasey.barelycore.api.material.MaterialItem, java.util.function.Function<com.itmecasey.barelycore.api.material.MaterialItem, net.minecraft.world.item.Item$Properties>);
@@ -878,7 +1324,46 @@ public final class com.itmecasey.barelycore.api.material.MaterialItems :: public
 public final class com.itmecasey.barelycore.api.material.MaterialItems :: public static void registerAll(java.lang.Iterable<com.itmecasey.barelycore.api.material.MaterialItem>, java.util.function.Function<com.itmecasey.barelycore.api.material.MaterialItem, net.minecraft.world.item.Item$Properties>, java.util.function.BiConsumer<net.minecraft.resources.Identifier, net.minecraft.world.item.Item>);
 public final class com.itmecasey.barelycore.api.material.MaterialSprites
 public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static byte[] png(com.itmecasey.barelycore.api.material.MaterialForm, int);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static byte[] png(com.itmecasey.barelycore.api.material.MaterialForm, int, com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static byte[] png(com.itmecasey.barelycore.api.material.MaterialForm, int, int, com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static byte[] png(com.itmecasey.barelycore.api.material.MaterialForm, int, int, com.itmecasey.barelycore.api.material.MaterialEffect, int);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static byte[] pngTop(com.itmecasey.barelycore.api.material.MaterialForm, int, int, com.itmecasey.barelycore.api.material.MaterialEffect, int);
 public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static int sampleColor(java.awt.image.BufferedImage);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static int variantCount(com.itmecasey.barelycore.api.material.MaterialForm);
+public final class com.itmecasey.barelycore.api.material.MaterialSprites :: public static java.lang.String mcmeta(com.itmecasey.barelycore.api.material.MaterialEffect);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen
+public final class com.itmecasey.barelycore.api.material.OreWorldgen :: public static com.itmecasey.barelycore.api.material.OreWorldgen$Builder builder(java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen :: public static java.util.List<com.itmecasey.barelycore.api.material.MaterialAsset> create(com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder biomes(java.lang.String...);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder deepslateOre(java.lang.String);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder discardOnAirExposure(float);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder endOre(java.lang.String);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder heightRange(int, int);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder netherOre(java.lang.String);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder stoneOre(java.lang.String);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder triangle(boolean);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder veinSize(int);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$Builder veinsPerChunk(int);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$Builder :: public com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec build();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public boolean triangle();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, int, int, int, boolean, float, java.util.List<java.lang.String>);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public float discardChanceOnAirExposure();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public int maxY();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public int minY();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public int veinSize();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public int veinsPerChunk();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String deepslateOre();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String endOre();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String featureId();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String namespace();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String netherOre();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.lang.String stoneOre();
+public final class com.itmecasey.barelycore.api.material.OreWorldgen$OreSpec extends java.lang.Record :: public java.util.List<java.lang.String> biomes();
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D>
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D> :: public net.minecraft.world.inventory.MenuType<M> type();
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D> :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, D> com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M, D> register(java.lang.String, java.lang.String, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, D>, com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>);
@@ -972,6 +1457,8 @@ public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.l
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TEXT;
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TEXT_MUTED;
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TRACK;
+public interface com.itmecasey.barelycore.api.client.BarelyCoreClient$ItemTooltipListener
+public interface com.itmecasey.barelycore.api.client.BarelyCoreClient$ItemTooltipListener :: public abstract void append(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, net.minecraft.world.item.TooltipFlag, java.util.List<net.minecraft.network.chat.Component>);
 public interface com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Element
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget :: public abstract boolean acceptsGhost(net.minecraft.world.item.ItemStack);
@@ -1050,6 +1537,23 @@ public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract boolean loaded();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract void save();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public default void beforeChange();
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener :: public abstract boolean onBreak(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener :: public abstract boolean onFall(net.minecraft.world.entity.LivingEntity, double, float);
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickBlockListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickBlockListener :: public abstract net.minecraft.world.InteractionResult onRightClick(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickItemListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickItemListener :: public abstract net.minecraft.world.InteractionResult onRightClick(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.InteractionHand);
+public interface com.itmecasey.barelycore.api.flora.TextureSource
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public abstract byte[] readBytes();
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public default boolean isExisting();
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public default java.lang.String existingTextureId();
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource existing(java.lang.String);
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource file(java.nio.file.Path);
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource png(byte[]);
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource resource(java.lang.ClassLoader, java.lang.String);
+public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource resource(java.lang.String);
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S>
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S> :: public abstract boolean move(S, int, int, boolean);
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>

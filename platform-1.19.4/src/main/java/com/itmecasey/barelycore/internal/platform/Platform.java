@@ -104,6 +104,17 @@ public interface Platform {
     <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage);
 
+    <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes);
+
+    <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacements.Type placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule);
+
+    Item spawnEgg(Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,
+            int baseColor, int spotColor);
+
     final class Holder {
         private static final Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())
                 .findFirst().orElseThrow(() -> new IllegalStateException("Barely Core has no platform implementation"));

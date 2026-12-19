@@ -27,6 +27,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class ForgeClientPlatform implements ClientPlatform {
     private static final List<Runnable> SCREENS = new ArrayList<>();
     private static final List<Consumer<EntityRenderersEvent.RegisterRenderers>> RENDERERS = new ArrayList<>();
+    private static final java.util.List<java.util.function.Consumer<net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions>> LAYERS = new java.util.ArrayList<>();
     private static final List<KeyMapping> KEYS = new ArrayList<>();
 
     public static void install(IEventBus modBus) {
@@ -39,6 +40,11 @@ public final class ForgeClientPlatform implements ClientPlatform {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             synchronized (RENDERERS) {
                 RENDERERS.forEach(renderer -> renderer.accept(event));
+            }
+        });
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            synchronized (LAYERS) {
+                LAYERS.forEach(layer -> layer.accept(event));
             }
         });
         modBus.addListener((RegisterKeyMappingsEvent event) -> {
@@ -68,6 +74,23 @@ public final class ForgeClientPlatform implements ClientPlatform {
             BlockEntityRendererProvider<T> renderer) {
         synchronized (RENDERERS) {
             RENDERERS.add(event -> event.registerBlockEntityRenderer(type.get(), renderer));
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        synchronized (RENDERERS) {
+            RENDERERS.add(event -> event.registerEntityRenderer(type.get(), renderer));
+        }
+    }
+
+    @Override
+    public void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        synchronized (LAYERS) {
+            LAYERS.add(event -> event.registerLayerDefinition(location, definition));
         }
     }
 

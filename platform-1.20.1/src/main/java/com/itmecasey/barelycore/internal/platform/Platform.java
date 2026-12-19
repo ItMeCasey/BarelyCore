@@ -11,8 +11,10 @@ import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import java.nio.file.Path;
 import java.util.ServiceLoader;
 import java.util.Set;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.BiConsumer;
@@ -101,6 +103,30 @@ public interface Platform {
 
     <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage);
+
+    <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes);
+
+    <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacements.Type placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule);
+
+    Item spawnEgg(Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,
+            int baseColor, int spotColor);
+
+    Path gameDir();
+
+    default void reloadListener(ResourceLocation id, PreparableReloadListener listener) { }
+
+    default void addBiomeFeature(ResourceLocation placedFeatureId, java.util.List<String> biomes) {
+        addBiomeFeature(placedFeatureId, biomes, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION);
+    }
+
+    default void addBiomeFeature(ResourceLocation placedFeatureId, java.util.List<String> biomes,
+            net.minecraft.world.level.levelgen.GenerationStep.Decoration step) { }
+
+    default void flammable(Supplier<? extends Block> block, int igniteOdds, int burnOdds) { }
 
     final class Holder {
         private static final Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())

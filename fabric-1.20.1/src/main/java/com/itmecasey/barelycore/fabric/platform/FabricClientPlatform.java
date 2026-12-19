@@ -27,7 +27,16 @@ public final class FabricClientPlatform implements ClientPlatform {
         FabricOverlayHooks.install();
         ClientTickEvents.END_CLIENT_TICK.register(client ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(client)));
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FabricConfigs.restore());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            FabricConfigs.restore();
+            Events.CLIENT_LEAVE.forEach(Runnable::run);
+        });
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, flag, lines) -> {
+            for (Object raw : Events.ITEM_TOOLTIP) {
+                ((com.itmecasey.barelycore.api.client.BarelyCoreClient.ItemTooltipListener) raw)
+                        .append(stack, flag, lines);
+            }
+        });
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(screen);
             if (button != null) net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(button);
@@ -54,6 +63,19 @@ public final class FabricClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(type.get(), renderer);
+    }
+
+    @Override
+    public void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            java.util.function.Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(location, definition::get);
+    }
+
+    @Override
     public void configScreen(String modId, java.util.function.Function<Screen, Screen> factory) {
         com.itmecasey.barelycore.internal.ConfigScreens.add(modId, factory);
     }
@@ -67,5 +89,19 @@ public final class FabricClientPlatform implements ClientPlatform {
     @Override
     public void keyMapping(KeyMapping mapping) {
         KeyBindingHelper.registerKeyBinding(mapping);
+    }
+
+    @Override
+    public void blockColor(net.minecraft.client.color.block.BlockColor color,
+            java.util.List<Supplier<? extends net.minecraft.world.level.block.Block>> blocks) {
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(color,
+                blocks.stream().map(Supplier::get).toArray(net.minecraft.world.level.block.Block[]::new));
+    }
+
+    @Override
+    public void hudLayer(ResourceLocation id,
+            java.util.function.BiConsumer<com.itmecasey.barelycore.api.client.Canvas, Float> renderer) {
+        net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((graphics, partialTick) ->
+                renderer.accept(com.itmecasey.barelycore.api.client.Canvas.of(graphics), partialTick));
     }
 }

@@ -18,6 +18,84 @@ public final class ModJsMaterialTemplates {
         return ModJsArtStyle.recolor(source, rgb, specksOnly, dirty);
     }
 
+    /** Recolors a sapling texture using independent leaf and log colors. */
+    public static BufferedImage recolorSapling(String vanillaPath, int leafRgb, int logRgb) {
+        return recolorSapling(vanillaPath, "oak", leafRgb, logRgb);
+    }
+
+    /** Recolors a named sapling variant ({@code oak}, {@code birch}, {@code spruce}, {@code jungle}, {@code acacia}, {@code cherry}). */
+    public static BufferedImage recolorSapling(String vanillaPath, String variantName, int leafRgb, int logRgb) {
+        BufferedImage source = ModJsArtStyle.vanilla(vanillaPath);
+        String effectiveVariant = variantName;
+        if (source == null && "cherry".equals(variantName)) {
+            // cherry_sapling was added in Minecraft 1.20; fall back to dark_oak_sapling on 1.19.x.
+            source = ModJsArtStyle.vanilla("block/dark_oak_sapling");
+            effectiveVariant = "oak";
+        }
+        if (source == null) {
+            throw new IllegalStateException("Missing Minecraft texture assets/minecraft/textures/" + vanillaPath + ".png");
+        }
+        return ModJsArtStyle.recolorSapling(source, effectiveVariant, leafRgb, logRgb);
+    }
+
+    /** Derives a lighter, warmer heartwood color from a bark color. */
+    public static int deriveHeartwood(int barkRgb) {
+        return ModJsArtStyle.deriveHeartwood(barkRgb);
+    }
+
+    /** Recolors a log side texture with matte bark fissures (and neutral charcoal knots on {@code birch}). */
+    public static BufferedImage woodLog(String vanillaPath, int barkRgb, String variantName) {
+        return ModJsArtStyle.recolorWoodLog(requireVanilla(vanillaPath), barkRgb, variantName);
+    }
+
+    /** Recolors a log end-grain texture with bark rim and heartwood growth rings. */
+    public static BufferedImage woodLogTop(String vanillaPath, int barkRgb, int heartwoodRgb, String variantName) {
+        return ModJsArtStyle.recolorWoodLogTop(requireVanilla(vanillaPath), barkRgb, heartwoodRgb, variantName);
+    }
+
+    /** Recolors a stripped log side or end-grain texture with crisp matte grain. */
+    public static BufferedImage woodStripped(String vanillaPath, int heartwoodRgb, boolean isTop) {
+        return ModJsArtStyle.recolorWoodStripped(requireVanilla(vanillaPath), heartwoodRgb, isTop);
+    }
+
+    /** Recolors planks with desaturated board seams and subtle per-board variation. */
+    public static BufferedImage woodPlanks(String vanillaPath, int heartwoodRgb) {
+        return ModJsArtStyle.recolorWoodPlanks(requireVanilla(vanillaPath), heartwoodRgb);
+    }
+
+    private static BufferedImage requireVanilla(String vanillaPath) {
+        BufferedImage source = ModJsArtStyle.vanilla(vanillaPath);
+        if (source == null) {
+            throw new IllegalStateException("Missing Minecraft texture assets/minecraft/textures/" + vanillaPath + ".png");
+        }
+        return source;
+    }
+
+    /** Recolors a bundled 32x32 seed variant in two-tone botanical style. */
+    public static BufferedImage seedAsset(String kind, int variant, int primaryRgb, int secondaryRgb) {
+        String path = "/assets/barelycore/textures/material/" + kind + ".png";
+        try (var stream = ModJsMaterialTemplates.class.getResourceAsStream(path)) {
+            BufferedImage image = stream == null ? null : javax.imageio.ImageIO.read(stream);
+            if (image == null) throw new IllegalStateException("Missing or unreadable material template " + path);
+            return ModJsArtStyle.recolorSeed(image, variant, primaryRgb, secondaryRgb);
+        } catch (java.io.IOException exception) {
+            throw new IllegalStateException("Could not read material template " + path, exception);
+        }
+    }
+
+    /** Keeps {@code hostPath} untouched and overlays recolored ore specks from {@code speckPath}. */
+    public static BufferedImage compositeOre(String hostPath, String speckPath, int rgb) {
+        BufferedImage host = ModJsArtStyle.vanilla(hostPath);
+        if (host == null) {
+            throw new IllegalStateException("Missing Minecraft texture assets/minecraft/textures/" + hostPath + ".png");
+        }
+        BufferedImage speck = ModJsArtStyle.vanilla(speckPath);
+        if (speck == null) {
+            throw new IllegalStateException("Missing Minecraft texture assets/minecraft/textures/" + speckPath + ".png");
+        }
+        return ModJsArtStyle.compositeOre(host, speck, rgb);
+    }
+
     public static boolean[][] gear() {
         return ModJsArtStyle.gear();
     }

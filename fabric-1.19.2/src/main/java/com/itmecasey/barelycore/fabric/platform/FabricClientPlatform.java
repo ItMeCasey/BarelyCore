@@ -54,6 +54,19 @@ public final class FabricClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(type.get(), renderer);
+    }
+
+    @Override
+    public void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            java.util.function.Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry.registerModelLayer(location, definition::get);
+    }
+
+    @Override
     public void configScreen(String modId, java.util.function.Function<Screen, Screen> factory) {
         com.itmecasey.barelycore.internal.ConfigScreens.add(modId, factory);
     }

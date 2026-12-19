@@ -21,6 +21,47 @@ public final class FabricEvents {
                 Events.SERVER_TICK.forEach(listener -> listener.accept(server)));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 Events.PLAYER_JOIN.forEach(listener -> listener.accept(handler.getPlayer())));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                Events.PLAYER_LEAVE.forEach(listener -> listener.accept(handler.getPlayer())));
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
+                Events.DATAPACK_SYNC.forEach(listener -> listener.accept(player, joined)));
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (!source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)) return true;
+            for (var listener : Events.FALL_DAMAGE) {
+                if (listener.onFall(entity, entity.fallDistance, 1.0F)) return false;
+            }
+            return true;
+        });
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+                var result = listener.onRightClick(player, level, hand, hit);
+                if (result != net.minecraft.world.InteractionResult.PASS) return result;
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        });
+        net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
+            var stack = player.getItemInHand(hand);
+            for (var listener : Events.RIGHT_CLICK_ITEM) {
+                var result = listener.onRightClick(player, level, hand);
+                if (result != net.minecraft.world.InteractionResult.PASS) {
+                    return new net.minecraft.world.InteractionResultHolder<>(result, stack);
+                }
+            }
+            return net.minecraft.world.InteractionResultHolder.pass(stack);
+        });
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
+            for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, player, pos, state)) return false;
+            }
+            return true;
+        });
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) ->
+                Events.LIVING_DEATH.forEach(listener -> listener.accept(entity, source)));
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
+                Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(newPlayer, alive)));
+        net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register(
+                (player, origin, destination) ->
+                        Events.PLAYER_CHANGE_DIMENSION.forEach(listener -> listener.accept(player)));
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
                 Events.COMMANDS.forEach(listener -> listener.accept(dispatcher, context)));
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register((tab, output) -> {

@@ -38,7 +38,9 @@ public final class BarelyCore {
         }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());
+            com.itmecasey.barelycore.selftest.EntitySelfTest.register();
             ServerStartedEvent.BUS.addListener((ServerStartedEvent event) -> {
+                com.itmecasey.barelycore.selftest.EntitySelfTest.run(event.getServer().overworld());
                 ForgeTransferSelfTest.run();
                 apiTests.run(event.getServer().overworld());
                 SelfTest.run(event.getServer());

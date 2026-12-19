@@ -31,6 +31,71 @@ public final class ForgeEvents {
                 Events.PLAYER_JOIN.forEach(listener -> listener.accept(player));
             }
         });
+        PlayerEvent.PlayerLoggedOutEvent.BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_LEAVE.forEach(listener -> listener.accept(player));
+            }
+        });
+        net.minecraftforge.event.OnDatapackSyncEvent.BUS.addListener((net.minecraftforge.event.OnDatapackSyncEvent event) -> {
+            boolean joined = event.getPlayer() != null;
+            event.getPlayers().forEach(player ->
+                    Events.DATAPACK_SYNC.forEach(listener -> listener.accept(player, joined)));
+        });
+        net.minecraftforge.event.AddReloadListenerEvent.BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent event) ->
+                Events.RELOAD_LISTENERS.forEach(entry -> event.addListener(entry.listener())));
+        net.minecraftforge.event.entity.living.LivingFallEvent.BUS.addListener((net.minecraftforge.event.entity.living.LivingFallEvent event) -> {
+            for (var listener : Events.FALL_DAMAGE) {
+                if (listener.onFall(event.getEntity(), event.getDistance(), event.getDamageMultiplier())) {
+                    return true;
+                }
+            }
+            return false;
+        });
+        net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock.BUS.addListener(
+                (net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) -> {
+            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+                var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
+                if (result != net.minecraft.world.InteractionResult.PASS) {
+                    event.setCancellationResult(result);
+                    return true;
+                }
+            }
+            return false;
+        });
+        net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem.BUS.addListener(
+                (net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event) -> {
+            for (var listener : Events.RIGHT_CLICK_ITEM) {
+                var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand());
+                if (result != net.minecraft.world.InteractionResult.PASS) {
+                    event.setCancellationResult(result);
+                    return true;
+                }
+            }
+            return false;
+        });
+        net.minecraftforge.event.level.BlockEvent.BreakEvent.BUS.addListener(
+                (net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
+            if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return false;
+            for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
+                    return true;
+                }
+            }
+            return false;
+        });
+        net.minecraftforge.event.entity.living.LivingDeathEvent.BUS.addListener(
+                (net.minecraftforge.event.entity.living.LivingDeathEvent event) ->
+                Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
+        PlayerEvent.PlayerRespawnEvent.BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(player, event.isEndConquered()));
+            }
+        });
+        PlayerEvent.PlayerChangedDimensionEvent.BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_CHANGE_DIMENSION.forEach(listener -> listener.accept(player));
+            }
+        });
         RegisterCommandsEvent.BUS.addListener((RegisterCommandsEvent event) -> Events.COMMANDS.forEach(
                 listener -> listener.accept(event.getDispatcher(), event.getBuildContext())));
     }

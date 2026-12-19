@@ -24,6 +24,13 @@ public interface ClientPlatform {
     <T extends BlockEntity> void blockEntityRenderer(
             Supplier<? extends BlockEntityType<T>> type, BlockEntityRendererProvider<T> renderer);
 
+    <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer);
+
+    void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition);
+
     void keyMapping(KeyMapping mapping);
 
     /** Has the loader's mod list open {@code factory} from the Config button of {@code modId}, where it has one. */

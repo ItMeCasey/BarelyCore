@@ -32,13 +32,16 @@ public final class BarelyCore {
         ForgeEvents.install(modBus);
         ForgeHeld.install();
         ForgePlatform.install();
+        com.itmecasey.barelycore.forge.platform.ForgePlatform.registerEntities(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ForgePlatform::buildChannels));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeClientPlatform.install(modBus);
             }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());
+            com.itmecasey.barelycore.selftest.EntitySelfTest.register();
             MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+                com.itmecasey.barelycore.selftest.EntitySelfTest.run(event.getServer().overworld());
                 apiTests.run(event.getServer().overworld());
                 SelfTest.run(event.getServer());
             });

@@ -22,6 +22,7 @@ import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -107,8 +108,42 @@ public final class ForgePlatform implements Platform {
     private static final List<Exposure> EXPOSURES = new ArrayList<>();
     private static int exposureCount;
 
-    /** Offers every exposed block entity storage through Forge's capabilities. */
+    private static final List<Consumer<net.minecraftforge.event.entity.EntityAttributeCreationEvent>> ATTRIBUTES = new ArrayList<>();
+    private static final List<Consumer<net.minecraftforge.event.entity.SpawnPlacementRegisterEvent>> PLACEMENTS = new ArrayList<>();
+
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        synchronized (ATTRIBUTES) {
+            ATTRIBUTES.add(event -> event.put(type.get(), attributes.get().build()));
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        synchronized (PLACEMENTS) {
+            PLACEMENTS.add(event -> event.register(type.get(), placement, heightmap, rule,
+                    net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));
+        }
+    }
+
+    /** Offers every exposed block entity storage through Forge's capabilities, and hands over mobs' attributes and spawn placements. */
     public static void install() {
+        net.minecraftforge.event.entity.EntityAttributeCreationEvent.BUS.addListener(
+                (net.minecraftforge.event.entity.EntityAttributeCreationEvent event) -> {
+                    synchronized (ATTRIBUTES) {
+                        ATTRIBUTES.forEach(entry -> entry.accept(event));
+                    }
+                });
+        net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.BUS.addListener(
+                (net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) -> {
+                    synchronized (PLACEMENTS) {
+                        PLACEMENTS.forEach(entry -> entry.accept(event));
+                    }
+                });
         AttachCapabilitiesEvent.BlockEntities.BUS.addListener(ForgePlatform::attach);
     }
 
@@ -489,5 +524,10 @@ public final class ForgePlatform implements Platform {
             FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint, bucketId));
         }
         return fluid;
+    }
+
+    @Override
+    public java.nio.file.Path gameDir() {
+        return net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get();
     }
 }

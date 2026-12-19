@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +32,10 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class NeoForgeClientPlatform implements ClientPlatform {
     private static final List<Consumer<RegisterEvent>> SCREENS = new ArrayList<>();
     private static final List<Consumer<RegisterEvent>> RENDERERS = new ArrayList<>();
+    private static final List<Consumer<EntityRenderersEvent.RegisterLayerDefinitions>> LAYERS = new ArrayList<>();
     private static final List<KeyMapping> KEYS = new ArrayList<>();
+    private static final List<Consumer<net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources>> BLOCK_TINTS = new ArrayList<>();
+    private static final List<Consumer<net.neoforged.neoforge.client.event.RegisterHudLayersEvent>> HUD_LAYERS = new ArrayList<>();
 
     @Override
     public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
@@ -46,8 +50,37 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     public <T extends BlockEntity, S extends BlockEntityRenderState> void blockEntityRenderer(
             Supplier<? extends BlockEntityType<T>> type, BlockEntityRendererProvider<T, S> renderer) {
         synchronized (RENDERERS) {
-            RENDERERS.add(event -> event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
-                    BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get()), () -> renderer));
+            RENDERERS.add(event -> {
+                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get()), () -> renderer);
+            });
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        synchronized (RENDERERS) {
+            RENDERERS.add(event -> {
+                if (event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) event.register(ClientRegistries.ENTITY_RENDERER,
+                        BuiltInRegistries.ENTITY_TYPE.getKey(type.get()), () -> renderer);
+            });
+        }
+    }
+
+    @Override
+    public void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        synchronized (LAYERS) {
+            LAYERS.add(event -> event.registerLayerDefinition(location, definition));
+        }
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        synchronized (LAYERS) {
+            LAYERS.forEach(layer -> layer.accept(event));
         }
     }
 
@@ -72,6 +105,39 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         }
     }
 
+    @Override
+    public void blockTint(List<net.minecraft.client.color.block.BlockTintSource> tints,
+            List<Supplier<? extends net.minecraft.world.level.block.Block>> blocks) {
+        synchronized (BLOCK_TINTS) {
+            BLOCK_TINTS.add(event -> event.register(tints,
+                    blocks.stream().map(Supplier::get).toArray(net.minecraft.world.level.block.Block[]::new)));
+        }
+    }
+
+    @Override
+    public void hudLayer(net.minecraft.resources.Identifier id,
+            java.util.function.BiConsumer<com.itmecasey.barelycore.api.client.Canvas, Float> renderer) {
+        synchronized (HUD_LAYERS) {
+            HUD_LAYERS.add(event -> event.registerAboveAll(id, graphics ->
+                    renderer.accept(com.itmecasey.barelycore.api.client.Canvas.of(graphics),
+                            net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true))));
+        }
+    }
+
+    @SubscribeEvent
+    public static void blockTints(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources event) {
+        synchronized (BLOCK_TINTS) {
+            BLOCK_TINTS.forEach(tint -> tint.accept(event));
+        }
+    }
+
+    @SubscribeEvent
+    public static void hudLayers(net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) {
+        synchronized (HUD_LAYERS) {
+            HUD_LAYERS.forEach(layer -> layer.accept(event));
+        }
+    }
+
     /** Screens and block entity renderers are client registry entries from 26.4. */
     @SubscribeEvent
     public static void clientRegistries(RegisterEvent event) {
@@ -81,7 +147,8 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         }
         synchronized (RENDERERS) {
             // Only during this registry: the menu and block entity types are not there yet in the others.
-                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) RENDERERS.forEach(renderer -> renderer.accept(event));
+                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)
+                        || event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) RENDERERS.forEach(renderer -> renderer.accept(event));
         }
     }
 
@@ -101,5 +168,18 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance()));
+    }
+
+    @SubscribeEvent
+    public static void loggingOut(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        Events.CLIENT_LEAVE.forEach(Runnable::run);
+    }
+
+    @SubscribeEvent
+    public static void itemTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
+        for (Object raw : Events.ITEM_TOOLTIP) {
+            ((com.itmecasey.barelycore.api.client.BarelyCoreClient.ItemTooltipListener) raw)
+                    .append(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
+        }
     }
 }

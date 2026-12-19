@@ -42,6 +42,18 @@ public final class BarelyCoreClient {
                 Objects.requireNonNull(renderer, "renderer"));
     }
 
+    public static <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        ClientPlatform.get().entityRenderer(Objects.requireNonNull(type, "type"), Objects.requireNonNull(renderer, "renderer"));
+    }
+
+    /** A model layer for an entity model, baked by the renderer through its context. */
+    public static void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        ClientPlatform.get().modelLayer(Objects.requireNonNull(location, "location"), Objects.requireNonNull(definition, "definition"));
+    }
+
     /** Registers a key binding and runs {@code onPress} once for each press. */
     public static void keyMapping(KeyMapping mapping, Consumer<Minecraft> onPress) {
         Objects.requireNonNull(mapping, "mapping");

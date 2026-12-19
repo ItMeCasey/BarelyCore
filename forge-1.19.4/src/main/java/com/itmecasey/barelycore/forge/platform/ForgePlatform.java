@@ -74,6 +74,49 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** The Forge 26.x side of the BarelyCore API. Mods are constructed in parallel, so shared state is locked. */
 public final class ForgePlatform implements Platform {
+    private static final java.util.List<java.util.function.Consumer<net.minecraftforge.event.entity.EntityAttributeCreationEvent>> ATTRIBUTES = new java.util.ArrayList<>();
+    private static final java.util.List<java.util.function.Consumer<net.minecraftforge.event.entity.SpawnPlacementRegisterEvent>> PLACEMENTS = new java.util.ArrayList<>();
+
+    /** Core's own mod bus listeners: hand over the attributes and spawn placements queued during mod construction. */
+    public static void registerEntities(net.minecraftforge.eventbus.api.IEventBus modBus) {
+        modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent event) -> {
+            synchronized (ATTRIBUTES) {
+                ATTRIBUTES.forEach(entry -> entry.accept(event));
+            }
+        });
+        modBus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) -> {
+            synchronized (PLACEMENTS) {
+                PLACEMENTS.forEach(entry -> entry.accept(event));
+            }
+        });
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            java.util.function.Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        synchronized (ATTRIBUTES) {
+            ATTRIBUTES.add(event -> event.put(type.get(), attributes.get().build()));
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacements.Type placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        synchronized (PLACEMENTS) {
+            PLACEMENTS.add(event -> event.register(type.get(), placement, heightmap, rule,
+                    net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));
+        }
+    }
+
+    @Override
+    public net.minecraft.world.item.Item spawnEgg(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,
+            int baseColor, int spotColor) {
+        return new net.minecraftforge.common.ForgeSpawnEggItem(type, baseColor, spotColor, new net.minecraft.world.item.Item.Properties());
+    }
+
     /** A fluid whose client appearance Core registers. */
     record Tinted(Supplier<FlowingFluid> source, Supplier<FlowingFluid> flowing, int tint) {}
 

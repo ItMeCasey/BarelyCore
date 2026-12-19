@@ -21,10 +21,13 @@ public final class BarelyCore {
         com.itmecasey.barelycore.neoforge.platform.NeoForgeEvents.install(modBus);
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerPayloads);
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerCapabilities);
+        com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform.registerEntities(modBus);
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new NeoForgeSelfTestHooks());
+            com.itmecasey.barelycore.selftest.EntitySelfTest.register();
             NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
                 NeoForgeTransferSelfTest.run();
+                com.itmecasey.barelycore.selftest.EntitySelfTest.run(event.getServer().overworld());
                 apiTests.run(event.getServer().overworld());
                 SelfTest.run(event.getServer());
             });

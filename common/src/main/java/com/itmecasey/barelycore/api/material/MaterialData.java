@@ -36,8 +36,13 @@ public final class MaterialData {
             if (!ids.add(id)) throw new IllegalArgumentException("Duplicate material item ID: " + id);
             if (item.form().isBlock()) {
                 files.put("data/" + item.namespace() + "/loot_table/blocks/" + item.id() + ".json", selfDrop(id));
-                tags.computeIfAbsent("data/minecraft/tags/block/mineable/" + tool(item.form()) + ".json",
-                        key -> new LinkedHashSet<>()).add(id);
+                String mineTool = tool(item.form());
+                if (mineTool != null) {
+                    tags.computeIfAbsent("data/minecraft/tags/block/mineable/" + mineTool + ".json",
+                            key -> new LinkedHashSet<>()).add(id);
+                }
+                addVanillaBlockTags(tags, item.form(), id);
+                addOreInGroundTags(tags, item.form(), id);
             }
             String material = material(item);
             if (material == null) continue;
@@ -72,10 +77,37 @@ public final class MaterialData {
 
     private static String tool(MaterialForm form) {
         return switch (form) {
+            case LEAVES -> "hoe";
+            case SAPLING -> null;
             case SAND, GRAVEL -> "shovel";
-            case LOG, PLANKS -> "axe";
+            case LOG, STRIPPED_LOG, PLANKS -> "axe";
             default -> "pickaxe";
         };
+    }
+
+    private static void addVanillaBlockTags(Map<String, Set<String>> tags, MaterialForm form, String id) {
+        String name = switch (form) {
+            case LEAVES -> "leaves";
+            case SAPLING -> "saplings";
+            case LOG, STRIPPED_LOG -> "logs";
+            case PLANKS -> "planks";
+            default -> null;
+        };
+        if (name == null) return;
+        tags.computeIfAbsent("data/minecraft/tags/block/" + name + ".json", key -> new LinkedHashSet<>()).add(id);
+        tags.computeIfAbsent("data/minecraft/tags/item/" + name + ".json", key -> new LinkedHashSet<>()).add(id);
+    }
+
+    private static void addOreInGroundTags(Map<String, Set<String>> tags, MaterialForm form, String id) {
+        String ground = switch (form) {
+            case DEEPSLATE_ORE -> "deepslate";
+            case NETHER_ORE -> "netherrack";
+            case END_ORE -> "end_stone";
+            default -> null;
+        };
+        if (ground == null) return;
+        tags.computeIfAbsent("data/c/tags/block/ores_in_ground/" + ground + ".json", key -> new LinkedHashSet<>()).add(id);
+        tags.computeIfAbsent("data/c/tags/item/ores_in_ground/" + ground + ".json", key -> new LinkedHashSet<>()).add(id);
     }
 
     private static String group(MaterialForm form) {
@@ -83,14 +115,24 @@ public final class MaterialData {
             case INGOT -> "ingots";
             case NUGGET -> "nuggets";
             case RAW -> "raw_materials";
-            case GEM -> "gems";
+            case GEM, CRYSTAL -> "gems";
             case DUST -> "dusts";
+            case SMALL_DUST -> "small_dusts";
+            case DIRTY_DUST -> "dirty_dusts";
             case PLATE -> "plates";
+            case FOIL -> "foils";
             case GEAR -> "gears";
             case ROD -> "rods";
             case WIRE -> "wires";
-            case STORAGE_BLOCK -> "storage_blocks";
-            case ORE -> "ores";
+            case RING -> "rings";
+            case CRUSHED -> "crushed_raw_materials";
+            case CLUMP -> "clumps";
+            case SHARD, PRISM -> "shards";
+            case COIN -> "coins";
+            case FIBERS -> "fibers";
+            case SEED -> "seeds";
+            case STORAGE_BLOCK, RAW_BLOCK, CRYSTAL_BLOCK -> "storage_blocks";
+            case ORE, DEEPSLATE_ORE, NETHER_ORE, END_ORE -> "ores";
             default -> null;
         };
     }
@@ -98,14 +140,59 @@ public final class MaterialData {
     /** The material an id names for its form, or null when the id does not follow the convention. */
     private static String material(MaterialItem item) {
         String id = item.id();
-        if (item.form() == MaterialForm.RAW) return id.startsWith("raw_") && id.length() > 4 ? id.substring(4) : null;
-        String suffix = switch (item.form()) {
-            case STORAGE_BLOCK -> "_block";
-            case GEM -> "";
-            default -> "_" + item.form().name().toLowerCase(java.util.Locale.ROOT);
+        return switch (item.form()) {
+            case RAW -> id.startsWith("raw_") && id.length() > 4 ? id.substring(4) : null;
+            case CRUSHED -> id.startsWith("crushed_") && id.length() > 8
+                    ? id.substring(8)
+                    : stripSuffix(id, "_crushed");
+            case SMALL_DUST -> {
+                String stripped = stripSuffix(id, "_small_dust");
+                if (stripped != null) yield stripped;
+                yield id.startsWith("small_") && id.endsWith("_dust") && id.length() > 11
+                        ? id.substring(6, id.length() - 5) : null;
+            }
+            case DIRTY_DUST -> {
+                String stripped = stripSuffix(id, "_dirty_dust");
+                if (stripped != null) yield stripped;
+                yield id.startsWith("dirty_") && id.endsWith("_dust") && id.length() > 11
+                        ? id.substring(6, id.length() - 5) : null;
+            }
+            case GEM, CRYSTAL -> {
+                String stripped = stripSuffix(id, "_gem", "_crystal");
+                yield stripped != null ? stripped : id;
+            }
+            case PRISM -> {
+                String stripped = stripSuffix(id, "_prism", "_shard");
+                yield stripped != null ? stripped : id;
+            }
+            case SHARD -> stripSuffix(id, "_shard", "_prism", "_crystal");
+            case FIBERS -> stripSuffix(id, "_fibers", "_fiber");
+            case SEED -> stripSuffix(id, "_seeds", "_seed");
+            case DEEPSLATE_ORE -> stripPrefixAndSuffix(id, "deepslate_", "_ore");
+            case NETHER_ORE -> stripPrefixAndSuffix(id, "nether_", "_ore");
+            case END_ORE -> stripPrefixAndSuffix(id, "end_", "_ore");
+            case RAW_BLOCK -> {
+                String stripped = stripSuffix(id, "_block");
+                yield stripped != null && stripped.startsWith("raw_") && stripped.length() > 4 ? stripped : null;
+            }
+            case CRYSTAL_BLOCK -> stripSuffix(id, "_crystal_block", "_block");
+            case STORAGE_BLOCK -> stripSuffix(id, "_block");
+            default -> stripSuffix(id, "_" + item.form().name().toLowerCase(java.util.Locale.ROOT));
         };
-        if (suffix.isEmpty()) return id;
-        return id.endsWith(suffix) && id.length() > suffix.length() ? id.substring(0, id.length() - suffix.length()) : null;
+    }
+
+    private static String stripPrefixAndSuffix(String id, String prefix, String suffix) {
+        String core = id.startsWith(prefix) && id.length() > prefix.length() ? id.substring(prefix.length()) : id;
+        return stripSuffix(core, suffix);
+    }
+
+    private static String stripSuffix(String id, String... suffixes) {
+        for (String suffix : suffixes) {
+            if (id.endsWith(suffix) && id.length() > suffix.length()) {
+                return id.substring(0, id.length() - suffix.length());
+            }
+        }
+        return null;
     }
 
     private static void tag(Map<String, Set<String>> tags, String kind, String group, String material, String id) {

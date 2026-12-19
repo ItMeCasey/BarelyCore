@@ -143,6 +143,49 @@ class MaterialAssetsTest {
         }
     }
 
+    @Test
+    void saplingUsesCrossModelAndAnimatedEffectsEmitMcmeta() {
+        MaterialItem sapling = new MaterialItem("examplemod", "ember_sapling", "Ember Sapling", MaterialForm.SAPLING, 0xF0AA32);
+        Map<String, byte[]> saplingAssets = MaterialAssets.create(sapling).stream()
+                .collect(Collectors.toMap(MaterialAsset::path, MaterialAsset::contents));
+        assertTrue(MaterialForm.SAPLING.isBlock());
+        assertTrue(MaterialForm.SAPLING.isCrossBlock());
+        assertEquals("{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"examplemod:block/ember_sapling\"}}",
+                text(saplingAssets, "assets/examplemod/models/block/ember_sapling.json"));
+        assertEquals("{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"examplemod:block/ember_sapling\"}}",
+                text(saplingAssets, "assets/examplemod/models/item/ember_sapling.json"));
+        assertEquals("{\"model\":{\"type\":\"minecraft:model\",\"model\":\"examplemod:item/ember_sapling\"}}",
+                text(saplingAssets, "assets/examplemod/items/ember_sapling.json"));
+
+        MaterialItem sparkling = new MaterialItem("examplemod", "voltite_crystal", "Voltite Crystal", MaterialForm.CRYSTAL, 0x40D472)
+                .withEffect(MaterialEffect.SPARKLE);
+        Map<String, byte[]> sparklingAssets = MaterialAssets.create(sparkling).stream()
+                .collect(Collectors.toMap(MaterialAsset::path, MaterialAsset::contents));
+        assertEquals("{\"animation\":{\"frametime\":3}}",
+                text(sparklingAssets, "assets/examplemod/textures/item/voltite_crystal.png.mcmeta"));
+    }
+
+    @Test
+    void logFormsUseCubeColumnWithTopTextureAndSupportVariantsAndAnimation() {
+        MaterialItem log = new MaterialItem("examplemod", "arcane_log", "Arcane Log", MaterialForm.LOG, 0x284754)
+                .withSecondaryColor(0x4AC2CC)
+                .withVariant(2)
+                .withEffect(MaterialEffect.PULSE);
+        Map<String, byte[]> logAssets = MaterialAssets.create(log).stream()
+                .collect(Collectors.toMap(MaterialAsset::path, MaterialAsset::contents));
+        assertTrue(MaterialForm.LOG.isColumnBlock());
+        assertTrue(MaterialForm.STRIPPED_LOG.isColumnBlock());
+        assertFalse(MaterialForm.PLANKS.isColumnBlock());
+        assertTrue(logAssets.containsKey("assets/examplemod/textures/block/arcane_log.png"));
+        assertTrue(logAssets.containsKey("assets/examplemod/textures/block/arcane_log_top.png"));
+        assertTrue(logAssets.containsKey("assets/examplemod/textures/block/arcane_log.png.mcmeta"));
+        assertTrue(logAssets.containsKey("assets/examplemod/textures/block/arcane_log_top.png.mcmeta"));
+        assertEquals("{\"parent\":\"minecraft:block/cube_column\",\"textures\":{\"end\":\"examplemod:block/arcane_log_top\",\"side\":\"examplemod:block/arcane_log\"}}",
+                text(logAssets, "assets/examplemod/models/block/arcane_log.json"));
+        assertEquals("{\"variants\":{\"\":{\"model\":\"examplemod:block/arcane_log\"}}}",
+                text(logAssets, "assets/examplemod/blockstates/arcane_log.json"));
+    }
+
     private static String text(Map<String, byte[]> assets, String path) {
         return new String(assets.get(path), StandardCharsets.UTF_8);
     }

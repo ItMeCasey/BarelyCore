@@ -10,13 +10,19 @@ import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
 import com.itmecasey.barelycore.internal.platform.Platform;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
@@ -43,6 +49,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -55,8 +62,11 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import team.reborn.energy.api.EnergyStorage;
 
 /** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
@@ -114,6 +124,33 @@ public final class FabricPlatform implements Platform {
     @Override
     public void sendToTracking(ServerLevel level, BlockPos pos, CustomPacketPayload payload) {
         for (ServerPlayer player : PlayerLookup.tracking(level, pos)) ServerPlayNetworking.send(player, payload);
+    }
+
+    @Override
+    public void addBiomeFeature(Identifier placedFeatureId, List<String> biomes,
+            net.minecraft.world.level.levelgen.GenerationStep.Decoration step) {
+        if (biomes.isEmpty()) return;
+        ResourceKey<PlacedFeature> placedKey = ResourceKey.create(Registries.PLACED_FEATURE, placedFeatureId);
+        List<Predicate<BiomeSelectionContext>> predicates = new ArrayList<>(biomes.size());
+        for (String entry : biomes) {
+            if (entry.startsWith("#")) {
+                TagKey<Biome> tag = TagKey.create(Registries.BIOME, Identifier.parse(entry.substring(1)));
+                predicates.add(BiomeSelectors.tag(tag));
+            } else {
+                ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, Identifier.parse(entry));
+                predicates.add(BiomeSelectors.includeByKey(key));
+            }
+        }
+        Predicate<BiomeSelectionContext> selector = predicates.get(0);
+        for (int i = 1; i < predicates.size(); i++) {
+            selector = selector.or(predicates.get(i));
+        }
+        BiomeModifications.addFeature(selector, step, placedKey);
+    }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(block.get(), igniteOdds, burnOdds);
     }
 
     @Override
@@ -271,5 +308,31 @@ public final class FabricPlatform implements Platform {
         var fluid = FabricFluids.create(this, modId, name, withBucket);
         if (client()) FabricClientPlatform.fluidModel(fluid, rgbTint);
         return fluid;
+    }
+
+    @Override
+    public java.nio.file.Path gameDir() {
+        return FabricLoader.getInstance().getGameDir();
+    }
+
+    @Override
+    public void reloadListener(Identifier id, net.minecraft.server.packs.resources.PreparableReloadListener listener) {
+        net.fabricmc.fabric.api.resource.v1.ResourceLoader
+                .get(net.minecraft.server.packs.PackType.SERVER_DATA)
+                .registerReloadListener(id, listener);
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(type.get(), attributes.get());
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        net.minecraft.world.entity.SpawnPlacements.register(type.get(), placement, heightmap, rule);
     }
 }

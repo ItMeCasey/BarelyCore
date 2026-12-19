@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,7 +34,10 @@ import net.minecraftforge.registries.RegisterEvent;
 public final class ForgeClientPlatform implements ClientPlatform {
     private static final List<Consumer<RegisterEvent>> SCREENS = new ArrayList<>();
     private static final List<Consumer<RegisterEvent>> RENDERERS = new ArrayList<>();
+    private static final List<Consumer<EntityRenderersEvent.RegisterLayerDefinitions>> LAYERS = new ArrayList<>();
     private static final List<KeyMapping> KEYS = new ArrayList<>();
+    private static final List<Consumer<net.minecraftforge.client.event.RegisterColorHandlersEvent.Block>> BLOCK_TINTS = new ArrayList<>();
+    private static final List<Consumer<net.minecraftforge.client.event.AddGuiOverlayLayersEvent>> HUD_LAYERS = new ArrayList<>();
 
     public static void install(BusGroup modBus) {
         // Screens and block entity renderers are client registry entries from 26.4.
@@ -44,12 +48,30 @@ public final class ForgeClientPlatform implements ClientPlatform {
             }
             synchronized (RENDERERS) {
                 // Only during this registry: the menu and block entity types are not there yet in the others.
-                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) RENDERERS.forEach(renderer -> renderer.accept(event));
+                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)
+                        || event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) RENDERERS.forEach(renderer -> renderer.accept(event));
+            }
+        });
+        EntityRenderersEvent.RegisterLayerDefinitions.BUS.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            synchronized (LAYERS) {
+                LAYERS.forEach(layer -> layer.accept(event));
             }
         });
         RegisterKeyMappingsEvent.BUS.addListener((RegisterKeyMappingsEvent event) -> {
             synchronized (KEYS) {
                 KEYS.forEach(event::register);
+            }
+        });
+        net.minecraftforge.client.event.RegisterColorHandlersEvent.Block.BUS.addListener(
+                (net.minecraftforge.client.event.RegisterColorHandlersEvent.Block event) -> {
+            synchronized (BLOCK_TINTS) {
+                BLOCK_TINTS.forEach(tint -> tint.accept(event));
+            }
+        });
+        net.minecraftforge.client.event.AddGuiOverlayLayersEvent.BUS.addListener(
+                (net.minecraftforge.client.event.AddGuiOverlayLayersEvent event) -> {
+            synchronized (HUD_LAYERS) {
+                HUD_LAYERS.forEach(layer -> layer.accept(event));
             }
         });
         ModelEvent.BakeFluidModels.BUS.addListener((ModelEvent.BakeFluidModels event) -> {
@@ -71,6 +93,16 @@ public final class ForgeClientPlatform implements ClientPlatform {
         });
         TickEvent.ClientTickEvent.Post.BUS.addListener((TickEvent.ClientTickEvent.Post event) ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance())));
+        net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(
+                (net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) ->
+                        Events.CLIENT_LEAVE.forEach(Runnable::run));
+        net.minecraftforge.event.entity.player.ItemTooltipEvent.BUS.addListener(
+                (net.minecraftforge.event.entity.player.ItemTooltipEvent event) -> {
+            for (Object raw : Events.ITEM_TOOLTIP) {
+                ((com.itmecasey.barelycore.api.client.BarelyCoreClient.ItemTooltipListener) raw)
+                        .append(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
+            }
+        });
     }
 
     @Override
@@ -86,8 +118,30 @@ public final class ForgeClientPlatform implements ClientPlatform {
     public <T extends BlockEntity, S extends BlockEntityRenderState> void blockEntityRenderer(
             Supplier<? extends BlockEntityType<T>> type, BlockEntityRendererProvider<T, S> renderer) {
         synchronized (RENDERERS) {
-            RENDERERS.add(event -> event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
-                    BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get()), () -> renderer));
+            RENDERERS.add(event -> {
+                if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get()), () -> renderer);
+            });
+        }
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        synchronized (RENDERERS) {
+            RENDERERS.add(event -> {
+                if (event.getRegistryKey().equals(ClientRegistries.ENTITY_RENDERER)) event.register(ClientRegistries.ENTITY_RENDERER,
+                        BuiltInRegistries.ENTITY_TYPE.getKey(type.get()), () -> renderer);
+            });
+        }
+    }
+
+    @Override
+    public void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        synchronized (LAYERS) {
+            LAYERS.add(event -> event.registerLayerDefinition(location, definition));
         }
     }
 
@@ -109,6 +163,24 @@ public final class ForgeClientPlatform implements ClientPlatform {
     public void keyMapping(KeyMapping mapping) {
         synchronized (KEYS) {
             KEYS.add(mapping);
+        }
+    }
+
+    @Override
+    public void blockTint(List<net.minecraft.client.color.block.BlockTintSource> tints,
+            List<Supplier<? extends net.minecraft.world.level.block.Block>> blocks) {
+        synchronized (BLOCK_TINTS) {
+            BLOCK_TINTS.add(event -> event.register(tints,
+                    blocks.stream().map(Supplier::get).toArray(net.minecraft.world.level.block.Block[]::new)));
+        }
+    }
+
+    @Override
+    public void hudLayer(Identifier id,
+            java.util.function.BiConsumer<com.itmecasey.barelycore.api.client.Canvas, Float> renderer) {
+        synchronized (HUD_LAYERS) {
+            HUD_LAYERS.add(event -> event.getLayeredDraw().add(id, (graphics, delta) ->
+                    renderer.accept(com.itmecasey.barelycore.api.client.Canvas.of(graphics), delta.getGameTimeDeltaPartialTick(true))));
         }
     }
 }

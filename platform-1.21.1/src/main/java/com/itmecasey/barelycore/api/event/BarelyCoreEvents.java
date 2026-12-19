@@ -1,14 +1,26 @@
 package com.itmecasey.barelycore.api.event;
 
 import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.platform.Platform;
 import com.mojang.brigadier.CommandDispatcher;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Server events every mod needs, the same on every loader. Add listeners while the mod is being constructed; they stay
@@ -32,6 +44,74 @@ public final class BarelyCoreEvents {
 
     public static void playerJoin(Consumer<ServerPlayer> listener) {
         Events.PLAYER_JOIN.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void playerLeave(Consumer<ServerPlayer> listener) {
+        Events.PLAYER_LEAVE.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void datapackSync(BiConsumer<ServerPlayer, Boolean> listener) {
+        Events.DATAPACK_SYNC.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void datapackSync(Consumer<ServerPlayer> listener) {
+        Objects.requireNonNull(listener, "listener");
+        Events.DATAPACK_SYNC.add((player, joined) -> listener.accept(player));
+    }
+
+    public static void reloadListener(ResourceLocation id, PreparableReloadListener listener) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(listener, "listener");
+        Events.RELOAD_LISTENERS.add(new Events.ReloadListenerEntry(id, listener));
+        Platform.get().reloadListener(id, listener);
+    }
+
+    @FunctionalInterface
+    public interface FallDamageListener {
+        boolean onFall(LivingEntity entity, double distance, float damageMultiplier);
+    }
+
+    public static void fallDamage(FallDamageListener listener) {
+        Events.FALL_DAMAGE.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    @FunctionalInterface
+    public interface RightClickBlockListener {
+        InteractionResult onRightClick(Player player, Level level, InteractionHand hand, BlockHitResult hit);
+    }
+
+    public static void rightClickBlock(RightClickBlockListener listener) {
+        Events.RIGHT_CLICK_BLOCK.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    @FunctionalInterface
+    public interface RightClickItemListener {
+        InteractionResult onRightClick(Player player, Level level, InteractionHand hand);
+    }
+
+    public static void rightClickItem(RightClickItemListener listener) {
+        Events.RIGHT_CLICK_ITEM.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    @FunctionalInterface
+    public interface BlockBreakListener {
+        boolean onBreak(Level level, Player player, BlockPos pos, BlockState state);
+    }
+
+    public static void blockBreak(BlockBreakListener listener) {
+        Events.BLOCK_BREAK.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void livingDeath(BiConsumer<LivingEntity, DamageSource> listener) {
+        Events.LIVING_DEATH.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void playerRespawn(BiConsumer<ServerPlayer, Boolean> listener) {
+        Events.PLAYER_RESPAWN.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void playerChangeDimension(Consumer<ServerPlayer> listener) {
+        Events.PLAYER_CHANGE_DIMENSION.add(Objects.requireNonNull(listener, "listener"));
     }
 
     /** Adds commands each time the server builds its command tree, including after a reload. */

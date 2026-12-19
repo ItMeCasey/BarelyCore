@@ -55,6 +55,27 @@ import team.reborn.energy.api.EnergyStorage;
 
 /** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
 public final class FabricPlatform implements Platform {
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            java.util.function.Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(type.get(), attributes.get());
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        net.minecraft.world.entity.SpawnPlacements.register(type.get(), placement, heightmap, rule);
+    }
+
+    @Override
+    public net.minecraft.world.item.Item spawnEgg(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,
+            int baseColor, int spotColor) {
+        return new net.minecraft.world.item.SpawnEggItem(type.get(), baseColor, spotColor, new net.minecraft.world.item.Item.Properties());
+    }
+
     private static boolean client() {
         return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
     }
@@ -230,5 +251,63 @@ public final class FabricPlatform implements Platform {
         var fluid = FabricFluids.create(this, modId, name, withBucket);
         if (client()) FabricClientPlatform.fluidModel(fluid.source().get(), fluid.flowing().get(), rgbTint);
         return fluid;
+    }
+
+    @Override
+    public java.nio.file.Path gameDir() {
+        return FabricLoader.getInstance().getGameDir();
+    }
+
+    @Override
+    public void reloadListener(ResourceLocation id, net.minecraft.server.packs.resources.PreparableReloadListener listener) {
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.server.packs.PackType.SERVER_DATA)
+                .registerReloadListener(new net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener() {
+                    @Override
+                    public ResourceLocation getFabricId() {
+                        return id;
+                    }
+
+                    @Override
+                    public java.util.concurrent.CompletableFuture<Void> reload(
+                            net.minecraft.server.packs.resources.PreparableReloadListener.PreparationBarrier barrier,
+                            net.minecraft.server.packs.resources.ResourceManager manager,
+                            net.minecraft.util.profiling.ProfilerFiller prepareProfiler,
+                            net.minecraft.util.profiling.ProfilerFiller applyProfiler,
+                            java.util.concurrent.Executor prepareExecutor,
+                            java.util.concurrent.Executor applyExecutor) {
+                        return listener.reload(barrier, manager, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
+                    }
+                });
+    }
+
+    @Override
+    public void addBiomeFeature(ResourceLocation placedFeatureId, java.util.List<String> biomes,
+            net.minecraft.world.level.levelgen.GenerationStep.Decoration step) {
+        if (biomes.isEmpty()) return;
+        ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> placedKey =
+                ResourceKey.create(Registries.PLACED_FEATURE, placedFeatureId);
+        java.util.List<java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext>> predicates =
+                new java.util.ArrayList<>(biomes.size());
+        for (String entry : biomes) {
+            if (entry.startsWith("#")) {
+                net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> tag =
+                        net.minecraft.tags.TagKey.create(Registries.BIOME, ResourceLocation.parse(entry.substring(1)));
+                predicates.add(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(tag));
+            } else {
+                ResourceKey<net.minecraft.world.level.biome.Biome> key =
+                        ResourceKey.create(Registries.BIOME, ResourceLocation.parse(entry));
+                predicates.add(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(key));
+            }
+        }
+        java.util.function.Predicate<net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext> selector = predicates.get(0);
+        for (int i = 1; i < predicates.size(); i++) {
+            selector = selector.or(predicates.get(i));
+        }
+        net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(selector, step, placedKey);
+    }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(block.get(), igniteOdds, burnOdds);
     }
 }

@@ -34,25 +34,55 @@ public final class MaterialAssets {
     private static List<MaterialAsset> createItemAssets(MaterialItem item) {
         if (item.form().isBlock()) return createBlockAssets(item);
         String texture = item.namespace() + ":item/" + item.id();
+        String texturePath = "assets/" + item.namespace() + "/textures/item/" + item.id() + ".png";
         String model = "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + texture + "\"}}";
         String definition = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + item.namespace() + ":item/" + item.id() + "\"}}";
-        return List.of(
-            asset("assets/" + item.namespace() + "/textures/item/" + item.id() + ".png", MaterialSprites.png(item.form(), item.color())),
-            asset("assets/" + item.namespace() + "/models/item/" + item.id() + ".json", model),
-            asset("assets/" + item.namespace() + "/items/" + item.id() + ".json", definition));
+        List<MaterialAsset> result = new ArrayList<>(4);
+        result.add(asset(texturePath, MaterialSprites.png(item.form(), item.color(), item.secondaryColor(), item.effect(), item.variant())));
+        String mcmeta = MaterialSprites.mcmeta(item.effect());
+        if (mcmeta != null) result.add(asset(texturePath + ".mcmeta", mcmeta));
+        result.add(asset("assets/" + item.namespace() + "/models/item/" + item.id() + ".json", model));
+        result.add(asset("assets/" + item.namespace() + "/items/" + item.id() + ".json", definition));
+        return result;
     }
 
-    /** A block form: block texture, cube model, one blockstate variant for every state, and the item definition of its block item. */
+    /** A block form: block texture(s), cube, column, or cross model, one blockstate variant, and the item definition of its block item. */
     private static List<MaterialAsset> createBlockAssets(MaterialItem item) {
         String model = item.namespace() + ":block/" + item.id();
-        return List.of(
-            asset("assets/" + item.namespace() + "/textures/block/" + item.id() + ".png", MaterialSprites.png(item.form(), item.color())),
-            asset("assets/" + item.namespace() + "/models/block/" + item.id() + ".json",
-                "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"" + model + "\"}}"),
-            asset("assets/" + item.namespace() + "/blockstates/" + item.id() + ".json",
-                "{\"variants\":{\"\":{\"model\":\"" + model + "\"}}}"),
-            asset("assets/" + item.namespace() + "/items/" + item.id() + ".json",
+        String texturePath = "assets/" + item.namespace() + "/textures/block/" + item.id() + ".png";
+        boolean cross = item.form().isCrossBlock();
+        boolean column = item.form().isColumnBlock();
+        String blockModel;
+        if (cross) {
+            blockModel = "{\"parent\":\"minecraft:block/cross\",\"textures\":{\"cross\":\"" + model + "\"}}";
+        } else if (column) {
+            blockModel = "{\"parent\":\"minecraft:block/cube_column\",\"textures\":{\"end\":\"" + model + "_top\",\"side\":\"" + model + "\"}}";
+        } else {
+            blockModel = "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"" + model + "\"}}";
+        }
+        List<MaterialAsset> result = new ArrayList<>(column ? 7 : 6);
+        result.add(asset(texturePath, MaterialSprites.png(item.form(), item.color(), item.secondaryColor(), item.effect(), item.variant())));
+        String mcmeta = MaterialSprites.mcmeta(item.effect());
+        if (mcmeta != null) result.add(asset(texturePath + ".mcmeta", mcmeta));
+        if (column) {
+            String topPath = "assets/" + item.namespace() + "/textures/block/" + item.id() + "_top.png";
+            result.add(asset(topPath, MaterialSprites.pngTop(item.form(), item.color(), item.secondaryColor(), item.effect(), item.variant())));
+            if (mcmeta != null) result.add(asset(topPath + ".mcmeta", mcmeta));
+        }
+        result.add(asset("assets/" + item.namespace() + "/models/block/" + item.id() + ".json", blockModel));
+        result.add(asset("assets/" + item.namespace() + "/blockstates/" + item.id() + ".json",
+            "{\"variants\":{\"\":{\"model\":\"" + model + "\"}}}"));
+        if (cross) {
+            String itemModel = item.namespace() + ":item/" + item.id();
+            result.add(asset("assets/" + item.namespace() + "/models/item/" + item.id() + ".json",
+                "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + model + "\"}}"));
+            result.add(asset("assets/" + item.namespace() + "/items/" + item.id() + ".json",
+                "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + itemModel + "\"}}"));
+        } else {
+            result.add(asset("assets/" + item.namespace() + "/items/" + item.id() + ".json",
                 "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + model + "\"}}"));
+        }
+        return result;
     }
 
     /** The translation key of an item form, or of the block behind a block form. */

@@ -4,18 +4,27 @@ import com.itmecasey.barelycore.api.client.screen.CoreConfigScreen;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.internal.Events;
 import com.itmecasey.barelycore.internal.platform.ClientPlatform;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -43,6 +52,18 @@ public final class BarelyCoreClient {
                 Objects.requireNonNull(renderer, "renderer"));
     }
 
+    public static <T extends net.minecraft.world.entity.Entity> void entityRenderer(
+            Supplier<? extends net.minecraft.world.entity.EntityType<? extends T>> type,
+            net.minecraft.client.renderer.entity.EntityRendererProvider<T> renderer) {
+        ClientPlatform.get().entityRenderer(Objects.requireNonNull(type, "type"), Objects.requireNonNull(renderer, "renderer"));
+    }
+
+    /** A model layer for an entity model, baked by the renderer through its context. */
+    public static void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation location,
+            Supplier<net.minecraft.client.model.geom.builders.LayerDefinition> definition) {
+        ClientPlatform.get().modelLayer(Objects.requireNonNull(location, "location"), Objects.requireNonNull(definition, "definition"));
+    }
+
     /** Registers a key binding and runs {@code onPress} once for each press. */
     public static void keyMapping(KeyMapping mapping, Consumer<Minecraft> onPress) {
         Objects.requireNonNull(mapping, "mapping");
@@ -51,6 +72,28 @@ public final class BarelyCoreClient {
         tick(client -> {
             while (mapping.consumeClick()) onPress.accept(client);
         });
+    }
+
+    /** Registers a block tint source for the given blocks. */
+    @SafeVarargs
+    public static void blockTint(BlockTintSource tint, Supplier<? extends Block>... blocks) {
+        Objects.requireNonNull(tint, "tint");
+        Objects.requireNonNull(blocks, "blocks");
+        blockTint(List.of(tint), List.of(blocks));
+    }
+
+    /** Registers block tint sources for the given blocks. */
+    public static void blockTint(List<BlockTintSource> tints, List<Supplier<? extends Block>> blocks) {
+        Objects.requireNonNull(tints, "tints");
+        Objects.requireNonNull(blocks, "blocks");
+        ClientPlatform.get().blockTint(List.copyOf(tints), List.copyOf(blocks));
+    }
+
+    /** Registers a HUD overlay layer rendered above vanilla HUD elements with {@code (canvas, partialTick)}. */
+    public static void hudLayer(Identifier id, BiConsumer<Canvas, Float> renderer) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(renderer, "renderer");
+        ClientPlatform.get().hudLayer(id, renderer);
     }
 
     /**
@@ -73,5 +116,21 @@ public final class BarelyCoreClient {
     public static void tick(Consumer<Minecraft> listener) {
         Objects.requireNonNull(listener, "listener");
         Events.CLIENT_TICK.add(client -> listener.accept((Minecraft) client));
+    }
+
+    /** Runs when the client disconnects from a world/server (for clearing cached synced state). */
+    public static void clientLeave(Runnable listener) {
+        Events.CLIENT_LEAVE.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /** Listener appending dynamic tooltip lines to items on the client. */
+    @FunctionalInterface
+    public interface ItemTooltipListener {
+        void append(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines);
+    }
+
+    /** Registers a client-side item tooltip listener. */
+    public static void itemTooltip(ItemTooltipListener listener) {
+        Events.ITEM_TOOLTIP.add(Objects.requireNonNull(listener, "listener"));
     }
 }

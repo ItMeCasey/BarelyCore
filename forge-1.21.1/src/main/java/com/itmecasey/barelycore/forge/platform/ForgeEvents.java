@@ -32,6 +32,67 @@ public final class ForgeEvents {
                 Events.PLAYER_JOIN.forEach(listener -> listener.accept(player));
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_LEAVE.forEach(listener -> listener.accept(player));
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.OnDatapackSyncEvent event) -> {
+            boolean joined = event.getPlayer() != null;
+            event.getPlayers().forEach(player ->
+                    Events.DATAPACK_SYNC.forEach(listener -> listener.accept(player, joined)));
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent event) ->
+                Events.RELOAD_LISTENERS.forEach(entry -> event.addListener(entry.listener())));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingFallEvent event) -> {
+            for (var listener : Events.FALL_DAMAGE) {
+                if (listener.onFall(event.getEntity(), event.getDistance(), event.getDamageMultiplier())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) -> {
+            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+                var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
+                if (result != net.minecraft.world.InteractionResult.PASS) {
+                    event.setCancellationResult(result);
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event) -> {
+            for (var listener : Events.RIGHT_CLICK_ITEM) {
+                var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand());
+                if (result != net.minecraft.world.InteractionResult.PASS) {
+                    event.setCancellationResult(result);
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
+            if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
+            for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingDeathEvent event) ->
+                Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(player, event.isEndConquered()));
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Events.PLAYER_CHANGE_DIMENSION.forEach(listener -> listener.accept(player));
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> Events.COMMANDS.forEach(
                 listener -> listener.accept(event.getDispatcher(), event.getBuildContext())));
     }

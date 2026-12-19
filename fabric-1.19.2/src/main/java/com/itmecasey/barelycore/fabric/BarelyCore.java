@@ -19,7 +19,9 @@ public final class BarelyCore implements ModInitializer {
         FabricEvents.install();
         if (Boolean.getBoolean("barelycore.selftest")) {
             var tests = new ApiSelfTest(new FabricSelfTestHooks());
+            com.itmecasey.barelycore.selftest.EntitySelfTest.register();
             ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+                com.itmecasey.barelycore.selftest.EntitySelfTest.run(server.overworld());
                 tests.run(server.overworld());
                 SelfTest.run(server);
             });

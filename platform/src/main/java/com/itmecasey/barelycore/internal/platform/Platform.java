@@ -8,8 +8,11 @@ import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.ServiceLoader;
 import java.util.Set;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.BiConsumer;
@@ -110,6 +113,32 @@ public interface Platform {
 
     <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage);
+
+    /** Attaches a placed feature to matching biome tags ({@code #tag}) or IDs on loaders that require runtime hooks (Fabric). */
+    default void addBiomeFeature(Identifier placedFeatureId, List<String> biomes) {
+        addBiomeFeature(placedFeatureId, biomes, net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION);
+    }
+
+    /** Attaches a placed feature to matching biome tags or IDs in the given generation step (Fabric runtime hook). */
+    default void addBiomeFeature(Identifier placedFeatureId, List<String> biomes,
+            net.minecraft.world.level.levelgen.GenerationStep.Decoration step) { }
+
+    /** Registers flammability odds for a block on loaders that expose a runtime registry (Fabric). */
+    default void flammable(Supplier<? extends Block> block, int igniteOdds, int burnOdds) { }
+
+    /** Returns the game instance directory (for finding folders like {@code kubejs/}). */
+    Path gameDir();
+
+    /** Registers a server datapack reload listener immediately on loaders without a reload event (Fabric). */
+    default void reloadListener(Identifier id, PreparableReloadListener listener) { }
+
+    <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes);
+
+    <T extends net.minecraft.world.entity.Mob> void spawnPlacement(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule);
 
     final class Holder {
         private static final Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())

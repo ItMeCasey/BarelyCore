@@ -54,6 +54,27 @@ import team.reborn.energy.api.EnergyStorage;
 
 /** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
 public final class FabricPlatform implements Platform {
+    @Override
+    public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
+            java.util.function.Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(type.get(), attributes.get());
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void spawnPlacement(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            net.minecraft.world.entity.SpawnPlacements.Type placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
+            net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        net.minecraft.world.entity.SpawnPlacements.register(type.get(), placement, heightmap, rule);
+    }
+
+    @Override
+    public net.minecraft.world.item.Item spawnEgg(
+            java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,
+            int baseColor, int spotColor) {
+        return new net.minecraft.world.item.SpawnEggItem(type.get(), baseColor, spotColor, new net.minecraft.world.item.Item.Properties());
+    }
+
     private static boolean client() {
         return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
     }

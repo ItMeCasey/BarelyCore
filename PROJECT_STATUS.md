@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-18
-Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen; 2026.12.9 fixes the 1.20.1 login stall; 2026.12.10 fixes the NeoForge 26.x iconFile warning and ships the mod list icon on all remaining builds; 2026.12.11 adds ItemStack fluid probing, custom storage capability views, and the shared tinted bucket model.
+Updated: 2026-12-19
+Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen; 2026.12.9 fixes the 1.20.1 login stall; 2026.12.10 fixes the NeoForge 26.x iconFile warning and ships the mod list icon on all remaining builds; 2026.12.11 adds ItemStack fluid probing, custom storage capability views, and the shared tinted bucket model; 2026.12.12 adds upgraded material art/variants/effects, flora and ore worldgen builders, BarelyCoreEntities, and new gameplay/client events across 1.20.1, 1.21.1, and 26.x.
 Spend: none
 
 ## Design
