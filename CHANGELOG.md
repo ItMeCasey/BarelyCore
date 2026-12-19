@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.11
+
+- `BarelyCoreTransfers.fluids(ItemStack)` for read-only inspection and simulation of fluid-holding item stacks without a player or hand.
+- `BarelyCoreStorages.exposeFluidStorage(...)`, `exposeEnergyStorage(...)`, and `BarelyCoreEnergyCapabilities` for exposing custom or view-based fluid and energy storages.
+- Shared tinted bucket model (`barelycore:item/tinted_bucket`) for `BarelyCoreFluids` buckets on Forge and NeoForge 26.x.
+
 ## 2026.12.10
 
 - NeoForge 26.x: use `iconFile` instead of the deprecated `logoFile` property in `neoforge.mods.toml`, fixing the startup warning screen.
