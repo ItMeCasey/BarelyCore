@@ -13,7 +13,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.7"
+    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.12"
 }
 ```
 
@@ -34,14 +34,14 @@ And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `
 [[dependencies.yourmod]]
 modId = "barelycore"
 type = "required"
-versionRange = "[2026.12.7,)"
+versionRange = "[2026.12.12,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
 
 No Maven credentials are required to resolve `com.itmecasey:barelycore` (the `IMC_MAVEN_USER` / `IMC_MAVEN_PASSWORD` secrets are only needed if the build also pulls mirrored third-party jars such as `curse.maven`). Players need Barely Core from CurseForge.
 
-On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.7" }`.
+On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.12" }`.
 
 ## Which Core class for what (use these, do not rewrite them against the loader)
 
@@ -57,12 +57,14 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Menu with extra data, opening it | `menu.BarelyCoreMenu`, `inventory.MenuTransfers`, `PlayerInventorySlots`, `SlotRange` |
 | A screen | `client.screen.CoreContainerScreen`, `CoreScreen` |
 | Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
-| Register a screen, a key mapping, a client tick | `client.BarelyCoreClient` |
-| Server events (commands, player join, server start and stop, tick) | `event.BarelyCoreEvents` |
+| Register a screen, a key mapping, a client tick, entity renderer, model layer, block tint, HUD layer, client leave, item tooltip | `client.BarelyCoreClient` (`screen`, `keyMapping`, `clientTick`, `entityRenderer`, `modelLayer`, `blockTint` on `26.x` / `blockColor` on `1.20.1`–`1.21.1`, `hudLayer`, `clientLeave`, `itemTooltip`) |
+| Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
+| Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, living death) | `event.BarelyCoreEvents` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
-| Material items and their textures | `material.MaterialItems`, `MaterialAssets`, `MaterialSprites` |
+| Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
+| Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`), `FloraBlocks` |
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
-| Which other mods are loaded | `compat.BarelyCoreMods` |
+| Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |
 
 The exact methods per build are in `docs/api/<loader>-<mc>-v2.txt`. If something is missing, add it to Core (all builds, API lists
 updated), release Core, and raise the mod's required Core version. Do not write a private copy in the mod. A mod's CI runs
@@ -172,3 +174,15 @@ Minecraft.getInstance().setScreen(BarelyCoreClient.createConfigScreen(MOD_ID, pa
 
 `BarelyCoreConfigs.entries(modId)` returns the same values as `ConfigEntry` objects (kind, section path, comment, translation
 key, range, options, current value, `set`, `reset`) for a mod that wants its own layout.
+
+## Materials, flora, ores & entities (`2026.12.12`)
+
+- **Feature parity**: `BarelyCoreEntities`, upgraded material art/variants/effects, `OreWorldgen`, and common flora builders (`TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `FloraAssets`, `FloraData`, `FloraWorldgen`) exist on all 22 builds (`1.19.2`–`26.4`). Runtime `BarelyCoreFlora` / `FloraBlocks` and the new gameplay/client events & hooks exist on all 18 `1.20.1`, `1.21.1`, and `26.1.2`–`26.4` builds.
+- **Materials & effects**: `MaterialItem.withVariant(int)` selects silhouette/texture variants (crystals, prisms, essences, two-tone seeds, two-tone column logs/tops, and 6 sapling styles; MC `1.19.2` falls back to `dark_oak_sapling` for the `cherry` variant). Pass a `MaterialEffect` to `MaterialSprites.png(...)` / `pngTop(...)` for animated vertical sprite strips and `.mcmeta`.
+- **Flora builders**: build specs with `TreeBuilder`, `CropBuilder`, `PlantBuilder`, or `FlowerBuilder` (default 32x32 templates including 3-color flowers, or plug in custom art via `TextureSource.png`/`file`/`resource`/`existing`). Emit resources/data/worldgen via `FloraAssets`, `FloraData`, and `FloraWorldgen`, and register runtime blocks, items, axe stripping, composting, flammability, and Fabric biome spawns via `BarelyCoreFlora.register(spec)`.
+- **Ores**: `OreWorldgen.create(spec)` emits stone/deepslate/nether/end targets, `placed_feature`, and NeoForge/Forge `underground_ores` biome modifiers; call `BarelyCoreFlora.registerOreSpawn(placedFeatureId, spawn)` for runtime Fabric registration.
+- **Version notes**:
+  - `BarelyCoreFlora.compostable` registers into `ComposterBlock.COMPOSTABLES` on `1.20.1`–`26.2`; on MC `26.3+` it is a runtime no-op because vanilla replaced that map with data-driven `DataComponents.COMPOSTABLE`.
+  - `FloraWorldgen` emits MC `26.3+` `worldgen/feature/` format (`below_trunk_provider`, string `would_survive`, `weighted_list` counts), which differs from `26.1.2`/`26.2` `configured_feature/`.
+  - `fuel(item, ticks)` is not yet included (`FuelRegistryEvents` is absent on Fabric `26.3`).
+  - `BarelyCoreClient.ItemTooltipListener` takes 3 args on `1.20.1` (no `Item.TooltipContext`) and 4 args on `1.21.1`+.
