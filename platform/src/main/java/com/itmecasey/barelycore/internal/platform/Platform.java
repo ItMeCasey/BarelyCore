@@ -25,6 +25,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -77,6 +78,8 @@ public interface Platform {
 
     BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand);
 
+    BarelyCoreFluidStorage itemFluids(ItemStack stack);
+
     void exposeHeldEnergy(Supplier<? extends Item> item, int capacity, int maxInsert, int maxExtract);
 
     void exposeHeldFluid(Supplier<? extends Item> item, int capacity);
@@ -101,6 +104,12 @@ public interface Platform {
 
     <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage);
+
+    <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage);
+
+    <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage);
 
     final class Holder {
         private static final Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())

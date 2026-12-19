@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.forge.platform.ForgeClientPlatform;
 import com.itmecasey.barelycore.forge.platform.ForgeEvents;
 import com.itmecasey.barelycore.forge.platform.ForgeHeld;
 import com.itmecasey.barelycore.forge.platform.ForgePlatform;
+import com.itmecasey.barelycore.forge.platform.ForgeTransferSelfTest;
 import com.itmecasey.barelycore.internal.HeldComponents;
 import com.itmecasey.barelycore.internal.SelfTest;
 import com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe;
@@ -38,6 +39,7 @@ public final class BarelyCore {
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());
             ServerStartedEvent.BUS.addListener((ServerStartedEvent event) -> {
+                ForgeTransferSelfTest.run();
                 apiTests.run(event.getServer().overworld());
                 SelfTest.run(event.getServer());
             });

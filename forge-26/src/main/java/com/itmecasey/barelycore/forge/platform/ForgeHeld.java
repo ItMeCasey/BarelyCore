@@ -8,8 +8,10 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
@@ -18,6 +20,7 @@ import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper;
 
 /** Item energy and fluid, stored in Core's data components and offered as Forge capabilities. */
 public final class ForgeHeld {
@@ -55,6 +58,10 @@ public final class ForgeHeld {
                 event.addCapability(Identifier.fromNamespaceAndPath("barelycore", "fluid"),
                         provider(ForgeCapabilities.FLUID_HANDLER_ITEM, tankOf(stack, tank.capacity())));
             }
+        }
+        if (stack.getItem() instanceof BucketItem || stack.is(Items.MILK_BUCKET)) {
+            event.addCapability(Identifier.fromNamespaceAndPath("barelycore", "bucket_fluid"),
+                    new FluidBucketWrapper(stack));
         }
     }
 

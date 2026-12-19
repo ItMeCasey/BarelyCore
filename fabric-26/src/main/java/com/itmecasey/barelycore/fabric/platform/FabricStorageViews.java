@@ -1,13 +1,20 @@
 package com.itmecasey.barelycore.fabric.platform;
 
+import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
 import com.itmecasey.barelycore.internal.HeldComponents;
+import java.util.Iterator;
+import java.util.List;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
@@ -249,6 +256,143 @@ final class FabricStorageViews {
         @Override
         public long getCapacity() {
             return capacity * DROPLETS;
+        }
+    }
+
+    static final class FluidStorageView implements Storage<FluidVariant> {
+        private final BarelyCoreFluidStorage storage;
+        private final List<StorageView<FluidVariant>> views;
+
+        FluidStorageView(BarelyCoreFluidStorage storage) {
+            this.storage = storage;
+            this.views = IntStream.range(0, storage.size())
+                    .<StorageView<FluidVariant>>mapToObj(TankView::new)
+                    .toList();
+        }
+
+        @Override
+        public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            int amount = millibuckets(maxAmount);
+            if (resource.isBlank() || amount <= 0) return 0;
+            int simulated = storage.insert(
+                    new BarelyCoreFluidStack(resource.getFluid(), resource.getComponentsPatch(), amount), true);
+            if (simulated <= 0) return 0;
+            var committed = new BarelyCoreFluidStack(resource.getFluid(), resource.getComponentsPatch(), simulated);
+            transaction.addOuterCloseCallback(result -> {
+                if (result.wasCommitted()) storage.insert(committed, false);
+            });
+            return simulated * DROPLETS;
+        }
+
+        @Override
+        public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+            int amount = millibuckets(maxAmount);
+            if (resource.isBlank() || amount <= 0) return 0;
+            for (int i = 0; i < storage.size(); i++) {
+                var current = storage.getStack(i);
+                if (!current.isEmpty() && variant(current).equals(resource)) {
+                    var simulated = storage.extract(i, amount, true);
+                    if (!simulated.isEmpty()) {
+                        int slot = i;
+                        int taken = simulated.amount();
+                        transaction.addOuterCloseCallback(result -> {
+                            if (result.wasCommitted()) storage.extract(slot, taken, false);
+                        });
+                        return taken * DROPLETS;
+                    }
+                }
+            }
+            return 0;
+        }
+
+        @Override
+        public Iterator<StorageView<FluidVariant>> iterator() {
+            return views.iterator();
+        }
+
+        private final class TankView implements StorageView<FluidVariant> {
+            private final int index;
+
+            TankView(int index) {
+                this.index = index;
+            }
+
+            @Override
+            public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+                int amount = millibuckets(maxAmount);
+                if (amount <= 0 || !resource.equals(getResource())) return 0;
+                var simulated = storage.extract(index, amount, true);
+                if (simulated.isEmpty()) return 0;
+                int taken = simulated.amount();
+                transaction.addOuterCloseCallback(result -> {
+                    if (result.wasCommitted()) storage.extract(index, taken, false);
+                });
+                return taken * DROPLETS;
+            }
+
+            @Override
+            public boolean isResourceBlank() {
+                return storage.getStack(index).isEmpty();
+            }
+
+            @Override
+            public FluidVariant getResource() {
+                return variant(storage.getStack(index));
+            }
+
+            @Override
+            public long getAmount() {
+                return storage.getStack(index).amount() * DROPLETS;
+            }
+
+            @Override
+            public long getCapacity() {
+                var current = storage.getStack(index);
+                if (current.isEmpty()) return Integer.MAX_VALUE * DROPLETS;
+                int space = storage.insert(
+                        new BarelyCoreFluidStack(current.fluid(), current.components(), Integer.MAX_VALUE), true);
+                return Math.min(Integer.MAX_VALUE, (long) current.amount() + space) * DROPLETS;
+            }
+        }
+    }
+
+    static final class EnergyStorageView implements EnergyStorage {
+        private final BarelyCoreEnergyStorage storage;
+
+        EnergyStorageView(BarelyCoreEnergyStorage storage) {
+            this.storage = storage;
+        }
+
+        @Override
+        public long insert(long maxAmount, TransactionContext transaction) {
+            if (maxAmount <= 0) return 0;
+            int simulated = storage.insert((int) Math.min(Integer.MAX_VALUE, maxAmount), true);
+            if (simulated <= 0) return 0;
+            transaction.addOuterCloseCallback(result -> {
+                if (result.wasCommitted()) storage.insert(simulated, false);
+            });
+            return simulated;
+        }
+
+        @Override
+        public long extract(long maxAmount, TransactionContext transaction) {
+            if (maxAmount <= 0) return 0;
+            int simulated = storage.extract((int) Math.min(Integer.MAX_VALUE, maxAmount), true);
+            if (simulated <= 0) return 0;
+            transaction.addOuterCloseCallback(result -> {
+                if (result.wasCommitted()) storage.extract(simulated, false);
+            });
+            return simulated;
+        }
+
+        @Override
+        public long getAmount() {
+            return storage.amount();
+        }
+
+        @Override
+        public long getCapacity() {
+            return storage.capacity();
         }
     }
 }
