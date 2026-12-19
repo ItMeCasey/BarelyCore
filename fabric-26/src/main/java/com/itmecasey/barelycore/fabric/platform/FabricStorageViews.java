@@ -347,6 +347,8 @@ final class FabricStorageViews {
 
             @Override
             public long getCapacity() {
+                int known = storage.capacity(index);
+                if (known >= 0) return known * DROPLETS;
                 var current = storage.getStack(index);
                 if (current.isEmpty()) return Integer.MAX_VALUE * DROPLETS;
                 int space = storage.insert(

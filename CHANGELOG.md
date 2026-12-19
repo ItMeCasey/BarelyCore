@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.13
+
+- Added `BarelyCoreFluidStorage.capacity(int tank)` (default `-1`, unknown). Storages that know their size now report it through the Forge, NeoForge and Fabric `26.x` adapters, so an empty tank no longer shows `2147483647 mB` in tooltips. `BarelyCoreTank` reports its capacity.
+
 ## 2026.12.12
 
 - Upgraded 32x32 material templates, variants (crystals, prisms, essences, two-tone seeds, two-tone column logs/tops, and 6 sapling styles), and animated material effects (`MaterialEffect`).

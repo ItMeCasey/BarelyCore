@@ -149,6 +149,8 @@ final class NeoForgeStorageViews {
         @Override
         public long getCapacityAsLong(int index, FluidResource resource) {
             Objects.checkIndex(index, size());
+            int known = storage.capacity(index);
+            if (known >= 0) return known;
             int current = storage.getStack(index).amount();
             if (resource.isEmpty()) return Math.max(current, Integer.MAX_VALUE);
             int space = storage.insert(

@@ -117,6 +117,8 @@ final class ForgeStorageViews {
 
         @Override
         public int getTankCapacity(int index) {
+            int known = storage.capacity(index);
+            if (known >= 0) return known;
             BarelyCoreFluidStack held = storage.getStack(index);
             if (held.isEmpty()) return Integer.MAX_VALUE;
             int space = storage.insert(new BarelyCoreFluidStack(held.fluid(), held.components(), Integer.MAX_VALUE), true);
