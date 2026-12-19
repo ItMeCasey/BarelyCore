@@ -29,8 +29,7 @@ The version is `<mc>-<loader>-<mod version>`.
 | NeoForge 1.21.1 and 26.x, Forge 1.21.1 and 26.x, Fabric 26.x | `implementation "com.itmecasey:barelycore:<mc>-<loader>-<version>"` |
 | Forge 1.19.x and 1.20.1, NeoForge 1.20.1 (built with ForgeGradle) | `implementation fg.deobf("com.itmecasey:barelycore:1.20.1-<loader>-<version>")` |
 
-To try a change before publishing it, build here without `-PdevTools`, run `python scripts/local_maven.py`, and add
-`maven { url = file('../../BarelyCore/local-maven') }` to the mod.
+If a mod needs a new Core API, implement and test it in Barely Core, bump Core's version, release it to the private Maven first, and then depend on the new version. Never use a `local-maven` folder or reuse an already-published version number.
 
 And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `type = "required"`, the others
 `mandatory = true`):
