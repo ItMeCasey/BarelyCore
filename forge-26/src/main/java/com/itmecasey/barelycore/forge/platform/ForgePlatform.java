@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.forge.platform;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreForge;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
@@ -15,7 +16,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -42,6 +45,8 @@ import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -54,8 +59,12 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLModContainer;
@@ -73,7 +82,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** The Forge 26.x side of the BarelyCore API. Mods are constructed in parallel, so shared state is locked. */
 public final class ForgePlatform implements Platform {
     /** A fluid whose client appearance Core registers. */
-    record Tinted(Supplier<FlowingFluid> source, Supplier<FlowingFluid> flowing, int tint) {}
+    record Tinted(Supplier<FlowingFluid> source, Supplier<FlowingFluid> flowing, int tint, Identifier bucketId) {}
 
     /** One channel: a namespace's payloads, split by whether the other side may lack them. */
     private record ChannelKey(String namespace, boolean optional) {}
@@ -142,6 +151,16 @@ public final class ForgePlatform implements Platform {
     static List<Tinted> fluidsToDraw() {
         synchronized (FLUIDS) {
             return List.copyOf(FLUIDS);
+        }
+    }
+
+    static Map<Identifier, Integer> tintedBuckets() {
+        synchronized (FLUIDS) {
+            Map<Identifier, Integer> buckets = new LinkedHashMap<>();
+            for (Tinted fluid : FLUIDS) {
+                if (fluid.bucketId() != null) buckets.put(fluid.bucketId(), fluid.tint());
+            }
+            return Map.copyOf(buckets);
         }
     }
 
@@ -331,6 +350,34 @@ public final class ForgePlatform implements Platform {
     }
 
     @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, IFluidHandler> views = new WeakHashMap<>();
+        expose(type, "fluids", ForgeCapabilities.FLUID_HANDLER, (entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank tank) return tank.view(ForgeStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, ForgeStorageViews.FluidStorage::new);
+            }
+        });
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, IEnergyStorage> views = new WeakHashMap<>();
+        expose(type, "energy", ForgeCapabilities.ENERGY, (entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery battery) return battery.view(ForgeStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, ForgeStorageViews.EnergyStorageView::new);
+            }
+        });
+    }
+
+    @Override
     public BarelyCoreEnergyStorage heldEnergy(Player player, InteractionHand hand) {
         var handler = player.getItemInHand(hand).getCapability(ForgeCapabilities.ENERGY, null).orElse(null);
         return handler == null ? null : BarelyCoreForge.energy(handler);
@@ -338,7 +385,68 @@ public final class ForgePlatform implements Platform {
 
     @Override
     public BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand) {
-        var handler = player.getItemInHand(hand).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+        ItemStack initial = player.getItemInHand(hand);
+        if (initial.isEmpty()) return null;
+        if (initial.copyWithCount(1).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null) == null) {
+            return null;
+        }
+        return new BarelyCoreFluidStorage() {
+            private IFluidHandlerItem currentHandler() {
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return null;
+                return held.copyWithCount(1).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+            }
+
+            @Override
+            public int size() {
+                var handler = currentHandler();
+                return handler == null ? 0 : handler.getTanks();
+            }
+
+            @Override
+            public BarelyCoreFluidStack getStack(int tank) {
+                var handler = currentHandler();
+                return handler == null ? BarelyCoreFluidStack.EMPTY : BarelyCoreForge.fromForge(handler.getFluidInTank(tank));
+            }
+
+            @Override
+            public int insert(BarelyCoreFluidStack stack, boolean simulate) {
+                Objects.requireNonNull(stack, "stack");
+                if (stack.isEmpty()) return 0;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return 0;
+                var handler = held.copyWithCount(1).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+                if (handler == null) return 0;
+                int filled = handler.fill(BarelyCoreForge.toForge(stack),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && filled > 0) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return filled;
+            }
+
+            @Override
+            public BarelyCoreFluidStack extract(int tank, int amount, boolean simulate) {
+                if (amount <= 0) return BarelyCoreFluidStack.EMPTY;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                var handler = held.copyWithCount(1).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+                if (handler == null) return BarelyCoreFluidStack.EMPTY;
+                FluidStack inTank = handler.getFluidInTank(tank);
+                if (inTank.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                FluidStack drained = handler.drain(new FluidStack(inTank, amount),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && !drained.isEmpty()) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return BarelyCoreForge.fromForge(drained);
+            }
+        };
+    }
+
+    @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var handler = stack.copy().getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
         return handler == null ? null : BarelyCoreForge.fluids(handler);
     }
 
@@ -376,8 +484,9 @@ public final class ForgePlatform implements Platform {
     @Override
     public BarelyCoreFluid fluid(String modId, String name, int rgbTint, boolean withBucket) {
         var fluid = ForgeFluids.create(this, modId, name, withBucket);
+        Identifier bucketId = withBucket ? Identifier.fromNamespaceAndPath(modId, name + "_bucket") : null;
         synchronized (FLUIDS) {
-            FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint));
+            FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint, bucketId));
         }
         return fluid;
     }

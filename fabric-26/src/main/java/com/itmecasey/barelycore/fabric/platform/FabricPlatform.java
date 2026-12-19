@@ -10,6 +10,8 @@ import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
 import com.itmecasey.barelycore.internal.platform.Platform;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -23,8 +25,10 @@ import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,6 +45,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -48,6 +53,7 @@ import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -154,6 +160,13 @@ public final class FabricPlatform implements Platform {
     }
 
     @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var storage = ContainerItemContext.ofSingleSlot(
+                ContainerStorage.of(new SimpleContainer(stack.copy()), null).getSlot(0)).find(FluidStorage.ITEM);
+        return storage == null ? null : BarelyCoreFabric.fluids(storage);
+    }
+
+    @Override
     public void exposeHeldEnergy(Supplier<? extends Item> item, int capacity, int maxInsert, int maxExtract) {
         EnergyStorage.ITEM.registerForItems((stack, context) ->
                 new FabricStorageViews.HeldEnergy(context, capacity, maxInsert, maxExtract), item.get());
@@ -189,6 +202,34 @@ public final class FabricPlatform implements Platform {
         EnergyStorage.SIDED.registerForBlockEntity((entity, side) -> {
             BarelyCoreBattery battery = storage.apply(entity, side);
             return battery == null ? null : battery.view(FabricStorageViews.Battery::new);
+        }, type.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, Storage<FluidVariant>> views = new WeakHashMap<>();
+        FluidStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank tank) return tank.view(FabricStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, FabricStorageViews.FluidStorageView::new);
+            }
+        }, type.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, EnergyStorage> views = new WeakHashMap<>();
+        EnergyStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery battery) return battery.view(FabricStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, FabricStorageViews.EnergyStorageView::new);
+            }
         }, type.get());
     }
 

@@ -5,8 +5,9 @@ import com.itmecasey.barelycore.internal.platform.Platform;
 
 /**
  * Registers a water-like fluid drawn with the vanilla water textures in the given tint: source, flowing form, liquid
- * block and, unless left out, a bucket named {@code <name>_bucket}. Call while the mod is being constructed. The mod
- * supplies the names and the bucket's item model. A fluid that needs its own physics uses the loader's API directly.
+ * block and, unless left out, a bucket named {@code <name>_bucket}. On Forge and NeoForge 26.x, buckets without a
+ * mod-supplied item model automatically use Barely Core's shared tinted bucket model. Call while the mod is being
+ * constructed. The mod supplies the names. A fluid that needs its own physics uses the loader's API directly.
  */
 public final class BarelyCoreFluids {
     private BarelyCoreFluids() {}

@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -37,6 +38,16 @@ public final class BarelyCoreTransfers {
     /** The fluid storage of the item a player holds, or {@code null}. A bucket may be swapped for its filled form. */
     public static BarelyCoreFluidStorage fluids(Player player, InteractionHand hand) {
         return Platform.get().heldFluids(Objects.requireNonNull(player, "player"), Objects.requireNonNull(hand, "hand"));
+    }
+
+    /**
+     * The fluid storage of {@code stack}, or {@code null} when it has none. Intended for read-only inspection and
+     * simulation (such as checking whether a stack can be filled); any non-simulated transfer operates only on an
+     * internal copy and never mutates {@code stack} or swaps its item.
+     */
+    public static BarelyCoreFluidStorage fluids(ItemStack stack) {
+        Objects.requireNonNull(stack, "stack");
+        return stack.isEmpty() ? null : Platform.get().itemFluids(stack);
     }
 
     /** The energy storage visible from {@code side}, or {@code null} when there is none. */

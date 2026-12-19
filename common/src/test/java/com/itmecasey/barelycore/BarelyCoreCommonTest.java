@@ -2,6 +2,7 @@ package com.itmecasey.barelycore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -91,6 +92,18 @@ class BarelyCoreCommonTest {
         for (Theme.Color color : Theme.Color.values()) {
             Theme.DARK.color(color);
             Theme.MEDIUM.color(color);
+        }
+    }
+
+    @Test
+    void sharedTintedBucketAssetsExist() throws Exception {
+        try (var model = BarelyCoreCommonTest.class.getResourceAsStream("/assets/barelycore/models/item/tinted_bucket.json");
+                var texture = BarelyCoreCommonTest.class.getResourceAsStream("/assets/barelycore/textures/item/tinted_bucket_fluid.png")) {
+            assertNotNull(model);
+            assertNotNull(texture);
+            String json = new String(model.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            assertTrue(json.contains("\"layer0\": \"minecraft:item/bucket\""));
+            assertTrue(json.contains("\"layer1\": \"barelycore:item/tinted_bucket_fluid\""));
         }
     }
 }

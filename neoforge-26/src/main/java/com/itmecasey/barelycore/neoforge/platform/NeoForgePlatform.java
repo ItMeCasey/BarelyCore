@@ -11,8 +11,10 @@ import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -44,10 +46,15 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 import com.itmecasey.barelycore.internal.HeldComponents;
 import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 import net.minecraft.world.entity.player.Player;
@@ -67,7 +74,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** The NeoForge 26.3 side of the BarelyCore API. Mods are constructed in parallel, so shared state is locked. */
 public final class NeoForgePlatform implements Platform {
     /** A fluid whose client appearance Core registers. */
-    record Tinted(Supplier<FlowingFluid> source, Supplier<FlowingFluid> flowing, int tint) {}
+    record Tinted(Supplier<FlowingFluid> source, Supplier<FlowingFluid> flowing, int tint, Identifier bucketId) {}
 
     private static final Map<String, DeferredRegister<?>> REGISTERS = new HashMap<>();
     private static final List<Consumer<RegisterPayloadHandlersEvent>> PAYLOADS = new ArrayList<>();
@@ -100,6 +107,16 @@ public final class NeoForgePlatform implements Platform {
     static List<Tinted> fluidsToDraw() {
         synchronized (FLUIDS) {
             return List.copyOf(FLUIDS);
+        }
+    }
+
+    static Map<Identifier, Integer> tintedBuckets() {
+        synchronized (FLUIDS) {
+            Map<Identifier, Integer> buckets = new LinkedHashMap<>();
+            for (Tinted fluid : FLUIDS) {
+                if (fluid.bucketId() != null) buckets.put(fluid.bucketId(), fluid.tint());
+            }
+            return Map.copyOf(buckets);
         }
     }
 
@@ -230,6 +247,34 @@ public final class NeoForgePlatform implements Platform {
     }
 
     @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, ResourceHandler<FluidResource>> views = new WeakHashMap<>();
+        capability(event -> event.registerBlockEntity(Capabilities.Fluid.BLOCK, type.get(), (entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank tank) return tank.view(NeoForgeStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, NeoForgeStorageViews.FluidStorage::new);
+            }
+        }));
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, EnergyHandler> views = new WeakHashMap<>();
+        capability(event -> event.registerBlockEntity(Capabilities.Energy.BLOCK, type.get(), (entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery battery) return battery.view(NeoForgeStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, NeoForgeStorageViews.EnergyStorageView::new);
+            }
+        }));
+    }
+
+    @Override
     public BarelyCoreEnergyStorage heldEnergy(Player player, InteractionHand hand) {
         var handler = ItemAccess.forPlayerInteraction(player, hand).getCapability(Capabilities.Energy.ITEM);
         return handler == null ? null : BarelyCoreNeoForge.energy(handler);
@@ -237,7 +282,14 @@ public final class NeoForgePlatform implements Platform {
 
     @Override
     public BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand) {
-        var handler = ItemAccess.forPlayerInteraction(player, hand).getCapability(Capabilities.Fluid.ITEM);
+        var handler = ItemAccess.forPlayerInteraction(player, hand).oneByOne().getCapability(Capabilities.Fluid.ITEM);
+        return handler == null ? null : BarelyCoreNeoForge.fluids(handler);
+    }
+
+    @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var access = ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(new SimpleContainer(stack.copy())), 0);
+        var handler = access.getCapability(Capabilities.Fluid.ITEM);
         return handler == null ? null : BarelyCoreNeoForge.fluids(handler);
     }
 
@@ -305,8 +357,9 @@ public final class NeoForgePlatform implements Platform {
     @Override
     public BarelyCoreFluid fluid(String modId, String name, int rgbTint, boolean withBucket) {
         var fluid = NeoForgeFluids.create(this, modId, name, withBucket);
+        Identifier bucketId = withBucket ? Identifier.fromNamespaceAndPath(modId, name + "_bucket") : null;
         synchronized (FLUIDS) {
-            FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint));
+            FLUIDS.add(new Tinted(fluid.source(), fluid.flowing(), rgbTint, bucketId));
         }
         return fluid;
     }

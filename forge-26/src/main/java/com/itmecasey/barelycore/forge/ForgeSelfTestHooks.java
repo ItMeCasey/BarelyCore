@@ -14,13 +14,15 @@ final class ForgeSelfTestHooks implements SelfTestHooks {
     @Override
     public void cancelled(Runnable work) {}
 
-    /** A player that is never added to the world. */
+    /** A survival player that is never added to the world. */
     @Override
     public ServerPlayer fakePlayer(ServerLevel level) {
         if (player == null) {
             player = new ServerPlayer(level.getServer(), level,
                     new GameProfile(UUID.nameUUIDFromBytes("barelycore-selftest".getBytes()), "BarelyCoreTest"),
                     ClientInformation.createDefault());
+            // GameTestServer defaults new players to creative; clear instabuild so held-item swaps behave as survival.
+            player.getAbilities().instabuild = false;
         }
         return player;
     }

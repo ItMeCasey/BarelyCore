@@ -134,10 +134,14 @@ public final class ApiSelfTest {
         try {
             level.removeBlock(pos, false);
             var bucket = (BucketItem) fluid.bucket().get();
+            var customBucketView = BarelyCoreTransfers.fluids(new ItemStack(bucket));
+            boolean customBucketReadable = customBucketView != null
+                    && customBucketView.getStack(0).fluid() == fluid.source().get()
+                    && customBucketView.getStack(0).amount() == 1000;
             boolean placed = bucket.emptyContents(null, level, pos, null);
             boolean sourcePlaced = level.getFluidState(pos).isSource() && level.getFluidState(pos).is(fluid.source().get());
             var picked = fluid.block().get().pickupBlock(null, level, pos, level.getBlockState(pos));
-            SelfTest.check("api_bucket_place_pickup", placed && sourcePlaced
+            SelfTest.check("api_bucket_place_pickup", customBucketReadable && placed && sourcePlaced
                     && picked.is(bucket) && level.getFluidState(pos).isEmpty()
                     && !com.itmecasey.barelycore.internal.compat.FluidCompat.flowing(fluid.flowing().get()).isSource());
         } finally {

@@ -53,10 +53,10 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | You need | Use (package `com.itmecasey.barelycore.api...`) |
 |---|---|
 | Packets, client and server | `network.BarelyCorePayloads` |
-| Item, fluid and energy storage, moving between them | `storage.BarelyCoreStorages`, `BarelyCoreTank`, `BarelyCoreBattery`, `BarelyCoreHeld`; `compat.BarelyCoreItemStorage`, `BarelyCoreFluidStorage`, `BarelyCoreEnergyStorage`, `BarelyCoreTransfers`, `BarelyCoreFluidStack` |
+| Item, fluid and energy storage, moving between them | `storage.BarelyCoreStorages` (`exposeFluids`, `exposeEnergy`, `exposeFluidStorage`, `exposeEnergyStorage`), `BarelyCoreTank`, `BarelyCoreBattery`, `BarelyCoreEnergyCapabilities`, `BarelyCoreHeld`; `compat.BarelyCoreItemStorage`, `BarelyCoreFluidStorage`, `BarelyCoreEnergyStorage`, `BarelyCoreTransfers` (`fluids(ItemStack)` for non-mutating stack inspection/simulation), `BarelyCoreFluidStack` |
 | Register blocks, items, block entities, anything | `registration.BarelyCoreRegistrations`, `registration.ResourceIds` |
 | Creative tab | `registration.BarelyCoreTabs` |
-| A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` |
+| A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` (Forge and NeoForge 26.x supply a shared tinted bucket model automatically unless the mod defines `items/<name>_bucket.json`) |
 | Config values | `config.BarelyCoreConfigs` |
 | The screen where players edit them (the Config button in the mod list) | `client.BarelyCoreClient.configScreen`, `client.screen.CoreConfigScreen` |
 | Menu with extra data, opening it | `menu.BarelyCoreMenu`, `inventory.MenuTransfers`, `PlayerInventorySlots`, `SlotRange` |
