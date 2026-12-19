@@ -88,6 +88,11 @@ public final class BarelyCoreFabric {
             }
 
             @Override
+            public int capacity(int tank) {
+                return (int) Math.min(Integer.MAX_VALUE, views(storage).get(tank).getCapacity() / DROPLETS);
+            }
+
+            @Override
             public BarelyCoreFluidStack getStack(int tank) {
                 var view = views(storage).get(tank);
                 return view.isResourceBlank() ? BarelyCoreFluidStack.EMPTY : stack(view.getResource(), view.getAmount());

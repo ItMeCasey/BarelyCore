@@ -439,6 +439,12 @@ public final class ForgePlatform implements Platform {
             }
 
             @Override
+            public int capacity(int tank) {
+                var handler = currentHandler();
+                return handler == null ? -1 : handler.getTankCapacity(tank);
+            }
+
+            @Override
             public BarelyCoreFluidStack getStack(int tank) {
                 var handler = currentHandler();
                 return handler == null ? BarelyCoreFluidStack.EMPTY : BarelyCoreForge.fromForge(handler.getFluidInTank(tank));

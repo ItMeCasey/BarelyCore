@@ -54,6 +54,11 @@ public final class BarelyCoreForge {
             }
 
             @Override
+            public int capacity(int tank) {
+                return handler.getTankCapacity(tank);
+            }
+
+            @Override
             public BarelyCoreFluidStack getStack(int tank) {
                 return fromForge(handler.getFluidInTank(tank));
             }

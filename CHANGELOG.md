@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026.12.13
+## 2026.12.14
 
-- Added `BarelyCoreFluidStorage.capacity(int tank)` (default `-1`, unknown). Storages that know their size now report it through the Forge, NeoForge and Fabric `26.x` adapters, so an empty tank no longer shows `2147483647 mB` in tooltips. `BarelyCoreTank` reports its capacity.
+- Added `BarelyCoreFluidStorage.capacity(int tank)` on every version (default `-1`, unknown) so a storage can say how much a tank holds. `BarelyCoreTank` answers it, the Forge, NeoForge and Fabric wrappers of loader handlers pass on the loader's real capacity, and the `26.x` adapters that expose a custom storage use it instead of probing with `Integer.MAX_VALUE`. An empty tank no longer shows `2147483647 mB` in tooltips.
 
 ## 2026.12.12
 

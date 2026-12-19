@@ -39,6 +39,12 @@ public final class BarelyCoreTank implements BarelyCoreFluidStorage {
         return capacity;
     }
 
+    @Override
+    public int capacity(int tank) {
+        Objects.checkIndex(tank, 1);
+        return capacity;
+    }
+
     public boolean accepts(Fluid fluid) {
         return fluid != Fluids.EMPTY && accepts.test(fluid);
     }
