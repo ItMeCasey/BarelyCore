@@ -28,6 +28,7 @@ class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$1 implements com.it
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack extract(int, int, boolean);
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack getStack(int);
+class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int capacity(int);
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int insert(com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack, boolean);
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$2 implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int size();
 class com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge$3 implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage
@@ -1429,6 +1430,7 @@ public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implement
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public com.itmecasey.barelycore.api.storage.BarelyCoreTank(int, java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public com.itmecasey.barelycore.api.storage.BarelyCoreTank(int, java.util.function.Predicate<net.minecraft.world.level.material.Fluid>, java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int capacity();
+public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int capacity(int);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int insert(com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack, boolean);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public int size();
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreTank implements com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public synchronized <V> V view(java.util.function.Function<com.itmecasey.barelycore.api.storage.BarelyCoreTank, V>);
@@ -1514,6 +1516,7 @@ public interface com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: p
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public abstract com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack getStack(int);
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public abstract int insert(com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack, boolean);
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public abstract int size();
+public interface com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage :: public default int capacity(int);
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage :: public abstract int size();
 public interface com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage :: public abstract net.minecraft.world.item.ItemStack extract(int, int, boolean);

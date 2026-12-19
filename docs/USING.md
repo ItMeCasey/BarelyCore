@@ -13,7 +13,7 @@ repositories {
     }
 }
 dependencies {
-    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.14"
+    implementation "com.itmecasey:barelycore:26.3-neoforge-2026.12.15"
 }
 ```
 
@@ -34,14 +34,14 @@ And in its `mods.toml` or `neoforge.mods.toml` (NeoForge 1.21.1 and 26.x write `
 [[dependencies.yourmod]]
 modId = "barelycore"
 type = "required"
-versionRange = "[2026.12.14,)"
+versionRange = "[2026.12.15,)"
 ordering = "AFTER"
 side = "BOTH"
 ```
 
 No Maven credentials are required to resolve `com.itmecasey:barelycore` (the `IMC_MAVEN_USER` / `IMC_MAVEN_PASSWORD` secrets are only needed if the build also pulls mirrored third-party jars such as `curse.maven`). Players need Barely Core from CurseForge.
 
-On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.14" }`.
+On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.15" }`.
 
 ## Which Core class for what (use these, do not rewrite them against the loader)
 
@@ -175,7 +175,7 @@ Minecraft.getInstance().setScreen(BarelyCoreClient.createConfigScreen(MOD_ID, pa
 `BarelyCoreConfigs.entries(modId)` returns the same values as `ConfigEntry` objects (kind, section path, comment, translation
 key, range, options, current value, `set`, `reset`) for a mod that wants its own layout.
 
-## Materials, flora, ores & entities (`2026.12.14`)
+## Materials, flora, ores & entities (`2026.12.15`)
 
 - **Feature parity**: `BarelyCoreEntities`, upgraded material art/variants/effects, `OreWorldgen`, and common flora builders (`TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `FloraAssets`, `FloraData`, `FloraWorldgen`) exist on all 22 builds (`1.19.2`–`26.4`). Runtime `BarelyCoreFlora` / `FloraBlocks` and the new gameplay/client events & hooks exist on all 18 `1.20.1`, `1.21.1`, and `26.1.2`–`26.4` builds.
 - **Materials & effects**: `MaterialItem.withVariant(int)` selects silhouette/texture variants (crystals, prisms, essences, two-tone seeds, two-tone column logs/tops, and 6 sapling styles; MC `1.19.2` falls back to `dark_oak_sapling` for the `cherry` variant). Pass a `MaterialEffect` to `MaterialSprites.png(...)` / `pngTop(...)` for animated vertical sprite strips and `.mcmeta`.
