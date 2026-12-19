@@ -2,18 +2,14 @@
 
 ## 1. Depend on it
 
-It is on the private Maven (`Mod-Playbook\maven`). In the mod's `<loader>-<mc>/build.gradle`:
+It is on our Maven (`https://itmecasey.com/maven`, public read-only for `com.itmecasey` — no credentials needed). In the mod's `<loader>-<mc>/build.gradle`:
 
 ```gradle
 repositories {
-    def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
-    def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
-    if (imcUser && imcPass) {
-        maven {
-            url = 'https://itmecasey.com/maven'
-            credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'com.itmecasey' }
-        }
+    maven {
+        name = 'ItMeCasey Maven'
+        url = 'https://itmecasey.com/maven'
+        content { includeGroup 'com.itmecasey' }
     }
 }
 dependencies {
@@ -43,7 +39,7 @@ ordering = "AFTER"
 side = "BOTH"
 ```
 
-The mod's CI needs the `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD` secrets. Players need Barely Core from CurseForge.
+No Maven credentials are required to resolve `com.itmecasey:barelycore` (the `IMC_MAVEN_USER` / `IMC_MAVEN_PASSWORD` secrets are only needed if the build also pulls mirrored third-party jars such as `curse.maven`). Players need Barely Core from CurseForge.
 
 On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026.12.7" }`.
 
