@@ -44,7 +44,6 @@ final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock exten
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected net.minecraft.world.level.block.state.properties.IntegerProperty getAgeProperty();
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: public int getMaxAge();
-final class com.itmecasey.barelycore.api.flora.FloraBlocks$SimplePlantBlock extends net.minecraft.world.level.block.VegetationBlock
 final class com.itmecasey.barelycore.api.flora.FloraIds
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton :: protected abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
