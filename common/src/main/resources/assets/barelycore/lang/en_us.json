@@ -46,6 +46,7 @@
   "gui.barelycore.appearance.grain": "Grain Size",
   "gui.barelycore.appearance.gradient": "Gradient",
   "gui.barelycore.appearance.direction": "Direction",
+  "gui.barelycore.appearance.restyleVanilla": "Restyle Vanilla",
   "gui.barelycore.appearance.preview": "Preview",
   "gui.barelycore.close": "Close",
   "gui.barelycore.previous": "Previous",

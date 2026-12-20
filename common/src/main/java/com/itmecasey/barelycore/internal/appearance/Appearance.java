@@ -5,10 +5,15 @@ import java.util.Properties;
 
 /** How the player wants Core's GUIs to look, apart from the color mode, and the pixels of a panel that looks so. */
 public record Appearance(boolean vanilla, int accent, int opacity, boolean noise, int range, int density, int grain,
-                         int gradient, int direction) {
+                         int gradient, int direction, boolean restyleVanilla) {
+    /** Backwards-compatible 9-arg constructor (defaults {@code restyleVanilla} to {@code false}). */
+    public Appearance(boolean vanilla, int accent, int opacity, boolean noise, int range, int density, int grain,
+                      int gradient, int direction) {
+        this(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, false);
+    }
     /** An accent of {@code -1} is the color mode's own. */
     public static final int THEME_ACCENT = -1;
-    public static final Appearance DEFAULT = new Appearance(false, THEME_ACCENT, 100, false, 14, 100, 1, 0, 0);
+    public static final Appearance DEFAULT = new Appearance(false, THEME_ACCENT, 100, false, 14, 100, 1, 0, 0, false);
 
     /** How much lighter and darker the two ends of a full gradient are, together. */
     private static final int GRADIENT_SPAN = 120;
@@ -28,39 +33,43 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
     }
 
     public Appearance withVanilla(boolean value) {
-        return new Appearance(value, accent, opacity, noise, range, density, grain, gradient, direction);
+        return new Appearance(value, accent, opacity, noise, range, density, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withAccent(int value) {
-        return new Appearance(vanilla, value, opacity, noise, range, density, grain, gradient, direction);
+        return new Appearance(vanilla, value, opacity, noise, range, density, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withOpacity(int value) {
-        return new Appearance(vanilla, accent, value, noise, range, density, grain, gradient, direction);
+        return new Appearance(vanilla, accent, value, noise, range, density, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withNoise(boolean value) {
-        return new Appearance(vanilla, accent, opacity, value, range, density, grain, gradient, direction);
+        return new Appearance(vanilla, accent, opacity, value, range, density, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withRange(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, value, density, grain, gradient, direction);
+        return new Appearance(vanilla, accent, opacity, noise, value, density, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withDensity(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, value, grain, gradient, direction);
+        return new Appearance(vanilla, accent, opacity, noise, range, value, grain, gradient, direction, restyleVanilla);
     }
 
     public Appearance withGrain(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, value, gradient, direction);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, value, gradient, direction, restyleVanilla);
     }
 
     public Appearance withGradient(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, value, direction);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, value, direction, restyleVanilla);
     }
 
     public Appearance withDirection(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, value);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, value, restyleVanilla);
+    }
+
+    public Appearance withRestyleVanilla(boolean value) {
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, value);
     }
 
     /** Whether a panel is more than one color, so it is drawn from a generated texture. */
@@ -122,6 +131,7 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
         out.setProperty("noiseGrain", Integer.toString(grain));
         out.setProperty("gradient", Integer.toString(gradient));
         out.setProperty("gradientDirection", Integer.toString(direction));
+        out.setProperty("restyleVanilla", Boolean.toString(restyleVanilla));
         return out;
     }
 
@@ -136,7 +146,8 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
         return new Appearance("vanilla".equals(in.getProperty("style")), accent, number(in, "opacity", d.opacity),
                 Boolean.parseBoolean(in.getProperty("noise")), number(in, "noiseRange", d.range),
                 number(in, "noiseDensity", d.density), number(in, "noiseGrain", d.grain),
-                number(in, "gradient", d.gradient), number(in, "gradientDirection", d.direction));
+                number(in, "gradient", d.gradient), number(in, "gradientDirection", d.direction),
+                Boolean.parseBoolean(in.getProperty("restyleVanilla")));
     }
 
     private static int number(Properties in, String key, int fallback) {

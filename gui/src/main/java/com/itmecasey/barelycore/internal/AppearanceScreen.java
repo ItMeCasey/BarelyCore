@@ -21,7 +21,7 @@ import net.minecraft.network.chat.Component;
 /** The player's GUI appearance for every screen drawn through Core, with a live preview. */
 public final class AppearanceScreen extends CoreScreen {
     private static final int WIDTH = 318;
-    private static final int HEIGHT = 228;
+    private static final int HEIGHT = 245;
     private static final int LEFT = 10;
     private static final int LABEL = 72;
     private static final int CONTROL = 116;
@@ -64,6 +64,8 @@ public final class AppearanceScreen extends CoreScreen {
         slider(6, "grain", 1, 6, () -> look().grain(), v -> AppearanceStore.set(look().withGrain(v)));
         slider(7, "gradient", 0, 100, () -> look().gradient(), v -> AppearanceStore.set(look().withGradient(v)));
         slider(8, "direction", 0, 359, () -> look().direction(), v -> AppearanceStore.set(look().withDirection(v)));
+        addRenderableWidget(new CheckBox(x, y + 9 * ROW, () -> look().restyleVanilla(),
+                () -> AppearanceStore.set(look().withRestyleVanilla(!look().restyleVanilla())), Component.empty()));
         if (!look().vanilla()) {
             addRenderableWidget(new ColorWheel(panelLeft() + RIGHT + (100 - ColorWheel.widthFor(WHEEL)) / 2,
                     panelTop() + TOP + 12, WHEEL, () -> Themes.current().color(Color.ACCENT),
@@ -115,7 +117,7 @@ public final class AppearanceScreen extends CoreScreen {
         int x = panelLeft() + LEFT;
         int y = panelTop() + TOP + 2;
         String[] rows = {"style", look().vanilla() ? null : "mode", "opacity", "noise", "range", "density", "grain",
-                "gradient", "direction"};
+                "gradient", "direction", "restyleVanilla"};
         for (int i = 0; i < rows.length; i++) {
             if (rows[i] != null) {
                 canvas.text(name(rows[i]), x, y + i * ROW, canvas.color(Color.TEXT));

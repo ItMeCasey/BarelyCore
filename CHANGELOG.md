@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.17
+
+- Built-in Vanilla theme: rounded outer panel corners with a 1px border and inner 2px bevel matching vanilla container panels.
+- Added the **Restyle Vanilla** checkbox (`restyleVanilla`, default off) to the **Barely GUI** appearance screen and `barelycore-appearance.properties`.
+
 ## 2026.12.16
 
 - Custom GUI themes (#70): added `ThemePackParser` supporting the full theme JSON schema (`id`, `name`, `base`, `colors`, `sprites`) plus backwards compatibility with legacy flat color overrides. Updated `ThemeStore` and `Themes` to list, select, cycle, and display custom themes, with docs in `docs/THEMES.md` and an example in `docs/examples/midnight.json`.
