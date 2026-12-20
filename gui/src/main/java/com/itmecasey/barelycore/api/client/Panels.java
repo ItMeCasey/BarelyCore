@@ -21,19 +21,43 @@ public final class Panels {
     private Panels() {
     }
 
-    /** A screen panel: a fill with the highlight bar on top, or vanilla's outlined and beveled panel. */
+    /** A screen panel: a fill with the highlight bar on top, or vanilla's rounded outlined and beveled panel. */
     public static void panel(Canvas canvas, int x, int y, int width, int height) {
         Appearance look = AppearanceStore.get();
         int color = canvas.color(Color.PANEL);
-        if (look.patterned()) {
-            PanelTextures.draw(canvas, look, color, x, y, width, height);
-        } else {
-            canvas.fill(x, y, x + width, y + height, look.faded(color));
-        }
         if (look.vanilla()) {
-            canvas.outline(x, y, width, height, look.faded(0xFF000000));
-            bevel(canvas, x + 1, y + 1, width - 2, height - 2, 2, look.faded(LIGHT_EDGE), look.faded(PANEL_SHADE));
+            // Clip the four outer corner pixels to match vanilla's rounded container panel silhouette.
+            int panelColor = look.faded(color);
+            if (look.patterned()) {
+                PanelTextures.draw(canvas, look, color, x + 1, y + 1, width - 2, height - 2);
+            } else {
+                canvas.fill(x + 2, y + 1, x + width - 2, y + height - 1, panelColor);
+                canvas.fill(x + 1, y + 2, x + 2, y + height - 2, panelColor);
+                canvas.fill(x + width - 2, y + 2, x + width - 1, y + height - 2, panelColor);
+            }
+            int black = look.faded(0xFF000000);
+            int light = look.faded(LIGHT_EDGE);
+            int shade = look.faded(PANEL_SHADE);
+            // Rounded 1px black outer border
+            canvas.fill(x + 2, y, x + width - 2, y + 1, black);
+            canvas.fill(x + 2, y + height - 1, x + width - 2, y + height, black);
+            canvas.fill(x, y + 2, x + 1, y + height - 2, black);
+            canvas.fill(x + width - 1, y + 2, x + width, y + height - 2, black);
+            canvas.fill(x + 1, y + 1, x + 2, y + 2, black);
+            canvas.fill(x + width - 2, y + 1, x + width - 1, y + 2, black);
+            canvas.fill(x + 1, y + height - 2, x + 2, y + height - 1, black);
+            canvas.fill(x + width - 2, y + height - 2, x + width - 1, y + height - 1, black);
+            // Inner 2px bevel tucked inside the rounded border
+            canvas.fill(x + 2, y + 1, x + width - 3, y + 3, light);
+            canvas.fill(x + 1, y + 2, x + 3, y + height - 3, light);
+            canvas.fill(x + 3, y + height - 3, x + width - 2, y + height - 1, shade);
+            canvas.fill(x + width - 3, y + 3, x + width - 1, y + height - 2, shade);
         } else {
+            if (look.patterned()) {
+                PanelTextures.draw(canvas, look, color, x, y, width, height);
+            } else {
+                canvas.fill(x, y, x + width, y + height, look.faded(color));
+            }
             canvas.fill(x, y, x + width, y + BAR, canvas.color(Color.ACCENT));
         }
     }
