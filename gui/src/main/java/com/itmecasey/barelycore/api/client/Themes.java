@@ -14,9 +14,9 @@ public final class Themes {
         return ThemeStore.current();
     }
 
-    /** The built-in themes, in the order the theme button cycles through them. */
+    /** The built-in themes plus any custom themes loaded from packs, in cycle order. */
     public static List<Theme> all() {
-        return List.of(Theme.LIGHT, Theme.MEDIUM, Theme.DARK);
+        return ThemeStore.all();
     }
 
     /** Selects and saves a theme by id; unknown ids select the light theme. */
@@ -24,12 +24,13 @@ public final class Themes {
         ThemeStore.select(id);
     }
 
-    /** Selects the next built-in theme. */
+    /** Selects the next available theme. */
     public static void cycle() {
         ThemeStore.cycle();
     }
 
     public static Component name(Theme theme) {
-        return Component.translatable("gui.barelycore.theme." + theme.id());
+        String custom = ThemeStore.displayName(theme.id());
+        return custom != null ? Component.literal(custom) : Component.translatable("gui.barelycore.theme." + theme.id());
     }
 }

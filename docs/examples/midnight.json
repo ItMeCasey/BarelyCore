@@ -1,0 +1,25 @@
+{
+  "id": "midnight",
+  "name": "Midnight Indigo",
+  "base": "dark",
+  "colors": {
+    "panel": "#2E2A46",
+    "border": "#544E7C",
+    "button": "#353054",
+    "slot": "#1B182C",
+    "slot_border": "#46406B",
+    "text": "#F4F2FF",
+    "text_muted": "#A9A4C8",
+    "hover": "#22FFFFFF",
+    "accent": "#F2B33D",
+    "track": "#3B3758"
+  },
+  "sprites": {
+    "button": "barelycore:textures/gui/vanilla/widget/button.png",
+    "button_highlighted": "barelycore:textures/gui/vanilla/widget/button_highlighted.png",
+    "button_disabled": "barelycore:textures/gui/vanilla/widget/button_disabled.png",
+    "slider": "barelycore:textures/gui/vanilla/widget/slider.png",
+    "slider_handle": "barelycore:textures/gui/vanilla/widget/slider_handle.png",
+    "slider_handle_highlighted": "barelycore:textures/gui/vanilla/widget/slider_handle_highlighted.png"
+  }
+}

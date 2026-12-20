@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.16
+
+- Custom GUI themes (#70): added `ThemePackParser` supporting the full theme JSON schema (`id`, `name`, `base`, `colors`, `sprites`) plus backwards compatibility with legacy flat color overrides. Updated `ThemeStore` and `Themes` to list, select, cycle, and display custom themes, with docs in `docs/THEMES.md` and an example in `docs/examples/midnight.json`.
+- Vanilla GUI restyle sprites (#38): shipped Barely Core's flat indigo/gold widget sprites (`button`, `button_highlighted`, `button_disabled`, `slider`, `slider_handle`, `slider_handle_highlighted` + `.png.mcmeta`) under `assets/barelycore/textures/gui/vanilla/widget/` and as an optional resource pack layout under `resourcepacks/barelycore_vanilla_restyle/`.
+
 ## 2026.12.15
 
 - Added `BarelyCoreFluidStorage.capacity(int tank)` on every version (default `-1`, unknown) so a storage can say how much a tank holds. `BarelyCoreTank` answers it, the Forge, NeoForge and Fabric wrappers of loader handlers pass on the loader's real capacity, and the `26.x` adapters that expose a custom storage use it instead of probing with `Integer.MAX_VALUE`. An empty tank no longer shows `2147483647 mB` in tooltips.
