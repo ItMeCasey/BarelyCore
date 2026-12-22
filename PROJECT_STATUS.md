@@ -83,7 +83,7 @@ Spend: none
 
 ## 2026.12.21
 - [x] Late block break event, permission checks, changed-storage notice and custom storage views on 1.20.1 and 1.21.1: built and self-tested on 18 builds (w:3)
-- [~] 2026.12.21 released: GitHub prerelease out and the release run passed; CurseForge and Maven not checked here (w:1)
+- [x] 2026.12.21 released on CurseForge (w:1)
 
 ## 2026.12.22: GUI themes
 - [x] Theme files in packs and mods load, with textures for every control, effects, intro and title (w:4)
@@ -92,7 +92,7 @@ Spend: none
 - [x] Themes seen in game: 1.19.2, 1.20.1, 1.21.1, 26.3 and 26.4 (w:2)
 - [x] API lists updated on all 22 builds (w:1)
 - [ ] Wiki page on themes (w:1)
-- [ ] Released as 2026.12.22 (w:1)
+- [x] Released as 2026.12.22 on GitHub, Maven and CurseForge (all 22 files marked Release) (w:1)
 
 ## Restyle Vanilla
 - [x] Vanilla containers, creative tabs, buttons, sliders and labels follow the theme (w:4)
