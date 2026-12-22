@@ -102,7 +102,7 @@ Spend: none
 ## 2026.12.24: held buckets on the older Forge and NeoForge builds
 
 - [x] Draining or filling a held bucket swaps the item in the hand, with a self test on every build (w:1)
-- [ ] Released on GitHub, Maven and CurseForge (w:1)
+- [x] Released on GitHub, Maven and CurseForge (w:1)
 
 ## 2026.12.23: what Barely Questing needs
 
