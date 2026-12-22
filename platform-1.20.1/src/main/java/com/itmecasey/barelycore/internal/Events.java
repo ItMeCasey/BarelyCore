@@ -36,6 +36,7 @@ public final class Events {
     public static final List<BarelyCoreEvents.RightClickItemListener> RIGHT_CLICK_ITEM = new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.BlockBreakListener> BLOCK_BREAK = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<LivingEntity, DamageSource>> LIVING_DEATH = new CopyOnWriteArrayList<>();
+    public static final List<BarelyCoreEvents.AttackEntityListener> ATTACK_ENTITY = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<ServerPlayer, Boolean>> PLAYER_RESPAWN = new CopyOnWriteArrayList<>();
     public static final List<Consumer<ServerPlayer>> PLAYER_CHANGE_DIMENSION = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<CommandDispatcher<CommandSourceStack>, CommandBuildContext>> COMMANDS =

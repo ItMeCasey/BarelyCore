@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.18
+
+- Added `BarelyCoreEvents.attackEntity` (return `true` to cancel a player's hit) on every build that has the events API.
+
 ## 2026.12.17
 
 - Built-in Vanilla theme: rounded outer panel corners with a 1px border and inner 2px bevel matching vanilla container panels.

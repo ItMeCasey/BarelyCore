@@ -46,6 +46,12 @@ public final class FabricEvents {
             }
             return net.minecraft.world.InteractionResult.PASS;
         });
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+            for (var listener : Events.ATTACK_ENTITY) {
+                if (listener.onAttack(player, target)) return net.minecraft.world.InteractionResult.FAIL;
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        });
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
             for (var listener : Events.BLOCK_BREAK) {
                 if (listener.onBreak(level, player, pos, state)) return false;

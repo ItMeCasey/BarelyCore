@@ -72,6 +72,14 @@ public final class ForgeEvents {
                 }
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.AttackEntityEvent event) -> {
+            for (var listener : Events.ATTACK_ENTITY) {
+                if (listener.onAttack(event.getEntity(), event.getTarget())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
             if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
             for (var listener : Events.BLOCK_BREAK) {

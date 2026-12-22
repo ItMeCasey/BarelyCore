@@ -71,6 +71,14 @@ public final class NeoForgeEvents {
                 }
             }
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) -> {
+            for (var listener : Events.ATTACK_ENTITY) {
+                if (listener.onAttack(event.getEntity(), event.getTarget())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) -> {
             if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
             for (var listener : Events.BLOCK_BREAK) {

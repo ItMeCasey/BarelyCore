@@ -16,6 +16,7 @@ import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -109,6 +110,16 @@ public final class BarelyCoreEvents {
 
     public static void blockBreak(BlockBreakListener listener) {
         Events.BLOCK_BREAK.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /** Handles a player hitting an entity; return {@code true} to cancel the attack. */
+    @FunctionalInterface
+    public interface AttackEntityListener {
+        boolean onAttack(Player player, Entity target);
+    }
+
+    public static void attackEntity(AttackEntityListener listener) {
+        Events.ATTACK_ENTITY.add(Objects.requireNonNull(listener, "listener"));
     }
 
     /** Runs after a living entity dies. */

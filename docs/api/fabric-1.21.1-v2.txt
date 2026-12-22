@@ -585,6 +585,7 @@ public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: pub
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.class_1309> void attributes(java.util.function.Supplier<? extends net.minecraft.class_1299<T>>, java.util.function.Supplier<net.minecraft.class_5132$class_5133>);
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static java.util.function.Supplier<net.minecraft.class_1792> spawnEgg(java.lang.String, java.lang.String, java.util.function.Supplier<? extends net.minecraft.class_1299<? extends net.minecraft.class_1308>>, int, int);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void attackEntity(com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void blockBreak(com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void commands(java.util.function.BiConsumer<com.mojang.brigadier.CommandDispatcher<net.minecraft.class_2168>, net.minecraft.class_7157>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.BiConsumer<net.minecraft.class_3222, java.lang.Boolean>);
@@ -1543,6 +1544,8 @@ public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract boolean loaded();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract void save();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public default void beforeChange();
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener :: public abstract boolean onAttack(net.minecraft.class_1657, net.minecraft.class_1297);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener :: public abstract boolean onBreak(net.minecraft.class_1937, net.minecraft.class_1657, net.minecraft.class_2338, net.minecraft.class_2680);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener
