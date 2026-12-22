@@ -1410,10 +1410,15 @@ public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java
 public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public net.minecraft.core.Direction direction();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public net.minecraft.resources.Identifier texture();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model moved(double, double, double);
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model(net.minecraft.resources.Identifier, int, int);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model(net.minecraft.resources.Identifier, int, int, float, float, float);
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final boolean equals(java.lang.Object);
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final int hashCode();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dx();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dy();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dz();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public int x();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public int y();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public net.minecraft.resources.Identifier model();

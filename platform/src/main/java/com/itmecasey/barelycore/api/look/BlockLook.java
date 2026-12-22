@@ -41,11 +41,21 @@ public record BlockLook(List<Piece> pieces) {
      * @param model the model, such as {@code mymod:block/part/import_bus}
      * @param x     quarter turns around x, 0 to 3
      * @param y     quarter turns around y, 0 to 3, after {@code x}
+     * @param dx    how far it is moved before it is turned, in block pixels, so it moves along with the turn
      */
-    public record Model(Identifier model, int x, int y) implements Piece {
+    public record Model(Identifier model, int x, int y, float dx, float dy, float dz) implements Piece {
         public Model {
             x &= 3;
             y &= 3;
+        }
+
+        public Model(Identifier model, int x, int y) {
+            this(model, x, y, 0, 0, 0);
+        }
+
+        /** The same model moved by this many pixels, as seen before it is turned: one drive model fills every bay. */
+        public Model moved(double dx, double dy, double dz) {
+            return new Model(model, x, y, this.dx + (float) dx, this.dy + (float) dy, this.dz + (float) dz);
         }
 
         /** A model drawn at the bottom of the block, turned to sit the same way on {@code side}. */

@@ -21,6 +21,7 @@ import net.minecraft.client.resources.model.cuboid.FaceBakery;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3f;
@@ -104,11 +105,11 @@ public abstract class LookModel implements BlockStateModel {
         for (BlockLook.Piece piece : look.pieces()) {
             switch (piece) {
                 case BlockLook.Model model -> {
-                    var part = baked.models().get(model);
+                    var part = baked.models().get(new BlockLook.Model(model.model(), model.x(), model.y()));
                     if (part == null) {
                         throw new IllegalArgumentException("Model " + model.model() + " was not given to BarelyCoreClient.blockLook");
                     }
-                    parts.add(part);
+                    parts.add(model.dx() == 0 && model.dy() == 0 && model.dz() == 0 ? part : moved(part, model));
                 }
                 case BlockLook.Cuboid cuboid -> {
                     if (!cuboid.box().hasVolume()) {
@@ -125,6 +126,28 @@ public abstract class LookModel implements BlockStateModel {
             parts.add(new SimpleModelWrapper(boxes.build(), true, baked.particle()));
         }
         return List.copyOf(parts);
+    }
+
+    private static BlockStateModelPart moved(BlockStateModelPart part, BlockLook.Model model) {
+        Vector3f by = new Vector3f(model.dx() / 16, model.dy() / 16, model.dz() / 16);
+        for (int i = 0; i < model.x(); i++) {
+            by.set(by.x, by.z, -by.y);
+        }
+        for (int i = 0; i < model.y(); i++) {
+            by.set(-by.z, by.y, by.x);
+        }
+        QuadCollection.Builder quads = new QuadCollection.Builder();
+        // Moved away from the block's edge, or past it, so no neighbor hides a face.
+        part.getQuads(null).forEach(quad -> quads.addUnculledFace(moved(quad, by)));
+        for (Direction side : Direction.values()) {
+            part.getQuads(side).forEach(quad -> quads.addUnculledFace(moved(quad, by)));
+        }
+        return new SimpleModelWrapper(quads.build(), part.useAmbientOcclusion(), part.particleMaterial());
+    }
+
+    private static BakedQuad moved(BakedQuad quad, Vector3fc by) {
+        return new BakedQuad(new Vector3f(quad.position0()).add(by), new Vector3f(quad.position1()).add(by), new Vector3f(quad.position2()).add(by),
+                new Vector3f(quad.position3()).add(by), quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), quad.materialInfo());
     }
 
     private BakedQuad quad(PipeBox box, BlockLook.Face face) {
