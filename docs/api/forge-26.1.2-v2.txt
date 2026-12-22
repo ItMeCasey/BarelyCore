@@ -190,6 +190,7 @@ public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final void changed();
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final void lookChanged();
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public int signal();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public net.minecraft.world.Container container();
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public net.minecraft.world.item.ItemStack item();
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void attached();
 public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void contents(java.util.function.Consumer<net.minecraft.world.item.ItemStack>);
@@ -1690,6 +1691,7 @@ public final class com.itmecasey.barelycore.api.pipe.SideParts :: public int sig
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> look();
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.pipe.PipeBox> boxes();
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.pipe.SidePart> all();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity & com.itmecasey.barelycore.api.pipe.SidePartHost> void exposeItems(java.util.function.Supplier<? extends net.minecraft.world.level.block.entity.BlockEntityType<T>>);
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void add(net.minecraft.core.Direction, com.itmecasey.barelycore.api.pipe.SidePart);
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void drop(net.minecraft.world.item.ItemStack);
 public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void items(java.util.function.Consumer<net.minecraft.world.item.ItemStack>);

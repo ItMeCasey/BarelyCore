@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -77,6 +78,14 @@ public abstract class SidePart {
     /** The redstone signal it gives to the block it faces and to the blocks around it, 0 to 15. */
     public int signal() {
         return 0;
+    }
+
+    /**
+     * What the block it faces, hoppers and pipes may put in or take out on that side, or {@code null} for nothing. A
+     * {@code WorldlyContainer} is asked for {@link #side}. Give the same object each time.
+     */
+    public Container container() {
+        return null;
     }
 
     /** Hands over everything stored in it and leaves it empty, for when it breaks. The part's own item is not included. */

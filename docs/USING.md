@@ -170,7 +170,7 @@ Do not write another layout. Pipes of all our mods look the same because they sh
 **Side parts.** A bus or terminal on a pipe is a `SidePart`: register its kind with `SidePartType.register`, place it with a
 `SidePartItem`, and name its models with `BarelyCoreClient.sidePartLook`. A pipe takes parts when its block entity implements
 `SidePartHost`; it then passes on use, ticks, drops, saves and removal to its `SideParts` and registers with
-`BarelyCoreClient.pipeLook`. Barely Storage's `StoragePipeBlock` and Barely Pipes' `ConduitBundleBlock` are the examples.
+`BarelyCoreClient.pipeLook` and `SideParts.exposeItems`. Barely Storage's `StoragePipeBlock` and Barely Pipes' `ConduitBundleBlock` are the examples.
 
 **Networks through pipes.** The mod with the network calls `PipeNetworks.provide`; a pipe that carries it implements
 `NetworkPipe` and calls `PipeNetworks.changed` when it joins something else than before.

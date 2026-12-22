@@ -6,6 +6,8 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
+import com.itmecasey.barelycore.api.storage.BarelyCoreStorages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +18,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
@@ -70,6 +73,7 @@ public final class SideParts {
         parts.put(side, part);
         if (onServer()) {
             part.attached();
+            BarelyCoreStorages.changed((BlockEntity) host);
         }
         host.partsChanged();
     }
@@ -85,6 +89,9 @@ public final class SideParts {
             part.detached();
         }
         parts.remove(side);
+        if (onServer()) {
+            BarelyCoreStorages.changed((BlockEntity) host);
+        }
         host.partsChanged();
         return part;
     }
@@ -101,6 +108,17 @@ public final class SideParts {
             part.contents(this::drop);
             part.detached();
         }
+    }
+
+    /**
+     * Offers the {@link SidePart#container} of every part on its side, through the loader's item lookup. Call it once for the
+     * pipe's block entity type while the mod is being constructed.
+     */
+    public static <T extends BlockEntity & SidePartHost> void exposeItems(Supplier<? extends BlockEntityType<T>> pipe) {
+        BarelyCoreStorages.exposeItems(pipe, (entity, side) -> {
+            SidePart part = side == null ? null : entity.parts().get(side);
+            return part == null ? null : part.container();
+        });
     }
 
     /** The items of the parts themselves, for the pipe's drops. */
