@@ -103,4 +103,4 @@ Spend: none
 
 - [x] 35 glyphs, and packs can replace one of them (w:2)
 - [x] List settings, picked up, crafted, advancement, client join and resource reload hooks on every build (w:2)
-- [ ] Released on GitHub, Maven and CurseForge (w:1)
+- [x] Released on GitHub, Maven and CurseForge (w:1)
