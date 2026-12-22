@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -111,6 +112,19 @@ public final class BarelyCoreEvents {
 
     public static void attackEntity(AttackEntityListener listener) {
         Events.ATTACK_ENTITY.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /**
+     * Runs on the server when a player is about to pick an item up off the ground; return {@code true} to stop the
+     * pickup. A listener may discard the item entity.
+     */
+    @FunctionalInterface
+    public interface ItemPickupListener {
+        boolean onPickup(ServerPlayer player, ItemEntity item);
+    }
+
+    public static void itemPickup(ItemPickupListener listener) {
+        Events.ITEM_PICKUP.add(Objects.requireNonNull(listener, "listener"));
     }
 
     public static void livingDeath(BiConsumer<LivingEntity, DamageSource> listener) {

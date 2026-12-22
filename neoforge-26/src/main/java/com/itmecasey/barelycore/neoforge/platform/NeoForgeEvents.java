@@ -71,6 +71,16 @@ public final class NeoForgeEvents {
                 }
             }
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Pre event) -> {
+            if (event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player) {
+                for (var listener : Events.ITEM_PICKUP) {
+                    if (listener.onPickup(player, event.getItemEntity())) {
+                        event.setCanPickup(net.minecraft.util.TriState.FALSE);
+                        break;
+                    }
+                }
+            }
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) -> {
             for (var listener : Events.ATTACK_ENTITY) {
                 if (listener.onAttack(event.getEntity(), event.getTarget())) {

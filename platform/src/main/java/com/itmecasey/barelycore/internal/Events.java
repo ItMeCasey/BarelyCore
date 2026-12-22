@@ -36,6 +36,7 @@ public final class Events {
     public static final List<BiConsumer<net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource>> LIVING_DEATH =
             new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.AttackEntityListener> ATTACK_ENTITY = new CopyOnWriteArrayList<>();
+    public static final List<BarelyCoreEvents.ItemPickupListener> ITEM_PICKUP = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<ServerPlayer, Boolean>> PLAYER_RESPAWN = new CopyOnWriteArrayList<>();
     public static final List<Consumer<ServerPlayer>> PLAYER_CHANGE_DIMENSION = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<CommandDispatcher<CommandSourceStack>, CommandBuildContext>> COMMANDS =

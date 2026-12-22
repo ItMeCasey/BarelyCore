@@ -73,6 +73,17 @@ public final class ForgeEvents {
             }
             return false;
         });
+        net.minecraftforge.event.entity.player.EntityItemPickupEvent.BUS.addListener(
+                (net.minecraftforge.event.entity.player.EntityItemPickupEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                for (var listener : Events.ITEM_PICKUP) {
+                    if (listener.onPickup(player, event.getItem())) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        });
         net.minecraftforge.event.entity.player.AttackEntityEvent.BUS.addListener(
                 (net.minecraftforge.event.entity.player.AttackEntityEvent event) -> {
             for (var listener : Events.ATTACK_ENTITY) {

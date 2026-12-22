@@ -77,6 +77,16 @@ public final class ForgeEvents {
                 }
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.EntityItemPickupEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                for (var listener : Events.ITEM_PICKUP) {
+                    if (listener.onPickup(player, event.getItem())) {
+                        event.setCanceled(true);
+                        break;
+                    }
+                }
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.AttackEntityEvent event) -> {
             for (var listener : Events.ATTACK_ENTITY) {
                 if (listener.onAttack(event.getEntity(), event.getTarget())) {

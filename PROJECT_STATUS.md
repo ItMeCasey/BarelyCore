@@ -74,3 +74,6 @@ Spend: none
 ## 2026.12.18
 - [x] Attack-entity event built on all 22 builds and released: GitHub, droplet Maven, CurseForge Beta (w:2)
 - [ ] Attack-entity event tried in game (w:1)
+
+## 2026.12.19
+- [~] Item pickup event: built on one layer per loader family, not released; Fabric mixin not run in game (w:2)

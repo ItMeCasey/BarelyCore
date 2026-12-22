@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.19
+
+- Added `BarelyCoreEvents.itemPickup` (return `true` to stop a player picking an item up) on every build that has the events API.
+
 ## 2026.12.18
 
 - Added `BarelyCoreEvents.attackEntity` (return `true` to cancel a player's hit) on every build that has the events API.

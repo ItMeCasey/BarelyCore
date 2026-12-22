@@ -586,6 +586,7 @@ public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.BiConsumer<net.minecraft.server.level.ServerPlayer, java.lang.Boolean>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void fallDamage(com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void itemPickup(com.itmecasey.barelycore.api.event.BarelyCoreEvents$ItemPickupListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void livingDeath(java.util.function.BiConsumer<net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerChangeDimension(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void playerJoin(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
@@ -1547,6 +1548,8 @@ public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakL
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener :: public abstract boolean onBreak(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$FallDamageListener :: public abstract boolean onFall(net.minecraft.world.entity.LivingEntity, double, float);
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$ItemPickupListener
+public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$ItemPickupListener :: public abstract boolean onPickup(net.minecraft.server.level.ServerPlayer, net.minecraft.world.entity.item.ItemEntity);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickBlockListener
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickBlockListener :: public abstract net.minecraft.world.InteractionResult onRightClick(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$RightClickItemListener
