@@ -1,22 +1,16 @@
 package com.itmecasey.barelycore.forge.platform;
 
-import com.itmecasey.barelycore.api.network.BarelyCorePayload;
-import com.itmecasey.barelycore.api.network.PayloadCodec;
-import com.itmecasey.barelycore.api.network.PayloadType;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraft.resources.ResourceKey;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.MinecraftForge;
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreForge;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
+import com.itmecasey.barelycore.api.network.BarelyCorePayload;
+import com.itmecasey.barelycore.api.network.PayloadCodec;
+import com.itmecasey.barelycore.api.network.PayloadType;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
 import com.itmecasey.barelycore.internal.platform.Platform;
@@ -25,6 +19,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -33,7 +28,9 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,6 +44,8 @@ import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -54,22 +53,30 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLModContainer;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
-import org.slf4j.LoggerFactory;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.slf4j.LoggerFactory;
 
 /** The Forge 26.x side of the BarelyCore API. Mods are constructed in parallel, so shared state is locked. */
 public final class ForgePlatform implements Platform {
@@ -387,8 +394,75 @@ public final class ForgePlatform implements Platform {
 
     @Override
     public BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand) {
-        var handler = player.getItemInHand(hand).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
-        return handler == null ? null : BarelyCoreForge.fluids(handler);
+        ItemStack initial = player.getItemInHand(hand);
+        if (initial.isEmpty()) return null;
+        if (one(initial).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null) == null) {
+            return null;
+        }
+        return new BarelyCoreFluidStorage() {
+            private IFluidHandlerItem currentHandler() {
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return null;
+                return one(held).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+            }
+
+            @Override
+            public int size() {
+                var handler = currentHandler();
+                return handler == null ? 0 : handler.getTanks();
+            }
+
+            @Override
+            public int capacity(int tank) {
+                var handler = currentHandler();
+                return handler == null ? -1 : handler.getTankCapacity(tank);
+            }
+
+            @Override
+            public BarelyCoreFluidStack getStack(int tank) {
+                var handler = currentHandler();
+                return handler == null ? BarelyCoreFluidStack.EMPTY : BarelyCoreForge.fromForge(handler.getFluidInTank(tank));
+            }
+
+            @Override
+            public int insert(BarelyCoreFluidStack stack, boolean simulate) {
+                Objects.requireNonNull(stack, "stack");
+                if (stack.isEmpty()) return 0;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return 0;
+                var handler = one(held).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+                if (handler == null) return 0;
+                int filled = handler.fill(BarelyCoreForge.toForge(stack),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && filled > 0) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return filled;
+            }
+
+            @Override
+            public BarelyCoreFluidStack extract(int tank, int amount, boolean simulate) {
+                if (amount <= 0) return BarelyCoreFluidStack.EMPTY;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                var handler = one(held).getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+                if (handler == null) return BarelyCoreFluidStack.EMPTY;
+                FluidStack inTank = handler.getFluidInTank(tank);
+                if (inTank.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                FluidStack drained = handler.drain(new FluidStack(inTank, amount),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && !drained.isEmpty()) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return BarelyCoreForge.fromForge(drained);
+            }
+        };
+    }
+
+    private static ItemStack one(ItemStack stack) {
+        ItemStack copy = stack.copy();
+        copy.setCount(1);
+        return copy;
     }
 
     @Override

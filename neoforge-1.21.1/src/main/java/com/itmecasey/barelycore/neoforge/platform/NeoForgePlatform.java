@@ -1,22 +1,23 @@
 package com.itmecasey.barelycore.neoforge.platform;
 
-import net.minecraft.world.item.ItemStack;
-import java.util.WeakHashMap;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
 import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
+import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import com.itmecasey.barelycore.internal.HeldComponents;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -26,43 +27,46 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.WorldlyContainer;
-import net.neoforged.neoforge.energy.ComponentEnergyStorage;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.ChunkPos;
-import com.itmecasey.barelycore.internal.HeldComponents;
-import net.minecraft.world.Container;
-import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -283,8 +287,69 @@ public final class NeoForgePlatform implements Platform {
 
     @Override
     public BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand) {
-        var handler = player.getItemInHand(hand).getCapability(Capabilities.FluidHandler.ITEM);
-        return handler == null ? null : BarelyCoreNeoForge.fluids(handler);
+        ItemStack initial = player.getItemInHand(hand);
+        if (initial.isEmpty()) return null;
+        if (initial.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM) == null) {
+            return null;
+        }
+        return new BarelyCoreFluidStorage() {
+            private IFluidHandlerItem currentHandler() {
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return null;
+                return held.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
+            }
+
+            @Override
+            public int size() {
+                var handler = currentHandler();
+                return handler == null ? 0 : handler.getTanks();
+            }
+
+            @Override
+            public int capacity(int tank) {
+                var handler = currentHandler();
+                return handler == null ? -1 : handler.getTankCapacity(tank);
+            }
+
+            @Override
+            public BarelyCoreFluidStack getStack(int tank) {
+                var handler = currentHandler();
+                return handler == null ? BarelyCoreFluidStack.EMPTY : BarelyCoreNeoForge.fromNeoForge(handler.getFluidInTank(tank));
+            }
+
+            @Override
+            public int insert(BarelyCoreFluidStack stack, boolean simulate) {
+                Objects.requireNonNull(stack, "stack");
+                if (stack.isEmpty()) return 0;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return 0;
+                var handler = held.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
+                if (handler == null) return 0;
+                int filled = handler.fill(BarelyCoreNeoForge.toNeoForge(stack),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && filled > 0) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return filled;
+            }
+
+            @Override
+            public BarelyCoreFluidStack extract(int tank, int amount, boolean simulate) {
+                if (amount <= 0) return BarelyCoreFluidStack.EMPTY;
+                ItemStack held = player.getItemInHand(hand);
+                if (held.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                var handler = held.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
+                if (handler == null) return BarelyCoreFluidStack.EMPTY;
+                FluidStack inTank = handler.getFluidInTank(tank);
+                if (inTank.isEmpty()) return BarelyCoreFluidStack.EMPTY;
+                FluidStack drained = handler.drain(inTank.copyWithAmount(amount),
+                        simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+                if (!simulate && !drained.isEmpty()) {
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, handler.getContainer()));
+                }
+                return BarelyCoreNeoForge.fromNeoForge(drained);
+            }
+        };
     }
 
     @Override

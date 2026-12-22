@@ -156,6 +156,24 @@ final class SelfTestMachine extends BlockEntity {
                     && BarelyCoreHeld.fluid(player.getItemInHand(InteractionHand.MAIN_HAND)).amount() == 2000
                     && fluids.extract(0, 2000, false).amount() == 2000
                     && BarelyCoreHeld.fluid(player.getItemInHand(InteractionHand.MAIN_HAND)).isEmpty());
+
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            var bucketHeld = BarelyCoreTransfers.fluids(player, InteractionHand.MAIN_HAND);
+            boolean filledBucket = bucketHeld != null
+                    && bucketHeld.insert(new BarelyCoreFluidStack(Fluids.WATER, 1000), false) == 1000
+                    && player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.WATER_BUCKET);
+            var waterHeld = BarelyCoreTransfers.fluids(player, InteractionHand.MAIN_HAND);
+            boolean drainedBucket = waterHeld != null
+                    && waterHeld.extract(0, 1000, false).amount() == 1000
+                    && player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET, 2));
+            var stackedHeld = BarelyCoreTransfers.fluids(player, InteractionHand.MAIN_HAND);
+            boolean stackedFilled = stackedHeld != null
+                    && stackedHeld.insert(new BarelyCoreFluidStack(Fluids.WATER, 1000), false) == 1000
+                    && player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET)
+                    && player.getItemInHand(InteractionHand.MAIN_HAND).getCount() == 1
+                    && player.getInventory().contains(new ItemStack(Items.WATER_BUCKET));
+            SelfTest.check("api_held_bucket_swap", filledBucket && drainedBucket && stackedFilled);
             var waterBucket = new ItemStack(Items.WATER_BUCKET);
             var waterView = BarelyCoreTransfers.fluids(waterBucket);
             SelfTest.check("api_stack_fluids", BarelyCoreTransfers.fluids(new ItemStack(Items.STONE)) == null

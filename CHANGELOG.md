@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.24 (Forge 1.19.2, 1.19.4, 1.20.1 and 1.21.1, NeoForge 1.20.1 and 1.21.1)
+
+- Fixed: `BarelyCoreTransfers.fluids(player, hand)` did not put the emptied or filled bucket back in the hand, so a full bucket stayed full after its fluid was taken. It now swaps the item, also when a stack of buckets is held.
+
 ## 2026.12.23 (every build)
 
 - 35 new glyphs for quests, editors, teams and sound; see `docs/GLYPHS.md`.
