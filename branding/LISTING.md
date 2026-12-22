@@ -36,4 +36,4 @@ load from GitHub, so the repository has to be public and pushed first.
 | `banners/gallery_controls.png` | Widgets |
 | `banners/gallery_popups.png` | Screens and popups |
 
-`banners/social.png` is the GitHub social preview. `icon/barelycore_logo.png` is for the mod list in game.
+`icon/barelycore_logo.png` is for the mod list in game.

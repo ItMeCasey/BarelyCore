@@ -2,37 +2,43 @@ folder: BarelyCore
 name: Barely Core
 discord: https://discord.gg/EnAZDF2xdd
 wiki: https://itmecasey.com/wiki/barelycore/
-summary: The screens and widgets that Barely mods share.
-intro: Barely Core is a library. It adds no blocks, items or recipes. You want it when another mod asks for it, and that mod's screens
-  will look and work like the other Barely mods.
+summary: The shared library behind the Barely mods.
+intro: Barely Core adds no blocks, items or recipes. Another mod asks for it, and in return every mod built on it has the
+  same windows, the same controls and the same settings screen.
 sections:
 - header: features
-  title: Features
-  text: '- **Three color modes:** light, medium and dark, switched with one button.
-
-    - **Movable screens:** drag a screen by its top edge. It remembers where you put it.
-
-    - **Side setup:** each face of a machine shows the block next to it and what it is set to do.
-
-    - **Recipe viewers:** JEI, REI, EMI and BEI stay clear of side panels, and you can drag items and fluids into filter slots.'
+  title: What it does
+  text: |-
+    - **One look:** light, medium and dark windows, switched with one button and applied to every mod that uses it.
+    - **Your look:** Barely or Vanilla style, accent color, opacity, noise and gradient, with a live preview.
+    - **Windows that move:** drag one by its top edge. It remembers where you put it.
+    - **Side setup:** each face of a machine shows the block next to it and whether it imports, exports or is blocked.
+    - **Settings in the game:** a mod's options open from the mod list and save as you change them.
+    - **Recipe viewers:** BEI, JEI, REI and EMI keep clear of side panels, and items and fluids drag into filter slots.
 - header: widgets
   title: Widgets
-  text: Buttons, switches, sliders, drop-downs, color pickers, text and search boxes, progress bars, energy and fluid gauges, filter
-    slots, item grids, scrolling lists, tabs and upgrade slots.
+  text: Buttons, checkboxes, switches, sliders, drop-downs, color wheels, text and search boxes, progress bars, energy and fluid
+    gauges, filter slots, item grids, scrolling lists, tabs and upgrade slots.
 - header: modders
   title: For modders
-  text: One set of screen code for every supported version. The source and a guide to using it are on [GitHub](https://github.com/ItMeCasey/BarelyCore).
+  text: |-
+    - **Write it once:** screens, menus, packets, configs, registration and events use the same code on every build.
+    - **Storage:** items, fluids and energy that hoppers, pipes and other mods can reach.
+    - **Content helpers:** fluids, creative tabs, materials, ores, trees, crops and entities.
+    - **Claims:** ask whether a player may break, place or use a block before your mod does it.
+
+    The source and the guide are on [GitHub](https://github.com/ItMeCasey/BarelyCore).
 faq:
 - - Does it do anything on its own?
   - No. It is only there for other mods.
 - - Does it need to be on the server?
   - Yes, on the server and on every client.
 - - Can I change the colors?
-  - Yes, with a resource pack.
+  - Yes, in the game or with a resource pack.
 - - Can I use it in my modpack?
   - Yes.
 series: Barely
 related:
+- BarelyPipes
+- BarelySorts
 - BarelyCrafting
-- BarelyStorage
-- BarelyQuesting

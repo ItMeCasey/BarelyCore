@@ -18,7 +18,7 @@
   body { font-family: "Bahnschrift", "Segoe UI", sans-serif; color: var(--text); }
   .stage { position: relative; overflow: hidden;
     background:
-      radial-gradient(ellipse at 18% 40%, rgba(242,179,61,.16), transparent 55%),
+      radial-gradient(ellipse at 18% 40%, rgba(46,196,214,.14), transparent 55%),
       radial-gradient(ellipse at 85% 70%, rgba(122,168,255,.12), transparent 50%),
       linear-gradient(160deg, var(--bg1), var(--bg0)); }
   .stage::before { content: ""; position: absolute; inset: 0;
@@ -119,7 +119,7 @@ const FONT = {
   "-":["....","....","....","####","....","....","...."],
   " ":["...","...","...","...","...","...","..."],
 };
-const BEVEL = ["#ffe28c","#ffe28c","#f7c95a","#f2b33d","#f2b33d","#d8952e","#b27420"];
+const BEVEL = ["#b4f6ff","#8eeaf7","#64d9ea","#2ec4d6","#28b0c2","#2198aa","#1b7f95"];
 const WHITE = ["#ffffff","#ffffff","#f1efff","#e4e1f7","#e4e1f7","#cfcbe6","#b3aed0"];
 
 function pixelText(str, s, colors = BEVEL) {
@@ -135,7 +135,7 @@ function pixelText(str, s, colors = BEVEL) {
       if (!g) { x += 1; continue; }
       g.forEach((row, y) => [...row].forEach((p, i) => {
         if (p !== "#") return;
-        if (pass === "shadow") { x2.fillStyle = "rgba(0,0,0,.55)"; x2.fillRect((x + i) * s + s * .6, y * s + s * .6, s, s); }
+        if (pass === "shadow") { x2.fillStyle = "#08070f"; x2.fillRect((x + i) * s + s * .6, y * s + s * .6, s, s); }
         else { x2.fillStyle = colors[y]; x2.fillRect((x + i) * s, y * s, s, s); }
       }));
       x += g[0].length;
@@ -155,83 +155,25 @@ function el(tag, attrs = {}, ...kids) {
 }
 function iconImg(px) { return el("img", {class: "icon", src: "../icon/icon_512.png", width: px, height: px}); }
 
-// ---------- the mod's own glyphs, from the atlas in the jar ----------
-const ATLAS = "glyphs.png"; // pinned copy for the banners: the atlas in the jar gets rearranged, which garbles these
-const CELLS = ["action_all_off","action_copy","action_reset","dist_first_to_last","dist_last_to_first","dist_random",
-  "dist_round_robin","energy","filter_blacklist","filter_whitelist","fluid","gas","items","mode_blocked","mode_export",
-  "mode_import","mode_off","mode_open","priority_down","priority_up","redstone","ticks","upgrade_capacity",
-  "upgrade_speed","arrow_left","arrow_right","menu","plus","minus","trash"];
-
-// A flat button as the mod draws it: square corners, a one pixel border, a glyph in the middle. px is a GUI pixel.
-function button(name, px, color = "#f0eefa", border = "#544c82") {
-  const i = CELLS.indexOf(name), g = 8 * px;
-  const mask = `url(${ATLAS}) ${-(i % 8) * g}px ${-Math.floor(i / 8) * g}px / ${8 * g}px ${4 * g}px`;
-  return el("div", {style: `width:${12 * px}px;height:${12 * px}px;flex:none;border:${px}px solid ${border};background:#2c284c;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.45)`},
-    el("div", {style: `width:${g}px;height:${g}px;background:${color};-webkit-mask:${mask};mask:${mask}`}));
+// ---------- the library's real windows, cropped from its showcase screen (shots/banner_*.png, half size for a 2x render) ----------
+function shot(name, left, top) {
+  return el("img", {src: `shots/banner_${name}.png`, style: `position:absolute;left:${left}px;top:${top}px;zoom:.5;image-rendering:pixelated;box-shadow:0 0 0 2px #08070f,-14px 10px 40px rgba(0,0,0,.65)`});
 }
-
-const BLUE = "#3f7be0", ORANGE = "#e98b2e", RED = "#d2433d", GOLD = "#f2b33d";
-const SIDE = [["items", GOLD, GOLD], ["fluid"], ["energy"], ["redstone", RED],
-  ["mode_import", BLUE], ["mode_export", ORANGE], ["plus"], ["minus"],
-  ["menu"], ["action_copy"], ["action_reset"], ["mode_blocked"]];
-
-function buttonGrid(px, columns) {
-  const g = el("div", {style: `display:grid;grid-template-columns:repeat(${columns},${12 * px}px);gap:${2 * px}px`});
-  for (const [n, c, b] of SIDE) g.append(button(n, px, c, b));
-  return g;
-}
-
-function pills(list, style = "") {
-  const m = el("div", {class: "meta", style});
-  for (const [t, on] of list) m.append(el("span", {class: "pill" + (on ? " on" : "")}, t));
-  return m;
-}
-
-const CARDS = [
-  ["menu", "Color modes", "Light, medium and dark, switched by one button"],
-  ["arrow_right", "Movable screens", "Drag a screen by its top edge and it stays there"],
-  ["mode_import", "Side setup", "Each face shows its neighbor, with a border for what it does"],
-  ["filter_whitelist", "Filter slots", "Drag items and fluids in from a recipe viewer"],
-  ["items", "Storage", "Item grids with counts, scrolling lists and search"],
-  ["upgrade_speed", "Upgrades", "Upgrade slots and tabs beside the screen"],
-  ["plus", "Controls", "Buttons, sliders, drop-downs, switches and color pickers"],
-  ["mode_blocked", "Close button", "On every screen, with a confirm box when one is needed"],
-];
 
 const ASSETS = {
   banner: [800, 150, (r) => {
     r.style.cssText += "display:flex;align-items:center;gap:24px;padding:0 28px";
     r.append(iconImg(104));
     r.append(el("div", {style: "display:flex;flex-direction:column;align-items:flex-start;gap:11px;flex:1"},
-      half(pixelText("BarelyCore", 8)),
-      el("div", {class: "tag", style: "font-size:21px"}, "The screen library for Barely mods. ", el("b", {}, "One look everywhere."))));
-    const g = buttonGrid(2.5, 4); g.style.cssText += ";zoom:1.2"; r.append(g);
-  }],
-  social: [1280, 640, (r) => {
-    r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center";
-    r.append(iconImg(200));
-    r.append(pixelText("BarelyCore", 9));
-    r.append(el("div", {class: "tag"}, "The screen library for Barely mods."));
-    r.append(buttonGrid(4, 12));
-  }],
-  features: [1920, 1080, (r) => {
-    r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px";
-    r.append(el("div", {style: "display:flex;align-items:center;gap:36px"}, iconImg(130),
-      el("div", {style: "display:flex;flex-direction:column;gap:16px"}, pixelText("BarelyCore", 9),
-        el("div", {class: "tag"}, "Screens and widgets shared by Barely mods"))));
-    const grid = el("div", {style: "display:grid;grid-template-columns:repeat(4,380px);gap:60px 40px"});
-    for (const [g, name, text] of CARDS) {
-      grid.append(el("div", {style: "display:flex;flex-direction:column;gap:18px"}, button(g, 7, GOLD),
-        el("div", {style: "font-size:32px;font-weight:600"}, name),
-        el("div", {class: "cap", style: "margin:0;font-size:22px"}, text)));
-    }
-    r.append(grid);
-    r.append(pills([["JEI, REI, EMI and BEI"]]));
+      half(pixelText("Barely Core", 8)),
+      el("div", {class: "tag", style: "font-size:21px;line-height:1.25;max-width:300px"}, "The library behind the Barely mods. ", el("b", {}, "One look everywhere."))));
+    // left and top are in screenshot pixels, two to a banner pixel
+    r.append(shot("light", 930, 26), shot("medium", 1080, 50), shot("dark", 1230, 74));
   }],
 };
-for (const [k, label] of Object.entries({features: "Features", widgets: "Widgets", themes: "Color modes", modders: "Modders", faq: "FAQ"})) {
+for (const [k, label] of Object.entries({features: "What it does", widgets: "Widgets", modders: "For modders", faq: "FAQ", more: "More Barely mods"})) {
   ASSETS["h_" + k] = [800, 46, (r) => {
-    r.style.cssText += "display:flex;align-items:center;gap:14px;padding:0 16px;border-top:2px solid var(--gold)";
+    r.style.cssText += "display:flex;align-items:center;gap:14px;padding:0 16px;border-top:2px solid #2ec4d6";
     r.append(iconImg(30));
     r.append(half(pixelText(label, 5)));
   }];
