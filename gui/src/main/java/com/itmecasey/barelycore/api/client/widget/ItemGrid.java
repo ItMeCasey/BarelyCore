@@ -49,6 +49,30 @@ public class ItemGrid extends CoreWidget implements HoverInfo {
         return getX() + columns * CELL + GAP;
     }
 
+    public void scrollTo(int row) {
+        scroller.to(row);
+    }
+
+    /** The entry under the pointer, or null. */
+    public Entry hovered(double x, double y) {
+        int cell = cell(x, y);
+        int index = scroller.value() * columns + cell;
+        List<Entry> all = entries.get();
+        return cell < 0 || index >= all.size() ? null : all.get(index);
+    }
+
+    /** What goes over an item, such as its count. {@code x} and {@code y} are the cell's corner. */
+    protected void drawOver(Canvas canvas, Entry entry, int x, int y) {
+        if (entry.count() != 1) {
+            canvas.smallText(Component.literal(GuiMath.compact(entry.count())), x + 17, y + 17, 0xFFFFFFFF);
+        }
+    }
+
+    /** The lines shown while the pointer is on an item. */
+    protected List<Component> tooltip(Entry entry) {
+        return List.of(entry.stack().getHoverName(), Component.literal(String.format("%,d", entry.count())));
+    }
+
     /** The cell under the pointer, counted from the first one shown, or -1. */
     private int cell(double x, double y) {
         if (!isMouseOver(x, y) || x >= getX() + columns * CELL) {
@@ -78,9 +102,8 @@ public class ItemGrid extends CoreWidget implements HoverInfo {
             if (i == hovered) {
                 canvas.fill(x + 1, y + 1, x + 17, y + 17, canvas.color(Color.HOVER));
             }
-            if (first + i < all.size() && all.get(first + i).count() != 1) {
-                canvas.smallText(Component.literal(GuiMath.compact(all.get(first + i).count())), x + 17, y + 17,
-                        0xFFFFFFFF);
+            if (first + i < all.size()) {
+                drawOver(canvas, all.get(first + i), x, y);
             }
         }
         scroller.draw(canvas, barLeft(), getY(), height);
@@ -126,13 +149,7 @@ public class ItemGrid extends CoreWidget implements HoverInfo {
 
     @Override
     public List<Component> tooltip(int mouseX, int mouseY) {
-        int cell = cell(mouseX, mouseY);
-        int index = scroller.value() * columns + cell;
-        List<Entry> all = entries.get();
-        if (cell < 0 || index >= all.size()) {
-            return List.of();
-        }
-        Entry entry = all.get(index);
-        return List.of(entry.stack().getHoverName(), Component.literal(String.format("%,d", entry.count())));
+        Entry entry = hovered(mouseX, mouseY);
+        return entry == null ? List.of() : tooltip(entry);
     }
 }

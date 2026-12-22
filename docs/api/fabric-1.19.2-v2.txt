@@ -53,7 +53,16 @@ class com.itmecasey.barelycore.api.material.MaterialSprites$1
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T>
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public T decode(net.minecraft.class_2540);
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public void encode(net.minecraft.class_2540, T);
+class com.itmecasey.barelycore.api.pipe.PipeBox$1
+class com.itmecasey.barelycore.api.pipe.PipeLayout$1
 final class com.itmecasey.barelycore.api.flora.FloraIds
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public final boolean equals(java.lang.Object);
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public final int hashCode();
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public final java.lang.String toString();
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int x();
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int y();
+final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int z();
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264 implements com.itmecasey.barelycore.internal.LayoutElement,com.itmecasey.barelycore.internal.Tooltipped
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264 implements com.itmecasey.barelycore.internal.LayoutElement,com.itmecasey.barelycore.internal.Tooltipped :: protected abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.class_4264 implements com.itmecasey.barelycore.internal.LayoutElement,com.itmecasey.barelycore.internal.Tooltipped :: protected abstract void press();
@@ -256,12 +265,16 @@ public class com.itmecasey.barelycore.api.client.widget.GlyphButton extends com.
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected boolean scroll(double);
+public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected java.util.List<net.minecraft.class_2561> tooltip(com.itmecasey.barelycore.api.client.widget.ItemGrid$Entry);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void drag(double, double);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
+public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void drawOver(com.itmecasey.barelycore.api.client.Canvas, com.itmecasey.barelycore.api.client.widget.ItemGrid$Entry, int, int);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void release();
+public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public com.itmecasey.barelycore.api.client.widget.ItemGrid$Entry hovered(double, double);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public com.itmecasey.barelycore.api.client.widget.ItemGrid(int, int, int, int, java.util.function.Supplier<java.util.List<com.itmecasey.barelycore.api.client.widget.ItemGrid$Entry>>, com.itmecasey.barelycore.api.client.widget.ItemGrid$Click);
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public int scrolled();
 public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public java.util.List<net.minecraft.class_2561> tooltip(int, int);
+public class com.itmecasey.barelycore.api.client.widget.ItemGrid extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public void scrollTo(int);
 public class com.itmecasey.barelycore.api.client.widget.NumberStepper extends com.itmecasey.barelycore.api.client.CoreWidget
 public class com.itmecasey.barelycore.api.client.widget.NumberStepper extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.NumberStepper extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean scroll(double);
@@ -1358,6 +1371,87 @@ public final class com.itmecasey.barelycore.api.network.PayloadType<T extends co
 public final class com.itmecasey.barelycore.api.network.PayloadType<T extends com.itmecasey.barelycore.api.network.BarelyCorePayload> extends java.lang.Record :: public final int hashCode();
 public final class com.itmecasey.barelycore.api.network.PayloadType<T extends com.itmecasey.barelycore.api.network.BarelyCorePayload> extends java.lang.Record :: public final java.lang.String toString();
 public final class com.itmecasey.barelycore.api.network.PayloadType<T extends com.itmecasey.barelycore.api.network.BarelyCorePayload> extends java.lang.Record :: public net.minecraft.class_2960 id();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public boolean hasVolume();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public boolean overlaps(com.itmecasey.barelycore.api.pipe.PipeBox);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeBox turnedTo(com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeBox(double, double, double, double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double distanceTo(double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double maxX();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double maxY();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double maxZ();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double minX();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double minY();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double minZ();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public double rayEntry(double, double, double, double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.pipe.PipeBox extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace>
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public com.itmecasey.barelycore.api.pipe.PipeFace opposite();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public int index();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public int stepX();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public int stepY();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public int stepZ();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static com.itmecasey.barelycore.api.pipe.PipeFace byIndex(int);
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static com.itmecasey.barelycore.api.pipe.PipeFace valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static com.itmecasey.barelycore.api.pipe.PipeFace[] values();
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace DOWN;
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace EAST;
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace NORTH;
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace SOUTH;
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace UP;
+public final class com.itmecasey.barelycore.api.pipe.PipeFace extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeFace> :: public static final com.itmecasey.barelycore.api.pipe.PipeFace WEST;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public com.itmecasey.barelycore.api.pipe.PipeBox armOf(int, com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public com.itmecasey.barelycore.api.pipe.PipeBox plateOf(com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Pick pick(double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Pick pick(double, double, double, double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public int nearestLane(double, double, double);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public java.util.List<com.itmecasey.barelycore.api.pipe.PipeBox> hitBoxes();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public java.util.List<com.itmecasey.barelycore.api.pipe.PipeLayout$Piece> pieces();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static com.itmecasey.barelycore.api.pipe.PipeBox plugOverlayBox(com.itmecasey.barelycore.api.pipe.PipeBox, com.itmecasey.barelycore.api.pipe.PipeFace, com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static com.itmecasey.barelycore.api.pipe.PipeBox visiblePlug(com.itmecasey.barelycore.api.pipe.PipeBox, com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static com.itmecasey.barelycore.api.pipe.PipeLayout of(com.itmecasey.barelycore.api.pipe.PipeLayout$Source);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double CORE_SIZE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PART_DEPTH;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PICK_EPSILON;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PIPE_SIZE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PLATE_INNER_SIZE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PLATE_LAYER;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PLATE_SIZE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PLUG_DEPTH;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double PLUG_SIZE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final double STEP;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static final int NO_LANE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout :: public static int axisOf(com.itmecasey.barelycore.api.pipe.PipeFace);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind>
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static com.itmecasey.barelycore.api.pipe.PipeLayout$Kind valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static com.itmecasey.barelycore.api.pipe.PipeLayout$Kind[] values();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind ARM;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind CORE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind JUNCTION;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind MIDDLE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind PLATE;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.pipe.PipeLayout$Kind> :: public static final com.itmecasey.barelycore.api.pipe.PipeLayout$Kind PLUG;
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeFace face();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Kind kind();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Pick(int, com.itmecasey.barelycore.api.pipe.PipeFace, com.itmecasey.barelycore.api.pipe.PipeLayout$Kind);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Pick extends java.lang.Record :: public int lane();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeBox box();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeFace face();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Kind kind();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public com.itmecasey.barelycore.api.pipe.PipeLayout$Piece(com.itmecasey.barelycore.api.pipe.PipeLayout$Kind, com.itmecasey.barelycore.api.pipe.PipeBox, int, com.itmecasey.barelycore.api.pipe.PipeFace, int);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int axis();
+public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int lane();
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T extends net.minecraft.class_2586> net.minecraft.class_2591<T> blockEntityType(java.util.function.BiFunction<net.minecraft.class_2338, net.minecraft.class_2680, ? extends T>, net.minecraft.class_2248...);
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T, I extends T> java.util.function.Supplier<I> register(java.lang.String, net.minecraft.class_5321<? extends net.minecraft.class_2378<T>>, java.lang.String, java.util.function.Function<net.minecraft.class_2960, ? extends I>);
@@ -1541,5 +1635,10 @@ public interface com.itmecasey.barelycore.api.network.PayloadCodec<T>
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public abstract T decode(net.minecraft.class_2540);
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public abstract void encode(net.minecraft.class_2540, T);
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public static <T> com.itmecasey.barelycore.api.network.PayloadCodec<T> of(java.util.function.BiConsumer<net.minecraft.class_2540, T>, java.util.function.Function<net.minecraft.class_2540, T>);
+public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source
+public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract boolean connected(int, com.itmecasey.barelycore.api.pipe.PipeFace);
+public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract boolean machine(int, com.itmecasey.barelycore.api.pipe.PipeFace);
+public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract java.util.List<java.lang.Integer> lanes();
+public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public default boolean part(com.itmecasey.barelycore.api.pipe.PipeFace);
 public interface com.itmecasey.barelycore.api.registration.TabOutput
 public interface com.itmecasey.barelycore.api.registration.TabOutput :: public abstract void accept(net.minecraft.class_1935);

@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.client;
 
+import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
@@ -10,11 +11,19 @@ import net.minecraft.network.chat.Component;
 /** A text box in the theme's look. {@code x}, {@code y} and {@code width} are those of its frame. */
 public class TextField extends EditBox {
     private static final int HEIGHT = 14;
+    private static final int ICON_INSET = 15;
     private final int frameWidth;
+    private final Glyph icon;
 
     public TextField(int x, int y, int width, Component name, Consumer<String> changed) {
-        super(Minecraft.getInstance().font, x + 5, y + 3, width - 10, HEIGHT - 4, name);
+        this(x, y, width, null, name, changed);
+    }
+
+    /** With an icon in front of the text, or null for none. */
+    TextField(int x, int y, int width, Glyph icon, Component name, Consumer<String> changed) {
+        super(Minecraft.getInstance().font, x + (icon == null ? 5 : ICON_INSET), y + 3, width - 5 - (icon == null ? 5 : ICON_INSET), HEIGHT - 4, name);
         this.frameWidth = width;
+        this.icon = icon;
         setBordered(false);
         // The shadow smears dark text on a light field.
         setTextShadow(false);
@@ -24,11 +33,14 @@ public class TextField extends EditBox {
     @Override
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         Canvas canvas = Canvas.of(graphics);
-        int left = getX() - 5;
+        int left = getX() - (icon == null ? 5 : ICON_INSET);
         int top = getY() - 3;
         Panels.field(canvas, left, top, frameWidth, HEIGHT);
         if (isFocused()) {
             canvas.fill(left, top, left + frameWidth, top + 1, canvas.color(Color.ACCENT));
+        }
+        if (icon != null) {
+            canvas.glyph(icon, left + 4, top + 3, canvas.color(Color.TEXT_MUTED));
         }
         setTextColor(canvas.color(Color.TEXT));
         super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
