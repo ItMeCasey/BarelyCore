@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.20 (Forge 26.1.2, 26.2, 26.3 and 26.4)
+
+- Fixed: cancelling `BarelyCoreEvents.blockBreak` did nothing on Forge 26.x; the block still broke.
+
 ## 2026.12.19
 
 - Added `BarelyCoreEvents.itemPickup` (return `true` to stop a player picking an item up) on every build that has the events API.

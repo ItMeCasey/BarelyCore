@@ -76,4 +76,7 @@ Spend: none
 - [ ] Attack-entity event tried in game (w:1)
 
 ## 2026.12.19
-- [~] Item pickup event: built on one layer per loader family, not released; Fabric mixin not run in game (w:2)
+- [x] Item pickup event: released; run in game on Forge and Fabric 26.3 (w:2)
+
+## 2026.12.20
+- [~] Block break event can be cancelled on Forge 26.x: built, not released (w:1)

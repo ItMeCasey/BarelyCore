@@ -98,6 +98,8 @@ public final class ForgeEvents {
             if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return false;
             for (var listener : Events.BLOCK_BREAK) {
                 if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
+                    // Forge looks at the result here, not at whether the event was cancelled.
+                    event.setResult(net.minecraftforge.common.util.Result.DENY);
                     return true;
                 }
             }
