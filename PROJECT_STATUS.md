@@ -118,6 +118,6 @@ Spend: none
 - [x] BlockOverlays.Model on 26.x: item models that need no item, lit by the world or at full brightness (w:2)
 - [x] Anvil glyph (w:1)
 - [x] All 18 builds from 1.20.1 up compile, pass unit tests and lose no public API; seen in game on NeoForge 26.3 and Forge 1.20.1 (w:2)
-- [ ] API lists and version of the 1.19.2 and 1.19.4 builds (w:1)
+- [x] API lists of the 1.19.2 and 1.19.4 builds; the API check accepts a gained interface and still fails on a real break (w:1)
 - [ ] Wiki: PopupWindow, the new strip, sides only and overlay models (w:1)
 - [ ] Released as 2026.12.25 (w:1)

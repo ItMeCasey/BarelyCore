@@ -42,6 +42,76 @@ def keep(line):
     return not SHIM.search(line)
 
 
+def split_types(text):
+    """Splits a list of types at the commas that are not inside <>."""
+    parts, depth, start = [], 0, 0
+    for i, c in enumerate(text):
+        depth += (c == "<") - (c == ">")
+        if c == "," and depth == 0:
+            parts.append(text[start:i].strip())
+            start = i + 1
+    return {p for p in parts + [text[start:].strip()] if p}
+
+
+def header(owner):
+    """A class header as (declaration, superclass, interfaces); "extends" inside a type parameter does not count."""
+    depth, words, word = 0, [], ""
+    for c in owner + " ":
+        if c == " " and depth == 0:
+            words.append(word)
+            word = ""
+        else:
+            depth += (c == "<") - (c == ">")
+            word += c
+    parts = {"": [], "extends": [], "implements": []}
+    at = ""
+    for w in words:
+        if w in ("extends", "implements"):
+            at = w
+        else:
+            parts[at].append(w)
+    declaration, extends, implements = (" ".join(parts[k]) for k in ("", "extends", "implements"))
+    if "interface" in parts[""]:
+        return declaration, "", split_types(extends)
+    return declaration, extends, split_types(implements)
+
+
+def lost(released, current):
+    """The released lines that are gone. A class may gain an interface; an interface may gain one only when that adds no
+    abstract method that its implementers in other mods would lack."""
+    now, headers, abstract = set(current), {}, {}
+    for line in current:
+        owner, _, member = line.partition(" :: ")
+        headers[header(owner)[0]] = owner
+        if " abstract " in member:
+            abstract.setdefault(header(owner)[0].split()[-1].split("<")[0], set()).add(member)
+    old_members = {}
+    for line in released:
+        owner, _, member = line.partition(" :: ")
+        old_members.setdefault(owner, set()).add(member)
+    renamed = {}
+    for owner, members in old_members.items():
+        declaration, parent, interfaces = header(owner)
+        new = headers.get(declaration)
+        if new is None or new == owner:
+            continue
+        _, new_parent, new_interfaces = header(new)
+        gained = new_interfaces - interfaces
+        safe = parent == new_parent and interfaces <= new_interfaces
+        if " interface " in f" {declaration} " or " abstract " in f" {declaration} ":
+            # Only interfaces of this API can be looked into.
+            safe = safe and all(g.split("<")[0].startswith(PREFIX.replace("/", ".")) and
+                                abstract.get(g.split("<")[0], set()) <= members for g in gained)
+        if safe:
+            renamed[owner] = new
+    gone = []
+    for line in released:
+        owner, sep, member = line.partition(" :: ")
+        if renamed.get(owner, owner) + sep + member not in now:
+            gone.append(line)
+    return sorted(gone)
+
+
 def signatures(layer):
     properties = dict(line.split("=", 1) for line in (ROOT / layer / "gradle.properties").read_text().splitlines()
                       if "=" in line and not line.startswith("#"))
@@ -78,7 +148,7 @@ def main():
             continue
         # A build that has never been released has no released list.
         released = [l for l in listing.read_text(encoding="utf-8").splitlines() if keep(l)] if listing.exists() else []
-        gone = sorted(set(released) - set(current))
+        gone = lost(released, current)
         failed = failed or bool(gone)
         print(f"API {'FAIL' if gone else 'PASS'} {layer}")
         for line in gone:
