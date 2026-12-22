@@ -1,0 +1,139 @@
+{
+  "id": "circuit_board",
+  "name": "Circuit Board",
+  "base": "dark",
+  "colors": {
+    "panel": "#12402B",
+    "border": "#2C7A50",
+    "button": "#1B2620",
+    "slot": "#101713",
+    "slot_border": "#C9CFC6",
+    "text": "#F0FFF3",
+    "text_muted": "#A9D3B5",
+    "hover": "#28FFFFFF",
+    "accent": "#F2C14E",
+    "track": "#1D3326"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/panel.png",
+      "border": 24,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "arrow": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/arrow.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "arrow_fill": {
+      "texture": "barelycore:textures/gui/theme/circuit_board/arrow_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/circuit_board/current.png",
+      "border": 24,
+      "source": "progress",
+      "min": 0,
+      "max": 0.75
+    }
+  ]
+}

@@ -14,11 +14,11 @@ import com.itmecasey.barelycore.api.client.widget.ThemeButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.layout.Dock;
 import com.itmecasey.barelycore.api.layout.Rect;
-import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelycore.internal.ScreenMover;
 import com.itmecasey.barelycore.internal.PlainScreenBase;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.Util;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import com.itmecasey.barelycore.internal.ThemeStore;
 import java.util.ArrayList;
 import java.util.List;
@@ -111,7 +111,7 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     /** The panel and title; call super and draw on top. Screen coordinates. */
     protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         Panels.panel(canvas, left, top, panelWidth, panelHeight);
-        canvas.text(title, left + 8, top + 6, canvas.color(Color.TEXT));
+        ThemeArt.title(canvas, title, left + 8, top + 6);
     }
 
     public final int panelLeft() {
@@ -171,7 +171,7 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     @Override
     protected void init() {
         mover.clear();
-        ThemeStore.reload();
+        ThemeStore.opened();
         left = (width - panelWidth) / 2;
         top = (height - panelHeight) / 2;
         mover.restore();
@@ -277,6 +277,11 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
 
     @Override
     protected boolean wheelOnWidget(double x, double y, double amount) {
+        Popup popup = openPopup();
+        if (popup != null) {
+            popup.scrollPopup(amount);
+            return true;
+        }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
         return widget instanceof CoreWidget core && core.mouseScrolled(x, y, 0.0, amount);
     }

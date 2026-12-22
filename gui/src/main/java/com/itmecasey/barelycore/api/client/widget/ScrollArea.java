@@ -3,7 +3,7 @@ package com.itmecasey.barelycore.api.client.widget;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.CoreWidget;
 import com.itmecasey.barelycore.api.client.MouseKey;
-import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.api.client.Panels;
 import net.minecraft.network.chat.Component;
 
 /** A window onto content taller than it, which the content draws for itself. */
@@ -48,7 +48,7 @@ public class ScrollArea extends CoreWidget {
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int x = getX();
         int y = getY();
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT));
+        Panels.field(canvas, x, y, width, height);
         boolean over = isMouseOver(mouseX, mouseY) && mouseX < barLeft();
         canvas.enableScissor(x + 1, y + 1, barLeft(), y + height - 1);
         content.draw(canvas, x + PAD, y + PAD - scroller.value(), inner(), over ? mouseX : -1000,

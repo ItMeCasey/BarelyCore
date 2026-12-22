@@ -1,0 +1,138 @@
+{
+  "id": "deep_dark",
+  "name": "Deep Dark",
+  "base": "dark",
+  "colors": {
+    "panel": "#0B1E26",
+    "border": "#1C6670",
+    "button": "#12323C",
+    "slot": "#050D12",
+    "slot_border": "#114049",
+    "text": "#DDFBFA",
+    "text_muted": "#86B9BE",
+    "hover": "#2229DFEB",
+    "accent": "#29DFEB",
+    "track": "#15333C"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/panel.png",
+      "border": 28,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/deep_dark/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/deep_dark/veins.png",
+      "border": 28,
+      "period": 3600,
+      "min": 0.05,
+      "max": 0.9
+    },
+    {
+      "type": "rings",
+      "colors": [
+        "#E029DFEB",
+        "#A01FA9B5",
+        "#60137A85"
+      ]
+    }
+  ],
+  "intro": "warm"
+}

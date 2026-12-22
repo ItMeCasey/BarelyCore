@@ -1,0 +1,142 @@
+{
+  "id": "cherry_grove",
+  "name": "Cherry Grove",
+  "base": "light",
+  "colors": {
+    "panel": "#FBE6EA",
+    "border": "#C98698",
+    "button": "#F6CDD7",
+    "slot": "#F0CBD4",
+    "slot_border": "#CF98A7",
+    "text": "#5A2A38",
+    "text_muted": "#85505F",
+    "hover": "#40FFFFFF",
+    "accent": "#C2386F",
+    "track": "#E3B5C0"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/panel.png",
+      "border": 8,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/cherry_grove/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/cherry_grove/bough.png",
+      "anchor": "top_right",
+      "x": -33,
+      "y": 4,
+      "min_width": 150,
+      "min_height": 100
+    },
+    {
+      "type": "fall",
+      "colors": [
+        "#F7A8C4",
+        "#F28BB0",
+        "#E986AA"
+      ],
+      "count": 16,
+      "size": 2,
+      "speed_y": 11,
+      "speed_x": 5
+    }
+  ]
+}

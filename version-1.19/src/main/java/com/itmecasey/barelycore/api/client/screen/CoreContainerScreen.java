@@ -14,11 +14,11 @@ import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.layout.Dock;
 import com.itmecasey.barelycore.api.client.widget.ExtraArea;
 import com.itmecasey.barelycore.api.layout.Rect;
-import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelycore.internal.ScreenMover;
 import com.itmecasey.barelycore.internal.ScreenBase;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.Util;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import com.itmecasey.barelycore.internal.ThemeStore;
 import java.util.ArrayList;
 import java.util.List;
@@ -174,7 +174,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     /** The title; coordinates are relative to the panel. */
     protected void drawLabels(Canvas canvas, int mouseX, int mouseY) {
-        canvas.text(title, titleLabelX, titleLabelY, canvas.color(Color.TEXT));
+        ThemeArt.title(canvas, title, titleLabelX, titleLabelY);
     }
 
     /** A click no widget used, before the slots see it. */
@@ -249,7 +249,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         mover.clear();
         super.init();
         areas.clear();
-        ThemeStore.reload();
+        ThemeStore.opened();
         mover.restore();
         buttonY = topPos;
         SidePanel.Content settings = settings();
@@ -361,6 +361,11 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     @Override
     protected boolean wheelOnWidget(double x, double y, double amount) {
+        Popup popup = openPopup();
+        if (popup != null) {
+            popup.scrollPopup(amount);
+            return true;
+        }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
         return widget instanceof CoreWidget core && core.mouseScrolled(x, y, 0.0, amount);
     }

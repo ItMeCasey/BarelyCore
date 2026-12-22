@@ -6,6 +6,7 @@ import com.itmecasey.barelycore.api.client.MouseKey;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.List;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
@@ -44,7 +45,9 @@ public class TabBar extends CoreWidget implements HoverInfo {
         for (int i = 0; i < tabs.size(); i++) {
             int x = getX() + i * TAB_WIDTH;
             boolean on = i == selected.getAsInt();
-            Panels.button(canvas, x, getY(), HEIGHT, HEIGHT, i == hovered, on);
+            if (!ThemeArt.control(canvas, "tab", x, getY(), HEIGHT, HEIGHT, i == hovered, on)) {
+                Panels.button(canvas, x, getY(), HEIGHT, HEIGHT, i == hovered, on);
+            }
             canvas.glyphIn(tabs.get(i).glyph(), x, getY(), HEIGHT, HEIGHT,
                     canvas.color(on ? Color.ACCENT : Color.TEXT_MUTED));
         }

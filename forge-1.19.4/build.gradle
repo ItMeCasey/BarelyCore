@@ -33,6 +33,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             if (project.hasProperty('devTools')) { property 'barelycore.dev', 'true' }
+            args '--mixin.config=barelycore.restyle.mixins.json'
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -52,6 +53,7 @@ dependencies {
 }
 
 tasks.named('jar', Jar).configure {
+    manifest { attributes('MixinConfigs': 'barelycore.restyle.mixins.json') }
     finalizedBy 'reobfJar'
 }
 

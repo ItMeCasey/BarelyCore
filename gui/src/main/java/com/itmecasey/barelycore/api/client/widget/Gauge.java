@@ -2,8 +2,10 @@ package com.itmecasey.barelycore.api.client.widget;
 
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.CoreWidget;
+import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeMotion;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -49,7 +51,10 @@ public class Gauge extends CoreWidget implements HoverInfo {
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int x = getX();
         int y = getY();
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT));
+        Panels.field(canvas, x, y, width, height);
+        if (fluid == null) {
+            ThemeMotion.energy(GuiMath.fraction(amount, capacity));
+        }
         int innerX = x + 2;
         int innerWidth = width - 4;
         int innerHeight = height - 4;

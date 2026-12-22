@@ -176,6 +176,7 @@ public class com.itmecasey.barelycore.api.client.widget.Dropdown extends com.itm
 public class com.itmecasey.barelycore.api.client.widget.Dropdown extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void clickPopup(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.Dropdown extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void close();
 public class com.itmecasey.barelycore.api.client.widget.Dropdown extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void drawPopup(com.itmecasey.barelycore.api.client.Canvas, int, int);
+public class com.itmecasey.barelycore.api.client.widget.Dropdown extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void scrollPopup(double);
 public class com.itmecasey.barelycore.api.client.widget.Gauge extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo
 public class com.itmecasey.barelycore.api.client.widget.Gauge extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.Gauge extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo :: public com.itmecasey.barelycore.api.client.widget.Gauge(int, int, int, int, net.minecraft.network.chat.Component, java.lang.String);
@@ -382,7 +383,9 @@ public final class com.itmecasey.barelycore.api.client.Panels :: public static f
 public final class com.itmecasey.barelycore.api.client.Panels :: public static final int SLOT;
 public final class com.itmecasey.barelycore.api.client.Panels :: public static void button(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int, boolean, boolean);
 public final class com.itmecasey.barelycore.api.client.Panels :: public static void face(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int, int, boolean, boolean);
+public final class com.itmecasey.barelycore.api.client.Panels :: public static void field(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Panels :: public static void panel(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int);
+public final class com.itmecasey.barelycore.api.client.Panels :: public static void popup(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Panels :: public static void slot(com.itmecasey.barelycore.api.client.Canvas, int, int);
 public final class com.itmecasey.barelycore.api.client.Themes
 public final class com.itmecasey.barelycore.api.client.Themes :: public static com.itmecasey.barelycore.api.theme.Theme current();
@@ -1491,6 +1494,7 @@ public interface com.itmecasey.barelycore.api.client.widget.Popup :: public abst
 public interface com.itmecasey.barelycore.api.client.widget.Popup :: public abstract void clickPopup(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public interface com.itmecasey.barelycore.api.client.widget.Popup :: public abstract void close();
 public interface com.itmecasey.barelycore.api.client.widget.Popup :: public abstract void drawPopup(com.itmecasey.barelycore.api.client.Canvas, int, int);
+public interface com.itmecasey.barelycore.api.client.widget.Popup :: public default void scrollPopup(double);
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public abstract int height();
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int, int);

@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.chat.Component;
 
@@ -15,8 +16,10 @@ public class CheckBox extends LabeledToggle {
 
     @Override
     protected void drawControl(Canvas canvas, int x, int y, boolean on, boolean hovered) {
-        Panels.button(canvas, x, y, HEIGHT, HEIGHT, hovered, false);
-        if (on) {
+        if (!ThemeArt.control(canvas, "checkbox", x, y, HEIGHT, HEIGHT, hovered, false)) {
+            Panels.button(canvas, x, y, HEIGHT, HEIGHT, hovered, false);
+        }
+        if (on && !ThemeArt.draw(canvas, x, y, HEIGHT, HEIGHT, "check")) {
             canvas.glyphIn(Glyph.FILTER_WHITELIST, x, y, HEIGHT, HEIGHT, canvas.color(Color.ACCENT));
         }
     }

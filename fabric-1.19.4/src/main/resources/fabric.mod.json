@@ -30,6 +30,9 @@
       "com.itmecasey.barelycore.compat.emi.BarelyCoreEmiPlugin"
     ]
   },
+  "mixins": [
+    "barelycore.restyle.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.15.11",
     "minecraft": "~${minecraft}",

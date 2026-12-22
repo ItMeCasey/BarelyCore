@@ -14,8 +14,8 @@ import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.layout.Dock;
 import com.itmecasey.barelycore.api.client.widget.ExtraArea;
 import com.itmecasey.barelycore.api.layout.Rect;
-import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelycore.internal.ScreenMover;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import com.itmecasey.barelycore.internal.ThemeStore;
 import java.util.ArrayList;
 import java.util.List;
@@ -160,7 +160,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     /** The title; coordinates are relative to the panel. */
     protected void drawLabels(Canvas canvas, int mouseX, int mouseY) {
-        canvas.text(title, titleLabelX + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), titleLabelY, canvas.color(Color.TEXT));
+        ThemeArt.title(canvas, title, titleLabelX + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), titleLabelY);
     }
 
     /** A click no widget used, before the slots see it. */
@@ -235,7 +235,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         mover.clear();
         super.init();
         areas.clear();
-        ThemeStore.reload();
+        ThemeStore.opened();
         mover.restore();
         int headerY = topPos + 4;
         int closeX = leftPos + imageWidth - GlyphButton.SIZE - 3;
@@ -329,6 +329,11 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        Popup popup = openPopup();
+        if (popup != null) {
+            popup.scrollPopup(scrollY);
+            return true;
+        }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
         return widget != null && widget.mouseScrolled(x, y, scrollX, scrollY)
                 || super.mouseScrolled(x, y, scrollX, scrollY);

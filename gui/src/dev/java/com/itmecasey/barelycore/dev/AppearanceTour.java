@@ -5,6 +5,7 @@ import com.itmecasey.barelycore.api.layout.Rect;
 import com.itmecasey.barelycore.internal.AppearanceScreen;
 import com.itmecasey.barelycore.internal.AppearanceStore;
 import com.itmecasey.barelycore.internal.PanelTextures;
+import com.itmecasey.barelycore.internal.ThemeMotion;
 import com.itmecasey.barelycore.internal.appearance.Appearance;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -72,6 +73,10 @@ final class AppearanceTour {
     private static void title(Minecraft minecraft) {
         AppearanceStore.set(Appearance.DEFAULT);
         Themes.select("light");
+        if (!System.getenv("BARELYCORE_SHOTS").equals("appearance")) {
+            toWorld(minecraft);
+            return;
+        }
         // Small to large: 640x480 at scale 2 is the smallest GUI Minecraft allows, 320x240.
         int[][] sizes = {{640, 480, 2}, {854, 480, 1}, {854, 480, 2}, {1280, 720, 1}, {1280, 720, 2}, {1280, 720, 3}};
         for (int[] size : sizes) {
@@ -124,6 +129,10 @@ final class AppearanceTour {
             Mc.setScreen(minecraft, new AppearanceScreen(null));
         });
         STEPS.add(() -> shot("appearance_vanilla"));
+        toWorld(minecraft);
+    }
+
+    private static void toWorld(Minecraft minecraft) {
         STEPS.add(() -> {
             AppearanceStore.set(Appearance.DEFAULT);
             Themes.select("light");
@@ -135,7 +144,139 @@ final class AppearanceTour {
         });
     }
 
+    /** {@code BARELYCORE_SHOTS=themes}: every theme on the showcase pages and with its list of themes open. */
+    private static void themes(Minecraft minecraft) {
+        List<String> ids = Themes.all().stream().map(theme -> theme.id()).toList();
+        check("the pack themes are listed " + ids, ids.size() >= 15);
+        STEPS.add(() -> made = PanelTextures.made());
+        for (String id : ids) {
+            STEPS.add(() -> {
+                Themes.select(id);
+                check(id + " is selected", Themes.current().id().equals(id));
+                ShowcaseScreen page = ShowcaseScreen.page(minecraft.player.getInventory(), false);
+                Mc.setScreen(minecraft, page);
+                page.sidePanel.setOpen(true);
+                wait = 25;
+            });
+            STEPS.add(() -> shot(id + "_machine"));
+            STEPS.add(() -> Mc.setScreen(minecraft, ShowcaseScreen.page(minecraft.player.getInventory(), true)));
+            STEPS.add(() -> shot(id + "_lists"));
+            STEPS.add(() -> Mc.setScreen(minecraft, new ShowcaseControls(minecraft.player.getInventory())));
+            STEPS.add(() -> shot(id + "_controls"));
+        }
+        STEPS.add(() -> {
+            Themes.select("deep_dark");
+            Mc.setScreen(minecraft, ShowcaseScreen.page(minecraft.player.getInventory(), false));
+        });
+        STEPS.add(() -> {
+            Screen screen = Mc.screen(minecraft);
+            ThemeMotion.progress(0, screen.width / 2, screen.height / 2 + 60, true);
+            wait = 6;
+        });
+        STEPS.add(() -> shot("finish_rings"));
+        STEPS.add(() -> {
+            Themes.select("copper_age");
+            Mc.setScreen(minecraft, new AppearanceScreen(null));
+        });
+        STEPS.add(() -> {
+            Screen screen = Mc.screen(minecraft);
+            for (AbstractWidget widget : widgets(screen)) {
+                if (widget.getMessage().getString().equals(Component.translatable("gui.barelycore.appearance.mode").getString())) {
+                    Mc.click(screen, Mc.left(widget) + 5, Mc.top(widget) + 5);
+                }
+            }
+        });
+        STEPS.add(() -> {
+            shot("theme_list");
+            made = PanelTextures.made();
+            wait = 100;
+        });
+        STEPS.add(() -> {
+            check("moving themes do not generate textures every frame", PanelTextures.made() == made);
+            Themes.select("light");
+            LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS DONE");
+            minecraft.stop();
+        });
+    }
+
+    /** {@code BARELYCORE_SHOTS=restyle}: vanilla's own screens with Restyle Vanilla on, and back to vanilla after. */
+    private static void restyle(Minecraft minecraft) {
+        String chest = "textures/gui/container/generic_54.png";
+        var inventory = minecraft.player.getInventory();
+        STEPS.add(() -> {
+            if (minecraft.gameMode != null) {
+                minecraft.gameMode.setLocalMode(net.minecraft.world.level.GameType.SURVIVAL);
+            }
+        });
+        for (String id : List.of("off", "light", "dark", "copper_age", "deep_dark", "spellbook", "neon_80s", "green_crt", "off_again")) {
+            boolean on = !id.startsWith("off");
+            STEPS.add(() -> {
+                Themes.select(on ? id : "light");
+                AppearanceStore.set(Appearance.DEFAULT.withRestyleVanilla(on));
+                Mc.setScreen(minecraft, new net.minecraft.client.gui.screens.inventory.ContainerScreen(
+                        net.minecraft.world.inventory.ChestMenu.threeRows(1, inventory), inventory, Component.literal("Chest")));
+            });
+            STEPS.add(() -> {
+                check("chest " + id, com.itmecasey.barelycore.internal.VanillaRestyle.repainted(chest) == on);
+                shot("restyle_" + id + "_chest");
+            });
+            STEPS.add(() -> Mc.setScreen(minecraft, new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player)));
+            STEPS.add(() -> shot("restyle_" + id + "_inventory"));
+            STEPS.add(() -> {
+                // Burning and half done, so the flame and the arrow show.
+                var furnace = new net.minecraft.world.inventory.FurnaceMenu(1, inventory);
+                int[] values = {100, 200, 100, 200};
+                for (int i = 0; i < values.length; i++) {
+                    furnace.setData(i, values[i]);
+                }
+                Mc.setScreen(minecraft, new net.minecraft.client.gui.screens.inventory.FurnaceScreen(furnace, inventory,
+                        Component.literal("Furnace")));
+            });
+            STEPS.add(() -> shot("restyle_" + id + "_furnace"));
+            STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
+            STEPS.add(() -> shot("restyle_" + id + "_video"));
+        }
+        STEPS.add(() -> {
+            Mc.setScreen(minecraft, null);
+            minecraft.gameMode.setLocalMode(net.minecraft.world.level.GameType.CREATIVE);
+            Themes.select("copper_age");
+            AppearanceStore.set(Appearance.DEFAULT.withRestyleVanilla(true));
+        });
+        STEPS.add(() -> Mc.setScreen(minecraft, new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player)));
+        STEPS.add(() -> { });
+        STEPS.add(() -> shot("restyle_creative"));
+        STEPS.add(() -> {
+            Mc.setScreen(minecraft, null);
+            minecraft.reloadResourcePacks();
+            wait = 120;
+        });
+        STEPS.add(() -> Mc.setScreen(minecraft, new net.minecraft.client.gui.screens.inventory.ContainerScreen(
+                net.minecraft.world.inventory.ChestMenu.sixRows(1, inventory), inventory, Component.literal("Large Chest"))));
+        STEPS.add(() -> {
+            check("chest after a resource reload", com.itmecasey.barelycore.internal.VanillaRestyle.repainted(chest));
+            shot("restyle_reload_chest");
+        });
+        STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));
+        STEPS.add(() -> {
+            shot("restyle_reload_video");
+            AppearanceStore.set(Appearance.DEFAULT);
+            Themes.select("light");
+        });
+        STEPS.add(() -> {
+            LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS DONE");
+            minecraft.stop();
+        });
+    }
+
     private static void world(Minecraft minecraft) {
+        if (System.getenv("BARELYCORE_SHOTS").equals("restyle")) {
+            restyle(minecraft);
+            return;
+        }
+        if (System.getenv("BARELYCORE_SHOTS").equals("themes")) {
+            themes(minecraft);
+            return;
+        }
         // Older versions need a screen to come back to.
         STEPS.add(() -> Mc.setScreen(minecraft, new AppearanceScreen(null)));
         STEPS.add(() -> Mc.setScreen(minecraft, Mc.videoSettings(minecraft)));

@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.client.widget;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.chat.Component;
 
@@ -14,8 +15,10 @@ public class RadioButton extends LabeledToggle {
 
     @Override
     protected void drawControl(Canvas canvas, int x, int y, boolean on, boolean hovered) {
-        Panels.button(canvas, x, y, HEIGHT, HEIGHT, hovered, false);
-        if (on) {
+        if (!ThemeArt.control(canvas, "radio", x, y, HEIGHT, HEIGHT, hovered, false)) {
+            Panels.button(canvas, x, y, HEIGHT, HEIGHT, hovered, false);
+        }
+        if (on && !ThemeArt.draw(canvas, x, y, HEIGHT, HEIGHT, "radio_dot")) {
             canvas.fill(x + 3, y + 3, x + HEIGHT - 3, y + HEIGHT - 3, canvas.color(Color.ACCENT));
         }
     }

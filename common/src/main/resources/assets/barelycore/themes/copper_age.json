@@ -1,0 +1,147 @@
+{
+  "id": "copper_age",
+  "name": "Copper Age",
+  "base": "dark",
+  "colors": {
+    "panel": "#94513A",
+    "border": "#6B3828",
+    "button": "#A8644A",
+    "slot": "#4A281E",
+    "slot_border": "#2B1510",
+    "text": "#FFF6EC",
+    "text_muted": "#FFE0CC",
+    "hover": "#30FFFFFF",
+    "accent": "#8CF0CC",
+    "track": "#6E3B2B"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/copper_age/panel.png",
+      "border": 8,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/copper_age/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/copper_age/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/copper_age/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/copper_age/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/copper_age/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/copper_age/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/copper_age/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/copper_age/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/copper_age/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/copper_age/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/copper_age/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/copper_age/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/copper_age/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/copper_age/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/copper_age/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/copper_age/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/copper_age/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/copper_age/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/copper_age/patina_bottom.png",
+      "anchor": "bottom_right",
+      "min_width": 130
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/copper_age/patina_top.png",
+      "anchor": "top_right",
+      "min_width": 130
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/copper_age/patina_left.png",
+      "anchor": "bottom_left",
+      "min_width": 60
+    },
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/copper_age/patina_age.png",
+      "source": "age",
+      "min": 0,
+      "max": 0.85,
+      "fill": "tile"
+    }
+  ]
+}

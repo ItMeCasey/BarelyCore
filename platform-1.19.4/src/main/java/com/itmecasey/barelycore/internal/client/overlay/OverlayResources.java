@@ -91,6 +91,7 @@ public final class OverlayResources {
                     protected void apply(List<Template> loaded, ResourceManager resources, ProfilerFiller profiler) {
                         templates = loaded;
                         reset(null);
+                        com.itmecasey.barelycore.internal.ThemeStore.invalidate();
                         LoggerFactory.getLogger("barelycore").debug("Loaded {} block overlay definitions", loaded.size());
                     }
         };

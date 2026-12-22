@@ -32,6 +32,7 @@ minecraft {
         configureEach {
             workingDir = layout.projectDirectory.dir('run')
             if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
+            args '--mixin.config=barelycore.restyle.mixins.json'
         }
         register('client')
         register('server') {
@@ -53,6 +54,11 @@ repositories {
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+// Forge finds mixins by this manifest entry; without it none of them load.
+tasks.named('jar', Jar).configure {
+    manifest { attributes('MixinConfigs': 'barelycore.restyle.mixins.json') }
 }
 
 tasks.withType(JavaCompile).configureEach {

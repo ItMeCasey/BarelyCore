@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.client.widget;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.CoreWidget;
 import com.itmecasey.barelycore.api.client.MouseKey;
+import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import java.util.List;
 import java.util.function.IntConsumer;
@@ -46,7 +47,7 @@ public class ScrollList extends CoreWidget {
         int x = getX();
         int y = getY();
         int scrolled = scroller.value();
-        canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT));
+        Panels.field(canvas, x, y, width, height);
         List<Entry> rows = entries.get();
         int right = barLeft();
         canvas.enableScissor(x + 1, y + 1, right, y + height - 1);

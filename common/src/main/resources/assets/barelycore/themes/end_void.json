@@ -1,0 +1,155 @@
+{
+  "id": "end_void",
+  "name": "End Void",
+  "base": "dark",
+  "colors": {
+    "panel": "#130C22",
+    "border": "#7A63A8",
+    "button": "#2A1D44",
+    "slot": "#07040D",
+    "slot_border": "#4B3A70",
+    "text": "#F6F2FF",
+    "text_muted": "#B9A9DC",
+    "hover": "#22FFFFFF",
+    "accent": "#E58CFF",
+    "track": "#33264F"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/end_void/panel.png",
+      "border": 6,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/end_void/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/end_void/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/end_void/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/end_void/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/end_void/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/end_void/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/end_void/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/end_void/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/end_void/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/end_void/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/end_void/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/end_void/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/end_void/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/end_void/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/end_void/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/end_void/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/end_void/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/end_void/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "arrow": {
+      "texture": "barelycore:textures/gui/theme/end_void/arrow.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "arrow_fill": {
+      "texture": "barelycore:textures/gui/theme/end_void/arrow_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "drift",
+      "texture": "barelycore:textures/gui/theme/end_void/stars_far.png",
+      "parallax": 0.02,
+      "speed_y": 1.5
+    },
+    {
+      "type": "drift",
+      "texture": "barelycore:textures/gui/theme/end_void/stars_near.png",
+      "parallax": 0.06,
+      "speed_y": 3
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/end_void/eye.png",
+      "anchor": "bottom_left",
+      "min_height": 60
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/end_void/eye.png",
+      "anchor": "bottom_right",
+      "min_height": 60
+    }
+  ]
+}

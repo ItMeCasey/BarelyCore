@@ -1,0 +1,149 @@
+{
+  "id": "blackstone_forge",
+  "name": "Blackstone Forge",
+  "base": "dark",
+  "colors": {
+    "panel": "#2C262E",
+    "border": "#5D5560",
+    "button": "#453C46",
+    "slot": "#17121A",
+    "slot_border": "#5A4F58",
+    "text": "#FFF1E0",
+    "text_muted": "#C9B6AE",
+    "hover": "#28FFFFFF",
+    "accent": "#FF8A2A",
+    "track": "#3A3038"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/panel.png",
+      "border": [
+        4,
+        8,
+        4,
+        34
+      ],
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/bar_fill.png",
+      "border": 0,
+      "fill": "stretch"
+    },
+    "arrow": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/arrow.png",
+      "border": 0,
+      "fill": "stretch"
+    },
+    "arrow_fill": {
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/arrow_fill.png",
+      "border": 0,
+      "fill": "stretch"
+    }
+  },
+  "effects": [
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/blackstone_forge/heat.png",
+      "border": [
+        4,
+        8,
+        4,
+        34
+      ],
+      "source": "energy",
+      "min": 0.05,
+      "max": 1
+    }
+  ]
+}

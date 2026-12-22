@@ -40,6 +40,7 @@ public final class AppearanceStore {
         current = appearance;
         themedFrom = null;
         PanelTextures.clear();
+        VanillaRestyle.changed();
     }
 
     public static void save() {

@@ -1,0 +1,160 @@
+{
+  "id": "neon_80s",
+  "name": "80's Neon",
+  "base": "dark",
+  "colors": {
+    "panel": "#1B0833",
+    "border": "#C02FB0",
+    "button": "#2B0F4A",
+    "slot": "#0D0320",
+    "slot_border": "#25B9D6",
+    "text": "#F4FBFF",
+    "text_muted": "#C9A6EE",
+    "hover": "#30FFFFFF",
+    "accent": "#FF5FD0",
+    "track": "#40205F"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/panel.png",
+      "border": 3,
+      "fill": "stretch"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/neon_80s/bar_fill.png",
+      "border": 0,
+      "fill": "stretch"
+    }
+  },
+  "effects": [
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/neon_80s/stars.png",
+      "anchor": "top_left",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/neon_80s/stars.png",
+      "anchor": "top_right",
+      "x": -3,
+      "y": 3
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/neon_80s/sun.png",
+      "anchor": "bottom",
+      "y": -45,
+      "min_height": 90
+    },
+    {
+      "type": "frames",
+      "texture": "barelycore:textures/gui/theme/neon_80s/floor.png",
+      "anchor": "bottom",
+      "y": -3,
+      "frames": 8,
+      "period": 1600,
+      "min_height": 90
+    },
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/neon_80s/rim.png",
+      "border": 3,
+      "period": 2600,
+      "min": 0.25,
+      "max": 0.8
+    }
+  ],
+  "intro": "flicker"
+}

@@ -58,7 +58,7 @@ public class GhostSlot extends CoreWidget implements GhostTarget {
         int x = getX();
         int y = getY();
         boolean hovered = isMouseOver(mouseX, mouseY);
-        canvas.fill(x + 1, y + 1, x + 17, y + 17, canvas.color(Color.SLOT));
+        Panels.slot(canvas, x, y);
         // A bar on top sets it apart from a real slot.
         canvas.fill(x + 1, y + 1, x + 17, y + 2, canvas.color(hovered ? Color.ACCENT : Color.TEXT_MUTED));
         ItemStack stack = shown.get();

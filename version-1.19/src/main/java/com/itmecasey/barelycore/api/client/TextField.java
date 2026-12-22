@@ -31,7 +31,7 @@ public class TextField extends EditBox {
         Canvas canvas = Canvas.of(graphics);
         int left = getX() - 5;
         int top = getY() - 3;
-        canvas.fill(left, top, left + frameWidth, top + HEIGHT, canvas.color(Color.SLOT));
+        Panels.field(canvas, left, top, frameWidth, HEIGHT);
         if (isFocused()) {
             canvas.fill(left, top, left + frameWidth, top + 1, canvas.color(Color.ACCENT));
         }

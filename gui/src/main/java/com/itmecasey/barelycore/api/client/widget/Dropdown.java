@@ -6,9 +6,11 @@ import com.itmecasey.barelycore.api.client.MouseKey;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.layout.Rect;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.List;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 /** Shows the chosen option; a click opens the list of them under it. */
@@ -19,6 +21,8 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
     private final IntSupplier selected;
     private final IntConsumer pick;
     private boolean open;
+    private Scroller scroller;
+    private int rows;
 
     public Dropdown(int x, int y, int width, List<Component> options, IntSupplier selected, IntConsumer pick,
                     Component name) {
@@ -28,8 +32,29 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
         this.pick = pick;
     }
 
+    /** The options that fit under the box; the wheel shows the rest. */
+    private int shown() {
+        int room = (Minecraft.getInstance().getWindow().getGuiScaledHeight() - getY() - HEIGHT - 2) / HEIGHT;
+        return Math.max(1, Math.min(options.size(), room));
+    }
+
     private Rect list() {
-        return new Rect(getX(), getY() + HEIGHT, width, options.size() * HEIGHT + 2);
+        return new Rect(getX(), getY() + HEIGHT, width, shown() * HEIGHT + 2);
+    }
+
+    private Scroller scroller() {
+        int shown = shown();
+        if (scroller == null || rows != shown) {
+            scroller = new Scroller(options::size, shown, 1);
+            rows = shown;
+            scroller.to(selected.getAsInt() - shown / 2);
+        }
+        return scroller;
+    }
+
+    @Override
+    public void scrollPopup(double amount) {
+        scroller().wheel(amount);
     }
 
     @Override
@@ -51,7 +76,9 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int x = getX();
         int y = getY();
-        Panels.button(canvas, x, y, width, height, isHovered(), open);
+        if (!ThemeArt.control(canvas, "dropdown", x, y, width, height, isHovered(), open)) {
+            Panels.button(canvas, x, y, width, height, isHovered(), open);
+        }
         int now = selected.getAsInt();
         if (now >= 0 && now < options.size()) {
             canvas.text(options.get(now), x + 4, y + 2, canvas.color(Color.TEXT));
@@ -65,23 +92,24 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
     @Override
     public void drawPopup(Canvas canvas, int mouseX, int mouseY) {
         Rect list = list();
-        canvas.fill(list.x(), list.y(), list.right(), list.bottom(), canvas.color(Color.BUTTON));
-        for (int i = 0; i < options.size(); i++) {
-            int y = list.y() + 1 + i * HEIGHT;
+        Panels.popup(canvas, list.x(), list.y(), list.width(), list.height());
+        int first = scroller().value();
+        for (int i = first; i < first + rows; i++) {
+            int y = list.y() + 1 + (i - first) * HEIGHT;
             if (list.contains(mouseX, mouseY) && mouseY >= y && mouseY < y + HEIGHT) {
                 canvas.fill(list.x() + 1, y, list.right() - 1, y + HEIGHT, canvas.color(Color.HOVER));
             }
             canvas.text(options.get(i), list.x() + 4, y + 2,
                     canvas.color(i == selected.getAsInt() ? Color.ACCENT : Color.TEXT));
         }
-        canvas.outline(list.x(), list.y(), list.width(), list.height(), canvas.color(Color.BORDER));
+        scroller().draw(canvas, list.right() - 1 - Scroller.WIDTH, list.y() + 1, list.height() - 2);
     }
 
     @Override
     public void clickPopup(double x, double y, MouseKey key) {
         Rect list = list();
         if (key == MouseKey.LEFT && list.contains(x, y)) {
-            int index = (int) (y - list.y() - 1) / HEIGHT;
+            int index = (int) (y - list.y() - 1) / HEIGHT + scroller().value();
             if (index >= 0 && index < options.size()) {
                 pick.accept(index);
             }
@@ -94,6 +122,7 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
         if (key != MouseKey.LEFT) {
             return false;
         }
+        scroller = null;
         open = true;
         return true;
     }

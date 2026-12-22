@@ -66,7 +66,7 @@ public class GhostFluidSlot extends CoreWidget implements GhostTarget, HoverInfo
         int x = getX();
         int y = getY();
         boolean hovered = isMouseOver(mouseX, mouseY);
-        canvas.fill(x + 1, y + 1, x + 17, y + 17, canvas.color(Color.SLOT));
+        Panels.slot(canvas, x, y);
         Fluid fluid = shown.get();
         if (fluid != Fluids.EMPTY) {
             canvas.fluid(fluid, x + 1, y + 1, 16, 16);

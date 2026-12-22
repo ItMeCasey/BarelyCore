@@ -1,0 +1,146 @@
+{
+  "id": "stained_glass",
+  "name": "Stained Glass",
+  "base": "dark",
+  "colors": {
+    "panel": "#CD1C1A30",
+    "border": "#15131C",
+    "button": "#3A3658",
+    "slot": "#2D2A45",
+    "slot_border": "#15131C",
+    "text": "#FFFFFF",
+    "text_muted": "#D3CEEA",
+    "hover": "#30FFFFFF",
+    "accent": "#F5D04A",
+    "track": "#35314F"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/panel.png",
+      "border": 7,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/stained_glass/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/stained_glass/daylight.png",
+      "border": 7,
+      "source": "daylight",
+      "min": 0,
+      "max": 0.7
+    },
+    {
+      "type": "glow",
+      "texture": "barelycore:textures/gui/theme/stained_glass/night.png",
+      "border": 7,
+      "source": "daylight",
+      "min": 0.8,
+      "max": 0
+    },
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/stained_glass/rose.png",
+      "anchor": "top",
+      "x": 22,
+      "y": 1,
+      "min_width": 170,
+      "min_height": 150
+    }
+  ]
+}

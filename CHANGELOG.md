@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.22 (every build)
+
+- Twelve new GUI themes: Blueprint, Copper Age, Deep Dark, Spellbook, Terminal, Circuit Board, Stained Glass, Cherry Grove, End Void, Blackstone Forge, 80's Neon and Green CRT. Each has its own panels, slots, buttons, checkboxes, radio buttons, switches, sliders, dropdowns, scroll bars, text fields, progress bars and movement.
+- Fixed: new themes in resource packs were documented but never loaded; only the three color modes could be changed. Every `assets/barelycore/themes/<id>.json` in a pack or mod is now a theme, also after F3+T.
+- Theme files can set textures for every control, pictures and moving effects on panels, how a panel opens, and the title. See `docs/THEMES.md`.
+- **Barely GUI**: "Color Mode" is now "Theme", and a **Motion** box turns the movement off.
+- Dropdowns longer than the room under them scroll, and the wheel no longer changes what is behind an open one.
+- Fixed: **Restyle Vanilla** did nothing. It now puts your theme on Minecraft's own inventories, chests, furnaces and other containers, the recipe book, creative tabs, buttons and sliders, and changes at once without a resource reload.
+- API: `Panels.field`, `Panels.popup` and `Popup.scrollPopup`.
+
 ## 2026.12.21 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - Added `BarelyCoreEvents.blockBreakLate`: like `blockBreak`, but it runs after other mods had their say and never for a break one of them canceled. For code that acts on the break, such as replacing the drops.

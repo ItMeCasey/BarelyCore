@@ -1,0 +1,146 @@
+{
+  "id": "green_crt",
+  "name": "Green CRT",
+  "base": "dark",
+  "colors": {
+    "panel": "#06190B",
+    "border": "#1F7A35",
+    "button": "#0A2B12",
+    "slot": "#020A04",
+    "slot_border": "#2A8F44",
+    "text": "#7DFF9B",
+    "text_muted": "#43C765",
+    "hover": "#303CFF6A",
+    "accent": "#3CFF6A",
+    "track": "#15501F"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/green_crt/panel.png",
+      "border": [
+        21,
+        21,
+        21,
+        25
+      ],
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/green_crt/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/green_crt/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/green_crt/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/green_crt/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/green_crt/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/green_crt/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/green_crt/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/green_crt/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/green_crt/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/green_crt/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/green_crt/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/green_crt/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/green_crt/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/green_crt/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/green_crt/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/green_crt/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/green_crt/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/green_crt/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/green_crt/vents.png",
+      "anchor": "bottom_left",
+      "x": 10,
+      "y": -3
+    },
+    {
+      "type": "frames",
+      "texture": "barelycore:textures/gui/theme/green_crt/led.png",
+      "anchor": "bottom_right",
+      "x": -9,
+      "y": -3,
+      "frames": 2,
+      "period": 2400
+    }
+  ],
+  "intro": "warm",
+  "title": {
+    "cursor": true
+  }
+}

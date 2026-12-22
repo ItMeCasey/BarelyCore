@@ -47,7 +47,7 @@ public final class ShowcaseTour {
         if (minecraft.mouseHandler.isMouseGrabbed()) {
             minecraft.mouseHandler.releaseMouse();
         }
-        if (System.getenv("BARELYCORE_SHOTS").equals("appearance")) {
+        if (java.util.Set.of("appearance", "themes", "restyle").contains(System.getenv("BARELYCORE_SHOTS"))) {
             AppearanceTour.tick(minecraft);
             return;
         }

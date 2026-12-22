@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.client;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelycore.internal.AppearanceStore;
 import com.itmecasey.barelycore.internal.PanelTextures;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import com.itmecasey.barelycore.internal.appearance.Appearance;
 
 /**
@@ -23,6 +24,9 @@ public final class Panels {
 
     /** A screen panel: a fill with the highlight bar on top, or vanilla's rounded outlined and beveled panel. */
     public static void panel(Canvas canvas, int x, int y, int width, int height) {
+        if (ThemeArt.panel(canvas, x, y, width, height)) {
+            return;
+        }
         Appearance look = AppearanceStore.get();
         int color = canvas.color(Color.PANEL);
         if (look.vanilla()) {
@@ -72,12 +76,36 @@ public final class Panels {
 
     /** A neutral button face; a selected one has an accent border. */
     public static void button(Canvas canvas, int x, int y, int width, int height, boolean hovered, boolean selected) {
-        face(canvas, x, y, width, height, canvas.color(Color.BUTTON), hovered, selected);
+        if (!ThemeArt.control(canvas, "button", x, y, width, height, hovered, selected)) {
+            face(canvas, x, y, width, height, canvas.color(Color.BUTTON), hovered, selected);
+        }
+    }
+
+    /** The sunken box behind text, a list or a gauge. */
+    public static void field(Canvas canvas, int x, int y, int width, int height) {
+        if (!ThemeArt.draw(canvas, x, y, width, height, "field")) {
+            canvas.fill(x, y, x + width, y + height, canvas.color(Color.SLOT));
+        }
+    }
+
+    /** The box of a list that opens over the screen. */
+    public static void popup(Canvas canvas, int x, int y, int width, int height) {
+        if (!ThemeArt.draw(canvas, x, y, width, height, "popup")) {
+            canvas.fill(x, y, x + width, y + height, canvas.color(Color.BUTTON));
+            canvas.outline(x, y, width, height, canvas.color(Color.BORDER));
+        }
     }
 
     /** A button face in any color. */
     public static void face(Canvas canvas, int x, int y, int width, int height, int color, boolean hovered,
                             boolean selected) {
+        if (width > 6 && height > 6 && ThemeArt.control(canvas, "button", x, y, width, height, hovered, selected)) {
+            canvas.fill(x + 2, y + 2, x + width - 2, y + height - 2, color);
+            if (hovered) {
+                canvas.fill(x + 2, y + 2, x + width - 2, y + height - 2, canvas.color(Color.HOVER));
+            }
+            return;
+        }
         boolean vanilla = AppearanceStore.get().vanilla();
         canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, color);
         if (vanilla) {
@@ -92,6 +120,9 @@ public final class Panels {
 
     /** A slot: a flat square inside an 18 pixel cell, so neighbors keep a gap; inset in the vanilla style. */
     public static void slot(Canvas canvas, int x, int y) {
+        if (ThemeArt.draw(canvas, x, y, SLOT, SLOT, "slot")) {
+            return;
+        }
         canvas.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, canvas.color(Color.SLOT));
         if (AppearanceStore.get().vanilla()) {
             bevel(canvas, x, y, SLOT, SLOT, 1, SLOT_SHADE, LIGHT_EDGE);

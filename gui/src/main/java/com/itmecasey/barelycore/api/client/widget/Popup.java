@@ -15,4 +15,8 @@ public interface Popup {
     void drawPopup(Canvas canvas, int mouseX, int mouseY);
 
     void clickPopup(double x, double y, MouseKey key);
+
+    /** The wheel anywhere while it is open; positive is up. */
+    default void scrollPopup(double amount) {
+    }
 }

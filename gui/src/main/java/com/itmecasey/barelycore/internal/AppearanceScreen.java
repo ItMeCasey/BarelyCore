@@ -66,6 +66,8 @@ public final class AppearanceScreen extends CoreScreen {
         slider(8, "direction", 0, 359, () -> look().direction(), v -> AppearanceStore.set(look().withDirection(v)));
         addRenderableWidget(new CheckBox(x, y + 9 * ROW, () -> look().restyleVanilla(),
                 () -> AppearanceStore.set(look().withRestyleVanilla(!look().restyleVanilla())), Component.empty()));
+        addRenderableWidget(new CheckBox(x, y + 10 * ROW, () -> look().motion(),
+                () -> AppearanceStore.set(look().withMotion(!look().motion())), Component.empty()));
         if (!look().vanilla()) {
             addRenderableWidget(new ColorWheel(panelLeft() + RIGHT + (100 - ColorWheel.widthFor(WHEEL)) / 2,
                     panelTop() + TOP + 12, WHEEL, () -> Themes.current().color(Color.ACCENT),
@@ -117,7 +119,7 @@ public final class AppearanceScreen extends CoreScreen {
         int x = panelLeft() + LEFT;
         int y = panelTop() + TOP + 2;
         String[] rows = {"style", look().vanilla() ? null : "mode", "opacity", "noise", "range", "density", "grain",
-                "gradient", "direction", "restyleVanilla"};
+                "gradient", "direction", "restyleVanilla", "motion"};
         for (int i = 0; i < rows.length; i++) {
             if (rows[i] != null) {
                 canvas.text(name(rows[i]), x, y + i * ROW, canvas.color(Color.TEXT));

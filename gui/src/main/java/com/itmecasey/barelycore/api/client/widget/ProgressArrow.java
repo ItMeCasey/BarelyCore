@@ -4,6 +4,8 @@ import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.CoreWidget;
 import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
+import com.itmecasey.barelycore.internal.ThemeMotion;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.network.chat.Component;
@@ -15,6 +17,7 @@ public class ProgressArrow extends CoreWidget implements HoverInfo {
     private final int fill;
     private int progress;
     private int total;
+    private double last;
 
     /** An arrow filled with {@code fillColor} (ARGB); 0 uses the theme's accent. */
     public ProgressArrow(int x, int y, int width, int height, int fillColor) {
@@ -30,6 +33,14 @@ public class ProgressArrow extends CoreWidget implements HoverInfo {
     @Override
     protected void draw(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         int filled = (int) Math.round(GuiMath.fraction(progress, total) * width);
+        double part = GuiMath.fraction(progress, total);
+        // It starts over after being nearly full, or empties when the machine stops there.
+        ThemeMotion.progress(part, getX() + width, getY() + height / 2, last > 0.9 && part < 0.5);
+        last = part;
+        if (fill == 0 && ThemeArt.draw(canvas, getX(), getY(), width, height, "arrow")
+                && ThemeArt.piece(canvas, "arrow_fill", getX(), getY(), width, height, 0, 0, filled, height)) {
+            return;
+        }
         int done = fill == 0 ? canvas.color(Color.ACCENT) : fill;
         int half = height / 2;
         int thickness = 4;

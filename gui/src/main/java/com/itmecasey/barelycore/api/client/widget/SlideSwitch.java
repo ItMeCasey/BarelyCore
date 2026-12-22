@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.client.widget;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.chat.Component;
 
@@ -17,8 +18,12 @@ public class SlideSwitch extends LabeledToggle {
 
     @Override
     protected void drawControl(Canvas canvas, int x, int y, boolean on, boolean hovered) {
-        Panels.button(canvas, x, y, WIDTH, HEIGHT, hovered, false);
+        if (!ThemeArt.control(canvas, "switch", x, y, WIDTH, HEIGHT, hovered, false)) {
+            Panels.button(canvas, x, y, WIDTH, HEIGHT, hovered, false);
+        }
         int left = on ? x + WIDTH - 2 - KNOB : x + 2;
-        canvas.fill(left, y + 2, left + KNOB, y + 2 + KNOB, canvas.color(on ? Color.ACCENT : Color.TEXT_MUTED));
+        if (!ThemeArt.draw(canvas, left, y + 2, KNOB, KNOB, on ? "knob" : "knob_off", "knob")) {
+            canvas.fill(left, y + 2, left + KNOB, y + 2 + KNOB, canvas.color(on ? Color.ACCENT : Color.TEXT_MUTED));
+        }
     }
 }

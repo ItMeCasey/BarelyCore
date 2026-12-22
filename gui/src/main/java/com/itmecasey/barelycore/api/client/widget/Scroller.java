@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.client.widget;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.function.IntSupplier;
 
 /**
@@ -49,8 +50,13 @@ public final class Scroller {
         }
         int thumb = GuiMath.thumbSize(height, view, content.getAsInt());
         int top = y + (height - thumb) * value() / overflow();
-        canvas.fill(x, y, x + WIDTH, y + height, canvas.color(Color.TRACK));
-        canvas.fill(x, top, x + WIDTH, top + thumb, canvas.color(dragging ? Color.ACCENT : Color.TEXT_MUTED));
+        if (!ThemeArt.draw(canvas, x, y, WIDTH, height, "scroll_track")) {
+            canvas.fill(x, y, x + WIDTH, y + height, canvas.color(Color.TRACK));
+        }
+        if (!ThemeArt.draw(canvas, x, top, WIDTH, thumb, dragging ? "scroll_thumb_selected" : "scroll_thumb",
+                "scroll_thumb")) {
+            canvas.fill(x, top, x + WIDTH, top + thumb, canvas.color(dragging ? Color.ACCENT : Color.TEXT_MUTED));
+        }
     }
 
     /** Starts dragging the thumb to the pointer; {@code y} and {@code height} are the bar's. */

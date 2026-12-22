@@ -1,0 +1,140 @@
+{
+  "id": "spellbook",
+  "name": "Spellbook",
+  "base": "light",
+  "colors": {
+    "panel": "#EBD9AE",
+    "border": "#8A6236",
+    "button": "#DCC48F",
+    "slot": "#D8C08C",
+    "slot_border": "#8A6236",
+    "text": "#3A2114",
+    "text_muted": "#6E4A2C",
+    "hover": "#30FFFFFF",
+    "accent": "#7A3FA0",
+    "track": "#C2A56F"
+  },
+  "sprites": {
+    "panel": {
+      "texture": "barelycore:textures/gui/theme/spellbook/panel.png",
+      "border": 16,
+      "fill": "tile"
+    },
+    "button": {
+      "texture": "barelycore:textures/gui/theme/spellbook/button.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_hovered": {
+      "texture": "barelycore:textures/gui/theme/spellbook/button_hovered.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "button_selected": {
+      "texture": "barelycore:textures/gui/theme/spellbook/button_selected.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "slot": {
+      "texture": "barelycore:textures/gui/theme/spellbook/slot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "field": {
+      "texture": "barelycore:textures/gui/theme/spellbook/field.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "popup": {
+      "texture": "barelycore:textures/gui/theme/spellbook/popup.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_track": {
+      "texture": "barelycore:textures/gui/theme/spellbook/scroll_track.png",
+      "border": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fill": "tile"
+    },
+    "scroll_thumb": {
+      "texture": "barelycore:textures/gui/theme/spellbook/scroll_thumb.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "scroll_thumb_selected": {
+      "texture": "barelycore:textures/gui/theme/spellbook/scroll_thumb_selected.png",
+      "border": 2,
+      "fill": "tile"
+    },
+    "checkbox": {
+      "texture": "barelycore:textures/gui/theme/spellbook/checkbox.png",
+      "border": 4,
+      "fill": "tile"
+    },
+    "check": {
+      "texture": "barelycore:textures/gui/theme/spellbook/check.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio": {
+      "texture": "barelycore:textures/gui/theme/spellbook/radio.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_hovered": {
+      "texture": "barelycore:textures/gui/theme/spellbook/radio_hovered.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "radio_dot": {
+      "texture": "barelycore:textures/gui/theme/spellbook/radio_dot.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob": {
+      "texture": "barelycore:textures/gui/theme/spellbook/knob.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "knob_off": {
+      "texture": "barelycore:textures/gui/theme/spellbook/knob_off.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar": {
+      "texture": "barelycore:textures/gui/theme/spellbook/bar.png",
+      "border": 0,
+      "fill": "tile"
+    },
+    "bar_fill": {
+      "texture": "barelycore:textures/gui/theme/spellbook/bar_fill.png",
+      "border": 0,
+      "fill": "tile"
+    }
+  },
+  "effects": [
+    {
+      "type": "decal",
+      "texture": "barelycore:textures/gui/theme/spellbook/runes.png",
+      "anchor": "bottom",
+      "y": -6,
+      "min_width": 150,
+      "min_height": 150
+    },
+    {
+      "type": "sparks",
+      "colors": [
+        "#7A3FA0",
+        "#A052D6",
+        "#C77DF2"
+      ],
+      "count": 9,
+      "period": 1500,
+      "size": 1
+    }
+  ]
+}

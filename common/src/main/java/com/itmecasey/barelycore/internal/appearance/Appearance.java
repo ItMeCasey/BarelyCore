@@ -1,19 +1,20 @@
 package com.itmecasey.barelycore.internal.appearance;
 
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Properties;
 
 /** How the player wants Core's GUIs to look, apart from the color mode, and the pixels of a panel that looks so. */
 public record Appearance(boolean vanilla, int accent, int opacity, boolean noise, int range, int density, int grain,
-                         int gradient, int direction, boolean restyleVanilla) {
+                         int gradient, int direction, boolean restyleVanilla, boolean motion) {
     /** Backwards-compatible 9-arg constructor (defaults {@code restyleVanilla} to {@code false}). */
     public Appearance(boolean vanilla, int accent, int opacity, boolean noise, int range, int density, int grain,
                       int gradient, int direction) {
-        this(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, false);
+        this(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, false, true);
     }
     /** An accent of {@code -1} is the color mode's own. */
     public static final int THEME_ACCENT = -1;
-    public static final Appearance DEFAULT = new Appearance(false, THEME_ACCENT, 100, false, 14, 100, 1, 0, 0, false);
+    public static final Appearance DEFAULT = new Appearance(false, THEME_ACCENT, 100, false, 14, 100, 1, 0, 0, false, true);
 
     /** How much lighter and darker the two ends of a full gradient are, together. */
     private static final int GRADIENT_SPAN = 120;
@@ -33,43 +34,48 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
     }
 
     public Appearance withVanilla(boolean value) {
-        return new Appearance(value, accent, opacity, noise, range, density, grain, gradient, direction, restyleVanilla);
+        return new Appearance(value, accent, opacity, noise, range, density, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withAccent(int value) {
-        return new Appearance(vanilla, value, opacity, noise, range, density, grain, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, value, opacity, noise, range, density, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withOpacity(int value) {
-        return new Appearance(vanilla, accent, value, noise, range, density, grain, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, value, noise, range, density, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withNoise(boolean value) {
-        return new Appearance(vanilla, accent, opacity, value, range, density, grain, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, value, range, density, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withRange(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, value, density, grain, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, noise, value, density, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withDensity(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, value, grain, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, noise, range, value, grain, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withGrain(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, value, gradient, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, value, gradient, direction, restyleVanilla, motion);
     }
 
     public Appearance withGradient(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, value, direction, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, value, direction, restyleVanilla, motion);
     }
 
     public Appearance withDirection(int value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, value, restyleVanilla);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, value, restyleVanilla, motion);
     }
 
     public Appearance withRestyleVanilla(boolean value) {
-        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, value);
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, value, motion);
+    }
+
+    public Appearance withMotion(boolean value) {
+        return new Appearance(vanilla, accent, opacity, noise, range, density, grain, gradient, direction, restyleVanilla,
+                value);
     }
 
     /** Whether a panel is more than one color, so it is drawn from a generated texture. */
@@ -85,7 +91,13 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
     /** The ARGB pixels of a panel, row by row. The same size and settings always give the same pixels. */
     public int[] pixels(int argb, int width, int height) {
         int[] out = new int[width * height];
-        int faded = faded(argb);
+        Arrays.fill(out, argb);
+        shade(out, width, height);
+        return out;
+    }
+
+    /** Puts the opacity, noise and gradient on a finished picture. */
+    public void shade(int[] out, int width, int height) {
         double radians = Math.toRadians(direction);
         double dx = Math.cos(radians);
         double dy = Math.sin(radians);
@@ -100,10 +112,9 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
                         delta += (hash & 0xFFFF) % (2 * range + 1) - range;
                     }
                 }
-                out[y * width + x] = shift(faded, (int) Math.round(delta));
+                out[y * width + x] = shift(faded(out[y * width + x]), (int) Math.round(delta));
             }
         }
-        return out;
     }
 
     private static int hash(int x, int y) {
@@ -132,6 +143,7 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
         out.setProperty("gradient", Integer.toString(gradient));
         out.setProperty("gradientDirection", Integer.toString(direction));
         out.setProperty("restyleVanilla", Boolean.toString(restyleVanilla));
+        out.setProperty("motion", Boolean.toString(motion));
         return out;
     }
 
@@ -147,7 +159,8 @@ public record Appearance(boolean vanilla, int accent, int opacity, boolean noise
                 Boolean.parseBoolean(in.getProperty("noise")), number(in, "noiseRange", d.range),
                 number(in, "noiseDensity", d.density), number(in, "noiseGrain", d.grain),
                 number(in, "gradient", d.gradient), number(in, "gradientDirection", d.direction),
-                Boolean.parseBoolean(in.getProperty("restyleVanilla")));
+                Boolean.parseBoolean(in.getProperty("restyleVanilla")),
+                !"false".equals(in.getProperty("motion")));
     }
 
     private static int number(Properties in, String key, int fallback) {

@@ -5,6 +5,7 @@ import com.itmecasey.barelycore.api.client.CoreWidget;
 import com.itmecasey.barelycore.api.client.MouseKey;
 import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelycore.internal.ThemeArt;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import net.minecraft.network.chat.Component;
@@ -45,12 +46,20 @@ public class ValueSlider extends CoreWidget {
         int x = getX();
         int y = getY();
         int now = Math.max(min, Math.min(max, value.getAsInt()));
-        Panels.button(canvas, x, y, track(), HEIGHT, isHovered(), false);
+        if (!ThemeArt.control(canvas, "slider", x, y, track(), HEIGHT, isHovered(), false)) {
+            Panels.button(canvas, x, y, track(), HEIGHT, isHovered(), false);
+        }
         int travel = track() - 4 - KNOB;
         int knob = x + 2 + (int) Math.round((double) (now - min) / (max - min) * travel);
-        canvas.fill(x + 2, y + 5, knob, y + 7, canvas.color(Color.ACCENT));
-        canvas.fill(knob + KNOB, y + 5, x + track() - 2, y + 7, canvas.color(Color.BORDER));
-        canvas.fill(knob, y + 2, knob + KNOB, y + 2 + KNOB, canvas.color(Color.ACCENT));
+        int inside = track() - 4;
+        if (!ThemeArt.piece(canvas, "bar", x + 2, y + 4, inside, 4, 0, 0, inside, 4)
+                || !ThemeArt.piece(canvas, "bar_fill", x + 2, y + 4, inside, 4, 0, 0, knob - x - 2, 4)) {
+            canvas.fill(x + 2, y + 5, knob, y + 7, canvas.color(Color.ACCENT));
+            canvas.fill(knob + KNOB, y + 5, x + track() - 2, y + 7, canvas.color(Color.BORDER));
+        }
+        if (!ThemeArt.draw(canvas, knob, y + 2, KNOB, KNOB, "knob")) {
+            canvas.fill(knob, y + 2, knob + KNOB, y + 2 + KNOB, canvas.color(Color.ACCENT));
+        }
         canvas.text(Component.literal(Integer.toString(now)), x + track() + 4, y + 2, canvas.color(Color.TEXT));
     }
 

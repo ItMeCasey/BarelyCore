@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-21
+Updated: 2026-12-22
 Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen; 2026.12.9 fixes the 1.20.1 login stall; 2026.12.10 fixes the NeoForge 26.x iconFile warning and ships the mod list icon on all remaining builds; 2026.12.11 adds ItemStack fluid probing, custom storage capability views, and the shared tinted bucket model; 2026.12.12 adds upgraded material art/variants/effects, flora and ore worldgen builders, BarelyCoreEntities, and new gameplay/client events across 1.20.1, 1.21.1, and 26.x.
 Spend: none
 
@@ -83,4 +83,18 @@ Spend: none
 
 ## 2026.12.21
 - [x] Late block break event, permission checks, changed-storage notice and custom storage views on 1.20.1 and 1.21.1: built and self-tested on 18 builds (w:3)
-- [ ] 2026.12.21 released on CurseForge and Maven (w:1)
+- [~] 2026.12.21 released: GitHub prerelease out and the release run passed; CurseForge and Maven not checked here (w:1)
+
+## 2026.12.22: GUI themes
+- [x] Theme files in packs and mods load, with textures for every control, effects, intro and title (w:4)
+- [x] Twelve themes made with `scripts/make_themes.py` (w:4)
+- [x] All 22 builds compile and pass unit tests (w:2)
+- [x] Themes seen in game: 1.19.2, 1.20.1, 1.21.1, 26.3 and 26.4 (w:2)
+- [x] API lists updated on all 22 builds (w:1)
+- [ ] Wiki page on themes (w:1)
+- [ ] Released as 2026.12.22 (w:1)
+
+## Restyle Vanilla
+- [x] Vanilla containers, creative tabs, buttons, sliders and labels follow the theme (w:4)
+- [x] Seen in game: 1.19.2, 1.20.1, 1.21.1, 26.3 and 26.4 (dev client) (w:2)
+- [ ] Seen in a normal game with the built jar on Forge and Fabric 1.x, where method names are obfuscated (w:1)

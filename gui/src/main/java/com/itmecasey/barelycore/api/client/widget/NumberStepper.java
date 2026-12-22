@@ -42,7 +42,7 @@ public class NumberStepper extends CoreWidget {
         canvas.glyphIn(Glyph.MINUS, x, y, HEIGHT, HEIGHT, canvas.color(Color.TEXT));
         Panels.button(canvas, plus, y, HEIGHT, HEIGHT, over && mouseX >= plus, false);
         canvas.glyphIn(Glyph.PLUS, plus, y, HEIGHT, HEIGHT, canvas.color(Color.TEXT));
-        canvas.fill(x + HEIGHT + 1, y, plus - 1, y + HEIGHT, canvas.color(Color.SLOT));
+        Panels.field(canvas, x + HEIGHT + 1, y, plus - x - HEIGHT - 2, HEIGHT);
         Component number = Component.literal(Integer.toString(value.getAsInt()));
         canvas.text(number, x + (width - canvas.textWidth(number) + 1) / 2, y + 2, canvas.color(Color.TEXT));
     }
