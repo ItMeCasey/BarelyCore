@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.23 (every build)
+
+- 35 new glyphs for quests, editors, teams and sound; see `docs/GLYPHS.md`.
+- Resource packs can change one glyph with `assets/barelycore/textures/gui/glyph/<name>.png`. A pack with its own copy of the whole atlas keeps working when Core adds glyphs, and may draw it at a higher resolution.
+- Settings can be lists of strings: `Builder.define(name, List.of(...))`, `ConfigEntry.Kind.LIST`. The config screen shows a list as text separated by commas.
+- 1.20.1 and up: `BarelyCoreEvents.itemPickedUp`, `itemCrafted` and `advancementEarned`, `BarelyCoreClient.clientJoin` and `resourceReload`.
+
 ## 2026.12.22 (every build)
 
 - Twelve new GUI themes: Blueprint, Copper Age, Deep Dark, Spellbook, Terminal, Circuit Board, Stained Glass, Cherry Grove, End Void, Blackstone Forge, 80's Neon and Green CRT. Each has its own panels, slots, buttons, checkboxes, radio buttons, switches, sliders, dropdowns, scroll bars, text fields, progress bars and movement.

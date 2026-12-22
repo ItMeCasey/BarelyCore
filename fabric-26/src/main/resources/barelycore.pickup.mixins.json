@@ -3,6 +3,9 @@
   "package": "com.itmecasey.barelycore.fabric.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "AdvancementMixin",
+    "CraftResultMixin",
+    "FurnaceResultMixin",
     "ItemPickupMixin"
   ],
   "injectors": {

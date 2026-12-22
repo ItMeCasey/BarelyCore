@@ -42,6 +42,9 @@ public final class BarelyCoreConfigs {
         /** A string that must pass the check; a value in the file that fails it is replaced by the default. */
         Supplier<String> define(String name, String defaultValue, Predicate<String> valid);
 
+        /** A list of strings, empty lists included. */
+        Supplier<List<String>> define(String name, List<String> defaultValue);
+
         /** Runs when the file first loads and again each time it is reloaded. */
         Builder onChange(Runnable listener);
 

@@ -2,6 +2,8 @@ package com.itmecasey.barelycore.api.client;
 
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme;
+import com.itmecasey.barelycore.internal.GlyphStore;
+import com.itmecasey.barelycore.internal.theme.GlyphArt;
 import com.itmecasey.barelycore.internal.FluidLooks;
 import com.itmecasey.barelycore.internal.Ids;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -20,8 +22,7 @@ import net.minecraft.world.level.material.Fluid;
 /** GUI drawing with the same names on every Minecraft version. Colors are ARGB. */
 public final class Canvas {
     private static final int TILE = 16;
-    private static final ResourceLocation ATLAS = Ids.of("barelycore", "textures/gui/glyphs.png");
-    private static final Map<Glyph, ResourceLocation> GLYPHS = new HashMap<>();
+    private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
 
     private final GuiGraphics graphics;
     private final Theme theme;
@@ -133,22 +134,16 @@ public final class Canvas {
         if (glyph.fixedColor() != 0) {
             color = glyph.fixedColor();
         }
-        int cell = glyph.atlasCell();
+        GlyphArt art = GlyphStore.art(glyph);
         tint(color);
-        if (cell >= 0) {
-            int u = cell % Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL;
-            int v = cell / Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL;
-            int rows = (Glyph.ATLAS.size() + Glyph.ATLAS_COLUMNS - 1) / Glyph.ATLAS_COLUMNS;
-            graphics.blit(ATLAS, left, top, size, size, u, v, Glyph.ATLAS_CELL, Glyph.ATLAS_CELL,
-                    Glyph.ATLAS_COLUMNS * Glyph.ATLAS_CELL, rows * Glyph.ATLAS_CELL);
-        } else {
-            // Another mod's glyph: a single white picture of its own.
-            ResourceLocation texture = GLYPHS.computeIfAbsent(glyph, key -> Ids.of(key.namespace(),
-                    "textures/gui/glyph/" + key.name() + ".png"));
-            graphics.blit(texture, left, top, size, size, 0, 0, Glyph.ATLAS_CELL, Glyph.ATLAS_CELL,
-                    Glyph.ATLAS_CELL, Glyph.ATLAS_CELL);
-        }
+        graphics.blit(texture(art.texture()), left, top, size, size, art.u(), art.v(), art.width(), art.height(),
+                art.textureWidth(), art.textureHeight());
         tint(0xFFFFFFFF);
+    }
+
+    private static ResourceLocation texture(String path) {
+        return TEXTURES.computeIfAbsent(path, key -> Ids.of(key.substring(0, key.indexOf(':')),
+                key.substring(key.indexOf(':') + 1)));
     }
 
     /** A glyph in the middle of a box. */

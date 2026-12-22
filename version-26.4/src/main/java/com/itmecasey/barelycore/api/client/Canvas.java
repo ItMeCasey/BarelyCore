@@ -2,6 +2,8 @@ package com.itmecasey.barelycore.api.client;
 
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelycore.api.theme.Theme;
+import com.itmecasey.barelycore.internal.GlyphStore;
+import com.itmecasey.barelycore.internal.theme.GlyphArt;
 import com.itmecasey.barelycore.internal.FluidLooks;
 import java.util.HashMap;
 import java.util.List;
@@ -19,9 +21,7 @@ import net.minecraft.world.level.material.Fluid;
 /** GUI drawing with the same names on every Minecraft version. Colors are ARGB. */
 public final class Canvas {
     private static final int TILE = 16;
-    private static final Identifier ATLAS =
-            Identifier.fromNamespaceAndPath("barelycore", "textures/gui/glyphs.png");
-    private static final Map<Glyph, Identifier> GLYPHS = new HashMap<>();
+    private static final Map<String, Identifier> TEXTURES = new HashMap<>();
 
     private final GuiGraphicsExtractor graphics;
     private final Theme theme;
@@ -124,18 +124,14 @@ public final class Canvas {
         if (glyph.fixedColor() != 0) {
             color = glyph.fixedColor();
         }
-        int cell = glyph.atlasCell();
-        if (cell >= 0) {
-            int side = Glyph.ATLAS_CELL;
-            int rows = (Glyph.ATLAS.size() + Glyph.ATLAS_COLUMNS - 1) / Glyph.ATLAS_COLUMNS;
-            graphics.blit(GuiPipeline.TEXTURED, ATLAS, left, top, cell % Glyph.ATLAS_COLUMNS * side,
-                    cell / Glyph.ATLAS_COLUMNS * side, size, size, side, side, Glyph.ATLAS_COLUMNS * side,
-                    rows * side, color);
-            return;
-        }
-        Identifier texture = GLYPHS.computeIfAbsent(glyph, key -> Identifier.fromNamespaceAndPath(key.namespace(),
-                "textures/gui/glyph/" + key.name() + ".png"));
-        graphics.blit(GuiPipeline.TEXTURED, texture, left, top, 0, 0, size, size, size, size, color);
+        GlyphArt art = GlyphStore.art(glyph);
+        graphics.blit(GuiPipeline.TEXTURED, texture(art.texture()), left, top, art.u(), art.v(), size, size, art.width(),
+                art.height(), art.textureWidth(), art.textureHeight(), color);
+    }
+
+    private static Identifier texture(String path) {
+        return TEXTURES.computeIfAbsent(path, key -> Identifier.fromNamespaceAndPath(key.substring(0, key.indexOf(':')),
+                key.substring(key.indexOf(':') + 1)));
     }
 
     /** A glyph in the middle of a box. */

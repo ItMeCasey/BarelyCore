@@ -36,6 +36,7 @@ public final class ApiSelfTest {
     private final Supplier<SelfMode> mode;
     private final Supplier<Double> scale;
     private final Supplier<String> label;
+    private final Supplier<java.util.List<String>> names;
     private final Supplier<Item> item;
     private final BarelyCoreFluid fluid;
     private boolean configLoaded;
@@ -47,6 +48,9 @@ public final class ApiSelfTest {
     private boolean denyBreak;
     private boolean denyLate;
     private int lateRuns;
+    private int crafted;
+    private int pickedUp;
+    private int earned;
 
     private final SelfTestHooks hooks;
 
@@ -58,6 +62,7 @@ public final class ApiSelfTest {
         mode = config.translation("barelycore.config.fixture_mode").define("fixtureMode", SelfMode.BETA);
         scale = config.define("fixtureScale", 1.5, 0.5, 4.0);
         label = config.define("fixtureLabel", "core", text -> !text.isBlank());
+        names = config.define("fixtureNames", java.util.List.of("one", "two"));
         config.pop().onChange(() -> configLoaded = true).register();
         item = BarelyCoreRegistrations.register(MOD_ID, Registries.ITEM, "selftest_item",
                 id -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
@@ -70,6 +75,9 @@ public final class ApiSelfTest {
             lateRuns++;
             return denyLate;
         });
+        BarelyCoreEvents.itemPickedUp((player, stack) -> pickedUp += stack.is(Items.OAK_LOG) ? stack.getCount() : 0);
+        BarelyCoreEvents.itemCrafted((player, stack) -> crafted += stack.is(Items.OAK_PLANKS) ? stack.getCount() : 0);
+        BarelyCoreEvents.advancementEarned((player, id) -> earned += id.toString().equals("minecraft:story/root") ? 1 : 0);
         BarelyCoreEvents.commands((dispatcher, context) -> {
             dispatcher.register(Commands.literal("barelycore_selftest"));
             commandRegistered = dispatcher.getRoot().getChild("barelycore_selftest") != null;
@@ -80,7 +88,8 @@ public final class ApiSelfTest {
     /** The values above as the config screen lists them, and changing them through the entries. */
     private void configEntries() {
         var entries = BarelyCoreConfigs.entries(MOD_ID);
-        boolean listed = entries.size() == 5 && entries.get(0).path().isEmpty()
+        boolean listed = entries.size() == 6
+                && entries.get(5).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.LIST && entries.get(0).path().isEmpty()
                 && entries.get(1).path().equals(java.util.List.of("section"))
                 && "A ranged value".equals(entries.get(1).comment())
                 && entries.get(1).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.INT
@@ -98,12 +107,15 @@ public final class ApiSelfTest {
                     && applies(entries.get(2), "ALPHA", () -> mode.get() == SelfMode.ALPHA)
                     && applies(entries.get(3), 2.5, () -> scale.get() == 2.5)
                     && applies(entries.get(4), "changed", () -> label.get().equals("changed"))
+                    && applies(entries.get(5), java.util.List.of("a, b", "c"), () -> names.get().equals(java.util.List.of("a, b", "c")))
+                    && applies(entries.get(5), java.util.List.of(), () -> names.get().isEmpty())
                     && !entries.get(1).accepts(9) && !entries.get(4).accepts(" ");
             wrote &= applies(entries.get(0), true, configured::get)
                     && applies(entries.get(1), 4, () -> ranged.get() == 4)
                     && applies(entries.get(2), SelfMode.BETA, () -> mode.get() == SelfMode.BETA)
                     && applies(entries.get(3), 1.5, () -> scale.get() == 1.5)
-                    && applies(entries.get(4), "core", () -> label.get().equals("core"));
+                    && applies(entries.get(4), "core", () -> label.get().equals("core"))
+                    && applies(entries.get(5), java.util.List.of("one", "two"), () -> names.get().equals(java.util.List.of("one", "two")));
         }
         SelfTest.check("api_config_entries_write", wrote);
     }
@@ -152,8 +164,49 @@ public final class ApiSelfTest {
         SelfTest.check("api_block_break_late", stopped && skipped && lateRuns == 2 && level.getBlockState(pos).isAir());
     }
 
+    /** Taking a crafting result and finishing an advancement each reach the listeners once. */
+    private void progress(ServerLevel level) {
+        var player = hooks.fakePlayer(level);
+        var menu = player.inventoryMenu;
+        menu.getSlot(1).set(new ItemStack(Items.OAK_LOG));
+        menu.getSlot(0).set(new ItemStack(Items.OAK_PLANKS, 4));
+        var slot = menu.getSlot(0);
+        slot.onTake(player, slot.remove(4));
+        SelfTest.check("api_item_crafted", crafted == 4);
+        // All five fit, and count once.
+        var inventory = player.getInventory();
+        for (int i = 0; i < 36; i++) {
+            inventory.setItem(i, new ItemStack(Items.STONE, 64));
+        }
+        inventory.setItem(4, new ItemStack(Items.OAK_LOG, 59));
+        var dropped = new net.minecraft.world.entity.item.ItemEntity(level, 8, 100, 8, new ItemStack(Items.OAK_LOG, 5));
+        dropped.setNoPickUpDelay();
+        // A creative player would void what does not fit.
+        boolean creative = player.getAbilities().instabuild;
+        player.getAbilities().instabuild = false;
+        dropped.playerTouch(player);
+        player.getAbilities().instabuild = creative;
+        if (pickedUp != 5) {
+            org.slf4j.LoggerFactory.getLogger("barelycore").warn("Picked up {}, left {}", pickedUp, dropped.getItem());
+        }
+        SelfTest.check("api_item_picked_up", pickedUp == 5 && inventory.getItem(4).getCount() == 64);
+        inventory.clearContent();
+        var advancement = level.getServer().getAdvancements().get(Identifier.withDefaultNamespace("story/root"));
+        // Fake players cannot earn advancements, so this one is an ordinary player that never joined.
+        var server = level.getServer();
+        var earner = new net.minecraft.server.level.ServerPlayer(server, level, new com.mojang.authlib.GameProfile(
+                java.util.UUID.nameUUIDFromBytes("barelycore-advancement".getBytes()), "BarelyCoreAdv"), net.minecraft.server.level.ClientInformation.createDefault());
+        var progress = new net.minecraft.server.PlayerAdvancements(server.getFixerUpper(), server.getPlayerList(),
+                server.getAdvancements(), java.nio.file.Path.of("selftest-advancements.json"), earner);
+        for (int i = 0; i < 2; i++) {
+            advancement.value().criteria().keySet().forEach(criterion -> progress.award(advancement, criterion));
+        }
+        SelfTest.check("api_advancement", earned == 1);
+    }
+
     public void run(ServerLevel level) {
         breaking(level);
+        progress(level);
         SelfTestMachine.run(level, hooks);
         blockLookup(level);
         SidedCraftingSelfTest.run(level.getServer());

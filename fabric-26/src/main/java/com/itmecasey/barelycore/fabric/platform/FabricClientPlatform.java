@@ -30,6 +30,7 @@ public final class FabricClientPlatform implements ClientPlatform {
         ClientTickEvents.END_CLIENT_TICK.register(client ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(client)));
         FabricClientNetworking.receive(FabricConfigs.Sync.TYPE, (payload, player) -> FabricConfigs.apply(payload));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> Events.CLIENT_JOIN.forEach(Runnable::run));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             FabricConfigs.restore();
             Events.CLIENT_LEAVE.forEach(Runnable::run);

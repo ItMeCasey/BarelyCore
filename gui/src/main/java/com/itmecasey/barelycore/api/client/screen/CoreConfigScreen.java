@@ -162,7 +162,8 @@ public class CoreConfigScreen extends CoreScreen {
             }
         });
         field.setMaxLength(256);
-        field.setValue(String.valueOf(entry.value()));
+        field.setValue(entry.value() instanceof List<?> list ? String.join(", ", list.stream().map(String::valueOf).toList())
+                : String.valueOf(entry.value()));
         field.setEditable(editable);
         field.active = editable;
         addRenderableWidget(field);
@@ -170,6 +171,9 @@ public class CoreConfigScreen extends CoreScreen {
 
     private static Object parse(ConfigEntry entry, String typed) {
         try {
+            if (entry.kind() == ConfigEntry.Kind.LIST) {
+                return java.util.Arrays.stream(typed.split(",")).map(String::strip).filter(part -> !part.isEmpty()).toList();
+            }
             if (entry.kind() == ConfigEntry.Kind.INT) {
                 return Integer.valueOf(typed.strip());
             }

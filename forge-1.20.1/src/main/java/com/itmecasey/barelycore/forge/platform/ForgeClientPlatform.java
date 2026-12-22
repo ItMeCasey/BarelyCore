@@ -64,6 +64,8 @@ public final class ForgeClientPlatform implements ClientPlatform {
                 HUD_LAYERS.forEach(layer -> layer.accept(event));
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) ->
+                Events.CLIENT_JOIN.forEach(Runnable::run));
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) ->
                 Events.CLIENT_LEAVE.forEach(Runnable::run));
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.ItemTooltipEvent event) -> {

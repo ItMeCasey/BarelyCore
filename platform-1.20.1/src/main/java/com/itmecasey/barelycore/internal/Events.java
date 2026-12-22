@@ -39,6 +39,9 @@ public final class Events {
     public static final List<BiConsumer<LivingEntity, DamageSource>> LIVING_DEATH = new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.AttackEntityListener> ATTACK_ENTITY = new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.ItemPickupListener> ITEM_PICKUP = new CopyOnWriteArrayList<>();
+    public static final List<BiConsumer<ServerPlayer, net.minecraft.world.item.ItemStack>> ITEM_PICKED_UP = new CopyOnWriteArrayList<>();
+    public static final List<BiConsumer<ServerPlayer, net.minecraft.world.item.ItemStack>> ITEM_CRAFTED = new CopyOnWriteArrayList<>();
+    public static final List<BiConsumer<ServerPlayer, net.minecraft.resources.ResourceLocation>> ADVANCEMENT = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<ServerPlayer, Boolean>> PLAYER_RESPAWN = new CopyOnWriteArrayList<>();
     public static final List<Consumer<ServerPlayer>> PLAYER_CHANGE_DIMENSION = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<CommandDispatcher<CommandSourceStack>, CommandBuildContext>> COMMANDS =
@@ -46,7 +49,9 @@ public final class Events {
     public static final List<TabItems> TAB_ITEMS = new CopyOnWriteArrayList<>();
     /** Client listeners, typed loosely so a server never loads the client class. */
     public static final List<Consumer<Object>> CLIENT_TICK = new CopyOnWriteArrayList<>();
+    public static final List<Runnable> CLIENT_JOIN = new CopyOnWriteArrayList<>();
     public static final List<Runnable> CLIENT_LEAVE = new CopyOnWriteArrayList<>();
+    public static final List<Consumer<net.minecraft.server.packs.resources.ResourceManager>> CLIENT_RELOAD = new CopyOnWriteArrayList<>();
     public static final List<Object> ITEM_TOOLTIP = new CopyOnWriteArrayList<>();
 
     /** Set on the server thread while a permission is being asked, when listeners that act must not run. */

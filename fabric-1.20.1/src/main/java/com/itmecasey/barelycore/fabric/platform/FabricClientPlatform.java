@@ -27,6 +27,7 @@ public final class FabricClientPlatform implements ClientPlatform {
         FabricOverlayHooks.install();
         ClientTickEvents.END_CLIENT_TICK.register(client ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(client)));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> Events.CLIENT_JOIN.forEach(Runnable::run));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             FabricConfigs.restore();
             Events.CLIENT_LEAVE.forEach(Runnable::run);

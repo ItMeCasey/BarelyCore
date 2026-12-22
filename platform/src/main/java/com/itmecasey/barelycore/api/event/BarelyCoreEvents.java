@@ -144,6 +144,24 @@ public final class BarelyCoreEvents {
         Events.ITEM_PICKUP.add(Objects.requireNonNull(listener, "listener"));
     }
 
+    /**
+     * Runs after a player picked an item up, with a copy of what went into the inventory. The game does not report a
+     * pickup that left part of the stack on the ground for want of room.
+     */
+    public static void itemPickedUp(BiConsumer<ServerPlayer, net.minecraft.world.item.ItemStack> listener) {
+        Events.ITEM_PICKED_UP.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /** Runs when a player takes the result of a crafting grid or a furnace. The stack is what was made; do not change it. */
+    public static void itemCrafted(BiConsumer<ServerPlayer, net.minecraft.world.item.ItemStack> listener) {
+        Events.ITEM_CRAFTED.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /** Runs when a player completes an advancement, with the advancement's id. Some loaders do not report ones without a display, such as recipe unlocks. */
+    public static void advancementEarned(BiConsumer<ServerPlayer, net.minecraft.resources.Identifier> listener) {
+        Events.ADVANCEMENT.add(Objects.requireNonNull(listener, "listener"));
+    }
+
     /** Runs after a living entity dies. */
     public static void livingDeath(BiConsumer<LivingEntity, DamageSource> listener) {
         Events.LIVING_DEATH.add(Objects.requireNonNull(listener, "listener"));

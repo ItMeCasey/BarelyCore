@@ -22,6 +22,8 @@ public final class ConfigEntry {
         DOUBLE,
         /** A {@link String}. */
         STRING,
+        /** A {@link List} of {@link String}. */
+        LIST,
         /** An enum constant; {@link #options()} lists their names. */
         ENUM
     }

@@ -29,7 +29,7 @@ final class DefaultsToml {
                 value = unquote(value);
             } else if (value.startsWith("'") && value.indexOf('\'', 1) > 0) {
                 value = value.substring(1, value.indexOf('\'', 1));
-            } else if (value.indexOf('#') >= 0) {
+            } else if (!value.startsWith("[") && value.indexOf('#') >= 0) {
                 value = value.substring(0, value.indexOf('#')).strip();
             }
             values.put(section + key(line.substring(0, equals)), value);
@@ -44,6 +44,9 @@ final class DefaultsToml {
     static String value(Object value) {
         if (value instanceof Boolean || value instanceof Number) {
             return value.toString();
+        }
+        if (value instanceof java.util.List<?> list) {
+            return TomlLists.write(list);
         }
         String text = value instanceof Enum<?> constant ? constant.name() : value.toString();
         return '"' + text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + '"';

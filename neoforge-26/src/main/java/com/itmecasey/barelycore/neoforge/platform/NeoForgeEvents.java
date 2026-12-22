@@ -109,6 +109,30 @@ public final class NeoForgeEvents {
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) ->
                 Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Post event) -> {
+            if (event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player) {
+                var before = event.getOriginalStack();
+                int taken = before.getCount() - event.getCurrentStack().getCount();
+                if (taken > 0) {
+                    Events.ITEM_PICKED_UP.forEach(listener -> listener.accept(player, before.copyWithCount(taken)));
+                }
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.ItemCraftedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getCrafting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getCrafting()));
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.ItemSmeltedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getSmelting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getSmelting()));
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                Events.ADVANCEMENT.forEach(listener -> listener.accept(player, event.getAdvancement().id()));
+            }
+        });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
             if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
                 Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(player, event.isEndConquered()));

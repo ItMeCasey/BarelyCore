@@ -113,11 +113,33 @@ def run_isolated(folder, gradle_args, extra_env, done_marker, timeout=TIMEOUT, w
     return out, not done
 
 
+def glyph_pack(run):
+    """A pack with a red atlas from when Core had 100 glyphs, and its own green SORT."""
+    from PIL import Image
+    pack = run / "resourcepacks" / "glyphtest"
+    gui = pack / "assets/barelycore/textures/gui"
+    (gui / "glyph").mkdir(parents=True, exist_ok=True)
+    (pack / "pack.mcmeta").write_text('{"pack": {"description": "Glyph test", "pack_format": 15, "supported_formats": [1, 9999], '
+                                      '"min_format": 1, "max_format": 9999}}')
+    atlas = Image.open(ROOT / "common/src/main/resources/assets/barelycore/textures/gui/glyphs.png").convert("RGBA")
+    old = Image.new("RGBA", (256, 13 * 32))
+    for cell in range(100):
+        at = (cell % 8 * 32, cell // 8 * 32)
+        alpha = atlas.crop((*at, at[0] + 32, at[1] + 32)).getchannel("A")
+        old.paste((255, 70, 70, 255), at, alpha)
+    old.save(gui / "glyphs.png")
+    Image.new("RGBA", (32, 32), (60, 220, 90, 255)).save(gui / "glyph/sort.png")
+    with (run / "options.txt").open("a") as options:
+        options.write('\nresourcePacks:["vanilla","mod_resources","fabric","file/glyphtest"]\n')
+
+
 def tour(layer):
     folder = ROOT / layer
     run = folder / "run"
     run.mkdir(exist_ok=True)
     (run / "options.txt").write_text(OPTIONS + os.environ.get("BARELYCORE_OPTIONS", "").replace(",", "\n"))
+    if os.environ.get("BARELYCORE_SHOTS") == "glyphs":
+        glyph_pack(run)
     shots = run / "screenshots"
     if shots.exists():
         shutil.rmtree(shots)

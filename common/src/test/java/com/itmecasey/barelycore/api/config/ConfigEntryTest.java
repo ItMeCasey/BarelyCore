@@ -16,6 +16,30 @@ class ConfigEntryTest {
     enum Mode { OFF, ON, AUTO }
 
     @Test
+    void listsKeepTheirStringsAndRefuseOthers() {
+        List<List<String>> held = new java.util.ArrayList<>(List.of(List.of("a")));
+        var recorder = new ConfigRecorder("listtest", "listtest.toml");
+        recorder.define("names", List.of("a"), () -> held.get(0), value -> held.set(0, value));
+        recorder.finish(() -> true, () -> {});
+        ConfigEntry entry = ConfigRegistry.entries("listtest").get(0);
+        assertEquals(ConfigEntry.Kind.LIST, entry.kind());
+        entry.set(List.of("b, c", "d"));
+        assertEquals(List.of("b, c", "d"), held.get(0));
+        assertFalse(entry.accepts(List.of(1)));
+        entry.set(List.of());
+        assertEquals(List.of(), held.get(0));
+    }
+
+    @Test
+    void listTextSurvivesARoundTrip() {
+        List<String> odd = List.of("plain", "with \"quotes\"", "back\\slash", "a # hash, and ] bracket", "two\nlines");
+        assertEquals(odd, com.itmecasey.barelycore.internal.config.TomlLists.read(com.itmecasey.barelycore.internal.config.TomlLists.write(odd)));
+        assertEquals(List.of(), com.itmecasey.barelycore.internal.config.TomlLists.read("[]"));
+        assertEquals(null, com.itmecasey.barelycore.internal.config.TomlLists.read("text"));
+        assertEquals(null, com.itmecasey.barelycore.internal.config.TomlLists.read("[\"open"));
+    }
+
+    @Test
     void recordsEntriesWithTheirSectionsAndText() {
         boolean[] flag = {true};
         int[] number = {4};

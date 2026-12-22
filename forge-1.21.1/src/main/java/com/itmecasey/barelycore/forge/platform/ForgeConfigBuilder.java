@@ -100,6 +100,14 @@ final class ForgeConfigBuilder implements BarelyCoreConfigs.Builder {
     }
 
     @Override
+    public Supplier<java.util.List<String>> define(String name, java.util.List<String> defaultValue) {
+        var value = builder.<String>defineListAllowEmpty(name, defaultValue, raw -> raw instanceof String);
+        Supplier<java.util.List<String>> read = () -> java.util.List.copyOf(value.get());
+        recorder.define(name, defaultValue, read, list -> value.set(new java.util.ArrayList<>(list)));
+        return read;
+    }
+
+    @Override
     public BarelyCoreConfigs.Builder onChange(Runnable listener) {
         listeners.add(java.util.Objects.requireNonNull(listener, "listener"));
         return this;

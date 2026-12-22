@@ -289,6 +289,13 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     }
 
     @Override
+    public Supplier<List<String>> define(String name, List<String> defaultValue) {
+        var value = value(name, List.copyOf(defaultValue), com.itmecasey.barelycore.internal.config.TomlLists::read);
+        recorder.define(name, defaultValue, value, value::set);
+        return value;
+    }
+
+    @Override
     public BarelyCoreConfigs.Builder onChange(Runnable listener) {
         listeners.add(Objects.requireNonNull(listener, "listener"));
         return this;

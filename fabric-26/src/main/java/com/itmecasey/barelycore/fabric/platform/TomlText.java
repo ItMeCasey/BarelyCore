@@ -28,6 +28,7 @@ final class TomlText {
 
     private static String format(Object value) {
         if (value instanceof Boolean || value instanceof Number) return value.toString();
+        if (value instanceof List<?> list) return com.itmecasey.barelycore.internal.config.TomlLists.write(list);
         String text = value instanceof Enum<?> constant ? constant.name() : value.toString();
         return '"' + text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + '"';
     }
@@ -48,7 +49,7 @@ final class TomlText {
             String value = line.substring(equals + 1).strip();
             if (value.startsWith("\"")) {
                 value = unquote(value);
-            } else if (value.indexOf('#') >= 0) {
+            } else if (!value.startsWith("[") && value.indexOf('#') >= 0) {
                 value = value.substring(0, value.indexOf('#')).strip();
             }
             values.put(section + line.substring(0, equals).strip(), value);

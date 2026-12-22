@@ -115,6 +115,28 @@ public final class ForgeEvents {
         });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingDeathEvent event) ->
                 Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.ItemPickupEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                if (!event.getStack().isEmpty()) {
+                    Events.ITEM_PICKED_UP.forEach(listener -> listener.accept(player, event.getStack().copy()));
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.ItemCraftedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getCrafting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getCrafting()));
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.ItemSmeltedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getSmelting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getSmelting()));
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                Events.ADVANCEMENT.forEach(listener -> listener.accept(player, event.getAdvancement().getId()));
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(player, event.isEndConquered()));

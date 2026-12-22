@@ -114,6 +114,16 @@ public final class BarelyCoreClient {
         ClientPlatform.get().hudLayer(id, renderer);
     }
 
+    /** Runs when the client has joined a world or server. */
+    public static void clientJoin(Runnable listener) {
+        Events.CLIENT_JOIN.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    /** Runs on the client thread each time resource packs have loaded: at startup, on F3+T and when packs change. */
+    public static void resourceReload(Consumer<net.minecraft.server.packs.resources.ResourceManager> listener) {
+        Events.CLIENT_RELOAD.add(Objects.requireNonNull(listener, "listener"));
+    }
+
     public static void clientLeave(Runnable listener) {
         Events.CLIENT_LEAVE.add(Objects.requireNonNull(listener, "listener"));
     }

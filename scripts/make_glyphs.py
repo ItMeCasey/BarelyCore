@@ -16,6 +16,7 @@ COLUMNS = 8
 SUPER = 16  # supersampled pixels per design unit
 STROKE = 2.6
 OUT = Path(__file__).resolve().parent.parent / "common/src/main/resources/assets/barelycore/textures/gui/glyphs.png"
+FALLBACK = OUT.with_name("glyphs_default.png")
 
 
 class Pen:
@@ -672,6 +673,275 @@ def battery(p):
 
 
 # The atlas, in cell order: names are part of the API, so append new ones and never reorder.
+def graph(p):
+    p.line((3, 8), (12.8, 2.9), width=1.8)
+    p.line((3, 8), (12.8, 13.1), width=1.8)
+    p.dot(3.1, 8, 3.1)
+    p.dot(12.9, 3.1, 3.1)
+    p.dot(12.9, 12.9, 3.1)
+
+
+def team(p):
+    p.dot(11.6, 4.6, 2.6)
+    p.rect(8.4, 8.4, 16, 14.2, radius=3)
+    p.dot(5.6, 4.4, 4.4, fill=0)
+    p.dot(5.6, 4.4, 3.4)
+    p.rect(0, 8, 11.6, 16, radius=4, fill=0)
+    p.rect(0, 9, 10.8, 15.4, radius=3.6)
+    p.rect(0, 12.6, 10.8, 15.4)
+
+
+def palette(p):
+    p.dot(8, 8, 8)
+    p.dot(12.4, 12.6, 2.6, fill=0)
+    p.poly((11.4, 14.6), (16, 10.2), (16, 16), (11.4, 16), fill=0)
+    for x, y in ((3.9, 8.6), (5.9, 4.3), (10.3, 3.9), (12.9, 7.4)):
+        p.dot(x, y, 1.5, fill=0)
+
+
+def gift(p):
+    p.arc(150, 390, radius=2.1, width=1.7, center=(5.4, 3))
+    p.arc(150, 390, radius=2.1, width=1.7, center=(10.6, 3))
+    p.rect(0.4, 4.4, 15.6, 8, radius=0.8)
+    p.rect(1.6, 9, 14.4, 16, radius=0.8)
+    p.rect(7.2, 4.4, 8.8, 16, fill=0)
+
+
+def hud(p):
+    p.rect(0, 1, 16, 15, radius=1.6)
+    p.rect(1.9, 2.9, 14.1, 13.1, fill=0)
+    p.rect(8, 4.4, 12.6, 6.1)
+    p.rect(8, 7.2, 12.6, 8.9)
+
+
+def expand(p):
+    for a, b, c in (((0, 5.4), (0, 0), (5.4, 0)), ((10.6, 0), (16, 0), (16, 5.4)),
+                    ((16, 10.6), (16, 16), (10.6, 16)), ((5.4, 16), (0, 16), (0, 10.6))):
+        q = [(min(max(x, 1.3), 14.7), min(max(y, 1.3), 14.7)) for x, y in (a, b, c)]
+        p.line(*q)
+        p.dot(*q[1], STROKE / 2)
+
+
+def undo(p):
+    p.line((3, 5.2), (10, 5.2), width=2.4)
+    p.arc(-90, 90, radius=4.4, width=2.4, center=(10, 9.6))
+    p.line((10, 14), (4.6, 14), width=2.4)
+    p.poly((0, 5.2), (5.4, 0.4), (5.4, 10))
+
+
+def redo(p):
+    p.line((13, 5.2), (6, 5.2), width=2.4)
+    p.arc(90, 270, radius=4.4, width=2.4, center=(6, 9.6))
+    p.line((6, 14), (11.4, 14), width=2.4)
+    p.poly((16, 5.2), (10.6, 0.4), (10.6, 10))
+
+
+def picture(p):
+    p.rect(0, 1.4, 16, 14.6, radius=1.6)
+    p.rect(1.9, 3.3, 14.1, 12.7, fill=0)
+    p.dot(5, 6.2, 1.5)
+    p.poly((2.6, 12.1), (6.2, 8.4), (8, 10.2), (11, 6.4), (13.5, 9.6), (13.5, 12.1))
+
+
+def paste(p):
+    p.rect(1.6, 1.6, 14.4, 16, radius=1.6)
+    p.rect(3.5, 3.6, 12.5, 14.1, fill=0)
+    p.rect(4.6, 0, 11.4, 4.8, radius=1)
+    p.rect(5.2, 6.8, 10.8, 8.4)
+    p.rect(5.2, 10, 10.8, 11.6)
+
+
+def _chain(p):
+    """Two links along the rising diagonal."""
+    for cx, cy in ((5, 11), (11, 5)):
+        a = math.radians(-45)
+        pts = []
+        for i in range(49):
+            t = 2 * math.pi * i / 48
+            x, y = 4.2 * math.copysign(abs(math.cos(t)) ** 0.7, math.cos(t)), 2.7 * math.copysign(abs(math.sin(t)) ** 0.7, math.sin(t))
+            pts.append((cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)))
+        p.line(*pts, width=2)
+
+
+def link(p):
+    _chain(p)
+
+
+def unlink(p):
+    _chain(p)
+    p.line((1.2, 1.2), (14.8, 14.8), width=5, fill=0)
+    p.line((1.4, 1.4), (14.6, 14.6), width=2.2)
+
+
+def book(p):
+    p.poly((0, 2.2), (4.6, 1.6), (7.3, 3), (7.3, 14.8), (4.6, 13.4), (0, 14))
+    p.poly((16, 2.2), (11.4, 1.6), (8.7, 3), (8.7, 14.8), (11.4, 13.4), (16, 14))
+    for y in (5.2, 8.2):
+        p.line((2, y), (5.2, y + 0.3), width=1.2, fill=0)
+        p.line((14, y), (10.8, y + 0.3), width=1.2, fill=0)
+
+
+def trophy(p):
+    p.arc(60, 300, radius=2.6, width=1.7, center=(3.7, 4.8))
+    p.arc(-120, 120, radius=2.6, width=1.7, center=(12.3, 4.8))
+    p.rect(3.4, 0, 12.6, 5.4)
+    p.dot(8, 5.4, 4.6)
+    p.rect(6.9, 9, 9.1, 13.4)
+    p.rect(3.6, 13, 12.4, 16, radius=0.8)
+
+
+def question(p):
+    p.arc(180, 405, radius=4, width=2.8, center=(8, 5.4))
+    p.line((10.8, 8.2), (8, 10.6), width=2.8)
+    p.dot(8, 14.4, 1.6)
+
+
+def flag(p):
+    p.line((2.6, 1.2), (2.6, 14.8), width=2.2)
+    p.poly((3, 1), (14.6, 1), (11.6, 5), (14.6, 9), (3, 9))
+
+
+def select(p):
+    for a in (0.9, 6.2, 11.5):
+        for k in (1, 15):
+            p.rect(a, k - 0.95, a + 3.6, k + 0.95)
+            p.rect(k - 0.95, a, k + 0.95, a + 3.6)
+
+
+def move(p):
+    p.line((8, 3), (8, 13), width=2)
+    p.line((3, 8), (13, 8), width=2)
+    for x, y, a in ((8, 2.6, -90), (8, 13.4, 90), (2.6, 8, 180), (13.4, 8, 0)):
+        p.head(x, y, a, size=2.9)
+
+
+def resize(p):
+    p.line((4, 12), (12, 4), width=2.3)
+    p.poly((8.6, 0.6), (15.4, 0.6), (15.4, 7.4))
+    p.poly((7.4, 15.4), (0.6, 15.4), (0.6, 8.6))
+
+
+def shapes(p):
+    p.poly((8, 0), (12.2, 7), (3.8, 7))
+    p.dot(3.8, 12.2, 3.7)
+    p.rect(9, 8.8, 15.8, 15.6, radius=0.7)
+
+
+def to_front(p):
+    p.rect(0, 0, 8.6, 8.6, radius=1)
+    p.rect(1.7, 1.7, 6.9, 6.9, fill=0)
+    p.rect(7.4, 7.4, 16, 16, radius=1)
+    p.rect(7.4, 7.4, 16, 16, radius=1)
+    p.rect(3.8, 3.8, 13.4, 13.4, radius=1.2, fill=0)
+    p.rect(4.9, 4.9, 12.3, 12.3, radius=1)
+
+
+def to_back(p):
+    p.rect(3.6, 3.6, 12.4, 12.4, radius=1)
+    p.rect(5.4, 5.4, 10.6, 10.6, fill=0)
+    p.rect(0, 0, 8, 8, radius=1.2, fill=0)
+    p.rect(8, 8, 16, 16, radius=1.2, fill=0)
+    p.rect(0, 0, 6.8, 6.8, radius=1)
+    p.rect(9.2, 9.2, 16, 16, radius=1)
+
+
+def person(p):
+    p.dot(8, 4.2, 4.2)
+    p.rect(1, 9.4, 15, 20, radius=5)
+
+
+def person_add(p):
+    p.dot(6, 4.2, 3.8)
+    p.rect(0, 9, 12, 20, radius=4.4)
+    p.line((13, 3), (13, 9), width=1.9)
+    p.line((10, 6), (15.6, 6), width=1.9)
+
+
+def leave(p):
+    p.line((8.4, 1.2), (1.2, 1.2), (1.2, 14.8), (8.4, 14.8), width=2.2)
+    p.dot(1.2, 1.2, 1.1)
+    p.dot(1.2, 14.8, 1.1)
+    p.line((5.6, 8), (12, 8), width=2.2)
+    p.poly((16, 8), (10.8, 3.6), (10.8, 12.4))
+
+
+def crown(p):
+    p.poly((0.8, 4.2), (4.6, 7.6), (8, 1.8), (11.4, 7.6), (15.2, 4.2), (13.8, 11.6), (2.2, 11.6))
+    for x, y in ((1.2, 3.8), (8, 1.8), (14.8, 3.8)):
+        p.dot(x, y, 1.2)
+    p.rect(2.2, 12.8, 13.8, 15, radius=0.6)
+
+
+def folder(p):
+    p.rect(0, 1.6, 7.6, 7, radius=1.4)
+    p.rect(0, 3.8, 16, 14.6, radius=1.4)
+    p.rect(1.8, 6, 14.2, 7.1, fill=0)
+
+
+def globe(p):
+    p.arc(0, 360, radius=7, width=1.7)
+    for sign in (1, -1):
+        p.line(*[(8 + sign * 3.1 * math.cos(math.radians(t)), 8 + 7 * math.sin(math.radians(t))) for t in range(-90, 91, 6)], width=1.4)
+    p.line((1.4, 5.6), (14.6, 5.6), width=1.4)
+    p.line((1.4, 10.4), (14.6, 10.4), width=1.4)
+
+
+def bell(p):
+    p.dot(8, 1.4, 1.4)
+    p.dot(8, 6.2, 4.8)
+    p.rect(3.2, 6, 12.8, 11)
+    p.poly((3.2, 9), (12.8, 9), (15.4, 12.8), (0.6, 12.8))
+    p.rect(5.8, 13.6, 10.2, 14.4)
+    p.dot(8, 14, 2)
+    p.rect(5, 11, 11, 12.8)
+
+
+def _speaker(p):
+    p.rect(0, 5.2, 4, 10.8, radius=0.6)
+    p.poly((2.8, 5.4), (8, 1), (8, 15), (2.8, 10.6))
+
+
+def sound_on(p):
+    _speaker(p)
+    p.arc(-45, 45, radius=3.6, width=1.7, center=(8.4, 8))
+    p.arc(-48, 48, radius=6.7, width=1.7, center=(8.4, 8))
+
+
+def sound_off(p):
+    _speaker(p)
+    p.line((10.8, 5.8), (15.1, 10.2), width=1.9)
+    p.line((15.1, 5.8), (10.8, 10.2), width=1.9)
+
+
+def open_external(p):
+    p.line((7, 2.8), (1.3, 2.8), (1.3, 14.7), (13.2, 14.7), (13.2, 9), width=2)
+    p.dot(1.3, 2.8, 1)
+    p.dot(1.3, 14.7, 1)
+    p.dot(13.2, 14.7, 1)
+    p.line((6.6, 9.4), (13, 3), width=2.2)
+    p.poly((9, 0), (16, 0), (16, 7))
+
+
+def history(p):
+    p.arc(-150, 150, radius=6.4, width=2)
+    p.head(2.2, 4.4, 130, size=3.2)
+    p.line((8, 4.6), (8, 8.4), (10.8, 10), width=1.8)
+
+
+def home(p):
+    p.line((1.2, 8), (8, 1.4), (14.8, 8), width=2.2)
+    p.poly((3, 8.4), (8, 3.8), (13, 8.4), (13, 15.6), (3, 15.6))
+    p.rect(6.5, 10.4, 9.5, 15.7, fill=0)
+
+
+def key(p):
+    p.dot(4.6, 11.4, 4.6)
+    p.dot(4.2, 11.8, 1.7, fill=0)
+    p.line((7, 9), (14.6, 1.4), width=2.3)
+    p.line((11, 5), (13.6, 7.6), width=2.1)
+    p.line((13.8, 2.2), (15, 3.4), width=2.1)
+
+
 ICONS = [
     ("action_all_off", all_off), ("action_copy", copy), ("action_reset", reset),
     ("dist_first_to_last", first_to_last), ("dist_last_to_first", last_to_first), ("dist_random", random),
@@ -708,6 +978,41 @@ ICONS = [
     ("leggings", leggings),
     ("boots", boots),
     ("battery", battery),
+    ("graph", graph),
+    ("team", team),
+    ("palette", palette),
+    ("gift", gift),
+    ("hud", hud),
+    ("expand", expand),
+    ("undo", undo),
+    ("redo", redo),
+    ("image", picture),
+    ("paste", paste),
+    ("link", link),
+    ("unlink", unlink),
+    ("book", book),
+    ("trophy", trophy),
+    ("question", question),
+    ("flag", flag),
+    ("select", select),
+    ("move", move),
+    ("resize", resize),
+    ("shapes", shapes),
+    ("to_front", to_front),
+    ("to_back", to_back),
+    ("person", person),
+    ("person_add", person_add),
+    ("leave", leave),
+    ("crown", crown),
+    ("folder", folder),
+    ("globe", globe),
+    ("bell", bell),
+    ("sound_on", sound_on),
+    ("sound_off", sound_off),
+    ("open_external", open_external),
+    ("history", history),
+    ("home", home),
+    ("key", key),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -745,6 +1050,9 @@ def write_sheet(cells):
         "alone belongs in that mod, at `assets/<modid>/textures/gui/glyph/<name>.png` with `new Glyph(modid, name)`.\n\n"
         "```java\ncanvas.glyphIn(Glyph.ROTATE, x, y, 12, 12, color);\nGlyphButton.plain(x, y, 12, Glyph.SORT, "
         "() -> false, this::sort, name);\nGlyph byName = Glyph.named(\"sort\");\n```\n\n![Every glyph](glyphs.png)\n\n"
+        "A resource pack changes one icon with a square picture at `assets/barelycore/textures/gui/glyph/<name>.png`, or many with its "
+        "own copy of `assets/barelycore/textures/gui/glyphs.png`; icons its copy does not have keep Core's look. Draw them white: the "
+        "theme colors them.\n\n"
         "| Constant | Cell |\n| --- | --- |\n" + table, encoding="utf-8", newline="\n")
 
 
@@ -762,8 +1070,11 @@ def main():
     atlas.putalpha(alpha)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT)
+    # Drawn for icons that a resource pack's older copy of the atlas does not have.
+    atlas.save(FALLBACK)
     # Linear filtering keeps the edges smooth when the cell is drawn smaller than 32 screen pixels.
     Path(f"{OUT}.mcmeta").write_text('{\n  "texture": {\n    "blur": true\n  }\n}\n', encoding="utf-8", newline="\n")
+    Path(f"{FALLBACK}.mcmeta").write_text('{\n  "texture": {\n    "blur": true\n  }\n}\n', encoding="utf-8", newline="\n")
     write_java()
     write_sheet(cells)
     print(f"{len(ICONS)} icons, {atlas.width}x{atlas.height}")

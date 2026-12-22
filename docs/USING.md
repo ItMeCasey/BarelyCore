@@ -52,14 +52,14 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Register blocks, items, block entities, anything | `registration.BarelyCoreRegistrations`, `registration.ResourceIds` |
 | Creative tab | `registration.BarelyCoreTabs` |
 | A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` (Forge and NeoForge 26.x supply a shared tinted bucket model automatically unless the mod defines `items/<name>_bucket.json`) |
-| Config values | `config.BarelyCoreConfigs` |
+| Config values (true or false, numbers, text, choices, lists of text) | `config.BarelyCoreConfigs` |
 | The screen where players edit them (the Config button in the mod list) | `client.BarelyCoreClient.configScreen`, `client.screen.CoreConfigScreen` |
 | Menu with extra data, opening it | `menu.BarelyCoreMenu`, `inventory.MenuTransfers`, `PlayerInventorySlots`, `SlotRange` |
 | A screen | `client.screen.CoreContainerScreen`, `CoreScreen` |
 | Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
-| Register a screen, a key mapping, a client tick, entity renderer, model layer, block tint, HUD layer, client leave, item tooltip | `client.BarelyCoreClient` (`screen`, `keyMapping`, `clientTick`, `entityRenderer`, `modelLayer`, `blockTint` on `26.x` / `blockColor` on `1.20.1`–`1.21.1`, `hudLayer`, `clientLeave`, `itemTooltip`) |
+| Register a screen, a key mapping, a client tick, entity renderer, model layer, block tint, HUD layer, client join and leave, resource reload, item tooltip | `client.BarelyCoreClient` (`screen`, `keyMapping`, `clientTick`, `entityRenderer`, `modelLayer`, `blockTint` on `26.x` / `blockColor` on `1.20.1`–`1.21.1`, `hudLayer`, `clientJoin`, `clientLeave`, `resourceReload`, `itemTooltip`) |
 | Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
-| Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), living death) | `event.BarelyCoreEvents` |
+| Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), item picked up, crafted or smelted, advancement earned, living death) | `event.BarelyCoreEvents` |
 | Asking whether a player may break, place or use a block (claim and protection mods) | `event.BarelyCorePermissions` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |

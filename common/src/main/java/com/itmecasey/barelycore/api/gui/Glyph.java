@@ -118,6 +118,41 @@ public record Glyph(String namespace, String name) {
     public static final Glyph LEGGINGS = core("leggings");
     public static final Glyph BOOTS = core("boots");
     public static final Glyph BATTERY = core("battery");
+    public static final Glyph GRAPH = core("graph");
+    public static final Glyph TEAM = core("team");
+    public static final Glyph PALETTE = core("palette");
+    public static final Glyph GIFT = core("gift");
+    public static final Glyph HUD = core("hud");
+    public static final Glyph EXPAND = core("expand");
+    public static final Glyph UNDO = core("undo");
+    public static final Glyph REDO = core("redo");
+    public static final Glyph IMAGE = core("image");
+    public static final Glyph PASTE = core("paste");
+    public static final Glyph LINK = core("link");
+    public static final Glyph UNLINK = core("unlink");
+    public static final Glyph BOOK = core("book");
+    public static final Glyph TROPHY = core("trophy");
+    public static final Glyph QUESTION = core("question");
+    public static final Glyph FLAG = core("flag");
+    public static final Glyph SELECT = core("select");
+    public static final Glyph MOVE = core("move");
+    public static final Glyph RESIZE = core("resize");
+    public static final Glyph SHAPES = core("shapes");
+    public static final Glyph TO_FRONT = core("to_front");
+    public static final Glyph TO_BACK = core("to_back");
+    public static final Glyph PERSON = core("person");
+    public static final Glyph PERSON_ADD = core("person_add");
+    public static final Glyph LEAVE = core("leave");
+    public static final Glyph CROWN = core("crown");
+    public static final Glyph FOLDER = core("folder");
+    public static final Glyph GLOBE = core("globe");
+    public static final Glyph BELL = core("bell");
+    public static final Glyph SOUND_ON = core("sound_on");
+    public static final Glyph SOUND_OFF = core("sound_off");
+    public static final Glyph OPEN_EXTERNAL = core("open_external");
+    public static final Glyph HISTORY = core("history");
+    public static final Glyph HOME = core("home");
+    public static final Glyph KEY = core("key");
 
     /** The names in the atlas, in cell order. */
     public static final java.util.List<String> ATLAS = java.util.List.of(
@@ -137,7 +172,13 @@ public record Glyph(String namespace, String name) {
             "moon_half", "cloud", "rain", "air", "heat", "pressure",
             "depth", "supply", "eye_off", "shirt", "helmet", "ring",
             "necklace", "backpack", "belt", "bracelet", "charm", "cape",
-            "accessory", "leggings", "boots", "battery");
+            "accessory", "leggings", "boots", "battery", "graph", "team",
+            "palette", "gift", "hud", "expand", "undo", "redo",
+            "image", "paste", "link", "unlink", "book", "trophy",
+            "question", "flag", "select", "move", "resize", "shapes",
+            "to_front", "to_back", "person", "person_add", "leave", "crown",
+            "folder", "globe", "bell", "sound_on", "sound_off", "open_external",
+            "history", "home", "key");
     // END GENERATED
 
     /** This library's glyph of that name; an unknown name is an error, so a typo never draws an empty button. */

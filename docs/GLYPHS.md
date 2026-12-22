@@ -10,6 +10,8 @@ Glyph byName = Glyph.named("sort");
 
 ![Every glyph](glyphs.png)
 
+A resource pack changes one icon with a square picture at `assets/barelycore/textures/gui/glyph/<name>.png`, or many with its own copy of `assets/barelycore/textures/gui/glyphs.png`; icons its copy does not have keep Core's look. Draw them white: the theme colors them.
+
 | Constant | Cell |
 | --- | --- |
 | `Glyph.ACTION_ALL_OFF` | 0 |
@@ -112,3 +114,38 @@ Glyph byName = Glyph.named("sort");
 | `Glyph.LEGGINGS` | 97 |
 | `Glyph.BOOTS` | 98 |
 | `Glyph.BATTERY` | 99 |
+| `Glyph.GRAPH` | 100 |
+| `Glyph.TEAM` | 101 |
+| `Glyph.PALETTE` | 102 |
+| `Glyph.GIFT` | 103 |
+| `Glyph.HUD` | 104 |
+| `Glyph.EXPAND` | 105 |
+| `Glyph.UNDO` | 106 |
+| `Glyph.REDO` | 107 |
+| `Glyph.IMAGE` | 108 |
+| `Glyph.PASTE` | 109 |
+| `Glyph.LINK` | 110 |
+| `Glyph.UNLINK` | 111 |
+| `Glyph.BOOK` | 112 |
+| `Glyph.TROPHY` | 113 |
+| `Glyph.QUESTION` | 114 |
+| `Glyph.FLAG` | 115 |
+| `Glyph.SELECT` | 116 |
+| `Glyph.MOVE` | 117 |
+| `Glyph.RESIZE` | 118 |
+| `Glyph.SHAPES` | 119 |
+| `Glyph.TO_FRONT` | 120 |
+| `Glyph.TO_BACK` | 121 |
+| `Glyph.PERSON` | 122 |
+| `Glyph.PERSON_ADD` | 123 |
+| `Glyph.LEAVE` | 124 |
+| `Glyph.CROWN` | 125 |
+| `Glyph.FOLDER` | 126 |
+| `Glyph.GLOBE` | 127 |
+| `Glyph.BELL` | 128 |
+| `Glyph.SOUND_ON` | 129 |
+| `Glyph.SOUND_OFF` | 130 |
+| `Glyph.OPEN_EXTERNAL` | 131 |
+| `Glyph.HISTORY` | 132 |
+| `Glyph.HOME` | 133 |
+| `Glyph.KEY` | 134 |

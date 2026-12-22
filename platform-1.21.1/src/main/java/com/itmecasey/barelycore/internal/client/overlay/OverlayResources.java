@@ -93,6 +93,7 @@ public final class OverlayResources {
                         templates = loaded;
                         reset(null);
                         com.itmecasey.barelycore.internal.ThemeStore.invalidate();
+                        com.itmecasey.barelycore.internal.Events.CLIENT_RELOAD.forEach(listener -> listener.accept(resources));
                         LoggerFactory.getLogger("barelycore").debug("Loaded {} block overlay definitions", loaded.size());
                     }
         };

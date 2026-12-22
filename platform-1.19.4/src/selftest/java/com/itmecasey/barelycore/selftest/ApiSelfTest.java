@@ -36,6 +36,7 @@ public final class ApiSelfTest {
     private final Supplier<SelfMode> mode;
     private final Supplier<Double> scale;
     private final Supplier<String> label;
+    private final Supplier<java.util.List<String>> names;
     private final Supplier<Item> item;
     private final BarelyCoreFluid fluid;
     private boolean configLoaded;
@@ -54,6 +55,7 @@ public final class ApiSelfTest {
         mode = config.translation("barelycore.config.fixture_mode").define("fixtureMode", SelfMode.BETA);
         scale = config.define("fixtureScale", 1.5, 0.5, 4.0);
         label = config.define("fixtureLabel", "core", text -> !text.isBlank());
+        names = config.define("fixtureNames", java.util.List.of("one", "two"));
         config.pop().onChange(() -> configLoaded = true).register();
         item = BarelyCoreRegistrations.register(MOD_ID, Registries.ITEM, "selftest_item",
                 id -> new Item(new Item.Properties()));
@@ -71,7 +73,8 @@ public final class ApiSelfTest {
     /** The values above as the config screen lists them, and changing them through the entries. */
     private void configEntries() {
         var entries = BarelyCoreConfigs.entries(MOD_ID);
-        boolean listed = entries.size() == 5 && entries.get(0).path().isEmpty()
+        boolean listed = entries.size() == 6
+                && entries.get(5).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.LIST && entries.get(0).path().isEmpty()
                 && entries.get(1).path().equals(java.util.List.of("section"))
                 && "A ranged value".equals(entries.get(1).comment())
                 && entries.get(1).kind() == com.itmecasey.barelycore.api.config.ConfigEntry.Kind.INT
@@ -89,12 +92,15 @@ public final class ApiSelfTest {
                     && applies(entries.get(2), "ALPHA", () -> mode.get() == SelfMode.ALPHA)
                     && applies(entries.get(3), 2.5, () -> scale.get() == 2.5)
                     && applies(entries.get(4), "changed", () -> label.get().equals("changed"))
+                    && applies(entries.get(5), java.util.List.of("a, b", "c"), () -> names.get().equals(java.util.List.of("a, b", "c")))
+                    && applies(entries.get(5), java.util.List.of(), () -> names.get().isEmpty())
                     && !entries.get(1).accepts(9) && !entries.get(4).accepts(" ");
             wrote &= applies(entries.get(0), true, configured::get)
                     && applies(entries.get(1), 4, () -> ranged.get() == 4)
                     && applies(entries.get(2), SelfMode.BETA, () -> mode.get() == SelfMode.BETA)
                     && applies(entries.get(3), 1.5, () -> scale.get() == 1.5)
-                    && applies(entries.get(4), "core", () -> label.get().equals("core"));
+                    && applies(entries.get(4), "core", () -> label.get().equals("core"))
+                    && applies(entries.get(5), java.util.List.of("one", "two"), () -> names.get().equals(java.util.List.of("one", "two")));
         }
         SelfTest.check("api_config_entries_write", wrote);
     }

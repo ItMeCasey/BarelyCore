@@ -98,3 +98,9 @@ Spend: none
 - [x] Vanilla containers, creative tabs, buttons, sliders and labels follow the theme (w:4)
 - [x] Seen in game: 1.19.2, 1.20.1, 1.21.1, 26.3 and 26.4 (dev client) (w:2)
 - [ ] Seen in a normal game with the built jar on Forge and Fabric 1.x, where method names are obfuscated (w:1)
+
+## 2026.12.23: what Barely Questing needs
+
+- [x] 35 glyphs, and packs can replace one of them (w:2)
+- [x] List settings, picked up, crafted, advancement, client join and resource reload hooks on every build (w:2)
+- [ ] Released on GitHub, Maven and CurseForge (w:1)

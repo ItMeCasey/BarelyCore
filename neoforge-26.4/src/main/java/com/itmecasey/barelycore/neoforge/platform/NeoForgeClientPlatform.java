@@ -171,6 +171,11 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     }
 
     @SubscribeEvent
+    public static void loggingIn(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
+        Events.CLIENT_JOIN.forEach(Runnable::run);
+    }
+
+    @SubscribeEvent
     public static void loggingOut(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
         Events.CLIENT_LEAVE.forEach(Runnable::run);
     }

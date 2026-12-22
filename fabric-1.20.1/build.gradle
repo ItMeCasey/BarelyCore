@@ -11,6 +11,7 @@ version = mod_version
 group = mod_group
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaExec).configureEach { javaLauncher = javaToolchains.launcherFor(java.toolchain) }
 
 sourceSets {
     main {

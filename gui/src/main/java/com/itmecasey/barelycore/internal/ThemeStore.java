@@ -71,6 +71,7 @@ public final class ThemeStore {
         scanned = false;
         selected = null;
         ThemeArt.clear();
+        GlyphStore.clear();
         VanillaRestyle.changed();
     }
 

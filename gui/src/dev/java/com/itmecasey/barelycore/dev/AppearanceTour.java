@@ -268,7 +268,42 @@ final class AppearanceTour {
         });
     }
 
+    /** {@code BARELYCORE_SHOTS=glyphs}: every glyph, over the resource pack that {@code client_tour.py} makes for it. */
+    private static void glyphs(Minecraft minecraft) {
+        var names = com.itmecasey.barelycore.api.gui.Glyph.ATLAS;
+        STEPS.add(() -> {
+            Themes.select("dark");
+            Mc.setScreen(minecraft, new com.itmecasey.barelycore.api.client.screen.CoreScreen(Component.literal("Glyphs"), 300, 200) {
+                @Override
+                protected void drawBackground(com.itmecasey.barelycore.api.client.Canvas canvas, int mouseX, int mouseY, float partialTick) {
+                    super.drawBackground(canvas, mouseX, mouseY, partialTick);
+                    for (int i = 0; i < names.size(); i++) {
+                        canvas.glyphIn(com.itmecasey.barelycore.api.gui.Glyph.named(names.get(i)), panelLeft() + 10 + i % 15 * 18,
+                                panelTop() + 22 + i / 15 * 18, 18, 18, 0xFFFFFFFF);
+                    }
+                }
+            });
+        });
+        STEPS.add(() -> {
+            shot("glyphs");
+            check("a pack replaces one glyph", com.itmecasey.barelycore.internal.GlyphStore.art(
+                    com.itmecasey.barelycore.api.gui.Glyph.SORT).texture().endsWith("glyph/sort.png"));
+            check("a pack's old atlas is used", com.itmecasey.barelycore.internal.GlyphStore.art(
+                    com.itmecasey.barelycore.api.gui.Glyph.BATTERY).texture().endsWith("glyphs.png"));
+            check("icons the old atlas lacks keep their look", com.itmecasey.barelycore.internal.GlyphStore.art(
+                    com.itmecasey.barelycore.api.gui.Glyph.GRAPH).texture().endsWith("glyphs_default.png"));
+        });
+        STEPS.add(() -> {
+            LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS DONE");
+            minecraft.stop();
+        });
+    }
+
     private static void world(Minecraft minecraft) {
+        if (System.getenv("BARELYCORE_SHOTS").equals("glyphs")) {
+            glyphs(minecraft);
+            return;
+        }
         if (System.getenv("BARELYCORE_SHOTS").equals("restyle")) {
             restyle(minecraft);
             return;

@@ -118,6 +118,7 @@ public final class ConfigViews {
                     case INT -> (Object) Integer.valueOf(raw.replace("_", ""));
                     case DOUBLE -> (Object) Double.valueOf(raw.replace("_", ""));
                     case STRING -> raw;
+                    case LIST -> TomlLists.read(raw);
                     case ENUM -> constant(entry, raw);
                 };
             } catch (IllegalArgumentException invalid) {

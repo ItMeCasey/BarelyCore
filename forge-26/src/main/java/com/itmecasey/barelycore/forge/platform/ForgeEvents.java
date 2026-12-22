@@ -120,6 +120,28 @@ public final class ForgeEvents {
         net.minecraftforge.event.entity.living.LivingDeathEvent.BUS.addListener(
                 (net.minecraftforge.event.entity.living.LivingDeathEvent event) ->
                 Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
+        PlayerEvent.ItemPickupEvent.BUS.addListener((PlayerEvent.ItemPickupEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                if (!event.getStack().isEmpty()) {
+                    Events.ITEM_PICKED_UP.forEach(listener -> listener.accept(player, event.getStack().copy()));
+                }
+            }
+        });
+        PlayerEvent.ItemCraftedEvent.BUS.addListener((PlayerEvent.ItemCraftedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getCrafting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getCrafting()));
+            }
+        });
+        PlayerEvent.ItemSmeltedEvent.BUS.addListener((PlayerEvent.ItemSmeltedEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && !event.getSmelting().isEmpty()) {
+                Events.ITEM_CRAFTED.forEach(listener -> listener.accept(player, event.getSmelting()));
+            }
+        });
+        net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent.BUS.addListener((net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent event) -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                Events.ADVANCEMENT.forEach(listener -> listener.accept(player, event.getAdvancement().id()));
+            }
+        });
         PlayerEvent.PlayerRespawnEvent.BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 Events.PLAYER_RESPAWN.forEach(listener -> listener.accept(player, event.isEndConquered()));

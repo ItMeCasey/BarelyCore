@@ -96,6 +96,12 @@ public final class ConfigRecorder {
                 value -> value instanceof String text && valid.test(text));
     }
 
+    public void define(String name, List<String> fallback, Supplier<List<String>> get, Consumer<List<String>> set) {
+        add(name, ConfigEntry.Kind.LIST, List.copyOf(fallback), null, null, List.of(), get,
+                value -> set.accept(((List<?>) value).stream().map(String.class::cast).toList()),
+                value -> value instanceof List<?> list && list.stream().allMatch(String.class::isInstance));
+    }
+
     public <E extends Enum<E>> void define(String name, E fallback, Supplier<E> get, Consumer<E> set) {
         Class<E> type = fallback.getDeclaringClass();
         List<String> names = Arrays.stream(type.getEnumConstants()).map(Enum::name).toList();

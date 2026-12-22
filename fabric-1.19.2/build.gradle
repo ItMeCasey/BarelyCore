@@ -11,6 +11,7 @@ version = mod_version
 group = mod_group
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaExec).configureEach { javaLauncher = javaToolchains.launcherFor(java.toolchain) }
 
 
 // 1.19.2 lacks a few classes the shared screen code uses; point it at Core's own while copying it.
