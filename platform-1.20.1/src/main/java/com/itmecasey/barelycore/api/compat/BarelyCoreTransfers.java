@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.compat;
 
+import net.minecraft.world.item.ItemStack;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
@@ -44,5 +45,15 @@ public final class BarelyCoreTransfers {
         Objects.requireNonNull(level, "level");
         Objects.requireNonNull(pos, "pos");
         return Platform.get().energy(level, pos, side);
+    }
+
+    /**
+     * The fluid storage of {@code stack}, or {@code null} when it has none. Intended for read-only inspection and
+     * simulation (such as checking whether a stack can be filled); any non-simulated transfer operates only on an
+     * internal copy and never mutates {@code stack} or swaps its item.
+     */
+    public static BarelyCoreFluidStorage fluids(ItemStack stack) {
+        Objects.requireNonNull(stack, "stack");
+        return stack.isEmpty() ? null : Platform.get().itemFluids(stack);
     }
 }

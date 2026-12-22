@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.21 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
+
+- Added `BarelyCoreEvents.blockBreakLate`: like `blockBreak`, but it runs after other mods had their say and never for a break one of them canceled. For code that acts on the break, such as replacing the drops.
+- Added `BarelyCorePermissions` (`mayBreak`, `mayPlace`, `mayUse`): asks the loader's own events whether a player may change a block, so claim and protection mods are respected.
+- Added `BarelyCoreStorages.changed(BlockEntity)`: tells other mods' pipes and cables to look again when a side opens, closes or gets another storage. On Forge, storages offered through Core are now also dropped when their block goes away.
+- `BarelyCoreStorages.exposeFluidStorage` and `exposeEnergyStorage`, and `BarelyCoreTransfers.fluids(ItemStack)`, are now on 1.20.1 and 1.21.1 as well.
+- Forge 1.21.1: held fluid lookups now see ordinary buckets.
+
 ## 2026.12.20 (Forge 26.1.2, 26.2, 26.3 and 26.4)
 
 - Fixed: cancelling `BarelyCoreEvents.blockBreak` did nothing on Forge 26.x; the block still broke.

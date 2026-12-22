@@ -72,7 +72,7 @@ final class SelfTestMachine extends BlockEntity {
                 id -> new CustomViewBlock(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id))));
         customType = BarelyCoreRegistrations.register(modId, Registries.BLOCK_ENTITY_TYPE, "selftest_custom_machine",
                 id -> BarelyCoreRegistrations.blockEntityType(CustomViewMachine::new, customBlock.get()));
-        BarelyCoreStorages.exposeFluidStorage(customType, (machine, side) -> machine.fluidView);
+        BarelyCoreStorages.exposeFluidStorage(customType, (machine, side) -> machine.open ? machine.fluidView : null);
         BarelyCoreStorages.exposeEnergyStorage(customType, (machine, side) -> machine.energyView);
     }
 
@@ -90,6 +90,7 @@ final class SelfTestMachine extends BlockEntity {
     private static final class CustomViewMachine extends BlockEntity {
         private final BarelyCoreTank tank = new BarelyCoreTank(2000, this::setChanged);
         private final BarelyCoreBattery battery = new BarelyCoreBattery(500, 50, 50, this::setChanged);
+        private boolean open = true;
         private final BarelyCoreFluidStorage fluidView = new BarelyCoreFluidStorage() {
             @Override
             public int size() {
@@ -237,6 +238,13 @@ final class SelfTestMachine extends BlockEntity {
                     && machine.tank.getStack(0).amount() == 500
                     && energy.insert(50, true) == 50 && machine.battery.amount() == 0
                     && energy.insert(50, false) == 50 && machine.battery.amount() == 50);
+            machine.open = false;
+            BarelyCoreStorages.changed(machine);
+            boolean closed = BarelyCoreTransfers.fluids(level, customPos, null) == null;
+            machine.open = true;
+            BarelyCoreStorages.changed(machine);
+            var reopened = BarelyCoreTransfers.fluids(level, customPos, null);
+            SelfTest.check("api_storages_changed", closed && reopened != null && reopened.getStack(0).amount() == 500);
         } finally {
             level.removeBlockEntity(customPos);
             level.setBlock(customPos, customPrevious, Block.UPDATE_ALL);

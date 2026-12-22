@@ -58,7 +58,7 @@ public final class ForgeEvents {
             }
         });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) -> {
-            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+            for (var listener : Events.acting(Events.RIGHT_CLICK_BLOCK)) {
                 var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
                 if (result != net.minecraft.world.InteractionResult.PASS) {
                     event.setCancellationResult(result);
@@ -98,6 +98,15 @@ public final class ForgeEvents {
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
             if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
             for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, (net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
+            if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
+            for (var listener : Events.acting(Events.BLOCK_BREAK_LATE)) {
                 if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
                     event.setCanceled(true);
                     break;

@@ -33,6 +33,7 @@ public final class Events {
     public static final List<BarelyCoreEvents.RightClickBlockListener> RIGHT_CLICK_BLOCK = new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.RightClickItemListener> RIGHT_CLICK_ITEM = new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.BlockBreakListener> BLOCK_BREAK = new CopyOnWriteArrayList<>();
+    public static final List<BarelyCoreEvents.BlockBreakListener> BLOCK_BREAK_LATE = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource>> LIVING_DEATH =
             new CopyOnWriteArrayList<>();
     public static final List<BarelyCoreEvents.AttackEntityListener> ATTACK_ENTITY = new CopyOnWriteArrayList<>();
@@ -46,6 +47,14 @@ public final class Events {
     public static final List<Consumer<Object>> CLIENT_TICK = new CopyOnWriteArrayList<>();
     public static final List<Runnable> CLIENT_LEAVE = new CopyOnWriteArrayList<>();
     public static final List<Object> ITEM_TOOLTIP = new CopyOnWriteArrayList<>();
+
+    /** Set on the server thread while a permission is being asked, when listeners that act must not run. */
+    public static boolean asking;
+
+    /** The listeners of an event that act on the world; none while a permission is only being asked. */
+    public static <T> List<T> acting(List<T> listeners) {
+        return asking ? List.of() : listeners;
+    }
 
     private Events() {}
 }

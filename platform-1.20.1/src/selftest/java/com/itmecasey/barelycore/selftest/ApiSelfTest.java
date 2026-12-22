@@ -44,6 +44,10 @@ public final class ApiSelfTest {
     private boolean ticked;
     private Supplier<CreativeModeTab> tab;
 
+    private boolean denyBreak;
+    private boolean denyLate;
+    private int lateRuns;
+
     private final SelfTestHooks hooks;
 
     public ApiSelfTest(SelfTestHooks hooks) {
@@ -61,6 +65,11 @@ public final class ApiSelfTest {
         SelfTestMachine.register(MOD_ID);
         BarelyCoreEvents.serverStarted(server -> started = true);
         BarelyCoreEvents.serverTick(server -> ticked = true);
+        BarelyCoreEvents.blockBreak((level, player, pos, state) -> denyBreak);
+        BarelyCoreEvents.blockBreakLate((level, player, pos, state) -> {
+            lateRuns++;
+            return denyLate;
+        });
         BarelyCoreEvents.commands((dispatcher, context) -> {
             dispatcher.register(Commands.literal("barelycore_selftest"));
             commandRegistered = dispatcher.getRoot().getChild("barelycore_selftest") != null;
@@ -118,7 +127,33 @@ public final class ApiSelfTest {
         return false;
     }
 
+    /** Asking changes nothing and runs no late listener; a late listener can stop a break, but never sees a cancelled one. */
+    private void breaking(ServerLevel level) {
+        var player = hooks.fakePlayer(level);
+        var pos = new net.minecraft.core.BlockPos(8, 100, 8);
+        var stone = net.minecraft.world.level.block.Blocks.STONE;
+        level.setBlockAndUpdate(pos, stone.defaultBlockState());
+        denyBreak = true;
+        boolean denied = !com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayBreak(player, pos);
+        denyBreak = false;
+        boolean allowed = com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayBreak(player, pos)
+                && com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayPlace(player, pos)
+                && com.itmecasey.barelycore.api.event.BarelyCorePermissions.mayUse(player, pos);
+        SelfTest.check("api_permissions", denied && allowed && lateRuns == 0 && level.getBlockState(pos).is(stone));
+        denyLate = true;
+        player.gameMode.destroyBlock(pos);
+        boolean stopped = lateRuns == 1 && level.getBlockState(pos).is(stone);
+        denyBreak = true;
+        player.gameMode.destroyBlock(pos);
+        boolean skipped = lateRuns == 1 && level.getBlockState(pos).is(stone);
+        denyBreak = false;
+        denyLate = false;
+        player.gameMode.destroyBlock(pos);
+        SelfTest.check("api_block_break_late", stopped && skipped && lateRuns == 2 && level.getBlockState(pos).isAir());
+    }
+
     public void run(ServerLevel level) {
+        breaking(level);
         SelfTestMachine.run(level, hooks);
         blockLookup(level);
         SidedCraftingSelfTest.run(level.getServer());

@@ -33,7 +33,7 @@ public final class FabricEvents {
             return true;
         });
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+            for (var listener : Events.acting(Events.RIGHT_CLICK_BLOCK)) {
                 var result = listener.onRightClick(player, level, hand, hit);
                 if (result != net.minecraft.world.InteractionResult.PASS) return result;
             }
@@ -57,6 +57,15 @@ public final class FabricEvents {
         });
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
             for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, player, pos, state)) return false;
+            }
+            return true;
+        });
+        var late = new net.minecraft.resources.ResourceLocation("barelycore", "late");
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.addPhaseOrdering(
+                net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, late);
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register(late, (level, player, pos, state, be) -> {
+            for (var listener : Events.acting(Events.BLOCK_BREAK_LATE)) {
                 if (listener.onBreak(level, player, pos, state)) return false;
             }
             return true;

@@ -48,7 +48,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | You need | Use (package `com.itmecasey.barelycore.api...`) |
 |---|---|
 | Packets, client and server | `network.BarelyCorePayloads` |
-| Item, fluid and energy storage, moving between them | `storage.BarelyCoreStorages` (`exposeFluids`, `exposeEnergy`, `exposeFluidStorage`, `exposeEnergyStorage`), `BarelyCoreTank`, `BarelyCoreBattery`, `BarelyCoreEnergyCapabilities`, `BarelyCoreHeld`; `compat.BarelyCoreItemStorage`, `BarelyCoreFluidStorage`, `BarelyCoreEnergyStorage`, `BarelyCoreTransfers` (`fluids(ItemStack)` for non-mutating stack inspection/simulation), `BarelyCoreFluidStack` |
+| Item, fluid and energy storage, moving between them | `storage.BarelyCoreStorages` (`exposeItems`, `exposeFluids`, `exposeEnergy`, `exposeFluidStorage`, `exposeEnergyStorage`; `changed` when a side starts or stops offering something), `BarelyCoreTank`, `BarelyCoreBattery`, `BarelyCoreEnergyCapabilities`, `BarelyCoreHeld`; `compat.BarelyCoreItemStorage`, `BarelyCoreFluidStorage`, `BarelyCoreEnergyStorage`, `BarelyCoreTransfers` (`fluids(ItemStack)` for non-mutating stack inspection/simulation), `BarelyCoreFluidStack` |
 | Register blocks, items, block entities, anything | `registration.BarelyCoreRegistrations`, `registration.ResourceIds` |
 | Creative tab | `registration.BarelyCoreTabs` |
 | A fluid and how it looks | `fluid.BarelyCoreFluids`, `fluid.BarelyCoreFluid` (Forge and NeoForge 26.x supply a shared tinted bucket model automatically unless the mod defines `items/<name>_bucket.json`) |
@@ -59,7 +59,8 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
 | Register a screen, a key mapping, a client tick, entity renderer, model layer, block tint, HUD layer, client leave, item tooltip | `client.BarelyCoreClient` (`screen`, `keyMapping`, `clientTick`, `entityRenderer`, `modelLayer`, `blockTint` on `26.x` / `blockColor` on `1.20.1`–`1.21.1`, `hudLayer`, `clientLeave`, `itemTooltip`) |
 | Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
-| Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, living death) | `event.BarelyCoreEvents` |
+| Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), living death) | `event.BarelyCoreEvents` |
+| Asking whether a player may break, place or use a block (claim and protection mods) | `event.BarelyCorePermissions` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`), `FloraBlocks` |

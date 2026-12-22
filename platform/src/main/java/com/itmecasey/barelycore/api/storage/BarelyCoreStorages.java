@@ -52,4 +52,12 @@ public final class BarelyCoreStorages {
             BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
         Platform.get().exposeEnergyStorage(Objects.requireNonNull(type, "type"), Objects.requireNonNull(storage, "storage"));
     }
+
+    /**
+     * Tells other mods that what a block entity offers has changed: a side opened or closed, or its storage object was
+     * replaced. Pipes and cables keep the storage they found until this is called. Not needed when only the contents change.
+     */
+    public static void changed(BlockEntity entity) {
+        Platform.get().storagesChanged(Objects.requireNonNull(entity, "entity"));
+    }
 }

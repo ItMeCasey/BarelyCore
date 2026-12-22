@@ -49,6 +49,11 @@ public interface Platform {
         return Holder.INSTANCE;
     }
 
+    enum BlockAction { BREAK, PLACE, USE }
+
+    /** Posts the loader's event for the action; false when something cancelled it. */
+    boolean permits(Player player, BlockPos pos, BlockAction action);
+
     boolean isModLoaded(String modId);
 
     <T, I extends T> Supplier<I> register(String modId, ResourceKey<? extends Registry<T>> registry, String name,
@@ -107,6 +112,9 @@ public interface Platform {
 
     <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage);
+
+    /** Drops whatever other mods cached about a block entity's storages. */
+    void storagesChanged(BlockEntity entity);
 
     <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage);

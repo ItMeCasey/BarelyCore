@@ -113,6 +113,14 @@ public final class BarelyCoreEvents {
         Events.BLOCK_BREAK.add(Objects.requireNonNull(listener, "listener"));
     }
 
+    /**
+     * Like {@link #blockBreak}, but runs after other mods' listeners, and not at all when one of them cancelled the break.
+     * For a tool that replaces the break with its own, so that claim checks and vein miners see the original first.
+     */
+    public static void blockBreakLate(BlockBreakListener listener) {
+        Events.BLOCK_BREAK_LATE.add(Objects.requireNonNull(listener, "listener"));
+    }
+
     /** Handles a player hitting an entity; return {@code true} to cancel the attack. */
     @FunctionalInterface
     public interface AttackEntityListener {

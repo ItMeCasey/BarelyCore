@@ -1,5 +1,9 @@
 package com.itmecasey.barelycore.neoforge.platform;
 
+import net.minecraft.world.item.ItemStack;
+import java.util.WeakHashMap;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
@@ -356,5 +360,61 @@ public final class NeoForgePlatform implements Platform {
     @Override
     public java.nio.file.Path gameDir() {
         return net.neoforged.fml.loading.FMLPaths.GAMEDIR.get();
+    }
+
+    @Override
+    public boolean permits(Player player, BlockPos pos, BlockAction action) {
+        Level level = player.level();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        net.neoforged.bus.api.Event event = switch (action) {
+            case BREAK -> new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player);
+            case PLACE -> new net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent(
+                    net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, pos),
+                    level.getBlockState(pos.below()), player);
+            case USE -> new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, hand, pos, hit);
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+        return !((net.neoforged.bus.api.ICancellableEvent) event).isCanceled();
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, IFluidHandler> views = new WeakHashMap<>();
+        capability(event -> event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank own) return own.view(NeoForgeStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, NeoForgeStorageViews.FluidStorage::new);
+            }
+        }));
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, IEnergyStorage> views = new WeakHashMap<>();
+        capability(event -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get(), (entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery own) return own.view(NeoForgeStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, NeoForgeStorageViews.EnergyStorageView::new);
+            }
+        }));
+    }
+
+    @Override
+    public void storagesChanged(BlockEntity entity) {
+        if (entity.getLevel() != null) entity.getLevel().invalidateCapabilities(entity.getBlockPos());
+    }
+
+    @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var handler = stack.copy().getCapability(Capabilities.FluidHandler.ITEM);
+        return handler == null ? null : BarelyCoreNeoForge.fluids(handler);
     }
 }

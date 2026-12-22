@@ -335,4 +335,22 @@ public final class FabricPlatform implements Platform {
             net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
         net.minecraft.world.entity.SpawnPlacements.register(type.get(), placement, heightmap, rule);
     }
+
+    @Override
+    public boolean permits(Player player, BlockPos pos, BlockAction action) {
+        Level level = player.level();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        if (action == BlockAction.BREAK) {
+            return net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(
+                    level, player, pos, level.getBlockState(pos), level.getBlockEntity(pos));
+        }
+        return net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker().interact(player, level, hand, hit)
+                != net.minecraft.world.InteractionResult.FAIL;
+    }
+
+    /** Nothing to drop: Fabric's lookups ask the block entity every time. */
+    @Override
+    public void storagesChanged(BlockEntity entity) {}
 }

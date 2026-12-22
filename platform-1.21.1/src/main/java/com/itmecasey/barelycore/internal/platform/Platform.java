@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.internal.platform;
 
+import net.minecraft.world.item.ItemStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage;
@@ -47,6 +48,11 @@ public interface Platform {
         return Holder.INSTANCE;
     }
 
+    enum BlockAction { BREAK, PLACE, USE }
+
+    /** Posts the loader's event for the action; false when something cancelled it. */
+    boolean permits(Player player, BlockPos pos, BlockAction action);
+
     boolean isModLoaded(String modId);
 
     <T, I extends T> Supplier<I> register(String modId, ResourceKey<? extends Registry<T>> registry, String name,
@@ -79,6 +85,8 @@ public interface Platform {
 
     BarelyCoreFluidStorage heldFluids(Player player, InteractionHand hand);
 
+    BarelyCoreFluidStorage itemFluids(ItemStack stack);
+
     void exposeHeldEnergy(Supplier<? extends Item> item, int capacity, int maxInsert, int maxExtract);
 
     void exposeHeldFluid(Supplier<? extends Item> item, int capacity);
@@ -103,6 +111,15 @@ public interface Platform {
 
     <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage);
+
+    <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage);
+
+    <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage);
+
+    /** Drops whatever other mods cached about a block entity's storages. */
+    void storagesChanged(BlockEntity entity);
 
     <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
             Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,

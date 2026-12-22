@@ -153,14 +153,20 @@ public final class ForgePlatform implements Platform {
         synchronized (EXPOSURES) {
             for (Exposure exposure : EXPOSURES) {
                 if (entity.getType() == exposure.type().get()) {
-                    event.addCapability(exposure.id(), provider(entity, exposure));
+                    var made = new HashMap<Object, LazyOptional<Object>>();
+                    event.addCapability(exposure.id(), provider(entity, exposure, made));
+                    event.addListener(() -> {
+                        var gone = List.copyOf(made.values());
+                        made.clear();
+                        gone.forEach(LazyOptional::invalidate);
+                    });
                 }
             }
         }
     }
 
-    private static ICapabilityProvider provider(BlockEntity entity, Exposure exposure) {
-        Map<Object, LazyOptional<Object>> made = new HashMap<>();
+    private static ICapabilityProvider provider(BlockEntity entity, Exposure exposure,
+            Map<Object, LazyOptional<Object>> made) {
         return new ICapabilityProvider() {
             @Override
             @SuppressWarnings("unchecked")
@@ -535,5 +541,33 @@ public final class ForgePlatform implements Platform {
     @Override
     public java.nio.file.Path gameDir() {
         return net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get();
+    }
+
+    @Override
+    public boolean permits(Player player, BlockPos pos, BlockAction action) {
+        Level level = player.level();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        return switch (action) {
+            case BREAK -> {
+                var event = new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player,
+                        net.minecraftforge.common.util.Result.DEFAULT);
+                boolean cancelled = net.minecraftforge.event.level.BlockEvent.BreakEvent.BUS.post(event);
+                yield !cancelled && !event.getResult().isDenied();
+            }
+            case PLACE -> !net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent.BUS.post(
+                    new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(
+                            net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, pos),
+                            level.getBlockState(pos.below()), player));
+            case USE -> !net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock.BUS.post(
+                    new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, hand, pos, hit));
+        };
+    }
+
+    @Override
+    public void storagesChanged(BlockEntity entity) {
+        entity.invalidateCaps();
+        entity.reviveCaps();
     }
 }

@@ -9,7 +9,10 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -56,6 +59,11 @@ public final class ForgeHeld {
                 event.addCapability(ResourceLocation.fromNamespaceAndPath("barelycore", "fluid"),
                         provider(ForgeCapabilities.FLUID_HANDLER_ITEM, tankOf(stack, tank.capacity())));
             }
+        }
+        // Forge for this version leaves vanilla-style buckets without a fluid handler.
+        if (stack.getItem() instanceof BucketItem || stack.is(Items.MILK_BUCKET)) {
+            event.addCapability(ResourceLocation.fromNamespaceAndPath("barelycore", "bucket_fluid"),
+                    new FluidBucketWrapper(stack));
         }
     }
 

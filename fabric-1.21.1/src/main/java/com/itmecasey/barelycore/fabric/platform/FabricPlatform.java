@@ -1,5 +1,11 @@
 package com.itmecasey.barelycore.fabric.platform;
 
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFabric;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
@@ -309,5 +315,58 @@ public final class FabricPlatform implements Platform {
     @Override
     public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
         net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(block.get(), igniteOdds, burnOdds);
+    }
+
+    @Override
+    public boolean permits(Player player, BlockPos pos, BlockAction action) {
+        Level level = player.level();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        if (action == BlockAction.BREAK) {
+            return net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(
+                    level, player, pos, level.getBlockState(pos), level.getBlockEntity(pos));
+        }
+        return net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker().interact(player, level, hand, hit)
+                != net.minecraft.world.InteractionResult.FAIL;
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, Storage<FluidVariant>> views = new WeakHashMap<>();
+        FluidStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank tank) return tank.view(FabricStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, FabricStorageViews.FluidStorageView::new);
+            }
+        }, type.get());
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, EnergyStorage> views = new WeakHashMap<>();
+        EnergyStorage.SIDED.registerForBlockEntity((entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery battery) return battery.view(FabricStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, FabricStorageViews.EnergyStorageView::new);
+            }
+        }, type.get());
+    }
+
+    /** Nothing to drop: Fabric's lookups ask the block entity every time. */
+    @Override
+    public void storagesChanged(BlockEntity entity) {}
+
+    @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var storage = ContainerItemContext.ofSingleSlot(
+                InventoryStorage.of(new SimpleContainer(stack.copy()), null).getSlot(0)).find(FluidStorage.ITEM);
+        return storage == null ? null : BarelyCoreFabric.fluids(storage);
     }
 }

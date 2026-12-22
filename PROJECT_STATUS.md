@@ -80,3 +80,7 @@ Spend: none
 
 ## 2026.12.20
 - [x] Block break event can be cancelled on Forge 26.x: released; checked in game on Forge 26.3 through Barely Sorts (w:1)
+
+## 2026.12.21
+- [x] Late block break event, permission checks, changed-storage notice and custom storage views on 1.20.1 and 1.21.1: built and self-tested on 18 builds (w:3)
+- [ ] 2026.12.21 released on CurseForge and Maven (w:1)

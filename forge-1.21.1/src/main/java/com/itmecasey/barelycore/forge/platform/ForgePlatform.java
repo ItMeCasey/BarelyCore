@@ -1,5 +1,9 @@
 package com.itmecasey.barelycore.forge.platform;
 
+import net.minecraft.world.item.ItemStack;
+import java.util.WeakHashMap;
+import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraft.resources.ResourceKey;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.MinecraftForge;
@@ -154,14 +158,20 @@ public final class ForgePlatform implements Platform {
         synchronized (EXPOSURES) {
             for (Exposure exposure : EXPOSURES) {
                 if (entity.getType() == exposure.type().get()) {
-                    event.addCapability(exposure.id(), provider(entity, exposure));
+                    var made = new HashMap<Object, LazyOptional<Object>>();
+                    event.addCapability(exposure.id(), provider(entity, exposure, made));
+                    event.addListener(() -> {
+                        var gone = List.copyOf(made.values());
+                        made.clear();
+                        gone.forEach(LazyOptional::invalidate);
+                    });
                 }
             }
         }
     }
 
-    private static ICapabilityProvider provider(BlockEntity entity, Exposure exposure) {
-        Map<Object, LazyOptional<Object>> made = new HashMap<>();
+    private static ICapabilityProvider provider(BlockEntity entity, Exposure exposure,
+            Map<Object, LazyOptional<Object>> made) {
         return new ICapabilityProvider() {
             @Override
             @SuppressWarnings("unchecked")
@@ -430,5 +440,61 @@ public final class ForgePlatform implements Platform {
     @Override
     public java.nio.file.Path gameDir() {
         return net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get();
+    }
+
+    @Override
+    public boolean permits(Player player, BlockPos pos, BlockAction action) {
+        Level level = player.level();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                Direction.UP, pos, false);
+        var hand = InteractionHand.MAIN_HAND;
+        net.minecraftforge.eventbus.api.Event event = switch (action) {
+            case BREAK -> new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player);
+            case PLACE -> new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(
+                    net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, pos),
+                    level.getBlockState(pos.below()), player);
+            case USE -> new net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, hand, pos, hit);
+        };
+        return !net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(event);
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeFluidStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreFluidStorage> storage) {
+        Map<BarelyCoreFluidStorage, IFluidHandler> views = new WeakHashMap<>();
+        expose(type, "fluids", ForgeCapabilities.FLUID_HANDLER, (entity, side) -> {
+            BarelyCoreFluidStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreTank tank) return tank.view(ForgeStorageViews.Tank::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, ForgeStorageViews.FluidStorage::new);
+            }
+        });
+    }
+
+    @Override
+    public <T extends BlockEntity> void exposeEnergyStorage(Supplier<? extends BlockEntityType<T>> type,
+            BiFunction<? super T, Direction, ? extends BarelyCoreEnergyStorage> storage) {
+        Map<BarelyCoreEnergyStorage, IEnergyStorage> views = new WeakHashMap<>();
+        expose(type, "energy", ForgeCapabilities.ENERGY, (entity, side) -> {
+            BarelyCoreEnergyStorage found = storage.apply(entity, side);
+            if (found == null) return null;
+            if (found instanceof BarelyCoreBattery battery) return battery.view(ForgeStorageViews.Battery::new);
+            synchronized (views) {
+                return views.computeIfAbsent(found, ForgeStorageViews.EnergyStorageView::new);
+            }
+        });
+    }
+
+    @Override
+    public void storagesChanged(BlockEntity entity) {
+        entity.invalidateCaps();
+        entity.reviveCaps();
+    }
+
+    @Override
+    public BarelyCoreFluidStorage itemFluids(ItemStack stack) {
+        var handler = stack.copy().getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
+        return handler == null ? null : BarelyCoreForge.fluids(handler);
     }
 }

@@ -1,5 +1,8 @@
 package com.itmecasey.barelycore.neoforge.platform;
 
+import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStorage;
+import com.itmecasey.barelycore.api.storage.BarelyCoreEnergyCapabilities;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreNeoForge;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
@@ -92,6 +95,110 @@ final class NeoForgeStorageViews {
         @Override
         public boolean canReceive() {
             return true;
+        }
+    }
+
+    static final class FluidStorage implements IFluidHandler {
+        private final BarelyCoreFluidStorage storage;
+
+        FluidStorage(BarelyCoreFluidStorage storage) {
+            this.storage = storage;
+        }
+
+        @Override
+        public int getTanks() {
+            return storage.size();
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int index) {
+            return BarelyCoreNeoForge.toNeoForge(storage.getStack(index));
+        }
+
+        @Override
+        public int getTankCapacity(int index) {
+            int known = storage.capacity(index);
+            if (known >= 0) return known;
+            BarelyCoreFluidStack held = storage.getStack(index);
+            if (held.isEmpty()) return Integer.MAX_VALUE;
+            int space = storage.insert(new BarelyCoreFluidStack(held.fluid(), held.components(), Integer.MAX_VALUE), true);
+            return (int) Math.min(Integer.MAX_VALUE, (long) held.amount() + space);
+        }
+
+        @Override
+        public boolean isFluidValid(int index, FluidStack stack) {
+            if (stack.isEmpty()) return false;
+            BarelyCoreFluidStack offer = BarelyCoreNeoForge.fromNeoForge(stack);
+            BarelyCoreFluidStack held = storage.getStack(index);
+            if (!held.isEmpty() && held.fluid() == offer.fluid() && held.components().equals(offer.components())) {
+                return true;
+            }
+            return storage.insert(new BarelyCoreFluidStack(offer.fluid(), offer.components(), 1), true) > 0;
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return storage.insert(BarelyCoreNeoForge.fromNeoForge(resource), action.simulate());
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            if (resource.isEmpty()) return FluidStack.EMPTY;
+            for (int i = 0; i < storage.size(); i++) {
+                if (FluidStack.isSameFluidSameComponents(getFluidInTank(i), resource)) {
+                    return BarelyCoreNeoForge.toNeoForge(storage.extract(i, resource.getAmount(), action.simulate()));
+                }
+            }
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            if (maxDrain <= 0) return FluidStack.EMPTY;
+            for (int i = 0; i < storage.size(); i++) {
+                if (!storage.getStack(i).isEmpty()) {
+                    return BarelyCoreNeoForge.toNeoForge(storage.extract(i, maxDrain, action.simulate()));
+                }
+            }
+            return FluidStack.EMPTY;
+        }
+    }
+
+    static final class EnergyStorageView implements IEnergyStorage {
+        private final BarelyCoreEnergyStorage storage;
+
+        EnergyStorageView(BarelyCoreEnergyStorage storage) {
+            this.storage = storage;
+        }
+
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            return storage.insert(amount, simulate);
+        }
+
+        @Override
+        public int extractEnergy(int amount, boolean simulate) {
+            return storage.extract(amount, simulate);
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return storage.amount();
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return storage.capacity();
+        }
+
+        @Override
+        public boolean canExtract() {
+            return !(storage instanceof BarelyCoreEnergyCapabilities caps) || caps.canExtract();
+        }
+
+        @Override
+        public boolean canReceive() {
+            return !(storage instanceof BarelyCoreEnergyCapabilities caps) || caps.canReceive();
         }
     }
 }

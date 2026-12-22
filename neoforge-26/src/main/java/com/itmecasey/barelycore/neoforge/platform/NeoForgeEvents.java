@@ -52,7 +52,7 @@ public final class NeoForgeEvents {
             }
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) -> {
-            for (var listener : Events.RIGHT_CLICK_BLOCK) {
+            for (var listener : Events.acting(Events.RIGHT_CLICK_BLOCK)) {
                 var result = listener.onRightClick(event.getEntity(), event.getLevel(), event.getHand(), event.getHitVec());
                 if (result != net.minecraft.world.InteractionResult.PASS) {
                     event.setCancellationResult(result);
@@ -92,6 +92,15 @@ public final class NeoForgeEvents {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.block.BreakBlockEvent event) -> {
             if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
             for (var listener : Events.BLOCK_BREAK) {
+                if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
+                    event.setCanceled(true);
+                    break;
+                }
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, (net.neoforged.neoforge.event.level.block.BreakBlockEvent event) -> {
+            if (!(event.getLevel() instanceof net.minecraft.world.level.Level level)) return;
+            for (var listener : Events.acting(Events.BLOCK_BREAK_LATE)) {
                 if (listener.onBreak(level, event.getPlayer(), event.getPos(), event.getState())) {
                     event.setCanceled(true);
                     break;
