@@ -72,4 +72,5 @@ Spend: none
 - [x] Merged and released for Forge and NeoForge 1.20.1 (w:1)
 
 ## 2026.12.18
-- [~] Attack-entity event: built on one layer per loader family, not released, not tried in game (w:2)
+- [x] Attack-entity event built on all 22 builds and released: GitHub, droplet Maven, CurseForge Beta (w:2)
+- [ ] Attack-entity event tried in game (w:1)
