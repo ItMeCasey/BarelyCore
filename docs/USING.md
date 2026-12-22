@@ -61,6 +61,8 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
 | Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), item picked up, crafted or smelted, advancement earned, living death) | `event.BarelyCoreEvents` |
 | Asking whether a player may break, place or use a block (claim and protection mods) | `event.BarelyCorePermissions` |
+| A block drawn from what its block entity holds (26.x) | `look.LookBlockEntity`, `look.BlockLook`, `client.BarelyCoreClient.blockLook` |
+| Pipes, parts on their sides, networks through them (parts and networks: 26.x) | `pipe.PipeLayout`, `PipeSkin`, `SidePart`, `SideParts`, `SidePartHost`, `NetworkPipe`, `PipeNetworks` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`), `FloraBlocks` |
@@ -149,6 +151,29 @@ new BlockOverlays.Model(id("orb"), 1.0, new Vec3(0, 0.05 * Math.sin(time), 0), f
 ```
 
 The last value is `true` to draw it at full brightness. At most 128 overlay elements are drawn at once, nearest first.
+
+## Blocks that change their look, and pipes (26.x)
+
+A block entity can say what its block looks like: extend `look.LookBlockEntity`, return a `BlockLook` made of textured boxes
+and block models from `look()`, and call `lookChanged()` when it changes. On the client, name what it may use:
+
+```java
+BarelyCoreClient.blockLook(MyContent.VAT, id("block/vat"), List.of(id("block/vat_level_1")), List.of(id("block/vat_lid")));
+```
+
+The block still needs a block state file; its model only supplies the break particles. Override `saveForClients` to keep what
+players should not see out of what clients get.
+
+**Pipes.** `pipe.PipeLayout` works out the boxes of a pipe or a bundle and what a click hits; `PipeSkin` gives them textures.
+Do not write another layout. Pipes of all our mods look the same because they share this one.
+
+**Side parts.** A bus or terminal on a pipe is a `SidePart`: register its kind with `SidePartType.register`, place it with a
+`SidePartItem`, and name its models with `BarelyCoreClient.sidePartLook`. A pipe takes parts when its block entity implements
+`SidePartHost`; it then passes on use, ticks, drops, saves and removal to its `SideParts` and registers with
+`BarelyCoreClient.pipeLook`. Barely Storage's `StoragePipeBlock` and Barely Pipes' `ConduitBundleBlock` are the examples.
+
+**Networks through pipes.** The mod with the network calls `PipeNetworks.provide`; a pipe that carries it implements
+`NetworkPipe` and calls `PipeNetworks.changed` when it joins something else than before.
 
 ## Config screen
 

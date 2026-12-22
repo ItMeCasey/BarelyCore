@@ -32,6 +32,14 @@ public final class FloraCompat {
         return SoundEvents.AXE_STRIP;
     }
 
+    public static SoundEvent metalPlaceSound() {
+        return SoundEvents.METAL_PLACE;
+    }
+
+    public static SoundEvent metalBreakSound() {
+        return SoundEvents.METAL_BREAK;
+    }
+
     public static void registerCompostable(Item item, float chance) {
         ComposterBlock.COMPOSTABLES.put(item, chance);
     }

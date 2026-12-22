@@ -7,6 +7,7 @@ public final class BarelyCoreClientInit implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         FabricOverlayHooks.install();
+        FabricLooks.install();
         FabricClientPlatform.install();
         installDevHooks();
     }

@@ -64,6 +64,33 @@ public final class BarelyCoreClient {
         ClientPlatform.get().modelLayer(Objects.requireNonNull(location, "location"), Objects.requireNonNull(definition, "definition"));
     }
 
+    /**
+     * Draws a block from the {@link com.itmecasey.barelycore.api.look.BlockLook} its
+     * {@link com.itmecasey.barelycore.api.look.LookBlockEntity} gives. The block still needs a block state file, for
+     * resource checks; any model in it is ignored.
+     *
+     * @param particle the texture of its break particles
+     * @param textures every texture its looks use on boxes, such as {@code mymod:block/pipe_arm}
+     * @param models   every block model its looks use
+     */
+    public static void blockLook(Supplier<? extends Block> block, Identifier particle, java.util.Collection<Identifier> textures,
+            java.util.Collection<Identifier> models) {
+        com.itmecasey.barelycore.internal.client.look.LookSpec.add(Objects.requireNonNull(block, "block"),
+                Objects.requireNonNull(particle, "particle"), textures, models);
+    }
+
+    /** The same as {@link #blockLook} for a pipe that takes side parts: it can also draw the parts of every mod. */
+    public static void pipeLook(Supplier<? extends Block> block, Identifier particle, java.util.Collection<Identifier> textures,
+            java.util.Collection<Identifier> models) {
+        blockLook(block, particle, textures, models);
+        com.itmecasey.barelycore.internal.client.look.LookSpec.takesParts(block);
+    }
+
+    /** Names the box textures and block models a mod's {@link com.itmecasey.barelycore.api.pipe.SidePart}s use, for every pipe. */
+    public static void sidePartLook(java.util.Collection<Identifier> textures, java.util.Collection<Identifier> models) {
+        com.itmecasey.barelycore.internal.client.look.LookSpec.addPart(textures, models);
+    }
+
     /** Registers a key binding and runs {@code onPress} once for each press. */
     public static void keyMapping(KeyMapping mapping, Consumer<Minecraft> onPress) {
         Objects.requireNonNull(mapping, "mapping");

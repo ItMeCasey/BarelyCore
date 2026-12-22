@@ -31,6 +31,14 @@ public final class FloraCompat {
         return SoundEvents.AXE_STRIP.value();
     }
 
+    public static SoundEvent metalPlaceSound() {
+        return SoundEvents.METAL_PLACE;
+    }
+
+    public static SoundEvent metalBreakSound() {
+        return SoundEvents.METAL_BREAK;
+    }
+
     /** MC 26.3+ replaced ComposterBlock.COMPOSTABLES with data-driven DataComponents.COMPOSTABLE. */
     public static void registerCompostable(Item item, float chance) {
         // No-op at runtime; set DataComponents.COMPOSTABLE on the item definition in 26.3+.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.26 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
+
+- `PipeLayout`: where a pipe or a bundle of pipes is drawn and clicked, shared by Barely Pipes and Barely Storage. A straight pipe has no node; corners, splits, ends and lone pipes have one.
+- 26.x: `LookBlockEntity`: a block that is drawn from boxes, textures and block models its block entity picks, with nothing to write for a loader. Register it with `BarelyCoreClient.blockLook`.
+- 26.x: side parts. `SidePart` is a machine or screen on one side of a pipe, with its own contents, screen and drops. `SidePartHost` and `SideParts` let a pipe hold one on every side, `SidePartItem` places them, and breaking one leaves the pipe and the others.
+- 26.x: `NetworkPipe` and `PipeNetworks`: the pipes of one mod can carry the network of another without either needing the other.
+- 26.x: `BarelyCoreEvents.chunkLoaded`.
+
 ## 2026.12.25 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - `PopupWindow`: a window over a screen with widgets of its own. It has the title, close and color mode buttons of every other window, is dragged by its title bar and opens where it was left.

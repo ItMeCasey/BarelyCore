@@ -25,6 +25,8 @@ public final class Events {
     public static final List<Consumer<MinecraftServer>> SERVER_STARTED = new CopyOnWriteArrayList<>();
     public static final List<Consumer<MinecraftServer>> SERVER_STOPPING = new CopyOnWriteArrayList<>();
     public static final List<Consumer<MinecraftServer>> SERVER_TICK = new CopyOnWriteArrayList<>();
+    public static final List<BiConsumer<net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.LevelChunk>> CHUNK_LOADED =
+            new CopyOnWriteArrayList<>();
     public static final List<Consumer<ServerPlayer>> PLAYER_JOIN = new CopyOnWriteArrayList<>();
     public static final List<Consumer<ServerPlayer>> PLAYER_LEAVE = new CopyOnWriteArrayList<>();
     public static final List<BiConsumer<ServerPlayer, Boolean>> DATAPACK_SYNC = new CopyOnWriteArrayList<>();

@@ -31,4 +31,12 @@ public final class ClientCompat {
     public static InputConstants.Key keyboardKey(int code) {
         return InputConstants.Type.KEYBOARD.getOrCreate(code);
     }
+
+    /** A texture as a block face draws it: shaded, untinted, in the layer its transparency needs. */
+    public static net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo material(
+            net.minecraft.client.resources.model.sprite.Material.Baked material) {
+        var transparency = material.forceTranslucent() ? com.mojang.blaze3d.platform.Transparency.TRANSLUCENT
+                : material.sprite().contents().computeTransparency(0, 0, 1, 1);
+        return net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo.of(material, transparency, -1, null, 0);
+    }
 }

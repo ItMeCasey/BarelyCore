@@ -17,6 +17,8 @@ public final class FabricEvents {
                 Events.SERVER_STARTED.forEach(listener -> listener.accept(server)));
         ServerLifecycleEvents.SERVER_STOPPING.register(server ->
                 Events.SERVER_STOPPING.forEach(listener -> listener.accept(server)));
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_LOAD.register((level, chunk, created) ->
+                Events.CHUNK_LOADED.forEach(listener -> listener.accept(level, chunk)));
         ServerTickEvents.END_SERVER_TICK.register(server ->
                 Events.SERVER_TICK.forEach(listener -> listener.accept(server)));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->

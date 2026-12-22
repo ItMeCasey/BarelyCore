@@ -121,3 +121,13 @@ Spend: none
 - [x] API lists of the 1.19.2 and 1.19.4 builds; the API check accepts a gained interface and still fails on a real break (w:1)
 - [ ] Wiki: PopupWindow, the new strip, sides only and overlay models (w:1)
 - [x] Released as 2026.12.25 on GitHub (Latest), Maven and CurseForge (18 files marked Release) (w:1)
+
+## Pipes shared by Barely Pipes and Barely Storage (2026.12.26)
+- [x] PipeLayout on every build from 1.20.1 up, with unit tests; straight pipes without a node (w:3)
+- [x] LookBlockEntity: blocks drawn from what their block entity picks, on NeoForge, Forge and Fabric 26.x (w:4)
+- [x] Side parts and networks through pipes of other mods on 26.x, used by both mods (w:4)
+- [x] All 18 builds from 1.20.1 up compile and pass unit tests, and no public API is lost (w:2)
+- [~] Seen in game on NeoForge 26.3; Forge 26.3 checked on a server only, Fabric and the other versions not yet in a game (w:2)
+- [ ] Looks and side parts on 1.21.1 and 1.20.1, with the Barely Storage builds for them (w:4)
+- [ ] Wiki: looks, side parts and networks through pipes (w:1)
+- [ ] Released on GitHub, Maven and CurseForge (w:1)
