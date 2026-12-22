@@ -23,7 +23,9 @@ public final class ShowcaseTour {
     private static ShowcaseStorage storage;
     private static ShowcaseColors colors;
     private static ShowcaseConfig config;
+    private static ShowcaseWindow window;
     private static int idle;
+    private static int waited;
     private static int wait;
     private static boolean loading;
     private static boolean planned;
@@ -69,6 +71,10 @@ public final class ShowcaseTour {
                 planned = true;
                 plan(minecraft);
             }
+            if (!planned && ++waited % 200 == 0) {
+                LOGGER.info("BARELYCORE-SHOTS waiting: level {} player {} screen {}", minecraft.level != null, minecraft.player != null,
+                        Mc.screen(minecraft));
+            }
             return;
         }
         if (--wait > 0) {
@@ -113,7 +119,118 @@ public final class ShowcaseTour {
     /** An enum for the config screen shot. */
     public enum DevMode { OUTLINE, FILLED, STRIPED }
 
+    /** Only the window page: run with {@code BARELYCORE_SHOTS=window}. */
+    private static void planWindow(Minecraft minecraft, boolean alone) {
+        String[] themes = alone ? new String[] {"dark", "light", "monolith"} : new String[] {"light", "dark"};
+        // The advancement toast and chat line of the overlay checks are gone by then.
+        STEPS.add(() -> wait = 260);
+        for (String theme : themes) {
+            STEPS.add(() -> {
+                Themes.select(theme);
+                window = new ShowcaseWindow(minecraft.player.getInventory());
+                Mc.setScreen(minecraft, window);
+            });
+            if (theme.equals(themes[0])) {
+                STEPS.add(ShowcaseTour::windowChecks);
+            }
+            STEPS.add(() -> {
+                Rect toggle = window.sidePanel.toggleArea();
+                Mc.click(window, toggle.x() + 6, toggle.y() + 6);
+                hoverSlot(1);
+            });
+            STEPS.add(() -> shot(theme + "_window_empty_slot"));
+            STEPS.add(() -> hoverSlot(0));
+            STEPS.add(() -> shot(theme + "_window_used_slot"));
+            STEPS.add(() -> {
+                window.preview.open();
+                window.hoverX = window.preview.left() + window.preview.windowWidth() - 9;
+                window.hoverY = window.preview.top() + 10;
+            });
+            STEPS.add(() -> shot(theme + "_window_over"));
+        }
+        for (boolean night : new boolean[] {false, true}) {
+            STEPS.add(() -> {
+                Themes.select("light");
+                Mc.setScreen(minecraft, null);
+                var server = minecraft.getSingleplayerServer();
+                server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                        night ? "time set midnight" : "time set noon"));
+                wait = 60;
+            });
+            STEPS.add(() -> shot(night ? "models_night" : "models_day"));
+        }
+    }
+
+    private static void hoverSlot(int slot) {
+        Rect box = ShowcaseWindow.STRIP.slot(slot).move(window.panelLeft(), window.panelTop());
+        window.hoverX = box.x() + 8;
+        window.hoverY = box.y() + 8;
+    }
+
+    private static void windowChecks() {
+        Rect area = window.strip.area();
+        check("strip level with the window", area.y() == window.panelTop());
+        check("strip 2 px from the window", area.x() == window.panelLeft() + window.panelWidth() + 2);
+        Rect full = ShowcaseWindow.STRIP.slot(0).move(window.panelLeft(), window.panelTop());
+        Rect empty = ShowcaseWindow.STRIP.slot(1).move(window.panelLeft(), window.panelTop());
+        var used = window.strip.tooltip(full.x() + 5, full.y() + 5);
+        check("used slot names its card first", used.size() == 3 && used.get(0).getString().equals("Ender Pearl"));
+        check("empty slot lists what fits", window.strip.tooltip(empty.x() + 5, empty.y() + 5).size() == 3);
+        check("strip lets clicks through", !window.strip.isMouseOver(full.x() + 5, full.y() + 5));
+        check("strip counts as inside", !window.outside(full.x() + 5, full.y() + 5));
+        Rect toggle = window.sidePanel.toggleArea();
+        Mc.click(window, toggle.x() + 6, toggle.y() + 6);
+        Rect side = window.sidePanel.windowArea();
+        check("sides window is small", side.width() == 48 && side.height() == 48);
+        var bottom = com.itmecasey.barelycore.api.layout.FaceLabel.BOTTOM;
+        Rect face = com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout.sidesOnly().face(bottom).move(side.x(), side.y());
+        Mc.click(window, face.x() + 5, face.y() + 5);
+        check("side cycles", window.faces.state(bottom) == com.itmecasey.barelycore.api.gui.FaceState.IMPORT);
+        window.faces.reset();
+        Mc.click(window, toggle.x() + 6, toggle.y() + 6);
+
+        Mc.click(window, window.opener.getX() + 6, window.opener.getY() + 6);
+        var preview = window.preview;
+        check("window opens", preview.isOpen());
+        int left = preview.left();
+        int top = preview.top();
+        int button = preview.start.getX();
+        Mc.drag(window, left + 50, top + 6, left + 70, top + 16);
+        check("window drags", preview.left() == left + 20 && preview.top() == top + 10 && preview.start.getX() == button + 20);
+        check("screen under it stays", window.opener.getX() == window.panelLeft() + 8);
+        Mc.click(window, preview.start.getX() + 6, preview.start.getY() + 6);
+        Mc.release(window, preview.start.getX() + 6, preview.start.getY() + 6);
+        check("window button", preview.started == 1);
+        Mc.click(window, preview.amount.getX() + 4, preview.amount.getY() + 4);
+        Mc.release(window, preview.amount.getX() + 4, preview.amount.getY() + 4);
+        Mc.type(window, "12e");
+        check("window text field", preview.amount.getValue().equals("12e") && preview.isOpen());
+        Mc.click(window, window.opener.getX() + 6, window.opener.getY() + 6);
+        check("nothing under it is clicked", preview.isOpen() && preview.amount.getValue().equals("12e"));
+        Mc.click(window, preview.left() + preview.windowWidth() - 9, preview.top() + 10);
+        check("window close button", !preview.isOpen() && window.closed == 1);
+        preview.open();
+        check("window place remembered", preview.left() == left + 20 && preview.top() == top + 10);
+        for (int click = 0; click < 2; click++) {
+            Mc.click(window, preview.left() + 50, preview.top() + 6);
+            Mc.release(window, preview.left() + 50, preview.top() + 6);
+        }
+        check("window double click centers", preview.left() == (window.width - preview.windowWidth()) / 2
+                && preview.top() == (window.height - preview.windowHeight()) / 2);
+        preview.close();
+    }
+
     private static void plan(Minecraft minecraft) {
+        boolean windowOnly = System.getenv("BARELYCORE_SHOTS").equals("window");
+        planWindow(minecraft, windowOnly);
+        if (windowOnly) {
+            STEPS.add(() -> {
+                Themes.select("light");
+                LOGGER.info("BARELYCORE-SHOTS DONE");
+                minecraft.stop();
+            });
+            return;
+        }
         for (String theme : new String[] {"light", "medium", "dark"}) {
             STEPS.add(() -> {
                 Themes.select(theme);

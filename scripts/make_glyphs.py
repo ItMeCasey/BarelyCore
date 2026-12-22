@@ -850,6 +850,13 @@ def person(p):
     p.rect(1, 9.4, 15, 20, radius=5)
 
 
+def anvil(p):
+    p.rect(4.4, 1.6, 16, 6.2, radius=0.6)
+    p.poly((0, 2.4), (5, 2.4), (5, 6.6))
+    p.poly((5.4, 6), (15, 6), (12.4, 9), (12.4, 11.4), (7, 11.4), (7, 9))
+    p.rect(3.6, 11.2, 15.6, 14.8, radius=0.6)
+
+
 def person_add(p):
     p.dot(6, 4.2, 3.8)
     p.rect(0, 9, 12, 20, radius=4.4)
@@ -1013,6 +1020,7 @@ ICONS = [
     ("history", history),
     ("home", home),
     ("key", key),
+    ("anvil", anvil),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent

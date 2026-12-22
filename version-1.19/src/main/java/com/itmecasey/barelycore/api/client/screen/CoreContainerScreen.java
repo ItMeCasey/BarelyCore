@@ -8,6 +8,7 @@ import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Popup;
+import com.itmecasey.barelycore.api.client.widget.PopupWindow;
 import com.itmecasey.barelycore.api.client.widget.SidePanel;
 import com.itmecasey.barelycore.api.client.widget.ThemeButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
@@ -27,6 +28,7 @@ import com.itmecasey.barelycore.internal.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -46,9 +48,10 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         implements SidePanelHost {
     private final List<Supplier<Rect>> areas = new ArrayList<>();
     private CoreWidget pressed;
+    private boolean windowOpen;
     /** When the title bar was last pressed, to tell a double click. */
     private long titleClick;
-    private int buttonY;
+    private boolean hasSettings;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
         @Override
         public int screenWidth() {
@@ -104,10 +107,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         this.inventoryLabelY = height - 94;
     }
 
-    /**
-     * The inside of this screen's settings menu, or null for none. With one, a hamburger button tops the column left of
-     * the screen and the color mode button goes under it; without, the color mode button is on top.
-     */
+    /** The inside of this screen's settings menu, or null for none. Its button is at the left end of the title bar. */
     protected SidePanel.Content settings() {
         return null;
     }
@@ -148,12 +148,6 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         return true;
     }
 
-    private int nextButtonY() {
-        int y = buttonY;
-        buttonY += SidePanel.TOGGLE + Dock.GAP;
-        return y;
-    }
-
     /** Add widgets here; {@link #panelLeft()} and {@link #panelTop()} are set. */
     protected void initWidgets() {
     }
@@ -174,7 +168,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
 
     /** The title; coordinates are relative to the panel. */
     protected void drawLabels(Canvas canvas, int mouseX, int mouseY) {
-        ThemeArt.title(canvas, title, titleLabelX, titleLabelY);
+        ThemeArt.title(canvas, title, titleLabelX + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), titleLabelY);
     }
 
     /** A click no widget used, before the slots see it. */
@@ -235,6 +229,25 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         return targets;
     }
 
+    /** Whether a widget shows its own tooltip here instead of that of the item in the slot. */
+    private boolean slotTooltipReplaced(int mouseX, int mouseY) {
+        for (GuiEventListener child : children()) {
+            if (child instanceof HoverInfo info && info.replacesSlotTooltip() && !info.tooltip(mouseX, mouseY).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The keyboard goes back to the screen when a window over it closes. */
+    private void watchWindow(Popup popup) {
+        boolean open = popup instanceof PopupWindow;
+        if (windowOpen != open) {
+            setFocused(null);
+            windowOpen = open;
+        }
+    }
+
     private Popup openPopup() {
         for (GuiEventListener child : children()) {
             if (child instanceof Popup popup && popup.isOpen()) {
@@ -251,15 +264,18 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         areas.clear();
         ThemeStore.opened();
         mover.restore();
-        buttonY = topPos;
+        int headerY = topPos + 4;
+        int closeX = leftPos + imageWidth - GlyphButton.SIZE - 3;
         SidePanel.Content settings = settings();
-        if (settings != null) {
-            Dock dock = Dock.beside(leftPos, imageWidth, rightExtra(), settings.width(), SidePanel.TOGGLE);
-            addRenderableWidget(new SidePanel(dock, nextButtonY(), topPos, Glyph.MENU,
+        hasSettings = settings != null;
+        if (hasSettings) {
+            Dock window = Dock.beside(leftPos, imageWidth, rightExtra(), settings.width(), SidePanel.TOGGLE);
+            Dock dock = new Dock(window.left(), leftPos + 4, window.windowX());
+            addRenderableWidget(new SidePanel(dock, headerY, topPos, Glyph.MENU,
                     Component.translatable("gui.barelycore.settings"), settings));
         }
-        addRenderableWidget(new ThemeButton(leftPos - Dock.GAP - SidePanel.TOGGLE, nextButtonY(), SidePanel.TOGGLE));
-        addRenderableWidget(GlyphButton.plain(leftPos + imageWidth - GlyphButton.SIZE - 3, topPos + 4, GlyphButton.SIZE,
+        addRenderableWidget(new ThemeButton(closeX - Dock.GAP - GlyphButton.SIZE, headerY, GlyphButton.SIZE));
+        addRenderableWidget(GlyphButton.plain(closeX, headerY, GlyphButton.SIZE,
                 Glyph.MODE_BLOCKED, () -> false, this::onClose, Component.translatable("gui.barelycore.close")));
         initWidgets();
     }
@@ -268,9 +284,10 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         updateWidgets();
         Popup popup = openPopup();
+        watchWindow(popup);
         // Under an open popup nothing is hovered, so no tooltip or highlight shows through it.
         renderContents(graphics, popup == null ? mouseX : -1000, popup == null ? mouseY : -1000, partialTick);
-        if (popup == null) {
+        if (popup == null && !slotTooltipReplaced(mouseX, mouseY)) {
             renderTooltip(graphics, mouseX, mouseY);
         }
         drawOverlay(graphics, popup, mouseX, mouseY);
@@ -319,7 +336,14 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         Popup popup = openPopup();
         if (popup != null) {
             pressed = null;
-            popup.clickPopup(mouseX, mouseY, MouseKeys.of(button));
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(mouseX, mouseY) : null;
+            if (inside == null) {
+                popup.clickPopup(mouseX, mouseY, MouseKeys.of(button));
+                return true;
+            }
+            pressed = inside instanceof CoreWidget core ? core : null;
+            setFocused(inside);
+            inside.mouseClicked(mouseX, mouseY, button);
             return true;
         }
         GuiEventListener widget = getChildAt(mouseX, mouseY).orElse(null);
@@ -343,13 +367,16 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
             titleClick = 0;
             return true;
         }
+        if (openPopup() instanceof PopupWindow window && window.dragTitle(mouseX, mouseY)) {
+            return true;
+        }
         return pressed != null ? pressed.mouseDragged(mouseX, mouseY, button, dx, dy)
                 : super.mouseDragged(mouseX, mouseY, button, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (mover.release()) {
+        if (mover.release() || openPopup() instanceof PopupWindow window && window.releaseTitle()) {
             return true;
         }
         if (pressed != null) {
@@ -363,7 +390,11 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
     protected boolean wheelOnWidget(double x, double y, double amount) {
         Popup popup = openPopup();
         if (popup != null) {
-            popup.scrollPopup(amount);
+            if (popup instanceof PopupWindow window && window.widgetAt(x, y) instanceof CoreWidget inside) {
+                inside.mouseScrolled(x, y, 0.0, amount);
+            } else {
+                popup.scrollPopup(amount);
+            }
             return true;
         }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
@@ -377,6 +408,8 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         if (popup != null) {
             if (escape) {
                 popup.close();
+            } else if (popup instanceof PopupWindow && getFocused() != null) {
+                getFocused().keyPressed(keyCode, scanCode, modifiers);
             }
             return true;
         }

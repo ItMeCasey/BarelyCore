@@ -5,7 +5,7 @@ import com.itmecasey.barelycore.api.client.MouseKey;
 
 /**
  * A widget that can open something over the rest of the screen. While it is open the screen draws it last and gives it
- * every click; Escape closes it.
+ * every click; Escape closes it. For a window with widgets of its own, extend {@link PopupWindow}.
  */
 public interface Popup {
     boolean isOpen();

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.25 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
+
+- `PopupWindow`: a window over a screen with widgets of its own. It has the title, close and color mode buttons of every other window, is dragged by its title bar and opens where it was left.
+- `UpgradeStripLayout.beside`: an upgrade strip level with the top of its window and 2 pixels from it. An `UpgradeStrip` made with the lists of what fits names those items in a tooltip on each slot. The older strip stays where it was.
+- `SideConfig` made from `SideConfig.Sides` shows only the six sides.
+- 1.20.1 and 1.21.1: the color mode button is now left of the close button and the settings button at the left end of the title bar, as on 26.x.
+- 26.x: `BlockOverlays.Model` draws an item model that needs no item, at any place around a block, with the block's light or at full brightness.
+- New glyph: `ANVIL`.
+
 ## 2026.12.24 (Forge 1.19.2, 1.19.4, 1.20.1 and 1.21.1, NeoForge 1.20.1 and 1.21.1)
 
 - Fixed: `BarelyCoreTransfers.fluids(player, hand)` did not put the emptied or filled bucket back in the hand, so a full bucket stayed full after its fluid was taken. It now swaps the item, also when a stack of buckets is held.

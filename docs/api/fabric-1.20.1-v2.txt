@@ -18,6 +18,16 @@ class com.itmecasey.barelycore.api.client.screen.CoreScreen$1 implements com.itm
 class com.itmecasey.barelycore.api.client.screen.CoreScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int top();
 class com.itmecasey.barelycore.api.client.screen.CoreScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public java.lang.String key();
 class com.itmecasey.barelycore.api.client.screen.CoreScreen$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public void shift(int, int);
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int left();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int panelHeight();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int panelWidth();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int rightExtra();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int screenHeight();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int screenWidth();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public int top();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public java.lang.String key();
+class com.itmecasey.barelycore.api.client.widget.PopupWindow$1 implements com.itmecasey.barelycore.internal.ScreenMover$Target :: public void shift(int, int);
 class com.itmecasey.barelycore.api.client.widget.SideConfig$1
 class com.itmecasey.barelycore.api.compat.BarelyCoreFabric$1 implements com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage
 class com.itmecasey.barelycore.api.compat.BarelyCoreFabric$1 implements com.itmecasey.barelycore.api.compat.BarelyCoreItemStorage :: public int size();
@@ -130,6 +140,26 @@ public abstract class com.itmecasey.barelycore.api.client.widget.LabeledToggle e
 public abstract class com.itmecasey.barelycore.api.client.widget.LabeledToggle extends com.itmecasey.barelycore.api.client.CoreButton :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.widget.LabeledToggle extends com.itmecasey.barelycore.api.client.CoreButton :: protected void press();
 public abstract class com.itmecasey.barelycore.api.client.widget.LabeledToggle extends com.itmecasey.barelycore.api.client.CoreButton :: public static final int HEIGHT;
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected com.itmecasey.barelycore.api.client.widget.PopupWindow(int, int, net.minecraft.class_2561);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected final <T extends net.minecraft.class_339> T add(T);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected void drawContents(com.itmecasey.barelycore.api.client.Canvas, int, int);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected void initWidgets();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: protected void onClosed();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public boolean isOpen();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final boolean dragTitle(double, double);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final boolean releaseTitle();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final int left();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final int top();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final int windowHeight();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final int windowWidth();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public final net.minecraft.class_339 widgetAt(double, double);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void clickPopup(double, double, com.itmecasey.barelycore.api.client.MouseKey);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void close();
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void drawPopup(com.itmecasey.barelycore.api.client.Canvas, int, int);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void moveTo(int, int);
+public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void open();
 public class com.itmecasey.barelycore.api.client.SearchBox extends com.itmecasey.barelycore.api.client.TextField
 public class com.itmecasey.barelycore.api.client.SearchBox extends com.itmecasey.barelycore.api.client.TextField :: public com.itmecasey.barelycore.api.client.SearchBox(int, int, int, java.util.function.Consumer<java.lang.String>);
 public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft.class_342
@@ -283,6 +313,7 @@ public class com.itmecasey.barelycore.api.client.widget.SectionHeader extends co
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public com.itmecasey.barelycore.api.client.widget.SideConfig(com.itmecasey.barelycore.api.client.widget.SideConfig$Model);
+public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public com.itmecasey.barelycore.api.client.widget.SideConfig(com.itmecasey.barelycore.api.client.widget.SideConfig$Sides);
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public int height();
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public int width();
 public class com.itmecasey.barelycore.api.client.widget.SideConfig implements com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public java.util.List<net.minecraft.class_2561> tooltip(int, int);
@@ -326,12 +357,17 @@ public class com.itmecasey.barelycore.api.client.widget.ToggleGlyphButton extend
 public class com.itmecasey.barelycore.api.client.widget.ToggleGlyphButton extends com.itmecasey.barelycore.api.client.CoreButton :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.widget.ToggleGlyphButton extends com.itmecasey.barelycore.api.client.CoreButton :: protected void press();
 public class com.itmecasey.barelycore.api.client.widget.ToggleGlyphButton extends com.itmecasey.barelycore.api.client.CoreButton :: public com.itmecasey.barelycore.api.client.widget.ToggleGlyphButton(int, int, int, java.util.function.BooleanSupplier, com.itmecasey.barelycore.api.gui.Glyph, com.itmecasey.barelycore.api.gui.Glyph, net.minecraft.class_2561, net.minecraft.class_2561, java.lang.Runnable);
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.client.widget.UpgradeStrip(int, int, com.itmecasey.barelycore.api.layout.UpgradeStripLayout, java.util.function.IntPredicate, java.util.List<net.minecraft.class_1799>);
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.layout.Rect area();
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public void method_46419(int);
-public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget :: public void method_46421(int);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: protected void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public boolean method_25405(double, double);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public boolean replacesSlotTooltip();
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public com.itmecasey.barelycore.api.client.widget.UpgradeStrip(int, int, com.itmecasey.barelycore.api.layout.UpgradeStripLayout, java.util.function.IntFunction<net.minecraft.class_1799>, java.util.function.IntFunction<java.util.List<net.minecraft.class_1799>>);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public com.itmecasey.barelycore.api.client.widget.UpgradeStrip(int, int, com.itmecasey.barelycore.api.layout.UpgradeStripLayout, java.util.function.IntPredicate, java.util.List<net.minecraft.class_1799>);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public com.itmecasey.barelycore.api.layout.Rect area();
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public java.util.List<com.itmecasey.barelycore.api.layout.Rect> areas();
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public java.util.List<net.minecraft.class_2561> tooltip(int, int);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void method_46419(int);
+public class com.itmecasey.barelycore.api.client.widget.UpgradeStrip extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.HoverInfo,com.itmecasey.barelycore.api.client.widget.ExtraArea :: public void method_46421(int);
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected boolean scroll(double);
@@ -383,6 +419,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void sma
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void text(net.minecraft.class_2561, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void texture(java.lang.String, java.lang.String, int, int, int, int, int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.class_2561>, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void widget(net.minecraft.class_339, int, int);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey>
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey[] values();
@@ -1034,6 +1071,7 @@ public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Reco
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACTION_COPY;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ACTION_RESET;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph AIR;
+public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ANVIL;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_DOWN;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_LEFT;
 public final class com.itmecasey.barelycore.api.gui.Glyph extends java.lang.Record :: public static final com.itmecasey.barelycore.api.gui.Glyph ARROW_RIGHT;
@@ -1227,9 +1265,12 @@ public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: p
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public com.itmecasey.barelycore.api.layout.Rect tab(int);
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int cubeX();
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int cubeY();
+public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int height();
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int tabCount();
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int tabSize();
+public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public int width();
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public java.util.List<com.itmecasey.barelycore.api.layout.Rect> clickable();
+public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public static com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout sidesOnly();
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public static final int BUTTON;
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public static final int CELL;
 public final class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout :: public static final int FACE;
@@ -1279,6 +1320,7 @@ public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: pub
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public com.itmecasey.barelycore.api.layout.UpgradeStripLayout(int, int);
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public int right();
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public int slotCount();
+public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static com.itmecasey.barelycore.api.layout.UpgradeStripLayout beside(int, int);
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int BUTTON;
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int SLOT;
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int WIDTH;
@@ -1543,6 +1585,7 @@ public interface com.itmecasey.barelycore.api.client.widget.ExtraArea
 public interface com.itmecasey.barelycore.api.client.widget.ExtraArea :: public abstract java.util.List<com.itmecasey.barelycore.api.layout.Rect> areas();
 public interface com.itmecasey.barelycore.api.client.widget.HoverInfo
 public interface com.itmecasey.barelycore.api.client.widget.HoverInfo :: public abstract java.util.List<net.minecraft.class_2561> tooltip(int, int);
+public interface com.itmecasey.barelycore.api.client.widget.HoverInfo :: public default boolean replacesSlotTooltip();
 public interface com.itmecasey.barelycore.api.client.widget.ItemGrid$Click
 public interface com.itmecasey.barelycore.api.client.widget.ItemGrid$Click :: public abstract void on(int, com.itmecasey.barelycore.api.client.MouseKey);
 public interface com.itmecasey.barelycore.api.client.widget.Popup
@@ -1555,20 +1598,24 @@ public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public abstract int height();
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int, int);
 public interface com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public default boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract boolean autoExport();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract boolean autoImport();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract com.itmecasey.barelycore.api.gui.FaceState state(com.itmecasey.barelycore.api.layout.FaceLabel);
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract int tab();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract java.util.List<com.itmecasey.barelycore.api.gui.Glyph> tabs();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void allOff();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void copyToAll();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void cycle(com.itmecasey.barelycore.api.layout.FaceLabel, boolean);
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void reset();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void selectTab(int);
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void toggleAutoExport();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public abstract void toggleAutoImport();
-public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model :: public default net.minecraft.class_1799 neighbor(com.itmecasey.barelycore.api.layout.FaceLabel);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract boolean autoExport();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract boolean autoImport();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract com.itmecasey.barelycore.api.gui.FaceState state(com.itmecasey.barelycore.api.layout.FaceLabel);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract int tab();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract java.util.List<com.itmecasey.barelycore.api.gui.Glyph> tabs();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void allOff();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void copyToAll();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void cycle(com.itmecasey.barelycore.api.layout.FaceLabel, boolean);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void reset();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void selectTab(int);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void toggleAutoExport();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void toggleAutoImport();
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Model extends com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public default net.minecraft.class_1799 neighbor(com.itmecasey.barelycore.api.layout.FaceLabel);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Sides
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract com.itmecasey.barelycore.api.gui.FaceState state(com.itmecasey.barelycore.api.layout.FaceLabel);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public abstract void cycle(com.itmecasey.barelycore.api.layout.FaceLabel, boolean);
+public interface com.itmecasey.barelycore.api.client.widget.SideConfig$Sides :: public default net.minecraft.class_1799 neighbor(com.itmecasey.barelycore.api.layout.FaceLabel);
 public interface com.itmecasey.barelycore.api.client.widget.SidePanel$Content
 public interface com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public abstract int height();
 public interface com.itmecasey.barelycore.api.client.widget.SidePanel$Content :: public abstract int width();

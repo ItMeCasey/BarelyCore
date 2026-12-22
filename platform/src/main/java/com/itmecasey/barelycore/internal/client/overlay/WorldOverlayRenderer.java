@@ -73,6 +73,14 @@ public final class WorldOverlayRenderer {
                     remaining--;
                     continue;
                 }
+                if (element instanceof BlockOverlays.Model model) {
+                    var middle = Vec3.atCenterOf(pos).add(entry.offset()).add(model.offset());
+                    if (camera.cullFrustum != null && !camera.cullFrustum.isVisible(
+                            AABB.ofSize(middle, 2 * model.size(), 2 * model.size(), 2 * model.size()))) continue;
+                    model(level, stack, collector, camera.pos, middle, model);
+                    remaining--;
+                    continue;
+                }
                 var face = entry.face();
                 var anchor = Vec3.atCenterOf(pos).add(entry.offset());
                 if (face != null) {
@@ -98,6 +106,7 @@ public final class WorldOverlayRenderer {
                                 canvas.quad(-width / 2, -height / 2, width * bar.fraction(), height, bar.color());
                             }
                         }
+                        case BlockOverlays.Model ignored -> throw new AssertionError();
                         case BlockOverlays.Outline ignored -> throw new AssertionError();
                         case BlockOverlays.OutlineGroup ignored -> throw new AssertionError();
                     }
@@ -107,6 +116,22 @@ public final class WorldOverlayRenderer {
                 }
             }
         }
+    }
+
+    /** The model with its axes on the world's. A plain stack carries the model id, so it needs no item of its own. */
+    private static void model(ClientLevel level, PoseStack stack, SubmitNodeCollector collector, Vec3 camera,
+                              Vec3 middle, BlockOverlays.Model model) {
+        ItemStack carrier = new ItemStack(net.minecraft.world.item.Items.STONE);
+        carrier.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, model.id());
+        ItemStackRenderState state = new ItemStackRenderState();
+        Minecraft.getInstance().getItemModelResolver().updateForTopItem(state, carrier, ItemDisplayContext.NONE, level, null, 0);
+        int light = model.fullBright() ? FULL_BRIGHT : ClientCompat.light(level, BlockPos.containing(middle));
+        float size = (float) model.size();
+        stack.pushPose();
+        stack.translate(middle.x - camera.x, middle.y - camera.y, middle.z - camera.z);
+        stack.scale(size, size, size);
+        state.submit(stack, collector, light, OverlayTexture.NO_OVERLAY, 0);
+        stack.popPose();
     }
 
     private static double extent(Canvas canvas, BlockOverlays.Element element) {

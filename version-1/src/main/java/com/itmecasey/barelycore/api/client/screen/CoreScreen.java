@@ -9,6 +9,7 @@ import com.itmecasey.barelycore.api.client.widget.ExtraArea;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Popup;
+import com.itmecasey.barelycore.api.client.widget.PopupWindow;
 import com.itmecasey.barelycore.api.client.widget.SidePanel;
 import com.itmecasey.barelycore.api.client.widget.ThemeButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
@@ -37,8 +39,9 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     private final int panelHeight;
     private int left;
     private int top;
-    private int buttonY;
+    private boolean hasSettings;
     private CoreWidget pressed;
+    private boolean windowOpen;
     /** When the title bar was last pressed, to tell a double click. */
     private long titleClick;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
@@ -111,7 +114,7 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     /** The panel and title; call super and draw on top. Screen coordinates. */
     protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         Panels.panel(canvas, left, top, panelWidth, panelHeight);
-        ThemeArt.title(canvas, title, left + 8, top + 6);
+        ThemeArt.title(canvas, title, left + 8 + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), top + 6);
     }
 
     public final int panelLeft() {
@@ -162,12 +165,6 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
         return super.addRenderableOnly(renderable);
     }
 
-    private int nextButtonY() {
-        int y = buttonY;
-        buttonY += SidePanel.TOGGLE + Dock.GAP;
-        return y;
-    }
-
     @Override
     protected void init() {
         mover.clear();
@@ -175,17 +172,29 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
         left = (width - panelWidth) / 2;
         top = (height - panelHeight) / 2;
         mover.restore();
-        buttonY = top;
+        int headerY = top + 4;
+        int closeX = left + panelWidth - GlyphButton.SIZE - 3;
         SidePanel.Content settings = settings();
-        if (settings != null) {
-            Dock dock = Dock.beside(left, panelWidth, 0, settings.width(), SidePanel.TOGGLE);
-            addRenderableWidget(new SidePanel(dock, nextButtonY(), top, Glyph.MENU,
+        hasSettings = settings != null;
+        if (hasSettings) {
+            Dock window = Dock.beside(left, panelWidth, 0, settings.width(), SidePanel.TOGGLE);
+            Dock dock = new Dock(window.left(), left + 4, window.windowX());
+            addRenderableWidget(new SidePanel(dock, headerY, top, Glyph.MENU,
                     Component.translatable("gui.barelycore.settings"), settings));
         }
-        addRenderableWidget(new ThemeButton(left - Dock.GAP - SidePanel.TOGGLE, nextButtonY(), SidePanel.TOGGLE));
-        addRenderableWidget(GlyphButton.plain(left + panelWidth - GlyphButton.SIZE - 3, top + 4, GlyphButton.SIZE,
+        addRenderableWidget(new ThemeButton(closeX - Dock.GAP - GlyphButton.SIZE, headerY, GlyphButton.SIZE));
+        addRenderableWidget(GlyphButton.plain(closeX, headerY, GlyphButton.SIZE,
                 Glyph.MODE_BLOCKED, () -> false, this::onClose, Component.translatable("gui.barelycore.close")));
         initWidgets();
+    }
+
+    /** The keyboard goes back to the screen when a window over it closes. */
+    private void watchWindow(Popup popup) {
+        boolean open = popup instanceof PopupWindow;
+        if (windowOpen != open) {
+            setFocused(null);
+            windowOpen = open;
+        }
     }
 
     private Popup openPopup() {
@@ -208,6 +217,7 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         updateWidgets();
         Popup popup = openPopup();
+        watchWindow(popup);
         super.render(graphics, popup == null ? mouseX : -1000, popup == null ? mouseY : -1000, partialTick);
         drawOverlay(graphics, popup, mouseX, mouseY);
     }
@@ -241,7 +251,14 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
         Popup popup = openPopup();
         if (popup != null) {
             pressed = null;
-            popup.clickPopup(mouseX, mouseY, MouseKeys.of(button));
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(mouseX, mouseY) : null;
+            if (inside == null) {
+                popup.clickPopup(mouseX, mouseY, MouseKeys.of(button));
+                return true;
+            }
+            pressed = inside instanceof CoreWidget core ? core : null;
+            setFocused(inside);
+            inside.mouseClicked(mouseX, mouseY, button);
             return true;
         }
         GuiEventListener widget = getChildAt(mouseX, mouseY).orElse(null);
@@ -259,13 +276,16 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
             titleClick = 0;
             return true;
         }
+        if (openPopup() instanceof PopupWindow window && window.dragTitle(mouseX, mouseY)) {
+            return true;
+        }
         return pressed != null ? pressed.mouseDragged(mouseX, mouseY, button, dx, dy)
                 : super.mouseDragged(mouseX, mouseY, button, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (mover.release()) {
+        if (mover.release() || openPopup() instanceof PopupWindow window && window.releaseTitle()) {
             return true;
         }
         if (pressed != null) {
@@ -279,7 +299,11 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
     protected boolean wheelOnWidget(double x, double y, double amount) {
         Popup popup = openPopup();
         if (popup != null) {
-            popup.scrollPopup(amount);
+            if (popup instanceof PopupWindow window && window.widgetAt(x, y) instanceof CoreWidget inside) {
+                inside.mouseScrolled(x, y, 0.0, amount);
+            } else {
+                popup.scrollPopup(amount);
+            }
             return true;
         }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
@@ -293,6 +317,8 @@ public abstract class CoreScreen extends PlainScreenBase implements SidePanelHos
         if (popup != null) {
             if (escape) {
                 popup.close();
+            } else if (popup instanceof PopupWindow && getFocused() != null) {
+                getFocused().keyPressed(keyCode, scanCode, modifiers);
             }
             return true;
         }

@@ -8,6 +8,7 @@ import com.itmecasey.barelycore.api.client.Panels;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Popup;
+import com.itmecasey.barelycore.api.client.widget.PopupWindow;
 import com.itmecasey.barelycore.api.client.widget.SidePanel;
 import com.itmecasey.barelycore.api.client.widget.ThemeButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
@@ -24,6 +25,9 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -47,6 +51,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         implements SidePanelHost {
     private final List<Supplier<Rect>> areas = new ArrayList<>();
     private CoreWidget pressed;
+    private boolean windowOpen;
     private boolean hasSettings;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
         @Override
@@ -219,6 +224,25 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         return targets;
     }
 
+    /** Whether a widget shows its own tooltip here instead of that of the item in the slot. */
+    private boolean slotTooltipReplaced(int mouseX, int mouseY) {
+        for (GuiEventListener child : children()) {
+            if (child instanceof HoverInfo info && info.replacesSlotTooltip() && !info.tooltip(mouseX, mouseY).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The keyboard goes back to the screen when a window over it closes. */
+    private void watchWindow(Popup popup) {
+        boolean open = popup instanceof PopupWindow;
+        if (windowOpen != open) {
+            setFocused(null);
+            windowOpen = open;
+        }
+    }
+
     private Popup openPopup() {
         for (GuiEventListener child : children()) {
             if (child instanceof Popup popup && popup.isOpen()) {
@@ -255,6 +279,7 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         updateWidgets();
         Popup popup = openPopup();
+        watchWindow(popup);
         // Under an open popup nothing is hovered, so no tooltip or highlight shows through it.
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
@@ -274,6 +299,22 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
                 canvas.tooltip(info.tooltip(mouseX, mouseY), mouseX, mouseY);
             }
         }
+    }
+
+    /** Vanilla's slot widgets, except that a widget may show its own tooltip over them. */
+    @Override
+    protected void updateSlotWidgets() {
+        var tooltips = new SlotWidget.TooltipProvider.WithDefaultFilledSlot(minecraft) {
+            @Override
+            public Tooltip forSlot(Slot slot) {
+                return slotTooltipReplaced(leftPos + slot.x + 8, topPos + slot.y + 8) ? null : super.forSlot(slot);
+            }
+        };
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, tooltips));
+        }
+        setSlotWidgets(widgets);
     }
 
     @Override
@@ -303,7 +344,14 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         Popup popup = openPopup();
         if (popup != null) {
             pressed = null;
-            popup.clickPopup(event.x(), event.y(), MouseKeys.of(event.button()));
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(event.x(), event.y()) : null;
+            if (inside == null) {
+                popup.clickPopup(event.x(), event.y(), MouseKeys.of(event.button()));
+                return true;
+            }
+            pressed = inside instanceof CoreWidget core ? core : null;
+            setFocused(inside);
+            inside.mouseClicked(event, doubleClick);
             return true;
         }
         GuiEventListener widget = getChildAt(event.x(), event.y()).orElse(null);
@@ -326,12 +374,15 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         if (mover.drag(event.x(), event.y())) {
             return true;
         }
+        if (openPopup() instanceof PopupWindow window && window.dragTitle(event.x(), event.y())) {
+            return true;
+        }
         return pressed != null ? pressed.mouseDragged(event, dx, dy) : super.mouseDragged(event, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (mover.release()) {
+        if (mover.release() || openPopup() instanceof PopupWindow window && window.releaseTitle()) {
             return true;
         }
         if (pressed != null) {
@@ -345,7 +396,12 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         Popup popup = openPopup();
         if (popup != null) {
-            popup.scrollPopup(scrollY);
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(x, y) : null;
+            if (inside != null) {
+                inside.mouseScrolled(x, y, scrollX, scrollY);
+            } else {
+                popup.scrollPopup(scrollY);
+            }
             return true;
         }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
@@ -359,6 +415,8 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         if (popup != null) {
             if (event.isEscape()) {
                 popup.close();
+            } else if (popup instanceof PopupWindow && getFocused() != null) {
+                getFocused().keyPressed(event);
             }
             return true;
         }

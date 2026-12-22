@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -166,6 +167,11 @@ public final class Canvas {
     /** Draws what follows above everything drawn so far, items included. */
     public void nextLayer() {
         graphics.nextStratum();
+    }
+
+    /** Draws a vanilla or library widget that is not on the screen itself, such as one in a window over it. */
+    public void widget(AbstractWidget widget, int mouseX, int mouseY) {
+        widget.extractRenderState(graphics);
     }
 
     /** Call when done drawing with a canvas you made with {@link #of}; widgets and screens do it for you. */

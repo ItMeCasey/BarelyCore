@@ -141,10 +141,13 @@ New mods with screens use Barely Core from the start.
 
 ## Button placement
 
-- Screen buttons sit in a column left of the GUI, 2 px from it, starting level with its top, with 2 px between them.
-- A screen with a settings menu has the hamburger button at the top, and the color mode button below it.
-- A screen without one has the color mode button at the top.
-- Side configuration is part of the settings menu, so the hamburger opens it. It has no button of its own.
+Every window, on every version:
+
+- The close button is in the top right corner of the title bar and the color mode button is directly left of it.
+- A window with a settings menu has the hamburger button at the left end of the title bar, and the title after it. Side configuration is part of that menu and has no button of its own.
+- Buttons a mod adds sit in a column left of the window, 2 px from it, starting level with its top, with 2 px between them.
+- It is dragged by its title bar and opens where it was left. This includes a window over another one (`PopupWindow`).
+- An upgrade strip or other side window starts level with the top of its window and stands 2 px from it. Hovering an upgrade slot lists what fits in it, the item in the slot first.
 
 ## Moving screens
 

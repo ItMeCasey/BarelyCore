@@ -41,13 +41,35 @@ public final class GlyphSidePanelLayout {
     private static final int BUTTON_GAP = 4;
     private static final int BUTTON_PITCH = 16;
 
+    /** The side of the window that has only the six faces. */
+    private static final int SIDES_SIZE = 3 * CELL - 1 + 2 * 5;
+
     private final int tabCount;
     private final int tabSize;
+    private final boolean sidesOnly;
 
     /** A window with one tab for each of {@code tabCount} resources. */
     public GlyphSidePanelLayout(int tabCount) {
-        this.tabCount = Math.max(1, tabCount);
-        this.tabSize = Math.min(MAX_TAB, (WIDTH - 2 * PADDING) / this.tabCount);
+        this(Math.max(1, tabCount), false);
+    }
+
+    private GlyphSidePanelLayout(int tabCount, boolean sidesOnly) {
+        this.tabCount = tabCount;
+        this.tabSize = sidesOnly ? 0 : Math.min(MAX_TAB, (WIDTH - 2 * PADDING) / tabCount);
+        this.sidesOnly = sidesOnly;
+    }
+
+    /** A smaller window with the six faces and nothing else. */
+    public static GlyphSidePanelLayout sidesOnly() {
+        return new GlyphSidePanelLayout(0, true);
+    }
+
+    public int width() {
+        return sidesOnly ? SIDES_SIZE : WIDTH;
+    }
+
+    public int height() {
+        return sidesOnly ? SIDES_SIZE : HEIGHT;
     }
 
     public int tabCount() {
@@ -67,12 +89,12 @@ public final class GlyphSidePanelLayout {
 
     /** Left edge of the cube's three columns. */
     public int cubeX() {
-        return (WIDTH - 2 * CELL - FACE) / 2;
+        return (width() - 2 * CELL - FACE) / 2;
     }
 
     /** Top edge of the cube, a little below the tabs. */
     public int cubeY() {
-        return TAB_Y + tabSize + CUBE_GAP;
+        return sidesOnly ? (SIDES_SIZE - 2 * CELL - FACE) / 2 : TAB_Y + tabSize + CUBE_GAP;
     }
 
     /** The column of a face in the unfolded cube, 0 to 2. */
@@ -145,6 +167,9 @@ public final class GlyphSidePanelLayout {
         for (FaceLabel label : FaceLabel.values()) {
             all.add(face(label));
         }
+        if (sidesOnly) {
+            return all;
+        }
         all.add(allOffButton());
         all.add(copyButton());
         all.add(resetButton());
@@ -164,6 +189,9 @@ public final class GlyphSidePanelLayout {
             if (face(label).contains(x, y)) {
                 return new Hit(Part.FACE, label.ordinal());
             }
+        }
+        if (sidesOnly) {
+            return Hit.NOTHING;
         }
         if (allOffButton().contains(x, y)) {
             return new Hit(Part.ALL_OFF, 0);

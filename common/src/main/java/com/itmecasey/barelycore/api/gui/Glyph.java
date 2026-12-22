@@ -153,6 +153,7 @@ public record Glyph(String namespace, String name) {
     public static final Glyph HISTORY = core("history");
     public static final Glyph HOME = core("home");
     public static final Glyph KEY = core("key");
+    public static final Glyph ANVIL = core("anvil");
 
     /** The names in the atlas, in cell order. */
     public static final java.util.List<String> ATLAS = java.util.List.of(
@@ -178,7 +179,7 @@ public record Glyph(String namespace, String name) {
             "question", "flag", "select", "move", "resize", "shapes",
             "to_front", "to_back", "person", "person_add", "leave", "crown",
             "folder", "globe", "bell", "sound_on", "sound_off", "open_external",
-            "history", "home", "key");
+            "history", "home", "key", "anvil");
     // END GENERATED
 
     /** This library's glyph of that name; an unknown name is an error, so a typo never draws an empty button. */

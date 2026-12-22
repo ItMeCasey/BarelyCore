@@ -19,16 +19,11 @@ import net.minecraft.world.item.ItemStack;
  * The inside of a side-config window: resource tabs, the six faces as a cross whose borders are colored by what
  * each does, each showing the block against it, All Off, Copy
  * and Reset, and the Auto Import and Auto Export switches. It shows what the {@link Model} says and passes clicks on.
+ * Made from {@link Sides} it has the six faces and nothing else.
  */
 public class SideConfig implements SidePanel.Content {
-    public interface Model {
-        /** One glyph for each resource tab. */
-        List<Glyph> tabs();
-
-        int tab();
-
-        void selectTab(int tab);
-
+    /** What the six faces do. */
+    public interface Sides {
         FaceState state(FaceLabel face);
 
         /**
@@ -40,6 +35,26 @@ public class SideConfig implements SidePanel.Content {
         }
 
         /** A click on a face; {@code backwards} for the right button. */
+        void cycle(FaceLabel face, boolean backwards);
+    }
+
+    public interface Model extends Sides {
+        /** One glyph for each resource tab. */
+        List<Glyph> tabs();
+
+        int tab();
+
+        void selectTab(int tab);
+
+        @Override
+        FaceState state(FaceLabel face);
+
+        @Override
+        default ItemStack neighbor(FaceLabel face) {
+            return Sides.super.neighbor(face);
+        }
+
+        @Override
         void cycle(FaceLabel face, boolean backwards);
 
         void allOff();
@@ -57,29 +72,45 @@ public class SideConfig implements SidePanel.Content {
         void toggleAutoExport();
     }
 
+    private final Sides sides;
+    /** Null for a window with only the faces. */
     private final Model model;
 
     public SideConfig(Model model) {
+        this.sides = model;
         this.model = model;
     }
 
+    /** Only the six faces: no tabs, buttons or switches. */
+    public SideConfig(Sides sides) {
+        this.sides = sides;
+        this.model = null;
+    }
+
     private GlyphSidePanelLayout layout() {
-        return new GlyphSidePanelLayout(model.tabs().size());
+        return model == null ? GlyphSidePanelLayout.sidesOnly() : new GlyphSidePanelLayout(model.tabs().size());
     }
 
     @Override
     public int width() {
-        return GlyphSidePanelLayout.WIDTH;
+        return layout().width();
     }
 
     @Override
     public int height() {
-        return GlyphSidePanelLayout.HEIGHT;
+        return layout().height();
     }
 
     @Override
     public void draw(Canvas canvas, int left, int top, int mouseX, int mouseY) {
         GlyphSidePanelLayout layout = layout();
+        for (FaceLabel label : FaceLabel.values()) {
+            face(canvas, layout.face(label).move(left, top), sides.state(label), sides.neighbor(label), mouseX,
+                    mouseY);
+        }
+        if (model == null) {
+            return;
+        }
         List<Glyph> tabs = model.tabs();
         for (int i = 0; i < tabs.size(); i++) {
             Rect tab = layout.tab(i).move(left, top);
@@ -89,10 +120,6 @@ public class SideConfig implements SidePanel.Content {
             if (selected) {
                 canvas.fill(tab.x() + 2, tab.bottom(), tab.right() - 2, tab.bottom() + 1, canvas.color(Color.ACCENT));
             }
-        }
-        for (FaceLabel label : FaceLabel.values()) {
-            face(canvas, layout.face(label).move(left, top), model.state(label), model.neighbor(label), mouseX,
-                    mouseY);
         }
         action(canvas, layout.allOffButton().move(left, top), Glyph.ACTION_ALL_OFF, mouseX, mouseY);
         action(canvas, layout.copyButton().move(left, top), Glyph.ACTION_COPY, mouseX, mouseY);
@@ -142,7 +169,7 @@ public class SideConfig implements SidePanel.Content {
         GlyphSidePanelLayout.Hit hit = layout().hit(x, y);
         switch (hit.part()) {
             case TAB -> model.selectTab(hit.index());
-            case FACE -> model.cycle(FaceLabel.values()[hit.index()], key == MouseKey.RIGHT);
+            case FACE -> sides.cycle(FaceLabel.values()[hit.index()], key == MouseKey.RIGHT);
             case ALL_OFF -> model.allOff();
             case COPY_TO_ALL -> model.copyToAll();
             case RESET -> model.reset();
@@ -163,8 +190,8 @@ public class SideConfig implements SidePanel.Content {
                 FaceLabel face = FaceLabel.values()[hit.index()];
                 List<Component> lines = new ArrayList<>();
                 lines.add(Component.translatable("gui.barelycore.face." + face.name().toLowerCase(Locale.ROOT)));
-                lines.add(Component.translatable("gui.barelycore.state." + model.state(face).key()));
-                ItemStack neighbor = model.neighbor(face);
+                lines.add(Component.translatable("gui.barelycore.state." + sides.state(face).key()));
+                ItemStack neighbor = sides.neighbor(face);
                 if (!neighbor.isEmpty()) {
                     lines.add(neighbor.getHoverName());
                 }

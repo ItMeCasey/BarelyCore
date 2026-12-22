@@ -15,6 +15,11 @@ public final class ClientCompat {
         stack.mulPose(rotation);
     }
 
+    /** The packed light at a block, for drawing something there. */
+    public static int light(net.minecraft.client.multiplayer.ClientLevel level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.client.renderer.LevelRenderer.getLightCoords(level, pos);
+    }
+
     public static Screen screen(Minecraft client) {
         return client.screen;
     }

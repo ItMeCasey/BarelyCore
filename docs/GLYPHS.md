@@ -149,3 +149,4 @@ A resource pack changes one icon with a square picture at `assets/barelycore/tex
 | `Glyph.HISTORY` | 132 |
 | `Glyph.HOME` | 133 |
 | `Glyph.KEY` | 134 |
+| `Glyph.ANVIL` | 135 |

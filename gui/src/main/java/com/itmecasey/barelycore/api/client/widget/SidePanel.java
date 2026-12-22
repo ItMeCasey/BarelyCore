@@ -46,8 +46,8 @@ public class SidePanel extends CoreWidget implements HoverInfo, ExtraArea {
     private boolean open;
 
     /**
-     * Use {@link Dock#beside} to work out where the panel goes. A screen made from the library's base class has
-     * {@code addSidePanel}, which also places the button in its column.
+     * Use {@link Dock#beside} to work out where the panel goes. A screen made from the library's base class makes one
+     * for its {@code settings()}, with the button at the left end of the title bar.
      */
     public SidePanel(Dock dock, int y, int windowY, Glyph glyph, Component name, Content content) {
         super(Math.min(dock.toggleX(), dock.windowX()), y, TOGGLE + content.width(),

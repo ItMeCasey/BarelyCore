@@ -120,9 +120,35 @@ Barely GUI. A mod gets all of it by drawing through Core: take colors from `canv
 | `ScrollList`, `ScrollArea`, `ScrollBar` | scrolling |
 | `SidePanel`, `SideConfig`, `TabBar`, `UpgradeStrip` | things beside the panel |
 | `ConfirmBox`, `Popup`, `SectionHeader`, `Divider` | layout and questions |
+| `PopupWindow` | a window over the screen with widgets of its own; title, close, color mode and dragging are built in |
 
 All are in `com.itmecasey.barelycore.api.client.widget`. Recipe viewers keep clear of anything outside the panel, and can drag
 into ghost slots that set `onDrop`.
+
+An upgrade strip: give the strip and the menu's slot the same list of what fits.
+
+```java
+// menu
+public static final UpgradeStripLayout STRIP = UpgradeStripLayout.beside(176, 4);
+// screen, with rightExtra() returning STRIP.right() - 176
+addRenderableWidget(new UpgradeStrip(panelLeft(), panelTop(), STRIP, i -> menu.upgrade(i), i -> CrusherMenu.FITS));
+```
+
+`new UpgradeStripLayout(176, 4)` still gives the older place, 1 px away and 6 px down, for mods that were built with it.
+
+A settings window with only the six sides: return `new SideConfig(sides)` from `settings()`, where `sides` is a
+`SideConfig.Sides`. With a `SideConfig.Model` it has the resource tabs, buttons and auto switches too.
+
+## Models in the world
+
+On 26.x a block overlay can draw an item model that belongs to no item, for a part of a block that moves:
+
+```java
+// assets/mymod/items/orb.json is an ordinary item model definition
+new BlockOverlays.Model(id("orb"), 1.0, new Vec3(0, 0.05 * Math.sin(time), 0), false)
+```
+
+The last value is `true` to draw it at full brightness. At most 128 overlay elements are drawn at once, nearest first.
 
 ## Config screen
 

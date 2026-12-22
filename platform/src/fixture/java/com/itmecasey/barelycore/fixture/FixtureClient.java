@@ -73,6 +73,8 @@ public final class FixtureClient {
             restoreConfig();
             check("consumer native config file reload", FixtureNative.instance.reloaded);
             done = true;
+            // The screenshot tour waits until no screen is open.
+            client.player.closeContainer();
             if (System.getenv("BARELYCORE_CONNECT") != null) {
                 check("consumer joined separate dedicated server", client.getSingleplayerServer() == null);
                 LoggerFactory.getLogger("barelycore").info("BARELYCORE-SHOTS DONE");

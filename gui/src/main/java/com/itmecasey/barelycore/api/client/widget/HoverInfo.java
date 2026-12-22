@@ -7,4 +7,9 @@ import net.minecraft.network.chat.Component;
 public interface HoverInfo {
     /** The tooltip lines for a pointer position in screen pixels; empty for no tooltip. */
     List<Component> tooltip(int mouseX, int mouseY);
+
+    /** True when this tooltip is shown instead of that of an item in a menu slot under it. */
+    default boolean replacesSlotTooltip() {
+        return false;
+    }
 }

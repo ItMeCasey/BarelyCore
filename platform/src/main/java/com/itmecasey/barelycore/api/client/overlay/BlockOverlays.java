@@ -26,7 +26,7 @@ public final class BlockOverlays {
 
     private BlockOverlays() {}
 
-    public sealed interface Element permits Text, Item, Bar, Texture, Outline, OutlineGroup {}
+    public sealed interface Element permits Text, Item, Model, Bar, Texture, Outline, OutlineGroup {}
     public record Text(String value, double height, int color) implements Element {}
     /**
      * An upright item keeps its model axes on the world axes (model up is world up) whatever the overlay face;
@@ -45,6 +45,21 @@ public final class BlockOverlays {
         /** Keeps the item-frame-facing behavior of the original overlay API. */
         public Item(Identifier id, double size) {
             this(id, size, ItemDisplayContext.FIXED, Vec3.ZERO);
+        }
+    }
+    /**
+     * An item model drawn as a block-sized object, also one that belongs to no item: {@code id} names the file
+     * {@code assets/<namespace>/items/<path>.json}. Its axes and offset are the world's whatever the overlay face, and it
+     * is seen from every side. Elements are asked for every frame, so an offset that changes with time moves it.
+     *
+     * @param size       1 is the size of a block
+     * @param offset     from the middle of the block, in blocks
+     * @param fullBright drawn as if lit; otherwise it takes the light of the block it hangs in
+     */
+    public record Model(Identifier id, double size, Vec3 offset, boolean fullBright) implements Element {
+        public Model {
+            Objects.requireNonNull(id);
+            Objects.requireNonNull(offset);
         }
     }
     public record Texture(Identifier id, double width, double height, int color) implements Element {}

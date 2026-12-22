@@ -9,6 +9,7 @@ import com.itmecasey.barelycore.api.client.widget.ExtraArea;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.client.widget.HoverInfo;
 import com.itmecasey.barelycore.api.client.widget.Popup;
+import com.itmecasey.barelycore.api.client.widget.PopupWindow;
 import com.itmecasey.barelycore.api.client.widget.SidePanel;
 import com.itmecasey.barelycore.api.client.widget.ThemeButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
@@ -20,6 +21,7 @@ import com.itmecasey.barelycore.internal.ThemeStore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
@@ -38,6 +40,7 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     private int top;
     private boolean hasSettings;
     private CoreWidget pressed;
+    private boolean windowOpen;
     private final ScreenMover mover = new ScreenMover(new ScreenMover.Target() {
         @Override
         public int screenWidth() {
@@ -176,6 +179,15 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         initWidgets();
     }
 
+    /** The keyboard goes back to the screen when a window over it closes. */
+    private void watchWindow(Popup popup) {
+        boolean open = popup instanceof PopupWindow;
+        if (windowOpen != open) {
+            setFocused(null);
+            windowOpen = open;
+        }
+    }
+
     private Popup openPopup() {
         for (GuiEventListener child : children()) {
             if (child instanceof Popup popup && popup.isOpen()) {
@@ -195,6 +207,7 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         updateWidgets();
         Popup popup = openPopup();
+        watchWindow(popup);
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
         if (popup == null) {
@@ -220,7 +233,14 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         Popup popup = openPopup();
         if (popup != null) {
             pressed = null;
-            popup.clickPopup(event.x(), event.y(), MouseKeys.of(event.button()));
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(event.x(), event.y()) : null;
+            if (inside == null) {
+                popup.clickPopup(event.x(), event.y(), MouseKeys.of(event.button()));
+                return true;
+            }
+            pressed = inside instanceof CoreWidget core ? core : null;
+            setFocused(inside);
+            inside.mouseClicked(event, doubleClick);
             return true;
         }
         GuiEventListener widget = getChildAt(event.x(), event.y()).orElse(null);
@@ -238,12 +258,15 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         if (mover.drag(event.x(), event.y())) {
             return true;
         }
+        if (openPopup() instanceof PopupWindow window && window.dragTitle(event.x(), event.y())) {
+            return true;
+        }
         return pressed != null ? pressed.mouseDragged(event, dx, dy) : super.mouseDragged(event, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (mover.release()) {
+        if (mover.release() || openPopup() instanceof PopupWindow window && window.releaseTitle()) {
             return true;
         }
         if (pressed != null) {
@@ -257,7 +280,12 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         Popup popup = openPopup();
         if (popup != null) {
-            popup.scrollPopup(scrollY);
+            AbstractWidget inside = popup instanceof PopupWindow window ? window.widgetAt(x, y) : null;
+            if (inside != null) {
+                inside.mouseScrolled(x, y, scrollX, scrollY);
+            } else {
+                popup.scrollPopup(scrollY);
+            }
             return true;
         }
         GuiEventListener widget = getChildAt(x, y).orElse(null);
@@ -271,6 +299,8 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
         if (popup != null) {
             if (event.isEscape()) {
                 popup.close();
+            } else if (popup instanceof PopupWindow && getFocused() != null) {
+                getFocused().keyPressed(event);
             }
             return true;
         }

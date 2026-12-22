@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.itmecasey.barelycore.api.gui.GuiMath;
 import com.itmecasey.barelycore.api.layout.Dock;
+import com.itmecasey.barelycore.api.layout.FaceLabel;
 import com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout;
 import com.itmecasey.barelycore.api.layout.Rect;
 import com.itmecasey.barelycore.api.layout.UpgradeStripLayout;
@@ -57,6 +58,32 @@ class BarelyCoreCommonTest {
         assertEquals(177, strip.bounds().x());
         assertFalse(strip.button().overlaps(strip.slot(0)));
         assertTrue(strip.slot(3).bottom() <= strip.bounds().bottom());
+    }
+
+    @Test
+    void newUpgradeStripIsLevelWithThePanelAndOneGapFromIt() {
+        UpgradeStripLayout strip = UpgradeStripLayout.beside(176, 4);
+        assertEquals(new Rect(176 + Dock.GAP, 0, UpgradeStripLayout.WIDTH, new UpgradeStripLayout(176, 4).bounds().height()),
+                strip.bounds());
+        assertEquals(new UpgradeStripLayout(176, 4).slot(2).move(1, -UpgradeStripLayout.Y), strip.slot(2));
+        assertEquals(6, new UpgradeStripLayout(176, 4).bounds().y());
+    }
+
+    @Test
+    void sidesOnlyWindowHasTheSixFacesAndNothingElse() {
+        GlyphSidePanelLayout sides = GlyphSidePanelLayout.sidesOnly();
+        assertEquals(6, sides.clickable().size());
+        for (FaceLabel face : FaceLabel.values()) {
+            Rect box = sides.face(face);
+            assertTrue(box.x() >= 5 && box.y() >= 5 && box.right() <= sides.width() - 5 && box.bottom() <= sides.height() - 5);
+            assertEquals(GlyphSidePanelLayout.Part.FACE, sides.hit(box.x() + 1, box.y() + 1).part());
+        }
+        for (int x = 0; x < sides.width(); x++) {
+            for (int y = 0; y < sides.height(); y++) {
+                var part = sides.hit(x, y).part();
+                assertTrue(part == GlyphSidePanelLayout.Part.FACE || part == GlyphSidePanelLayout.Part.NOTHING);
+            }
+        }
     }
 
     @Test
