@@ -1658,7 +1658,7 @@ public final class com.itmecasey.barelycore.api.pipe.PipeNetworks
 public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static boolean joins(net.minecraft.resources.Identifier, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
 public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static boolean provided(net.minecraft.resources.Identifier);
 public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static com.itmecasey.barelycore.api.pipe.PipeNetworks$Items items(net.minecraft.resources.Identifier, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
-public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static void changed(net.minecraft.resources.Identifier);
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static void changed(net.minecraft.resources.Identifier, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
 public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static void provide(net.minecraft.resources.Identifier, com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider);
 public final class com.itmecasey.barelycore.api.pipe.SidePartType
 public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public com.itmecasey.barelycore.api.pipe.SidePart create();
@@ -1906,7 +1906,7 @@ public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public 
 public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider
 public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract boolean joins(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
 public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract com.itmecasey.barelycore.api.pipe.PipeNetworks$Items items(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
-public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract void changed();
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract void changed(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
 public interface com.itmecasey.barelycore.api.pipe.PipeSkin
 public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public abstract net.minecraft.resources.Identifier part(int, java.lang.String);
 public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public default java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> pieces(com.itmecasey.barelycore.api.pipe.PipeLayout);

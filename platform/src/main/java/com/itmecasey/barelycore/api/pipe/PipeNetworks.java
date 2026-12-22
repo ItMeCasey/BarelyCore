@@ -29,8 +29,8 @@ public final class PipeNetworks {
         /** The items of the network that the block at {@code pos} is part of, on the server. */
         Items items(Level level, BlockPos pos);
 
-        /** A pipe that carries the network joined or left something, so what is connected to what has to be looked up again. */
-        void changed();
+        /** The pipe at {@code pos} joined or left something, so what is connected to what has to be looked up again. */
+        void changed(Level level, BlockPos pos);
     }
 
     /** The items stored in one network, seen as a single inventory. Ask for a new one each time; do not keep it. */
@@ -76,11 +76,11 @@ public final class PipeNetworks {
         return provider == null ? null : provider.items(level, pos);
     }
 
-    /** Call it on the server when a pipe that carries the network is placed, removed, or joins something else than before. */
-    public static void changed(Identifier network) {
+    /** Call it on the server when the pipe at {@code pos} that carries the network is placed, removed, or joins something else than before. */
+    public static void changed(Identifier network, Level level, BlockPos pos) {
         Provider provider = PROVIDERS.get(network);
         if (provider != null) {
-            provider.changed();
+            provider.changed(level, pos);
         }
     }
 }
