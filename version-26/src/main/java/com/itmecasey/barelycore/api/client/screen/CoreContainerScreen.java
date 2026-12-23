@@ -166,6 +166,10 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
         ThemeArt.title(canvas, title, titleLabelX + (hasSettings ? SidePanel.TOGGLE + Dock.GAP : 0), titleLabelY);
     }
 
+    /** Over the items in the slots, such as an amount or a mark on a slot; coordinates are relative to the panel. */
+    protected void drawOver(Canvas canvas, int mouseX, int mouseY) {
+    }
+
     /** A click no widget used, before the slots see it. */
     protected boolean onClick(double x, double y, MouseKey key) {
         return false;
@@ -312,6 +316,14 @@ public abstract class CoreContainerScreen<M extends AbstractContainerMenu> exten
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         drawLabels(Canvas.of(graphics), mouseX, mouseY);
+    }
+
+    @Override
+    protected void extractSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractSlots(graphics, mouseX, mouseY);
+        Canvas canvas = Canvas.of(graphics);
+        canvas.nextLayer();
+        drawOver(canvas, mouseX, mouseY);
     }
 
     @Override

@@ -3,6 +3,7 @@
 ## 2026.12.26 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - `SearchBox` has a search icon in front of its text.
+- `CoreContainerScreen.drawOver` draws over the items in the slots.
 - `ItemGrid` can scroll to a row, says which item is under the pointer, and lets a mod draw over an item or change its tooltip.
 - `PipeLayout`: where a pipe or a bundle of pipes is drawn and clicked, shared by Barely Pipes and Barely Storage. A straight pipe has no node; corners, splits, ends and lone pipes have one.
 - 26.x: `LookBlockEntity`: a block that is drawn from boxes, textures and block models its block entity picks, with nothing to write for a loader. Register it with `BarelyCoreClient.blockLook`. A model can be moved, so one model fills every bay of a machine.
