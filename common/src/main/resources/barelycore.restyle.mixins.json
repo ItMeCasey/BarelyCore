@@ -4,6 +4,7 @@
   "package": "com.itmecasey.barelycore.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "ItemDrawingMixin",
     "RestyledTextureMixin",
     "RestyledTextMixin"
   ],
