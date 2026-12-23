@@ -50,6 +50,7 @@ class com.itmecasey.barelycore.api.flora.FloraBlocks$1 extends net.minecraft.wor
 class com.itmecasey.barelycore.api.flora.FloraBlocks$1 extends net.minecraft.world.level.block.grower.AbstractTreeGrower :: protected net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> m_213888_(net.minecraft.util.RandomSource, boolean);
 class com.itmecasey.barelycore.api.flora.FloraWorldgen$1
 class com.itmecasey.barelycore.api.layout.GlyphSidePanelLayout$1
+class com.itmecasey.barelycore.api.look.BlockLook$1
 class com.itmecasey.barelycore.api.material.MaterialData$1
 class com.itmecasey.barelycore.api.material.MaterialSprites$1
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T>
@@ -57,6 +58,7 @@ class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecas
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public void encode(net.minecraft.network.FriendlyByteBuf, T);
 class com.itmecasey.barelycore.api.pipe.PipeBox$1
 class com.itmecasey.barelycore.api.pipe.PipeLayout$1
+class com.itmecasey.barelycore.api.pipe.PipeSkin$1
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected net.minecraft.world.level.ItemLike m_6404_();
 final class com.itmecasey.barelycore.api.flora.FloraBlocks$CustomCropBlock extends net.minecraft.world.level.block.CropBlock :: protected net.minecraft.world.level.block.state.properties.IntegerProperty m_7959_();
@@ -170,6 +172,45 @@ public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow ext
 public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void drawPopup(com.itmecasey.barelycore.api.client.Canvas, int, int);
 public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void moveTo(int, int);
 public abstract class com.itmecasey.barelycore.api.client.widget.PopupWindow extends com.itmecasey.barelycore.api.client.CoreWidget implements com.itmecasey.barelycore.api.client.widget.Popup :: public void open();
+public abstract class com.itmecasey.barelycore.api.look.LookBlockEntity extends com.itmecasey.barelycore.api.look.SyncedBlockEntity
+public abstract class com.itmecasey.barelycore.api.look.LookBlockEntity extends com.itmecasey.barelycore.api.look.SyncedBlockEntity :: protected com.itmecasey.barelycore.api.look.LookBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+public abstract class com.itmecasey.barelycore.api.look.LookBlockEntity extends com.itmecasey.barelycore.api.look.SyncedBlockEntity :: public abstract com.itmecasey.barelycore.api.look.BlockLook look();
+public abstract class com.itmecasey.barelycore.api.look.LookBlockEntity extends com.itmecasey.barelycore.api.look.SyncedBlockEntity :: public final net.minecraftforge.client.model.data.ModelData getModelData();
+public abstract class com.itmecasey.barelycore.api.look.LookBlockEntity extends com.itmecasey.barelycore.api.look.SyncedBlockEntity :: public final void lookChanged();
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: protected com.itmecasey.barelycore.api.look.SyncedBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: protected void loadAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: protected void m_183515_(net.minecraft.nbt.CompoundTag);
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: protected void saveAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: protected void saveForClients(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: public final net.minecraft.nbt.CompoundTag m_5995_();
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: public final net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> m_58483_();
+public abstract class com.itmecasey.barelycore.api.look.SyncedBlockEntity extends net.minecraft.world.level.block.entity.BlockEntity :: public void m_142466_(net.minecraft.nbt.CompoundTag);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public abstract java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> look();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public abstract java.util.List<com.itmecasey.barelycore.api.pipe.PipeBox> boxes();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public boolean open(net.minecraft.server.level.ServerPlayer);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public com.itmecasey.barelycore.api.pipe.SidePart();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final boolean removed();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final com.itmecasey.barelycore.api.pipe.SidePartHost host();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final com.itmecasey.barelycore.api.pipe.SidePartType type();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final net.minecraft.core.BlockPos pos();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final net.minecraft.core.Direction side();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final net.minecraft.world.level.Level level();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final void changed();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public final void lookChanged();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public int signal();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public net.minecraft.world.Container container();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public net.minecraft.world.item.ItemStack item();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void attached();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void contents(java.util.function.Consumer<net.minecraft.world.item.ItemStack>);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void detached();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void load(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void loadLook(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void neighborChanged();
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void save(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void saveLook(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public abstract class com.itmecasey.barelycore.api.pipe.SidePart :: public void tick(net.minecraft.server.level.ServerLevel);
 public class com.itmecasey.barelycore.api.client.SearchBox extends com.itmecasey.barelycore.api.client.TextField
 public class com.itmecasey.barelycore.api.client.SearchBox extends com.itmecasey.barelycore.api.client.TextField :: public com.itmecasey.barelycore.api.client.SearchBox(int, int, int, java.util.function.Consumer<java.lang.String>);
 public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft.client.gui.components.EditBox
@@ -390,6 +431,11 @@ public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: protected void release();
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: public com.itmecasey.barelycore.api.client.widget.ValueSlider(int, int, int, int, int, java.util.function.IntSupplier, java.util.function.IntConsumer, net.minecraft.network.chat.Component);
 public class com.itmecasey.barelycore.api.client.widget.ValueSlider extends com.itmecasey.barelycore.api.client.CoreWidget :: public static final int HEIGHT;
+public class com.itmecasey.barelycore.api.pipe.SidePartItem extends net.minecraft.world.item.Item
+public class com.itmecasey.barelycore.api.pipe.SidePartItem extends net.minecraft.world.item.Item :: protected com.itmecasey.barelycore.api.pipe.SidePart create(net.minecraft.world.item.ItemStack);
+public class com.itmecasey.barelycore.api.pipe.SidePartItem extends net.minecraft.world.item.Item :: public com.itmecasey.barelycore.api.pipe.SidePartItem(java.util.function.Supplier<com.itmecasey.barelycore.api.pipe.SidePartType>, net.minecraft.world.item.Item$Properties);
+public class com.itmecasey.barelycore.api.pipe.SidePartItem extends net.minecraft.world.item.Item :: public com.itmecasey.barelycore.api.pipe.SidePartType partType();
+public class com.itmecasey.barelycore.api.pipe.SidePartItem extends net.minecraft.world.item.Item :: public net.minecraft.world.InteractionResult m_6225_(net.minecraft.world.item.context.UseOnContext);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, D, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M, D>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(java.util.function.Supplier<net.minecraft.world.inventory.MenuType<M>>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, U>);
@@ -398,6 +444,7 @@ public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: publi
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static net.minecraft.client.gui.screens.Screen createConfigScreen(java.lang.String, net.minecraft.client.gui.screens.Screen);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void blockColor(net.minecraft.client.color.block.BlockColor, java.util.List<java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void blockColor(net.minecraft.client.color.block.BlockColor, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>...);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void blockLook(java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, net.minecraft.resources.ResourceLocation, java.util.Collection<net.minecraft.resources.ResourceLocation>, java.util.Collection<net.minecraft.resources.ResourceLocation>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void clientJoin(java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void clientLeave(java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void configScreen(java.lang.String);
@@ -405,7 +452,9 @@ public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: publi
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void itemTooltip(com.itmecasey.barelycore.api.client.BarelyCoreClient$ItemTooltipListener);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void keyMapping(net.minecraft.client.KeyMapping, java.util.function.Consumer<net.minecraft.client.Minecraft>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void modelLayer(net.minecraft.client.model.geom.ModelLayerLocation, java.util.function.Supplier<net.minecraft.client.model.geom.builders.LayerDefinition>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void pipeLook(java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, net.minecraft.resources.ResourceLocation, java.util.Collection<net.minecraft.resources.ResourceLocation>, java.util.Collection<net.minecraft.resources.ResourceLocation>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void resourceReload(java.util.function.Consumer<net.minecraft.server.packs.resources.ResourceManager>);
+public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void sidePartLook(java.util.Collection<net.minecraft.resources.ResourceLocation>, java.util.Collection<net.minecraft.resources.ResourceLocation>);
 public final class com.itmecasey.barelycore.api.client.BarelyCoreClient :: public static void tick(java.util.function.Consumer<net.minecraft.client.Minecraft>);
 public final class com.itmecasey.barelycore.api.client.Canvas
 public final class com.itmecasey.barelycore.api.client.Canvas :: public com.itmecasey.barelycore.api.theme.Theme theme();
@@ -653,6 +702,7 @@ public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void attackEntity(com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void blockBreak(com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void blockBreakLate(com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener);
+public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void chunkLoaded(java.util.function.BiConsumer<net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.LevelChunk>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void commands(java.util.function.BiConsumer<com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack>, net.minecraft.commands.CommandBuildContext>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.BiConsumer<net.minecraft.server.level.ServerPlayer, java.lang.Boolean>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void datapackSync(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer>);
@@ -1341,6 +1391,47 @@ public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: pub
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int SLOT;
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int WIDTH;
 public final class com.itmecasey.barelycore.api.layout.UpgradeStripLayout :: public static final int Y;
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public com.itmecasey.barelycore.api.look.BlockLook(java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece>);
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> pieces();
+public final class com.itmecasey.barelycore.api.look.BlockLook extends java.lang.Record :: public static final com.itmecasey.barelycore.api.look.BlockLook EMPTY;
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Cuboid(com.itmecasey.barelycore.api.pipe.PipeBox, java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Face>);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.pipe.PipeBox box();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Cuboid extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Face> faces();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public com.itmecasey.barelycore.api.look.BlockLook$Face(net.minecraft.core.Direction, net.minecraft.resources.ResourceLocation);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public com.itmecasey.barelycore.api.look.BlockLook$Face(net.minecraft.core.Direction, net.minecraft.resources.ResourceLocation, float, float, float, float);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public float u1();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public float u2();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public float v1();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public float v2();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public net.minecraft.core.Direction direction();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Face extends java.lang.Record :: public net.minecraft.resources.ResourceLocation texture();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model moved(double, double, double);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model(net.minecraft.resources.ResourceLocation, int, int);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public com.itmecasey.barelycore.api.look.BlockLook$Model(net.minecraft.resources.ResourceLocation, int, int, float, float, float);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dx();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dy();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public float dz();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public int x();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public int y();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public net.minecraft.resources.ResourceLocation model();
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public static com.itmecasey.barelycore.api.look.BlockLook$Model fromBottom(net.minecraft.resources.ResourceLocation, net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public static com.itmecasey.barelycore.api.look.BlockLook$Model fromNorth(net.minecraft.resources.ResourceLocation, net.minecraft.core.Direction);
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record :: public byte[] contents();
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialAsset(java.lang.String, byte[]);
@@ -1584,6 +1675,45 @@ public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends ja
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public final java.lang.String toString();
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int axis();
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int lane();
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static boolean joins(net.minecraft.resources.ResourceLocation, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static boolean provided(net.minecraft.resources.ResourceLocation);
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static com.itmecasey.barelycore.api.pipe.PipeNetworks$Items items(net.minecraft.resources.ResourceLocation, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static void changed(net.minecraft.resources.ResourceLocation, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+public final class com.itmecasey.barelycore.api.pipe.PipeNetworks :: public static void provide(net.minecraft.resources.ResourceLocation, com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider);
+public final class com.itmecasey.barelycore.api.pipe.SidePartType
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public com.itmecasey.barelycore.api.pipe.SidePart create();
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public java.lang.String toString();
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public net.minecraft.resources.ResourceLocation id();
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public net.minecraft.resources.ResourceLocation network();
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public net.minecraft.world.item.Item item();
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public static com.itmecasey.barelycore.api.pipe.SidePartType byId(net.minecraft.resources.ResourceLocation);
+public final class com.itmecasey.barelycore.api.pipe.SidePartType :: public static com.itmecasey.barelycore.api.pipe.SidePartType register(net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation, java.util.function.Supplier<? extends net.minecraft.world.item.Item>, java.util.function.Supplier<? extends com.itmecasey.barelycore.api.pipe.SidePart>);
+public final class com.itmecasey.barelycore.api.pipe.SideParts
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public boolean isEmpty();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public boolean occupied(net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public boolean use(net.minecraft.world.entity.player.Player, net.minecraft.world.phys.Vec3);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public com.itmecasey.barelycore.api.pipe.SidePart at(net.minecraft.world.phys.Vec3);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public com.itmecasey.barelycore.api.pipe.SidePart get(net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public com.itmecasey.barelycore.api.pipe.SidePart lookedAt(net.minecraft.world.entity.player.Player);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public com.itmecasey.barelycore.api.pipe.SidePart remove(net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public com.itmecasey.barelycore.api.pipe.SideParts(com.itmecasey.barelycore.api.pipe.SidePartHost);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public int signal(net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> look();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.pipe.PipeBox> boxes();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public java.util.List<com.itmecasey.barelycore.api.pipe.SidePart> all();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity & com.itmecasey.barelycore.api.pipe.SidePartHost> void exposeItems(java.util.function.Supplier<? extends net.minecraft.world.level.block.entity.BlockEntityType<T>>);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void add(net.minecraft.core.Direction, com.itmecasey.barelycore.api.pipe.SidePart);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void drop(net.minecraft.world.item.ItemStack);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void items(java.util.function.Consumer<net.minecraft.world.item.ItemStack>);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void load(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void loadLook(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void loaded();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void neighborChanged();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void removeAll();
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void save(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void saveLook(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+public final class com.itmecasey.barelycore.api.pipe.SideParts :: public void tick(net.minecraft.server.level.ServerLevel);
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, ? extends T>, net.minecraft.world.level.block.Block...);
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T, I extends T> java.util.function.Supplier<I> register(java.lang.String, net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>, java.lang.String, java.util.function.Function<net.minecraft.resources.ResourceLocation, ? extends I>);
@@ -1777,6 +1907,7 @@ public interface com.itmecasey.barelycore.api.flora.TextureSource :: public stat
 public interface com.itmecasey.barelycore.api.flora.TextureSource :: public static com.itmecasey.barelycore.api.flora.TextureSource resource(java.lang.String);
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S>
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S> :: public abstract boolean move(S, int, int, boolean);
+public interface com.itmecasey.barelycore.api.look.BlockLook$Piece
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D> :: public abstract M create(int, net.minecraft.world.entity.player.Inventory, D);
 public interface com.itmecasey.barelycore.api.network.BarelyCorePayload
@@ -1785,11 +1916,43 @@ public interface com.itmecasey.barelycore.api.network.PayloadCodec<T>
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public abstract T decode(net.minecraft.network.FriendlyByteBuf);
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public abstract void encode(net.minecraft.network.FriendlyByteBuf, T);
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public static <T> com.itmecasey.barelycore.api.network.PayloadCodec<T> of(java.util.function.BiConsumer<net.minecraft.network.FriendlyByteBuf, T>, java.util.function.Function<net.minecraft.network.FriendlyByteBuf, T>);
+public interface com.itmecasey.barelycore.api.pipe.NetworkPipe
+public interface com.itmecasey.barelycore.api.pipe.NetworkPipe :: public abstract boolean carries(net.minecraft.resources.ResourceLocation);
+public interface com.itmecasey.barelycore.api.pipe.NetworkPipe :: public abstract boolean joins(net.minecraft.resources.ResourceLocation, net.minecraft.core.Direction);
+public interface com.itmecasey.barelycore.api.pipe.NetworkPipe :: public static final net.minecraft.resources.ResourceLocation STORAGE;
 public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source
 public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract boolean connected(int, com.itmecasey.barelycore.api.pipe.PipeFace);
 public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract boolean machine(int, com.itmecasey.barelycore.api.pipe.PipeFace);
 public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public abstract java.util.List<java.lang.Integer> lanes();
 public interface com.itmecasey.barelycore.api.pipe.PipeLayout$Source :: public default boolean part(com.itmecasey.barelycore.api.pipe.PipeFace);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public abstract boolean online();
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public abstract boolean same(com.itmecasey.barelycore.api.pipe.PipeNetworks$Items);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public abstract net.minecraft.world.item.ItemStack extract(net.minecraft.world.item.ItemStack);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public abstract net.minecraft.world.item.ItemStack insert(net.minecraft.world.item.ItemStack, boolean);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Items :: public abstract net.minecraft.world.item.ItemStack peek(java.util.function.Predicate<net.minecraft.resources.ResourceLocation>, int);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract boolean joins(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract com.itmecasey.barelycore.api.pipe.PipeNetworks$Items items(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+public interface com.itmecasey.barelycore.api.pipe.PipeNetworks$Provider :: public abstract void changed(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public abstract net.minecraft.resources.ResourceLocation part(int, java.lang.String);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public default java.util.List<com.itmecasey.barelycore.api.look.BlockLook$Piece> pieces(com.itmecasey.barelycore.api.pipe.PipeLayout);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public default net.minecraft.resources.ResourceLocation arm(int, com.itmecasey.barelycore.api.pipe.PipeFace, com.itmecasey.barelycore.api.pipe.PipeFace, java.lang.String);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public default net.minecraft.resources.ResourceLocation middle(int, int, com.itmecasey.barelycore.api.pipe.PipeFace, java.lang.String);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public default net.minecraft.resources.ResourceLocation plugSide(int, com.itmecasey.barelycore.api.pipe.PipeFace, com.itmecasey.barelycore.api.pipe.PipeFace);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static boolean vertical(int, com.itmecasey.barelycore.api.pipe.PipeFace);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static com.itmecasey.barelycore.api.pipe.PipeSkin named(net.minecraft.resources.ResourceLocation);
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static final com.itmecasey.barelycore.api.pipe.PipeSkin STORAGE;
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static final double ARM_LENGTH;
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static final java.util.List<java.lang.String> PARTS;
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static final net.minecraft.resources.ResourceLocation CONNECTOR;
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static final net.minecraft.resources.ResourceLocation STORAGE_TEXTURES;
+public interface com.itmecasey.barelycore.api.pipe.PipeSkin :: public static java.util.Collection<net.minecraft.resources.ResourceLocation> textures(net.minecraft.resources.ResourceLocation);
+public interface com.itmecasey.barelycore.api.pipe.SidePartHost extends com.itmecasey.barelycore.api.pipe.NetworkPipe
+public interface com.itmecasey.barelycore.api.pipe.SidePartHost extends com.itmecasey.barelycore.api.pipe.NetworkPipe :: public abstract com.itmecasey.barelycore.api.pipe.SideParts parts();
+public interface com.itmecasey.barelycore.api.pipe.SidePartHost extends com.itmecasey.barelycore.api.pipe.NetworkPipe :: public abstract void partsChanged();
+public interface com.itmecasey.barelycore.api.pipe.SidePartHost extends com.itmecasey.barelycore.api.pipe.NetworkPipe :: public default boolean takesPart(com.itmecasey.barelycore.api.pipe.SidePartType, net.minecraft.core.Direction);
 public interface com.itmecasey.barelycore.api.storage.BarelyCoreEnergyCapabilities
 public interface com.itmecasey.barelycore.api.storage.BarelyCoreEnergyCapabilities :: public default boolean canExtract();
 public interface com.itmecasey.barelycore.api.storage.BarelyCoreEnergyCapabilities :: public default boolean canReceive();
