@@ -42,6 +42,7 @@ Spend: none
 - [x] CI matrix for 22 builds, run on GitHub (w:1)
 - [ ] Consumer test mod on the 1.x builds (w:2)
 - [x] Committed, tagged, on CurseForge (beta) and the private Maven as 2026.12.2 (w:2)
+- [x] Released as 2026.12.28: pipes keep to per-item slot limits, mods can add world features on Fabric; GitHub, our Maven, 12 CurseForge files (w:2)
 
 ## Config screen
 - [x] Config values listed with comment, translation key, range and setter on every loader (w:3)
