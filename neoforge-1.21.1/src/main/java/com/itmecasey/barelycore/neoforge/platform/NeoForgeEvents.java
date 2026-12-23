@@ -107,6 +107,12 @@ public final class NeoForgeEvents {
                 }
             }
         });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.ChunkEvent.Load event) -> {
+            if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+                    && event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk chunk) {
+                Events.CHUNK_LOADED.forEach(listener -> listener.accept(level, chunk));
+            }
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) ->
                 Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Post event) -> {

@@ -1,0 +1,6 @@
+{
+  "loader": "barelycore:look",
+  "textures": {
+    "particle": "barelycore:block/pipe/connector"
+  }
+}

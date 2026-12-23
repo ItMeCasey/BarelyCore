@@ -44,6 +44,14 @@ public final class BarelyCoreEvents {
         Events.SERVER_TICK.add(Objects.requireNonNull(listener, "listener"));
     }
 
+    /**
+     * Runs when a chunk of a server level has loaded. The level is still busy with it, so do not change blocks here: remember
+     * what to do and do it on the next {@link #serverTick}.
+     */
+    public static void chunkLoaded(BiConsumer<net.minecraft.server.level.ServerLevel, net.minecraft.world.level.chunk.LevelChunk> listener) {
+        Events.CHUNK_LOADED.add(Objects.requireNonNull(listener, "listener"));
+    }
+
     public static void playerJoin(Consumer<ServerPlayer> listener) {
         Events.PLAYER_JOIN.add(Objects.requireNonNull(listener, "listener"));
     }

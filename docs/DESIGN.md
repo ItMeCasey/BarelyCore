@@ -27,6 +27,7 @@ common/            plain Java: layouts, theme data, gauge and arrow math, unit t
 gui/               Minecraft code identical on every version (widgets, REI and EMI plugins)
 version-26/        adapter shared by the 26.x versions (Canvas, widget bases, screens)
 version-1/         adapter shared by 1.20.1 and 1.21.1
+platform-1.20/     looks, side parts and pipe networks, shared by 1.20.1 and 1.21.1
 version-<mc>/      only what one version needs
 <loader>-<mc>/     entry point, metadata, Gradle build
 scripts/           glyph atlas, API check, local Maven, client tour

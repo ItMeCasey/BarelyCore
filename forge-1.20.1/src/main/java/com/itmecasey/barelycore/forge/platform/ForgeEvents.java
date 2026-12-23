@@ -113,6 +113,12 @@ public final class ForgeEvents {
                 }
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.ChunkEvent.Load event) -> {
+            if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+                    && event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk chunk) {
+                Events.CHUNK_LOADED.forEach(listener -> listener.accept(level, chunk));
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingDeathEvent event) ->
                 Events.LIVING_DEATH.forEach(listener -> listener.accept(event.getEntity(), event.getSource())));
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.ItemPickupEvent event) -> {
