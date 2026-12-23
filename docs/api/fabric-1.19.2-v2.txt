@@ -432,6 +432,11 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void tex
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void texture(java.lang.String, java.lang.String, int, int, int, int, int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.class_2561>, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void widget(net.minecraft.class_339, int, int);
+public final class com.itmecasey.barelycore.api.client.ItemDrawing
+public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static boolean held(net.minecraft.class_304);
+public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static boolean sneakHeld();
+public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static net.minecraft.class_1799 drawn(net.minecraft.class_1799);
+public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static synchronized void replace(java.util.function.Supplier<? extends net.minecraft.class_1792>, java.util.function.UnaryOperator<net.minecraft.class_1799>);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey>
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey[] values();
