@@ -8,6 +8,11 @@
     "FurnaceResultMixin",
     "ItemPickupMixin"
   ],
+  "client": [
+    "BlockElementMixin",
+    "BlockElementReaderMixin",
+    "BlockModelMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
