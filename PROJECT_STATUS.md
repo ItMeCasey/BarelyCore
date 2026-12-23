@@ -58,7 +58,7 @@ Spend: none
 - [x] Self-tests and API lists on 2026.12.8 in CI (w:2)
 - [ ] Read only synced values seen in a client joined to a separate server (w:1)
 - [x] Released as 2026.12.8: GitHub prerelease, our Maven, 22 files uploaded to CurseForge as beta (w:1)
-- [~] Wiki pages (GUI appearance, Config screen) written and baked; not deployed (w:1)
+- [x] Wiki pages (Appearance, Config screen) live (w:1)
 - [ ] CurseForge files approved (w:1)
 
 ## Color wheel
@@ -91,7 +91,8 @@ Spend: none
 - [x] All 22 builds compile and pass unit tests (w:2)
 - [x] Themes seen in game: 1.19.2, 1.20.1, 1.21.1, 26.3 and 26.4 (w:2)
 - [x] API lists updated on all 22 builds (w:1)
-- [ ] Wiki page on themes (w:1)
+- [x] Wiki page on themes (w:1)
+- [x] Wiki covers the whole API as of 2026.12.24: guides for every part, a full machine example and a generated API reference (w:3)
 - [x] Released as 2026.12.22 on GitHub, Maven and CurseForge (all 22 files marked Release) (w:1)
 
 ## Restyle Vanilla
