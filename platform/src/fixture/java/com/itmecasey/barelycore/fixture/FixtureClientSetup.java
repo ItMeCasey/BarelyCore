@@ -12,7 +12,11 @@ final class FixtureClientSetup {
     private FixtureClientSetup() {}
 
     static void register() {
-        BarelyCoreClient.screen(FixtureMod.menu, FixtureDataScreen::new);
+        // One factory object for two menus: 26.4 keeps screens in a registry that refuses a value twice
+        net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<FixtureDataMenu, FixtureDataScreen> factory =
+                FixtureDataScreen::new;
+        BarelyCoreClient.screen(FixtureMod.menu, factory);
+        BarelyCoreClient.screen(FixtureMod.secondMenu, factory);
         BarelyCoreClient.keyMapping(KEY, client -> keyPressed = true);
     }
 }

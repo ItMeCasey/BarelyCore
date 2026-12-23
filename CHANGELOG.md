@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.27 (26.4 builds)
+
+- A mod can give several menus one screen factory again. On 26.4 this crashed the client while it loaded.
+
 ## 2026.12.26 (every 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - `SearchBox` has a search icon in front of its text.

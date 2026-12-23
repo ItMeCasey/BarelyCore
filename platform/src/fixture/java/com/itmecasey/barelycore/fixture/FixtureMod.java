@@ -38,6 +38,8 @@ public final class FixtureMod {
     static Supplier<Item> material;
 
     static BarelyCoreMenu<FixtureDataMenu, Integer> menu;
+    /** Never opened: it shares its screen factory with {@link #menu}, as a mod with several machines does. */
+    static BarelyCoreMenu<FixtureDataMenu, Integer> secondMenu;
     static Supplier<Item> tinIngot;
     static Supplier<Block> tinBlock;
 
@@ -53,6 +55,8 @@ public final class FixtureMod {
         BarelyCoreRegistrations.register(ID, Registries.ITEM, GenerateAssets.TIN_BLOCK.id(), id -> new BlockItem(
                 tinBlock.get(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix()));
         menu = BarelyCoreMenu.register(ID, "data", ByteBufCodecs.VAR_INT,
+                (containerId, inventory, value) -> new FixtureDataMenu(containerId, value));
+        secondMenu = BarelyCoreMenu.register(ID, "data_second", ByteBufCodecs.VAR_INT,
                 (containerId, inventory, value) -> new FixtureDataMenu(containerId, value));
         if (client) FixtureClientSetup.register();
         BarelyCorePayloads.protocolVersion(ID, "2");

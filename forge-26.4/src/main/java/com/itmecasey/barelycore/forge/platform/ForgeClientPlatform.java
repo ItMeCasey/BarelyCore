@@ -111,9 +111,11 @@ public final class ForgeClientPlatform implements ClientPlatform {
     @Override
     public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
             MenuScreens.ScreenConstructor<M, U> factory) {
+        // 26.4 keeps screens in a registry that refuses one value twice, and a mod may give several menus one factory
+        MenuScreens.ScreenConstructor<M, U> own = factory::create;
         synchronized (SCREENS) {
             SCREENS.add(event -> event.register(ClientRegistries.MENU_SCREEN,
-                    BuiltInRegistries.MENU.getKey(type.get()), () -> factory));
+                    BuiltInRegistries.MENU.getKey(type.get()), () -> own));
         }
     }
 

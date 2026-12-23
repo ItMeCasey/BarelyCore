@@ -60,7 +60,9 @@ public final class FabricClientPlatform implements ClientPlatform {
     @Override
     public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
             MenuScreens.ScreenConstructor<M, U> factory) {
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type.get()), factory);
+        // 26.4 keeps screens in a registry that refuses one value twice, and a mod may give several menus one factory
+        MenuScreens.ScreenConstructor<M, U> own = factory::create;
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type.get()), own);
     }
 
     @Override
