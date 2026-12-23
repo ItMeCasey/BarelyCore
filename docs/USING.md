@@ -61,8 +61,8 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
 | Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), item picked up, crafted or smelted, advancement earned, living death) | `event.BarelyCoreEvents` |
 | Asking whether a player may break, place or use a block (claim and protection mods) | `event.BarelyCorePermissions` |
-| A block drawn from what its block entity holds (26.x) | `look.LookBlockEntity`, `look.BlockLook`, `client.BarelyCoreClient.blockLook` |
-| Pipes, parts on their sides, networks through them (parts and networks: 26.x) | `pipe.PipeLayout`, `PipeSkin`, `SidePart`, `SideParts`, `SidePartHost`, `NetworkPipe`, `PipeNetworks` |
+| A block drawn from what its block entity holds (1.20.1 and newer) | `look.LookBlockEntity`, `look.BlockLook`, `client.BarelyCoreClient.blockLook` |
+| Pipes, parts on their sides, networks through them (parts and networks: 1.20.1 and newer) | `pipe.PipeLayout`, `PipeSkin`, `SidePart`, `SideParts`, `SidePartHost`, `NetworkPipe`, `PipeNetworks` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`), `FloraBlocks` |
@@ -152,7 +152,7 @@ new BlockOverlays.Model(id("orb"), 1.0, new Vec3(0, 0.05 * Math.sin(time), 0), f
 
 The last value is `true` to draw it at full brightness. At most 128 overlay elements are drawn at once, nearest first.
 
-## Blocks that change their look, and pipes (26.x)
+## Blocks that change their look, and pipes (1.20.1 and newer)
 
 A block entity can say what its block looks like: extend `look.LookBlockEntity`, return a `BlockLook` made of textured boxes
 and block models from `look()`, and call `lookChanged()` when it changes. On the client, name what it may use:
@@ -174,6 +174,21 @@ Do not write another layout. Pipes of all our mods look the same because they sh
 
 **Networks through pipes.** The mod with the network calls `PipeNetworks.provide`; a pipe that carries it implements
 `NetworkPipe` and calls `PipeNetworks.changed` when it joins something else than before.
+
+**On 1.21.1 and 1.20.1** the names and behavior are the same, with these differences:
+
+- `SidePart` and `SideParts` save, load, `saveLook` and `loadLook` with `(CompoundTag, HolderLookup.Provider)`, and so does
+  `saveForClients`. Give each `SideParts` a tag of its own inside the block entity's tag.
+- On 1.20.1 a `SyncedBlockEntity` or `LookBlockEntity` overrides `saveAdditional(CompoundTag, HolderLookup.Provider)` and
+  `loadAdditional(CompoundTag, HolderLookup.Provider)`, as on 1.21.1. Core calls them from the game's own methods. Before the
+  block entity is in a level the provider has the game's built-in registries only.
+- There is no `preRemoveSideEffects`: call `SideParts.removeAll()` from the block's `onRemove` when the new state is another
+  block, before `super.onRemove`.
+- Do not set a render type for a block with a look, in its model or in code. As on 26.x each face is drawn solid, cutout or
+  translucent by what its part of the texture holds.
+- NeoForge decides smooth lighting for the whole block and turns it off only when no piece takes it; Forge always takes it. Fabric decides per piece.
+- On Fabric the block needs a renderer that supports Fabric's renderer API: the one in Fabric API, Sodium for 1.21.1, or
+  Sodium with Indium for 1.20.1.
 
 ## Config screen
 

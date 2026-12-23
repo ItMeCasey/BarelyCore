@@ -34,6 +34,7 @@ public final class ForgeClientPlatform implements ClientPlatform {
 
     public static void install(IEventBus modBus) {
         ForgeOverlayHooks.install(modBus);
+        ForgeLooks.install(modBus);
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             synchronized (SCREENS) {
                 SCREENS.forEach(Runnable::run);

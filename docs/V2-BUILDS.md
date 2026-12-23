@@ -20,6 +20,7 @@ all of them; the differences below come from Minecraft itself.
 | Menu opening data | `StreamCodec` | `StreamCodec` | `PayloadCodec` |
 | `BarelyCoreFluidStack` extra data | `DataComponentPatch components()` | same | `CompoundTag tag()` |
 | Tank and battery saving | `ValueOutput` / `ValueInput` | `CompoundTag` (tank also takes the registry lookup) | `CompoundTag` |
+| Side part and look saving | `ValueOutput` / `ValueInput` | `CompoundTag` and `HolderLookup.Provider` | 1.20.1: same as 1.21.1; not on 1.19.x |
 | Transfer transactions on Forge and NeoForge | NeoForge yes, Forge no | no | no |
 
 - **26.4:** one `FlowingFluid` object is both the source and the flowing fluid, so `BarelyCoreFluid.source()` and
