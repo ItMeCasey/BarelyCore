@@ -13,6 +13,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -97,8 +98,14 @@ public final class WorldOverlayRenderer {
                 stack.popPose();
             }
         }
-        // The game draws what is in the buffers before it goes on to the see-through blocks.
-        if (!items) buffers.endBatch();
+        if (items) {
+            // Block items share these with block entities, whose turn may be over, and the game would draw them after the glass.
+            buffers.endBatch(Sheets.solidBlockSheet());
+            buffers.endBatch(Sheets.cutoutBlockSheet());
+            buffers.endBatch(Sheets.translucentCullBlockSheet());
+        } else {
+            buffers.endBatch();
+        }
     }
 
     private static Quaternionf rotation(Direction face, Camera camera) {
