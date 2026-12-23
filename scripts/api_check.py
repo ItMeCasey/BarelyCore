@@ -3,12 +3,15 @@
 Usage: python scripts/api_check.py <layer> [...]          fails if a line of docs/api/<layer>.txt is gone
        python scripts/api_check.py --update <layer> [...]  rewrites the list after a build
 
+Also fails when the jar names a mixin it does not contain: such a jar compiles, passes server tests and stops every client.
+
 Reads the built jar in <layer>/build/libs with javap (from JAVA_HOME or PATH) and lists every public and protected
 member of every class under com.itmecasey.barelycore.api.
 
 When docs/api/<layer>-v2.txt exists it lists the unreleased API of that layer: the check also fails if it differs from
 the jar in either direction, and --update rewrites it and leaves the released list alone.
 """
+import json
 import os
 import re
 import shutil
@@ -112,11 +115,27 @@ def lost(released, current):
     return sorted(gone)
 
 
-def signatures(layer):
+def built(layer):
     properties = dict(line.split("=", 1) for line in (ROOT / layer / "gradle.properties").read_text().splitlines()
                       if "=" in line and not line.startswith("#"))
     loader, mc = layer.split("-", 1)
-    jar = ROOT / layer / "build" / "libs" / f"barelycore-{loader}-mc{mc}-{properties['mod_version']}.jar"
+    return ROOT / layer / "build" / "libs" / f"barelycore-{loader}-mc{mc}-{properties['mod_version']}.jar"
+
+
+def absent_mixins(layer):
+    with zipfile.ZipFile(built(layer)) as z:
+        names, gone = set(z.namelist()), []
+        for config in (n for n in names if n.endswith(".mixins.json")):
+            data = json.loads(z.read(config))
+            for name in data.get("mixins", []) + data.get("client", []) + data.get("server", []):
+                path = f"{data['package']}.{name}".replace(".", "/") + ".class"
+                if path not in names:
+                    gone.append(f"{config}: {name}")
+    return sorted(gone)
+
+
+def signatures(layer):
+    jar = built(layer)
     with zipfile.ZipFile(jar) as z:
         classes = sorted(n[:-6].replace("/", ".") for n in z.namelist() if n.startswith(PREFIX) and n.endswith(".class"))
     out = subprocess.run([javap(), "-protected", "-classpath", str(jar), *classes], capture_output=True, text=True,
@@ -139,6 +158,9 @@ def main():
         listing = ROOT / "docs" / "api" / f"{layer}.txt"
         # A layer with unreleased additions keeps them in <layer>-v2.txt; the released list stays frozen until release.
         pending = ROOT / "docs" / "api" / f"{layer}-v2.txt"
+        for mixin in absent_mixins(layer):
+            failed = True
+            print(f"API FAIL {layer}: the jar has no class for the mixin {mixin}")
         current = signatures(layer)
         if update:
             target = pending if pending.exists() else listing
