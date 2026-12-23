@@ -135,4 +135,4 @@ Spend: none
 
 ## 26.4 screen factories
 - [x] Menus can share one screen factory on NeoForge, Forge and Fabric 26.4; fixture registers two, client run on each (w:1)
-- [ ] Release it (w:1)
+- [x] Released as 2026.12.27 (26.4 builds) on GitHub, Maven and CurseForge (w:1)
