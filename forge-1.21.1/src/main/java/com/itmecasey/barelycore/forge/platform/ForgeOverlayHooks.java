@@ -28,9 +28,10 @@ final class ForgeOverlayHooks {
     }
 
     private static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        boolean items = event.getStage() == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES;
+        if (!items && event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         // The camera rotation is already on the model view matrix here.
         var stack = new PoseStack();
-        WorldOverlayRenderer.render(stack, Minecraft.getInstance().renderBuffers().bufferSource(), event.getCamera());
+        WorldOverlayRenderer.render(stack, Minecraft.getInstance().renderBuffers().bufferSource(), event.getCamera(), items);
     }
 }

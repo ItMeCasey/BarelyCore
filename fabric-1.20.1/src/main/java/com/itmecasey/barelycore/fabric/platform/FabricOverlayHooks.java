@@ -35,9 +35,9 @@ final class FabricOverlayHooks {
         });
         ClientChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> OverlayResources.chunkUnloaded(level, chunk.getPos()));
         ClientTickEvents.END_CLIENT_TICK.register(client -> OverlayResources.tick());
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
-            var stack = context.matrixStack();
-            WorldOverlayRenderer.render(stack, Minecraft.getInstance().renderBuffers().bufferSource(), context.camera());
-        });
+        WorldRenderEvents.AFTER_ENTITIES.register(context ->
+                WorldOverlayRenderer.render(context.matrixStack(), Minecraft.getInstance().renderBuffers().bufferSource(), context.camera(), true));
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(context ->
+                WorldOverlayRenderer.render(context.matrixStack(), Minecraft.getInstance().renderBuffers().bufferSource(), context.camera(), false));
     }
 }

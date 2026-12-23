@@ -11,6 +11,7 @@
 - Side parts. `SidePart` is a machine or screen on one side of a pipe, with its own contents, screen and drops. `SidePartHost` and `SideParts` let a pipe hold one on every side, `SidePartItem` places them, and breaking one leaves the pipe and the others. A part can offer items to the block it faces, hoppers and pipes (`SidePart.container`).
 - `NetworkPipe` and `PipeNetworks`: the pipes of one mod can carry the network of another without either needing the other.
 - `BarelyCoreEvents.chunkLoaded`.
+- 1.21.1 and 1.20.1: an item of a block overlay shows inside glass and other see-through blocks.
 - Fabric 1.21.1 and 1.20.1: a model element glows in a block with a look when it has `neoforge_data.block_light`, as on the other loaders.
 - 1.20.1: `SyncedBlockEntity` saves and loads with the same method names and arguments as on 1.21.1.
 

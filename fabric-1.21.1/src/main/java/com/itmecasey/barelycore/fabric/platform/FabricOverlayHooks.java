@@ -36,10 +36,10 @@ final class FabricOverlayHooks {
         });
         ClientChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> OverlayResources.chunkUnloaded(level, chunk.getPos()));
         ClientTickEvents.END_CLIENT_TICK.register(client -> OverlayResources.tick());
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
-            // The camera rotation is already on the model view matrix here.
-        var stack = new PoseStack();
-            WorldOverlayRenderer.render(stack, Minecraft.getInstance().renderBuffers().bufferSource(), context.camera());
-        });
+        // The camera rotation is already on the model view matrix here.
+        WorldRenderEvents.AFTER_ENTITIES.register(context ->
+                WorldOverlayRenderer.render(new PoseStack(), Minecraft.getInstance().renderBuffers().bufferSource(), context.camera(), true));
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(context ->
+                WorldOverlayRenderer.render(new PoseStack(), Minecraft.getInstance().renderBuffers().bufferSource(), context.camera(), false));
     }
 }

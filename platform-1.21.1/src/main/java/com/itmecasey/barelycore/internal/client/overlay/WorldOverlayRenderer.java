@@ -33,8 +33,11 @@ public final class WorldOverlayRenderer {
     private WorldOverlayRenderer() {
     }
 
-    /** {@code stack} has the camera's rotation and no translation. */
-    public static void render(PoseStack stack, MultiBufferSource.BufferSource buffers, Camera camera) {
+    /**
+     * Items are drawn once before the see-through blocks, so one inside a glass block shows, and everything else once after them.
+     * {@code stack} has the camera's rotation and no translation.
+     */
+    public static void render(PoseStack stack, MultiBufferSource.BufferSource buffers, Camera camera, boolean items) {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
@@ -50,14 +53,18 @@ public final class WorldOverlayRenderer {
             for (var element : entry.elements()) {
                 if (remaining <= 0) break;
                 if (element instanceof BlockOverlays.OutlineGroup group) {
-                    outlineGroup(level, stack, buffers, eye, group);
+                    if (!items) outlineGroup(level, stack, buffers, eye, group);
                     remaining -= Math.max(1, group.positions().size());
                     continue;
                 }
                 remaining--;
                 if (element instanceof BlockOverlays.Outline outline) {
-                    box(stack, buffers, eye, pos.getX() - .002, pos.getY() - .002, pos.getZ() - .002,
+                    if (!items) box(stack, buffers, eye, pos.getX() - .002, pos.getY() - .002, pos.getZ() - .002,
                             pos.getX() + 1.002, pos.getY() + 1.002, pos.getZ() + 1.002, outline.line(), outline.fill(), 63);
+                    continue;
+                }
+                if (items != element instanceof BlockOverlays.Item) {
+                    layer += element instanceof BlockOverlays.Bar bar && bar.fraction() > 0 ? 2 : 1;
                     continue;
                 }
                 Direction face = entry.face();
@@ -90,7 +97,8 @@ public final class WorldOverlayRenderer {
                 stack.popPose();
             }
         }
-        buffers.endBatch();
+        // The game draws what is in the buffers before it goes on to the see-through blocks.
+        if (!items) buffers.endBatch();
     }
 
     private static Quaternionf rotation(Direction face, Camera camera) {
