@@ -65,7 +65,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Pipes, parts on their sides, networks through them (parts and networks: 1.20.1 and newer) | `pipe.PipeLayout`, `PipeSkin`, `SidePart`, `SideParts`, `SidePartHost`, `NetworkPipe`, `PipeNetworks` |
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
-| Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`), `FloraBlocks` |
+| Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`, `addBiomeFeature`), `FloraBlocks` |
 | An item drawn as another item, and whether a key is held while a screen is open | `client.ItemDrawing` |
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
 | Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |

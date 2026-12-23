@@ -35,7 +35,12 @@ final class SelfTestMachine extends BlockEntity {
     private static Supplier<BlockEntityType<SelfTestMachine>> type;
     private static Supplier<Block> customBlock;
     private static Supplier<BlockEntityType<CustomViewMachine>> customType;
-    private final SimpleContainer items = new SimpleContainer(3);
+    private final SimpleContainer items = new SimpleContainer(3) {
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return stack.is(Items.FLINT) ? 3 : super.getMaxStackSize(stack);
+        }
+    };
     private final BarelyCoreTank tank = new BarelyCoreTank(4000, this::setChanged);
     private final BarelyCoreBattery battery = new BarelyCoreBattery(1000, 100, 100, this::setChanged);
 
@@ -196,6 +201,10 @@ final class SelfTestMachine extends BlockEntity {
             var energy = BarelyCoreTransfers.energy(level, pos, null);
             SelfTest.check("api_expose_items", items != null && items.insert(new ItemStack(Items.STONE, 5), false).isEmpty()
                     && machine.items.getItem(0).getCount() == 5);
+            // a slot that takes fewer of an item than a stack of it: slot 0 holds stone, so two slots of three
+            SelfTest.check("api_expose_item_limit", items != null
+                    && items.insert(new ItemStack(Items.FLINT, 10), false).getCount() == 4
+                    && machine.items.getItem(1).getCount() == 3 && machine.items.getItem(2).getCount() == 3);
             SelfTest.check("api_expose_fluids", fluids != null
                     && fluids.insert(new BarelyCoreFluidStack(Fluids.WATER, 5000), false) == 4000
                     && machine.tank.getStack(0).amount() == 4000 && fluids.extract(0, 1000, false).amount() == 1000);

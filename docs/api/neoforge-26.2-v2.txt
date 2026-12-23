@@ -726,6 +726,7 @@ public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: p
 public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: public static boolean mayPlace(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
 public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: public static boolean mayUse(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void addBiomeFeature(net.minecraft.resources.Identifier, java.util.List<java.lang.String>, net.minecraft.world.level.levelgen.GenerationStep$Decoration);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop register(com.itmecasey.barelycore.api.flora.CropSpec);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, float);

@@ -197,7 +197,7 @@ public final class FabricPlatform implements Platform {
             BiFunction<? super T, Direction, ? extends Container> storage) {
         ItemStorage.SIDED.registerForBlockEntity((entity, side) -> {
             Container container = storage.apply(entity, side);
-            return container == null ? null : InventoryStorage.of(container, side);
+            return container == null ? null : LimitedInventories.of(container, side);
         }, type.get());
     }
 

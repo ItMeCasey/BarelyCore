@@ -365,9 +365,9 @@ public final class ForgePlatform implements Platform {
         expose(type, "items", ForgeCapabilities.ITEM_HANDLER, (entity, side) -> {
             Container container = storage.apply(entity, side);
             if (container == null) return null;
-            if (container instanceof WorldlyContainer sided && side != null) return new SidedInvWrapper(sided, side);
+            if (container instanceof WorldlyContainer sided && side != null) return LimitedInventories.of(sided, side);
             synchronized (wrappers) {
-                return wrappers.computeIfAbsent(container, key -> new InvWrapper((Container) key));
+                return wrappers.computeIfAbsent(container, key -> LimitedInventories.of((Container) key));
             }
         });
     }

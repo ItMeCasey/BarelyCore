@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.28 (every Fabric 1.20.1 to 26.4 build, Forge 1.21.1 and 26.x, NeoForge 1.21.1)
+
+- Pipes keep to a machine's own limit for an item (`Container.getMaxStackSize(stack)`), as hoppers do. On Forge, on NeoForge 1.21.1 and on Fabric 26.1.2 they could overfill a slot.
+- `BarelyCoreFlora.addBiomeFeature`: a mod adds its own placed feature to biomes on Fabric. Forge and NeoForge take a biome modifier file.
+
 ## 2026.12.27 (26.4 builds)
 
 - A mod can give several menus one screen factory again. On 26.4 this crashed the client while it loaded.

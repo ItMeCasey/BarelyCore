@@ -257,7 +257,7 @@ public final class NeoForgePlatform implements Platform {
             Container container = storage.apply(entity, side);
             if (container == null) return null;
             return container instanceof WorldlyContainer worldly && side != null
-                    ? new SidedInvWrapper(worldly, side) : new InvWrapper(container);
+                    ? LimitedInventories.of(worldly, side) : LimitedInventories.of(container);
         }));
     }
 

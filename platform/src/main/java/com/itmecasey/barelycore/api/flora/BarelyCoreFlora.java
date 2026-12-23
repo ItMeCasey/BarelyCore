@@ -46,6 +46,15 @@ public final class BarelyCoreFlora {
 
     private BarelyCoreFlora() { }
 
+    /**
+     * Adds a placed feature to biomes ({@code #tag} or ids) in a generation step. It does something on Fabric only:
+     * on Forge and NeoForge ship a biome modifier file for the same feature as well.
+     */
+    public static void addBiomeFeature(net.minecraft.resources.Identifier placedFeature, java.util.List<String> biomes,
+            net.minecraft.world.level.levelgen.GenerationStep.Decoration step) {
+        Platform.get().addBiomeFeature(placedFeature, biomes, step);
+    }
+
     /** Allows right-clicking {@code log} with any axe to strip it into {@code strippedLog} while preserving axis. */
     public static void strippable(Supplier<? extends Block> log, Supplier<? extends Block> strippedLog) {
         Objects.requireNonNull(log, "log");
