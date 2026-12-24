@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (every Fabric and Forge build)
+
+- Fabric: `BarelyCoreStorages.exposeItems`, `exposeFluids`, `exposeEnergy`, `exposeFluidStorage` and `exposeEnergyStorage` now work when two block entity types share one block, such as the two halves of a tall station. Only the first type's storage was found before. A mod's own provider for the same block keeps working.
+- Forge: `exposeItems` now applies on a container block entity (anything that extends `BaseContainerBlockEntity`). Forge answered with an unsided handler first, so every face reached every slot. Other block entities are unchanged.
+
 ## 2026.12.29 (every 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - `BarelyCoreLoot.addTable` adds a mod's loot table to a table it does not own, such as grass or village chests.
