@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.forge.platform;
 
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraft.resources.ResourceLocation;
 import java.util.function.Consumer;
@@ -33,17 +34,17 @@ final class ForgeFluids {
                         consumer.accept(new IClientFluidTypeExtensions() {
                             @Override
                             public ResourceLocation getStillTexture() {
-                                return new ResourceLocation("block/water_still");
+                                return Ids.of("minecraft", "block/water_still");
                             }
 
                             @Override
                             public ResourceLocation getFlowingTexture() {
-                                return new ResourceLocation("block/water_flow");
+                                return Ids.of("minecraft", "block/water_flow");
                             }
 
                             @Override
                             public ResourceLocation getOverlayTexture() {
-                                return new ResourceLocation("block/water_overlay");
+                                return Ids.of("minecraft", "block/water_overlay");
                             }
 
                             @Override
@@ -61,11 +62,11 @@ final class ForgeFluids {
                 id -> new ForgeFlowingFluid.Source(properties.get()));
         parts.flowing = platform.<Fluid, FlowingFluid>register(modId, Registries.FLUID, "flowing_" + name,
                 id -> new ForgeFlowingFluid.Flowing(properties.get()));
-        parts.block = platform.register(modId, Registries.BLOCK, name, id -> new LiquidBlock(parts.source.get(),
+        parts.block = platform.register(modId, Registries.BLOCK, name, id -> new LiquidBlock(parts.source,
                 BlockBehaviour.Properties.copy(Blocks.WATER)));
         if (withBucket) {
             parts.bucket = platform.<Item, Item>register(modId, Registries.ITEM, name + "_bucket",
-                    id -> new BucketItem(parts.source.get(), new Item.Properties()
+                    id -> new BucketItem(parts.source, new Item.Properties()
                             .stacksTo(1).craftRemainder(Items.BUCKET)));
         }
         return new BarelyCoreFluid(parts.source, parts.flowing, parts.block, parts.bucket);

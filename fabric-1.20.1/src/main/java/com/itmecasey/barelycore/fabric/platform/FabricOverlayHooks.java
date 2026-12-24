@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.fabric.platform;
 
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.client.overlay.OverlayResources;
 import com.itmecasey.barelycore.internal.client.overlay.WorldOverlayRenderer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
@@ -22,7 +23,7 @@ final class FabricOverlayHooks {
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new IdentifiableResourceReloadListener() {
             @Override
             public ResourceLocation getFabricId() {
-                return new ResourceLocation("barelycore", "block_overlays");
+                return Ids.of("barelycore", "block_overlays");
             }
 
             @Override

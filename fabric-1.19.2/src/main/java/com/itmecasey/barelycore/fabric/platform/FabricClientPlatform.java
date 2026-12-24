@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.fabric.platform;
 
 import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.platform.ClientPlatform;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -36,9 +37,9 @@ public final class FabricClientPlatform implements ClientPlatform {
 
     static void fluidModel(Fluid source, Fluid flowing, int tint) {
         FluidRenderHandlerRegistry.INSTANCE.register(source, flowing, new SimpleFluidRenderHandler(
-                new ResourceLocation("block/water_still"),
-                new ResourceLocation("block/water_flow"),
-                new ResourceLocation("block/water_overlay"), 0xFF000000 | tint));
+                Ids.of("minecraft", "block/water_still"),
+                Ids.of("minecraft", "block/water_flow"),
+                Ids.of("minecraft", "block/water_overlay"), 0xFF000000 | tint));
     }
 
     @Override

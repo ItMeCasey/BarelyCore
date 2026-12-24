@@ -27,6 +27,7 @@ import net.minecraft.server.packs.resources.ResourceMetadata;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@SuppressWarnings("deprecation") // only Forge marks SpriteContents' constructor, and this test is shared
 class LookModelTest {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("test", "block/texture");
     private static final ResourceLocation MODEL = ResourceLocation.fromNamespaceAndPath("test", "block/model");

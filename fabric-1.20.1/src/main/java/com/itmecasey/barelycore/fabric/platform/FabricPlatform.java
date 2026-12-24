@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.fabric.platform;
 
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import java.util.Map;
@@ -102,7 +103,7 @@ public final class FabricPlatform implements Platform {
             Function<ResourceLocation, ? extends I> factory) {
         Registry<T> target = (Registry<T>) BuiltInRegistries.REGISTRY.get(registry.location());
         if (target == null) throw new IllegalArgumentException("Unknown registry: " + registry.location());
-        ResourceLocation id = new ResourceLocation(modId, name);
+        ResourceLocation id = Ids.of(modId, name);
         I value = Registry.register(target, id, factory.apply(id));
         return () -> value;
     }
@@ -324,11 +325,11 @@ public final class FabricPlatform implements Platform {
         for (String entry : biomes) {
             if (entry.startsWith("#")) {
                 net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> tag =
-                        net.minecraft.tags.TagKey.create(Registries.BIOME, new ResourceLocation(entry.substring(1)));
+                        net.minecraft.tags.TagKey.create(Registries.BIOME, Ids.parse(entry.substring(1)));
                 predicates.add(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(tag));
             } else {
                 ResourceKey<net.minecraft.world.level.biome.Biome> key =
-                        ResourceKey.create(Registries.BIOME, new ResourceLocation(entry));
+                        ResourceKey.create(Registries.BIOME, Ids.parse(entry));
                 predicates.add(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(key));
             }
         }

@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.selftest;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -124,6 +125,7 @@ public final class ApiSelfTest {
         return false;
     }
 
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public void run(ServerLevel level) {
         SelfTestMachine.run(level, hooks);
         SidedStorageSelfTest.run(level);
@@ -134,7 +136,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_config_loaded", configured.get() && ranged.get() == 4 && configLoaded);
         configEntries();
         SelfTest.check("api_registration", Registry.ITEM.get(
-                new ResourceLocation(MOD_ID, "selftest_item")) == item.get());
+                Ids.of(MOD_ID, "selftest_item")) == item.get());
         SelfTest.check("api_mod_lookup", BarelyCoreMods.isLoaded(MOD_ID) && !BarelyCoreMods.isLoaded("not_a_mod"));
         var pos = new BlockPos(0, level.getSeaLevel() + 8, 0);
         var previous = level.getBlockState(pos);

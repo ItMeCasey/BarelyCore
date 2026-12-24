@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.dev;
 
 import com.itmecasey.barelycore.api.client.overlay.BlockOverlays;
+import com.itmecasey.barelycore.internal.Ids;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
@@ -10,7 +11,7 @@ import org.slf4j.LoggerFactory;
 
 /** Flat-world smoke fixture for the native render submissions. */
 public final class OverlayDemo {
-    private static final ResourceLocation ID = new ResourceLocation("barelycore", "test_overlay");
+    private static final ResourceLocation ID = Ids.of("barelycore", "test_overlay");
     private static boolean installed;
     private static boolean resolved;
 
@@ -35,20 +36,20 @@ public final class OverlayDemo {
                 }));
         BlockOverlays.put(level, ID.withSuffix("_item"), new BlockOverlays.Definition(pos, null, new Vec3(0, .8, 0), 12,
                 state -> true, (view, anchor) -> List.of(new BlockOverlays.Item(
-                        new ResourceLocation("iron_ingot"), .3))));
+                        Ids.of("minecraft", "iron_ingot"), .3))));
         BlockOverlays.put(level, ID.withSuffix("_bar"), new BlockOverlays.Definition(pos, null, new Vec3(0, .55, 0), 12,
                 state -> true, (view, anchor) -> List.of(new BlockOverlays.Bar(
                         view.getGameTime() % 100, 100, .8, .08, 0xFF68D66B, 0xFF333333))));
         BlockOverlays.put(level, ID.withSuffix("_texture"), new BlockOverlays.Definition(pos, client.player.getDirection().getOpposite(),
                 new Vec3(0, .18, 0), 12, state -> true, (view, anchor) -> List.of(new BlockOverlays.Texture(
-                        new ResourceLocation("barelycore", "textures/misc/overlay_white.png"), .24, .24, 0xFF59AEFF))));
+                        Ids.of("barelycore", "textures/misc/overlay_white.png"), .24, .24, 0xFF59AEFF))));
         // TreeGeneratorOverlay example with a sapling item and a live growth fraction.
         BlockOverlays.put(level, ID.withSuffix("_tree_label"), new BlockOverlays.Definition(adjacent, null,
                 new Vec3(0, 1.1, 0), 12, state -> true, (view, anchor) -> List.of(
                         new BlockOverlays.Text("Tree generator", .18, 0xFFFFFFFF))));
         BlockOverlays.put(level, ID.withSuffix("_tree_item"), new BlockOverlays.Definition(adjacent, null,
                 new Vec3(0, .8, 0), 12, state -> true, (view, anchor) -> List.of(new BlockOverlays.Item(
-                        new ResourceLocation("oak_sapling"), .3))));
+                        Ids.of("minecraft", "oak_sapling"), .3))));
         BlockOverlays.put(level, ID.withSuffix("_tree_growth"), new BlockOverlays.Definition(adjacent, null,
                 new Vec3(0, .55, 0), 12, state -> true, (view, anchor) -> List.of(new BlockOverlays.Bar(
                         (view.getGameTime() % 200) / 200.0, 1, .8, .08, 0xFF68D66B, 0xFF333333))));

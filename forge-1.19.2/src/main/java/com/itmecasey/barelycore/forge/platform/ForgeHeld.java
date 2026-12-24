@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.forge.platform;
 
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraftforge.common.MinecraftForge;
 import com.itmecasey.barelycore.api.compat.BarelyCoreFluidStack;
 import com.itmecasey.barelycore.api.compat.BarelyCoreForge;
@@ -47,13 +48,13 @@ public final class ForgeHeld {
         ItemStack stack = event.getObject();
         for (Energy energy : ENERGY) {
             if (stack.is(energy.item().get())) {
-                event.addCapability(new ResourceLocation("barelycore", "energy"),
+                event.addCapability(Ids.of("barelycore", "energy"),
                         provider(ForgeCapabilities.ENERGY, energyOf(stack, energy)));
             }
         }
         for (Tank tank : TANKS) {
             if (stack.is(tank.item().get())) {
-                event.addCapability(new ResourceLocation("barelycore", "fluid"),
+                event.addCapability(Ids.of("barelycore", "fluid"),
                         provider(ForgeCapabilities.FLUID_HANDLER_ITEM, tankOf(stack, tank.capacity())));
             }
         }

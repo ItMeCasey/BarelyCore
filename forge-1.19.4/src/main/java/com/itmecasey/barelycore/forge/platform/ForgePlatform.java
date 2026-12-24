@@ -13,6 +13,7 @@ import com.itmecasey.barelycore.api.network.PayloadCodec;
 import com.itmecasey.barelycore.api.network.PayloadType;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -196,7 +197,7 @@ public final class ForgePlatform implements Platform {
         synchronized (EXPOSURES) {
             @SuppressWarnings("unchecked")
             BiFunction<BlockEntity, Direction, Object> erased = (entity, side) -> handler.apply((T) entity, side);
-            EXPOSURES.add(new Exposure(type, new ResourceLocation("barelycore", kind + "_" + exposureCount++),
+            EXPOSURES.add(new Exposure(type, Ids.of("barelycore", kind + "_" + exposureCount++),
                     capability, erased));
         }
     }
@@ -222,7 +223,7 @@ public final class ForgePlatform implements Platform {
         java.util.function.Predicate<String> accepts = key.optional()
                 ? NetworkRegistry.acceptMissingOr(version) : version::equals;
         SimpleChannel channel = NetworkRegistry.newSimpleChannel(
-                new ResourceLocation(key.namespace(), key.optional() ? "barelycore_optional" : "barelycore"),
+                Ids.of(key.namespace(), key.optional() ? "barelycore_optional" : "barelycore"),
                 () -> version, accepts, accepts);
         Map<ResourceLocation, Pending<?>> byId = new HashMap<>();
         payloads.forEach(payload -> byId.put(payload.type().id(), payload));
@@ -298,7 +299,7 @@ public final class ForgePlatform implements Platform {
                 created.register(((FMLModContainer) container(modId)).getEventBus());
                 return created;
             });
-            return deferred.register(name, () -> factory.apply(new ResourceLocation(modId, name)));
+            return deferred.register(name, () -> factory.apply(Ids.of(modId, name)));
         }
     }
 
@@ -504,7 +505,7 @@ public final class ForgePlatform implements Platform {
         var made = new java.util.concurrent.atomic.AtomicReference<CreativeModeTab>();
         ((FMLModContainer) container(modId)).getEventBus().addListener(
                 (net.minecraftforge.event.CreativeModeTabEvent.Register event) -> made.set(event.registerCreativeModeTab(
-                        new net.minecraft.resources.ResourceLocation(modId, name),
+                        Ids.of(modId, name),
                         builder -> builder.title(title).icon(icon).displayItems((parameters, output) -> items.accept(output)))));
         return made::get;
     }

@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.selftest;
 
 import com.google.gson.JsonParser;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.SelfTest;
 import io.netty.buffer.Unpooled;
 import java.util.List;
@@ -61,11 +62,12 @@ final class SidedCraftingSelfTest {
                 .map(recipe -> ((net.minecraft.world.item.crafting.CraftingRecipe) recipe).assemble(input).is(output)).orElse(false);
     }
 
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     private static ShapedRecipe read(String type, String pattern, String output) {
         String json = """
                 {"type":"%s","pattern":%s,"key":{"Y":{"item":"minecraft:stick"}},"result":{"item":"%s"}}
                 """.formatted(type, pattern, output);
-        return (ShapedRecipe) RecipeManager.fromJson(new ResourceLocation("barelycore", "selftest_" + Math.abs(json.hashCode())),
+        return (ShapedRecipe) RecipeManager.fromJson(Ids.of("barelycore", "selftest_" + Math.abs(json.hashCode())),
                 JsonParser.parseString(json).getAsJsonObject());
     }
 

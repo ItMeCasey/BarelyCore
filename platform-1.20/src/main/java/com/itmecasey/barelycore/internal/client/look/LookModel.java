@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 /** The model of a block that draws whatever {@link BlockLook} its block entity gives. Each loader adds how it reads that. */
+@SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
 public abstract class LookModel implements BakedModel {
     /** Looks kept baked; far more than differ in a world, and a stop for a mod whose looks never repeat. */
     private static final int CACHE_LIMIT = 4096;

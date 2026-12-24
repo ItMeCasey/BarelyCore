@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.api.flora;
 
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.Map;
 import java.util.Objects;
@@ -109,7 +110,7 @@ public final class BarelyCoreFlora {
     public static RegisteredTree register(TreeSpec spec) {
         Objects.requireNonNull(spec, "spec");
         String ns = spec.namespace();
-        ResourceLocation featureId = new ResourceLocation(ns, spec.featureId());
+        ResourceLocation featureId = Ids.of(ns, spec.featureId());
 
         Supplier<Block> log = BarelyCoreRegistrations.register(ns, Registries.BLOCK, spec.logId(),
                 id -> new RotatedPillarBlock(FloraBlocks.blockProps(Blocks.OAK_LOG)));
@@ -162,7 +163,7 @@ public final class BarelyCoreFlora {
         compostable(seedItem, 0.3F);
         if (spec.biomeSpawn() != null) {
             Platform.get().addBiomeFeature(
-                    new ResourceLocation(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
+                    Ids.of(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
         }
         return new RegisteredCrop(crop, seedItem);
     }
@@ -179,7 +180,7 @@ public final class BarelyCoreFlora {
         flammable(plant, 60, 100);
         if (spec.biomeSpawn() != null) {
             Platform.get().addBiomeFeature(
-                    new ResourceLocation(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
+                    Ids.of(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
         }
         return new RegisteredPlant(plant, item);
     }
@@ -190,6 +191,7 @@ public final class BarelyCoreFlora {
     }
 
     /** Registers a flower block with the given suspicious stew effect (duration in ticks), optional potted block, item, and biome spawning. */
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public static RegisteredFlower register(FlowerSpec spec, MobEffect stewEffect, int stewDurationTicks) {
         Objects.requireNonNull(spec, "spec");
         Objects.requireNonNull(stewEffect, "stewEffect");
@@ -206,7 +208,7 @@ public final class BarelyCoreFlora {
         flammable(flower, 60, 100);
         if (spec.biomeSpawn() != null) {
             Platform.get().addBiomeFeature(
-                    new ResourceLocation(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
+                    Ids.of(ns, spec.id() + "_patch"), spec.biomeSpawn().biomes());
         }
         return new RegisteredFlower(flower, item, potted);
     }

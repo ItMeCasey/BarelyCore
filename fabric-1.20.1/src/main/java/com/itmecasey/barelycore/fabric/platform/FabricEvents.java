@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.fabric.platform;
 
 import com.itmecasey.barelycore.internal.Events;
+import com.itmecasey.barelycore.internal.Ids;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -63,7 +64,7 @@ public final class FabricEvents {
             }
             return true;
         });
-        var late = new net.minecraft.resources.ResourceLocation("barelycore", "late");
+        var late = Ids.of("barelycore", "late");
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.addPhaseOrdering(
                 net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, late);
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register(late, (level, player, pos, state, be) -> {

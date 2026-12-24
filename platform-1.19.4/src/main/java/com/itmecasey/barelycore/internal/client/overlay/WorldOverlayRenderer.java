@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.internal.client.overlay;
 
 import com.itmecasey.barelycore.api.client.overlay.BlockOverlays;
+import com.itmecasey.barelycore.internal.Ids;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -26,7 +27,7 @@ import org.joml.Quaternionf;
 
 /** Draws block overlay elements in the world. Each loader calls {@link #render} after the level's entities. */
 public final class WorldOverlayRenderer {
-    private static final ResourceLocation WHITE = new ResourceLocation("barelycore", "textures/misc/overlay_white.png");
+    private static final ResourceLocation WHITE = Ids.of("barelycore", "textures/misc/overlay_white.png");
     private static final int FULL_BRIGHT = 15728880;
     private static final float Z_STEP = 0.002f;
 

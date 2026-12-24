@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.forge.platform;
 
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraft.resources.ResourceLocation;
 import java.util.function.Consumer;
@@ -33,17 +34,17 @@ final class ForgeFluids {
                         consumer.accept(new IClientFluidTypeExtensions() {
                             @Override
                             public ResourceLocation getStillTexture() {
-                                return new ResourceLocation("block/water_still");
+                                return Ids.of("minecraft", "block/water_still");
                             }
 
                             @Override
                             public ResourceLocation getFlowingTexture() {
-                                return new ResourceLocation("block/water_flow");
+                                return Ids.of("minecraft", "block/water_flow");
                             }
 
                             @Override
                             public ResourceLocation getOverlayTexture() {
-                                return new ResourceLocation("block/water_overlay");
+                                return Ids.of("minecraft", "block/water_overlay");
                             }
 
                             @Override

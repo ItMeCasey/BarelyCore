@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.material;
 
+import com.itmecasey.barelycore.internal.Ids;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -28,7 +29,7 @@ public final class MaterialItems {
     public static Item create(MaterialItem material, Function<MaterialItem, Item.Properties> propertiesFactory) {
         Objects.requireNonNull(material, "material");
         Objects.requireNonNull(propertiesFactory, "propertiesFactory");
-        ResourceLocation id = new ResourceLocation(material.namespace(), material.id());
+        ResourceLocation id = Ids.of(material.namespace(), material.id());
         if (material.form().isBlock()) {
             throw new IllegalArgumentException(id + " is a block form: register a Block and its BlockItem instead of a plain item");
         }
@@ -51,12 +52,12 @@ public final class MaterialItems {
         Set<ResourceLocation> ids = new HashSet<>();
         for (MaterialItem material : materials) {
             Objects.requireNonNull(material, "material");
-            ResourceLocation id = new ResourceLocation(material.namespace(), material.id());
+            ResourceLocation id = Ids.of(material.namespace(), material.id());
             if (!ids.add(id)) throw new IllegalArgumentException("Duplicate material item ID: " + id);
             validated.add(material);
         }
         for (MaterialItem material : validated) {
-            ResourceLocation id = new ResourceLocation(material.namespace(), material.id());
+            ResourceLocation id = Ids.of(material.namespace(), material.id());
             registrar.accept(id, create(material, propertiesFactory));
         }
     }

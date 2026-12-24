@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.fabric.platform;
 
 import com.itmecasey.barelycore.api.network.PayloadCodec;
 import com.itmecasey.barelycore.api.network.PayloadType;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import com.itmecasey.barelycore.api.network.BarelyCorePayload;
 import com.itmecasey.barelycore.api.config.BarelyCoreConfigs;
@@ -36,7 +37,7 @@ import org.slf4j.LoggerFactory;
  */
 final class FabricConfigs implements BarelyCoreConfigs.Builder {
     record Sync(String file, String text) implements BarelyCorePayload {
-        static final PayloadType<Sync> TYPE = new PayloadType<>(new ResourceLocation("barelycore", "config_sync"));
+        static final PayloadType<Sync> TYPE = new PayloadType<>(Ids.of("barelycore", "config_sync"));
         static final PayloadCodec<Sync> CODEC = PayloadCodec.of((buffer, sync) -> {
             buffer.writeUtf(sync.file());
             buffer.writeUtf(sync.text(), 262144);

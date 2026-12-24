@@ -12,6 +12,7 @@ import com.itmecasey.barelycore.api.fluid.BarelyCoreFluid;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.storage.BarelyCoreBattery;
 import com.itmecasey.barelycore.api.storage.BarelyCoreTank;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -98,7 +99,7 @@ public final class FabricPlatform implements Platform {
             Function<ResourceLocation, ? extends I> factory) {
         Registry<T> target = (Registry<T>) BuiltInRegistries.REGISTRY.get(registry.location());
         if (target == null) throw new IllegalArgumentException("Unknown registry: " + registry.location());
-        ResourceLocation id = new ResourceLocation(modId, name);
+        ResourceLocation id = Ids.of(modId, name);
         I value = Registry.register(target, id, factory.apply(id));
         return () -> value;
     }
@@ -275,7 +276,7 @@ public final class FabricPlatform implements Platform {
             java.util.function.Supplier<net.minecraft.world.item.ItemStack> icon,
             java.util.function.Consumer<CreativeModeTab.Output> items) {
         CreativeModeTab tab = net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup
-                .builder(new net.minecraft.resources.ResourceLocation(modId, name)).title(title).icon(icon)
+                .builder(Ids.of(modId, name)).title(title).icon(icon)
                 .displayItems((parameters, output) -> items.accept(output)).build();
         return () -> tab;
     }

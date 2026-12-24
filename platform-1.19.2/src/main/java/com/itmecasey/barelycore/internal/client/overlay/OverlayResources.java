@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.internal.client.overlay;
 
+import com.itmecasey.barelycore.internal.Ids;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -291,7 +292,7 @@ public final class OverlayResources {
 
     private static ResourceLocation id(String value) {
         if (value.isBlank()) throw new IllegalArgumentException("missing identifier");
-        return new ResourceLocation(value);
+        return Ids.parse(value);
     }
 
     private static String string(JsonObject json, String key, String fallback) {

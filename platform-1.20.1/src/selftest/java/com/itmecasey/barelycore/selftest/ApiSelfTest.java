@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.selftest;
 
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
+import com.itmecasey.barelycore.internal.Ids;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -193,7 +194,7 @@ public final class ApiSelfTest {
         }
         SelfTest.check("api_item_picked_up", pickedUp == 5 && inventory.getItem(4).getCount() == 64);
         inventory.clearContent();
-        var advancement = level.getServer().getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("minecraft", "story/root"));
+        var advancement = level.getServer().getAdvancements().getAdvancement(Ids.of("minecraft", "story/root"));
         // Fake players cannot earn advancements, so this one is an ordinary player that never joined.
         var server = level.getServer();
         var earner = new net.minecraft.server.level.ServerPlayer(server, level, new com.mojang.authlib.GameProfile(
@@ -206,6 +207,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_advancement", earned == 1);
     }
 
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public void run(ServerLevel level) {
         breaking(level);
         progress(level);
@@ -219,7 +221,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_config_loaded", configured.get() && ranged.get() == 4 && configLoaded);
         configEntries();
         SelfTest.check("api_registration", BuiltInRegistries.ITEM.get(
-                new ResourceLocation(MOD_ID, "selftest_item")) == item.get());
+                Ids.of(MOD_ID, "selftest_item")) == item.get());
         SelfTest.check("api_mod_lookup", BarelyCoreMods.isLoaded(MOD_ID) && !BarelyCoreMods.isLoaded("not_a_mod"));
         var pos = new BlockPos(0, level.getSeaLevel() + 8, 0);
         var previous = level.getBlockState(pos);

@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.registration;
 
+import com.itmecasey.barelycore.internal.Ids;
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +34,7 @@ public final class BarelyCoreRegistrations {
         }
 
         public ResourceLocation id() {
-            return new ResourceLocation(namespace, path);
+            return Ids.of(namespace, path);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.api.flora;
 
+import com.itmecasey.barelycore.internal.Ids;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
@@ -43,12 +44,12 @@ public final class FloraBlocks {
     public static TreeBlocks createTree(TreeSpec spec) {
         Objects.requireNonNull(spec, "spec");
         String ns = spec.namespace();
-        ResourceLocation logId = new ResourceLocation(ns, spec.logId());
-        ResourceLocation strippedLogId = new ResourceLocation(ns, spec.strippedLogId());
-        ResourceLocation planksId = new ResourceLocation(ns, spec.planksId());
-        ResourceLocation leavesId = new ResourceLocation(ns, spec.leavesId());
-        ResourceLocation saplingId = new ResourceLocation(ns, spec.saplingId());
-        ResourceLocation featureId = new ResourceLocation(ns, spec.featureId());
+        ResourceLocation logId = Ids.of(ns, spec.logId());
+        ResourceLocation strippedLogId = Ids.of(ns, spec.strippedLogId());
+        ResourceLocation planksId = Ids.of(ns, spec.planksId());
+        ResourceLocation leavesId = Ids.of(ns, spec.leavesId());
+        ResourceLocation saplingId = Ids.of(ns, spec.saplingId());
+        ResourceLocation featureId = Ids.of(ns, spec.featureId());
 
         Block log = new RotatedPillarBlock(blockProps(Blocks.OAK_LOG));
         Block strippedLog = new RotatedPillarBlock(blockProps(Blocks.STRIPPED_OAK_LOG));
@@ -68,8 +69,8 @@ public final class FloraBlocks {
     public static CropBlocks createCrop(CropSpec spec) {
         Objects.requireNonNull(spec, "spec");
         String ns = spec.namespace();
-        ResourceLocation cropId = new ResourceLocation(ns, spec.id());
-        ResourceLocation seedId = new ResourceLocation(ns, spec.seedId());
+        ResourceLocation cropId = Ids.of(ns, spec.id());
+        ResourceLocation seedId = Ids.of(ns, spec.seedId());
 
         IntegerProperty ageProp = ageProperty(spec.maxAge());
         AtomicReference<Item> seedRef = new AtomicReference<>();
@@ -88,7 +89,7 @@ public final class FloraBlocks {
     /** Creates a plant block and its {@link BlockItem}. */
     public static PlantBlocks createPlant(PlantSpec spec) {
         Objects.requireNonNull(spec, "spec");
-        ResourceLocation plantId = new ResourceLocation(spec.namespace(), spec.id());
+        ResourceLocation plantId = Ids.of(spec.namespace(), spec.id());
         Block plant = createPlantBlock();
         return new PlantBlocks(plantId, plant, blockItem(plant));
     }
@@ -99,13 +100,14 @@ public final class FloraBlocks {
     }
 
     /** Creates a {@link FlowerBlock} with the given suspicious stew effect (duration in ticks), optional potted block, and {@link BlockItem}. */
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public static FlowerBlocks createFlower(FlowerSpec spec, MobEffect stewEffect, int stewDurationTicks) {
         Objects.requireNonNull(spec, "spec");
         Objects.requireNonNull(stewEffect, "stewEffect");
         String ns = spec.namespace();
-        ResourceLocation flowerId = new ResourceLocation(ns, spec.id());
+        ResourceLocation flowerId = Ids.of(ns, spec.id());
         Block flower = new FlowerBlock(stewEffect, stewDurationTicks, blockProps(Blocks.POPPY));
-        ResourceLocation pottedId = spec.potted() ? new ResourceLocation(ns, "potted_" + spec.id()) : null;
+        ResourceLocation pottedId = spec.potted() ? Ids.of(ns, "potted_" + spec.id()) : null;
         Block potted = spec.potted() ? new FlowerPotBlock(flower, blockProps(Blocks.POTTED_POPPY)) : null;
         return new FlowerBlocks(flowerId, flower, blockItem(flower), pottedId, potted);
     }

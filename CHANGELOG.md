@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12.32 (every 1.20.1 and 1.21.1 build, and Fabric and Forge 26.x)
+## 2026.12.32 (every 1.19.2, 1.19.4, 1.20.1 and 1.21.1 build, and Fabric and Forge 26.x)
 
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.

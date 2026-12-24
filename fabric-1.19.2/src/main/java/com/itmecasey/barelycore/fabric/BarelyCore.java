@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.fabric;
 
 import com.itmecasey.barelycore.fabric.platform.FabricEvents;
 import com.itmecasey.barelycore.fabric.platform.FabricSelfTestHooks;
+import com.itmecasey.barelycore.internal.Ids;
 import com.itmecasey.barelycore.internal.SelfTest;
 import com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe;
 import com.itmecasey.barelycore.selftest.ApiSelfTest;
@@ -15,7 +16,7 @@ public final class BarelyCore implements ModInitializer {
     @Override
     public void onInitialize() {
         Registry.register(Registry.RECIPE_SERIALIZER,
-                new ResourceLocation("barelycore", "shaped_sided"), SidedShapedRecipe.SERIALIZER);
+                Ids.of("barelycore", "shaped_sided"), SidedShapedRecipe.SERIALIZER);
         FabricEvents.install();
         if (Boolean.getBoolean("barelycore.selftest")) {
             var tests = new ApiSelfTest(new FabricSelfTestHooks());
