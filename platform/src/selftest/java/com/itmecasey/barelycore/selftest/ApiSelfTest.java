@@ -219,7 +219,7 @@ public final class ApiSelfTest {
 
     /** Fire in the air stays only beside a block that burns. */
     private static boolean burns(ServerLevel level, Block block) {
-        var pos = new BlockPos(0, level.getSeaLevel() + 12, 0);
+        var pos = new BlockPos(0, 300, 0); // above any hill: fire also stays on solid ground
         var before = level.getBlockState(pos);
         level.setBlockAndUpdate(pos, block.defaultBlockState());
         boolean burns = Blocks.FIRE.defaultBlockState().canSurvive(level, pos.north());
