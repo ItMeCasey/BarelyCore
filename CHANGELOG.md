@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.30 (every build except NeoForge 26.x)
+
+- Fixed: a mixin configuration error in the log at startup.
+- Replaced calls that Minecraft has deprecated.
+
 ## 2026.12.29 (every 26.1.2, 26.2, 26.3 and 26.4 build)
 
 - `BarelyCoreLoot.addTable` adds a mod's loot table to a table it does not own, such as grass or village chests.
