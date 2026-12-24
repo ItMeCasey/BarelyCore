@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Fabric builds)
+## 2026.12.31 (Fabric 1.21.1)
 
 - Fabric: `BarelyCoreStorages.exposeItems` on a container block entity (anything that extends `BaseContainerBlockEntity`) is answered by Core again, not by Fabric API's own unsided inventory view. Since 2026.12.30 Fabric API's container fallback was asked first, so a slot that limits an item with `Container.getMaxStackSize(ItemStack)` took a whole stack. Core now registers its provider for each block of an exposed type, still picking by block entity type, so two types on one block keep working.
 
