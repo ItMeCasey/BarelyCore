@@ -91,7 +91,7 @@ public final class BarelyCoreFlora {
         COMPOSTABLES.put(item, chance);
         if (COMPOST_HOOK_INSTALLED.compareAndSet(false, true)) {
             BarelyCoreEvents.serverStarted(server ->
-                    COMPOSTABLES.forEach((supplier, value) -> ComposterBlock.COMPOSTABLES.put(supplier.get().asItem(), value)));
+                    COMPOSTABLES.forEach((supplier, value) -> ComposterBlock.COMPOSTABLES.put(supplier.get().asItem(), value.floatValue())));
         }
     }
 

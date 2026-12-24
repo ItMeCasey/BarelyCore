@@ -187,6 +187,8 @@ public final class BarelyCoreFabric {
         return views;
     }
 
+    /** Joins a transaction the caller may already have open. Fabric offers only this call for code that takes no transaction. */
+    @SuppressWarnings("deprecation")
     private static Transaction open() {
         return Transaction.openNested(Transaction.getCurrentUnsafe());
     }
