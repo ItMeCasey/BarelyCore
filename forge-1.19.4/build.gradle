@@ -42,6 +42,9 @@ minecraft {
         }
         client {
         }
+        server {
+            args '--nogui'
+        }
         gameTestServer {
             property 'barelycore.selftest', 'true'
         }
