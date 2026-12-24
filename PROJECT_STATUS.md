@@ -147,6 +147,14 @@ Spend: none
 - [x] Fabric 1.21.1: container block entities keep their per-item limit; self test on 1.21.1 (w:1)
 - [ ] Released as 2026.12.31 (Fabric 1.21.1) on GitHub, Maven and CurseForge (w:1)
 
+## 2026.12.32: log and deprecation cleanup (on hold for the next grouped release)
+- [x] No mixin configuration error at startup; deprecated calls replaced or noted; all 22 builds compile (w:3)
+- [x] `BarelyCoreFlora.compostable` works on NeoForge and on 26.3 and 26.4; self test with a real composter on the 1.21.1 and 26.x builds (w:1)
+- [x] Fabric 26.x: container block entities keep their per-item limit, a bug on 26.1.2; self test on the Fabric 26.x builds (w:1)
+- [x] Self test on all 22 builds with a clean server log (w:2)
+- [ ] Client start with a clean log on all 22 builds (w:2)
+- [ ] Released as 2026.12.32 on GitHub, Maven and CurseForge (w:1)
+
 ## 26.4 screen factories
 - [x] Menus can share one screen factory on NeoForge, Forge and Fabric 26.4; fixture registers two, client run on each (w:1)
 - [x] Released as 2026.12.27 (26.4 builds) on GitHub, Maven and CurseForge (w:1)
