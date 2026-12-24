@@ -67,7 +67,7 @@ public class BarelyCoreJeiPlugin implements IModPlugin {
         }
 
         /** The older form of the call, which JEI 11 still requires. */
-        @Override
+        @Override @SuppressWarnings("deprecation")
         public <I> List<Target<I>> getTargets(Screen screen, I ingredient, boolean doStart) {
             List<Target<I>> targets = new ArrayList<>();
             for (GhostTarget target : ViewerDrops.targets(screen, ingredient)) {
