@@ -292,8 +292,7 @@ final class SidedStorageSelfTest {
                     && machine.getItem(0).getCount() == 2 && machine.getItem(1).getCount() == 3);
             machine.clearContent();
             var west = BarelyCoreTransfers.items(level, containerPos, Direction.WEST);
-            SelfTest.check("api_expose_container_side_not_exposed", west == null
-                    || west.insert(new ItemStack(Items.GOLD_INGOT, 3), false).getCount() == 3 && machine.isEmpty());
+            SelfTest.check("api_expose_container_side_not_exposed", west == null);
             machine.clearContent();
             // per-item limits through the sided path: up reaches slot 0 (four flint), down reaches slot 1 (one gold nugget)
             var flint = top == null ? null : top.insert(new ItemStack(Items.FLINT, 10), false);

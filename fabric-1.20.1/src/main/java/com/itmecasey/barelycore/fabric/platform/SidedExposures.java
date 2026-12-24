@@ -1,5 +1,6 @@
 package com.itmecasey.barelycore.fabric.platform;
 
+import com.itmecasey.barelycore.internal.Events;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
  * once for each block of an exposed type and picks the providers by the block entity's type, first answer wins. It is a
  * block provider, not only a fallback, because Fabric API's own fallback for container block entities (an unsided,
  * unlimited inventory view) is registered first and would otherwise answer before Core's. Blocks are claimed when a server
- * starts, and only those without a provider, so one a mod registered itself stays. The fallback covers the rest.
+ * starts or a client joins one, and only those without a provider, so one a mod registered itself stays. The fallback covers the rest.
  */
 final class SidedExposures<A> {
     private final Map<BlockEntityType<?>, List<BiFunction<BlockEntity, Direction, ? extends A>>> providers =
@@ -38,10 +39,13 @@ final class SidedExposures<A> {
         this.lookup = lookup;
         this.closed = closed;
         lookup.registerFallback((level, pos, state, entity, side) -> find(entity, side));
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            started = true;
-            providers.keySet().forEach(this::claim);
-        });
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> start());
+        Events.CLIENT_JOIN.add(this::start); // a client asks the lookups too
+    }
+
+    private void start() {
+        started = true;
+        providers.keySet().forEach(this::claim);
     }
 
     @SuppressWarnings("unchecked")

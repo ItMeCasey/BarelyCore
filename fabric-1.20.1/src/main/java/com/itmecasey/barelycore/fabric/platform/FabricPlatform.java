@@ -62,7 +62,7 @@ import team.reborn.energy.api.EnergyStorage;
 
 /** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
 public final class FabricPlatform implements Platform {
-    /** One fallback provider per lookup answers for every exposed block entity type, see {@link SidedExposures}. */
+    /** Everything exposed through Core, one per lookup. */
     private static final SidedExposures<Storage<ItemVariant>> ITEM_EXPOSURES = new SidedExposures<>(ItemStorage.SIDED, Storage.empty());
     private static final SidedExposures<Storage<FluidVariant>> FLUID_EXPOSURES = new SidedExposures<>(FluidStorage.SIDED, null);
     private static final SidedExposures<EnergyStorage> ENERGY_EXPOSURES = new SidedExposures<>(EnergyStorage.SIDED, null);
@@ -180,7 +180,8 @@ public final class FabricPlatform implements Platform {
     @Override
     public BarelyCoreItemStorage items(Level level, BlockPos pos, Direction side) {
         var storage = ItemStorage.SIDED.find(level, pos, side);
-        return storage == null ? null : BarelyCoreFabric.items(storage);
+        // the empty storage is how Fabric is told that a side is closed
+        return storage == null || storage == Storage.<ItemVariant>empty() ? null : BarelyCoreFabric.items(storage);
     }
 
     @Override
