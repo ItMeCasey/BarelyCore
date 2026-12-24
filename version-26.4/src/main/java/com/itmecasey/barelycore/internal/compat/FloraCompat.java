@@ -39,19 +39,21 @@ public final class FloraCompat {
         return SoundEvents.METAL.breakSound().orElseThrow().value();
     }
 
-    /** An item holds its compost chance as a component here, one of five the game names; the closest is used. */
+    /** Whether the game keeps compost chances in its own map; here an item holds its chance as a component. */
+    public static final boolean COMPOST_MAP = false;
+
     public static void registerCompostable(Item item, float chance) {
-        if (!(net.minecraft.core.registries.BuiltInRegistries.ITEM.wrapAsHolder(item) instanceof net.minecraft.core.Holder.Reference<Item> holder)
-                || !holder.areComponentsBound()) {
-            return;
-        }
+        // see ItemComponentsMixin
+    }
+
+    /** Sets the compost component, which has one of five chances the game names; the closest is used. */
+    public static void compostable(net.minecraft.core.component.DataComponentMap.Builder components, float chance) {
         var layers = chance <= 0.4F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW
                 : chance <= 0.575F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW_MEDIUM
                 : chance <= 0.75F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM
                 : chance <= 0.925F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH
                 : net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE;
-        holder.bindComponents(net.minecraft.core.component.DataComponentMap.builder().addAll(holder.components())
-                .set(net.minecraft.core.component.DataComponents.COMPOSTABLE, new net.minecraft.world.item.component.Compostable(layers)).build());
+        components.set(net.minecraft.core.component.DataComponents.COMPOSTABLE, new net.minecraft.world.item.component.Compostable(layers));
     }
 
     public static Block simplePlantBlock(BlockBehaviour.Properties properties) {

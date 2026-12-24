@@ -29,7 +29,8 @@
   },
   "mixins": [
     "barelycore.pickup.mixins.json",
-    "barelycore.restyle.mixins.json"
+    "barelycore.restyle.mixins.json",
+    "barelycore.version.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.20.1",

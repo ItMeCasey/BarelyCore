@@ -50,9 +50,9 @@ final class SidedStorageSelfTest {
         return stack.is(Items.FLINT) ? 4 : stack.is(Items.GOLD_NUGGET) ? 1 : fallback;
     }
 
-    /** Up reaches slot 0, down reaches slot 1, the other four sides reach nothing. */
+    /** Up reaches slot 0, down reaches slot 1, west would reach slot 0 (the container is not exposed there), the others nothing. */
     private static int[] slots(Direction side) {
-        return side == Direction.UP ? new int[] {0} : side == Direction.DOWN ? new int[] {1} : new int[0];
+        return side == Direction.UP || side == Direction.WEST ? new int[] {0} : side == Direction.DOWN ? new int[] {1} : new int[0];
     }
 
     private static final class SidedBox extends SimpleContainer implements WorldlyContainer {
@@ -229,7 +229,7 @@ final class SidedStorageSelfTest {
                 id -> new ContainerBlock(BlockBehaviour.Properties.of()));
         containerType = BarelyCoreRegistrations.register(modId, Registries.BLOCK_ENTITY_TYPE, "selftest_sided_container",
                 id -> BarelyCoreRegistrations.blockEntityType(SidedContainer::new, containerBlock.get()));
-        BarelyCoreStorages.exposeItems(containerType, (machine, side) -> machine);
+        BarelyCoreStorages.exposeItems(containerType, (machine, side) -> side == Direction.WEST ? null : machine);
         limitedBlock = BarelyCoreRegistrations.register(modId, Registries.BLOCK, "selftest_limited_container",
                 id -> new LimitedBlock(BlockBehaviour.Properties.of()));
         limitedType = BarelyCoreRegistrations.register(modId, Registries.BLOCK_ENTITY_TYPE, "selftest_limited_container",
@@ -289,6 +289,10 @@ final class SidedStorageSelfTest {
                     && machine.getItem(0).getCount() == 2 && machine.getItem(1).isEmpty()
                     && bottom != null && bottom.insert(new ItemStack(Items.DIRT, 3), false).isEmpty()
                     && machine.getItem(0).getCount() == 2 && machine.getItem(1).getCount() == 3);
+            machine.clearContent();
+            var west = BarelyCoreTransfers.items(level, containerPos, Direction.WEST);
+            SelfTest.check("api_expose_container_side_not_exposed", west == null
+                    || west.insert(new ItemStack(Items.GOLD_INGOT, 3), false).getCount() == 3 && machine.isEmpty());
             machine.clearContent();
             // per-item limits through the sided path: up reaches slot 0 (four flint), down reaches slot 1 (one gold nugget)
             var flint = top == null ? null : top.insert(new ItemStack(Items.FLINT, 10), false);

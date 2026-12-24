@@ -7,7 +7,7 @@ public final class Ids {
     private Ids() {
     }
 
-    @SuppressWarnings("removal") // only Forge marks it; the ways it leaves return null for a bad id instead of saying what is wrong
+    @SuppressWarnings("removal") // only Forge marks it; its replacement does not exist on Fabric
     public static ResourceLocation of(String namespace, String path) {
         return new ResourceLocation(namespace, path);
     }

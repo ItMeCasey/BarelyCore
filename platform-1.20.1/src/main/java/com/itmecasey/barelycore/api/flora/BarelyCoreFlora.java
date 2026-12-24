@@ -88,8 +88,10 @@ public final class BarelyCoreFlora {
         Objects.requireNonNull(item, "item");
         COMPOSTABLES.put(item, chance);
         if (COMPOST_HOOK_INSTALLED.compareAndSet(false, true)) {
-            BarelyCoreEvents.serverStarted(server ->
-                    COMPOSTABLES.forEach((supplier, value) -> ComposterBlock.COMPOSTABLES.put(supplier.get().asItem(), value.floatValue())));
+            Runnable apply = () -> COMPOSTABLES.forEach((supplier, value) ->
+                    ComposterBlock.COMPOSTABLES.put(supplier.get().asItem(), value.floatValue()));
+            BarelyCoreEvents.serverStarted(server -> apply.run());
+            com.itmecasey.barelycore.internal.Events.CLIENT_JOIN.add(apply); // a client on a server predicts the click with its own list
         }
     }
 

@@ -40,6 +40,9 @@ public final class FloraCompat {
         return SoundEvents.METAL_BREAK;
     }
 
+    /** Whether the game keeps compost chances in its own map. */
+    public static final boolean COMPOST_MAP = true;
+
     @SuppressWarnings("deprecation") // only NeoForge marks it, and NeoForge has its own list, which NeoForgeCompost fills
     public static void registerCompostable(Item item, float chance) {
         ComposterBlock.COMPOSTABLES.put(item, chance);

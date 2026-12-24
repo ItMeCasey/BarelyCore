@@ -16,6 +16,7 @@ sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java', '../version-26.1.2/src/main/java', '../platform/src/main/java', '../platform/src/selftest/java'
         resources.srcDir '../common/src/main/resources'
+        resources.srcDir '../version-26.1.2/src/main/resources'
     }
     test {
         java.srcDir '../common/src/test/java'

@@ -4,6 +4,10 @@
 
 - Fixed: `BarelyCoreFlora.compostable` had no effect on NeoForge for Minecraft 1.21.1, 26.1.2 and 26.2, and on any loader for 26.3 and 26.4.
 - Fixed: on Fabric for Minecraft 26.1.2, pipes ignored a slot's limit for an item (`Container.getMaxStackSize(ItemStack)`) in a container exposed with `BarelyCoreStorages.exposeItems`.
+- Fixed: on Fabric for Minecraft 1.19.2 to 1.20.1, a block entity that is itself a container was open on every side, whatever `BarelyCoreStorages.exposeItems` said.
+- Fixed: on Fabric, a container was still open on a side for which `exposeItems` returned null.
+- Fixed: on Fabric, exposing one storage of a block could push out a provider a mod registered itself for the same block.
+- Fixed: players on a server saw the wrong prediction when they used a mod's compostable item on a composter.
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.
 

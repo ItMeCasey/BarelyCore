@@ -10,7 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.ComposterBlock;
 
-/** The items mods made compostable, given to the game when a server starts and after its data reloads. */
+/** The items mods made compostable, given to the game when a server starts, after its data reloads and when a client joins. */
 public final class Compostables {
     private static final Map<Supplier<? extends ItemLike>, Float> CHANCES = new ConcurrentHashMap<>();
     private static final AtomicBoolean HOOKED = new AtomicBoolean();
@@ -23,6 +23,7 @@ public final class Compostables {
         if (HOOKED.compareAndSet(false, true)) {
             BarelyCoreEvents.serverStarted(server -> apply());
             BarelyCoreEvents.datapackSync((player, joined) -> apply());
+            Events.CLIENT_JOIN.add(Compostables::apply); // a client on a server predicts the click with its own list
         }
     }
 

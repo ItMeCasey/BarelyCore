@@ -23,6 +23,7 @@ sourceSets {
         java.srcDirs '../common/src/main/java', '../gui/src/main/java', '../version-26/src/main/java', '../platform/src/main/java', '../platform/src/selftest/java', '../forge-26/src/main/java'
         resources.srcDir '../forge-26/src/main/resources'
         resources.srcDir '../common/src/main/resources'
+        resources.srcDir '../version-26.1.2/src/main/resources'
         if (project.hasProperty('devTools')) { java.srcDirs '../gui/src/dev/java', '../version-26/src/dev/java', "../version-${minecraft_version}/src/dev/java", '../forge-26/src/dev/java' }
     }
 }
@@ -33,7 +34,7 @@ minecraft {
             workingDir = layout.projectDirectory.dir('run')
             if (project.hasProperty('devTools')) { systemProperty 'barelycore.dev', 'true' }
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
-            args '--mixin.config=barelycore.mixins.json', '--mixin.config=barelycore.restyle.mixins.json'
+            args '--mixin.config=barelycore.mixins.json', '--mixin.config=barelycore.restyle.mixins.json', '--mixin.config=barelycore.version.mixins.json'
         }
         register('client') {
             if (project.hasProperty('windowSize')) {
@@ -149,6 +150,6 @@ if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform/
 
 // Forge finds mixins by this manifest entry; without it none of them load.
 tasks.named('jar', Jar) {
-    manifest { attributes('MixinConfigs': 'barelycore.mixins.json,barelycore.restyle.mixins.json') }
+    manifest { attributes('MixinConfigs': 'barelycore.mixins.json,barelycore.restyle.mixins.json,barelycore.version.mixins.json') }
 }
 if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform/src/dev/resources' }

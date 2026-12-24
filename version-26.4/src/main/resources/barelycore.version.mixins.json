@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.itmecasey.barelycore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemComponentsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

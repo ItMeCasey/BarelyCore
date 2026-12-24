@@ -43,9 +43,9 @@ final class SidedStorageSelfTest {
 
     private SidedStorageSelfTest() {}
 
-    /** Up reaches slot 0, down reaches slot 1, the other four sides reach nothing. */
+    /** Up reaches slot 0, down reaches slot 1, west would reach slot 0 (the container is not exposed there), the others nothing. */
     private static int[] slots(Direction side) {
-        return side == Direction.UP ? new int[] {0} : side == Direction.DOWN ? new int[] {1} : new int[0];
+        return side == Direction.UP || side == Direction.WEST ? new int[] {0} : side == Direction.DOWN ? new int[] {1} : new int[0];
     }
 
     private static final class SidedBox extends SimpleContainer implements WorldlyContainer {
@@ -167,7 +167,7 @@ final class SidedStorageSelfTest {
                 id -> new ContainerBlock(BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.STONE)));
         containerType = BarelyCoreRegistrations.register(modId, Registry.BLOCK_ENTITY_TYPE_REGISTRY, "selftest_sided_container",
                 id -> BarelyCoreRegistrations.blockEntityType(SidedContainer::new, containerBlock.get()));
-        BarelyCoreStorages.exposeItems(containerType, (machine, side) -> machine);
+        BarelyCoreStorages.exposeItems(containerType, (machine, side) -> side == Direction.WEST ? null : machine);
     }
 
     /** Both halves answer, each with its own storages and per-side rules. */
@@ -222,6 +222,10 @@ final class SidedStorageSelfTest {
                     && machine.getItem(0).getCount() == 2 && machine.getItem(1).isEmpty()
                     && bottom != null && bottom.insert(new ItemStack(Items.DIRT, 3), false).isEmpty()
                     && machine.getItem(0).getCount() == 2 && machine.getItem(1).getCount() == 3);
+            machine.clearContent();
+            var west = BarelyCoreTransfers.items(level, containerPos, Direction.WEST);
+            SelfTest.check("api_expose_container_side_not_exposed", west == null
+                    || west.insert(new ItemStack(Items.GOLD_INGOT, 3), false).getCount() == 3 && machine.isEmpty());
         } finally {
             level.removeBlockEntity(containerPos);
             level.setBlock(containerPos, containerPrevious, Block.UPDATE_ALL);

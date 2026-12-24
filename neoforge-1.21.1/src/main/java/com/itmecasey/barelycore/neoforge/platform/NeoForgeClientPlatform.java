@@ -148,8 +148,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         }
     }
 
-    @SuppressWarnings("removal") // newer NeoForge picks the bus itself; the older 21.1 versions this build allows need it named
-    @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+    @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT)
     public static final class GameEvents {
         @SubscribeEvent
         public static void loggingIn(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
