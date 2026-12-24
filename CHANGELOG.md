@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12.30 (every Fabric and Forge build)
+## 2026.12.30 (every Fabric and Forge build, and NeoForge 1.20.1)
 
 - Fabric: `BarelyCoreStorages.exposeItems`, `exposeFluids`, `exposeEnergy`, `exposeFluidStorage` and `exposeEnergyStorage` now work when two block entity types share one block, such as the two halves of a tall station. Only the first type's storage was found before. A mod's own provider for the same block keeps working.
 - Forge: `exposeItems` now applies on a container block entity (anything that extends `BaseContainerBlockEntity`). Forge answered with an unsided handler first, so every face reached every slot. Other block entities are unchanged.
