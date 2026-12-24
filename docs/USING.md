@@ -71,8 +71,9 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
 | Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |
 
-The exact methods per build are in `docs/api/<loader>-<mc>-v2.txt`. If something is missing, add it to Core (all builds, API lists
-updated), release Core, and raise the mod's required Core version. Do not write a private copy in the mod. A mod's CI runs
+The exact methods per build are in `docs/api/<loader>-<mc>-v2.txt`. Core is only for functionality shared across loaders and versions, not a dumping ground. What pertains to just one mod goes in
+that mod. Only what several mods share is added to Core (all builds, API lists updated, Core release, then raise the mod's required
+Core version). A mod's CI runs
 `scripts/check_core_usage.py` (source: `Mod-Playbook\core-usage`) to catch the rewrites.
 
 ## 2. Write a screen
