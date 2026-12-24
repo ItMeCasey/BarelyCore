@@ -70,7 +70,8 @@
   "forbidden_in_jar": "/dev/|ShotTour|SelfTest(?!Hooks\\.class$)",
   "log_gate": {
     "expected": [
-      { "match": "^No data fixer registered for selftest_mob$", "reason": "the self test's own mob; it is not in the released jar" }
+      { "match": "^No data fixer registered for selftest_mob$", "reason": "the self test's own mob; it is not in the released jar" },
+      { "match": "^Uncaught exception in server thread[\\s\\S]*MultipleTestTracker\\.getFailedRequiredCount", "reason": "the self test stops Minecraft's test server before that server has set up its own tests" }
     ]
   }
 }
