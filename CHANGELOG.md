@@ -1,9 +1,18 @@
 # Changelog
 
-## 2026.12.30 (every build except NeoForge 26.x)
+## 2026.12.32 (every 1.20.1 and 1.21.1 build, and Fabric and Forge 26.x)
 
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.
+
+## 2026.12.31 (Fabric 1.21.1)
+
+- Fabric: `BarelyCoreStorages.exposeItems` on a container block entity (anything that extends `BaseContainerBlockEntity`) is answered by Core again, not by Fabric API's own unsided inventory view. Since 2026.12.30 Fabric API's container fallback was asked first, so a slot that limits an item with `Container.getMaxStackSize(ItemStack)` took a whole stack. Core now registers its provider for each block of an exposed type, still picking by block entity type, so two types on one block keep working.
+
+## 2026.12.30 (every Fabric and Forge build, and NeoForge 1.20.1)
+
+- Fabric: `BarelyCoreStorages.exposeItems`, `exposeFluids`, `exposeEnergy`, `exposeFluidStorage` and `exposeEnergyStorage` now work when two block entity types share one block, such as the two halves of a tall station. Only the first type's storage was found before. A mod's own provider for the same block keeps working.
+- Forge: `exposeItems` now applies on a container block entity (anything that extends `BaseContainerBlockEntity`). Forge answered with an unsided handler first, so every face reached every slot. Other block entities are unchanged.
 
 ## 2026.12.29 (every 26.1.2, 26.2, 26.3 and 26.4 build)
 

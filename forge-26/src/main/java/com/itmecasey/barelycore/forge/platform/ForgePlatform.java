@@ -108,6 +108,21 @@ public final class ForgePlatform implements Platform {
     private static final List<Exposure> EXPOSURES = new ArrayList<>();
     private static int exposureCount;
 
+    /** Types whose items a mod exposes, so the container mixin knows when Core's handler must answer. */
+    private static final Map<BlockEntityType<?>, Boolean> ITEM_EXPOSED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** True when {@code BarelyCoreStorages.exposeItems} was called for this block entity type. */
+    public static boolean exposesItems(BlockEntityType<?> type) {
+        return ITEM_EXPOSED.computeIfAbsent(type, key -> {
+            synchronized (EXPOSURES) {
+                for (Exposure exposure : EXPOSURES) {
+                    if (exposure.capability() == ForgeCapabilities.ITEM_HANDLER && exposure.type().get() == key) return true;
+                }
+                return false;
+            }
+        });
+    }
+
     private static final List<Consumer<net.minecraftforge.event.entity.EntityAttributeCreationEvent>> ATTRIBUTES = new ArrayList<>();
     private static final List<Consumer<net.minecraftforge.event.entity.SpawnPlacementRegisterEvent>> PLACEMENTS = new ArrayList<>();
 
@@ -187,6 +202,7 @@ public final class ForgePlatform implements Platform {
 
     private static <T extends BlockEntity> void expose(Supplier<? extends BlockEntityType<T>> type, String kind,
             Capability<?> capability, BiFunction<T, Direction, Object> handler) {
+        ITEM_EXPOSED.clear();
         synchronized (EXPOSURES) {
             @SuppressWarnings("unchecked")
             BiFunction<BlockEntity, Direction, Object> erased = (entity, side) -> handler.apply((T) entity, side);

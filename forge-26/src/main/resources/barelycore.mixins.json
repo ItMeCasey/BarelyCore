@@ -3,6 +3,9 @@
   "required": true,
   "package": "com.itmecasey.barelycore.forge.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BaseContainerBlockEntityMixin"
+  ],
   "client": [
     "LevelRendererMixin",
     "BlockStateModelLoaderMixin",

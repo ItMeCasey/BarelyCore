@@ -68,6 +68,7 @@ public final class ApiSelfTest {
                 id -> new Item(new Item.Properties()));
         fluid = BarelyCoreFluids.register(MOD_ID, "selftest_fluid", 0x579C75);
         SelfTestMachine.register(MOD_ID);
+        SidedStorageSelfTest.register(MOD_ID);
         SidePartSelfTest.register(MOD_ID);
         BarelyCoreEvents.serverStarted(server -> started = true);
         BarelyCoreEvents.serverTick(server -> ticked = true);
@@ -209,6 +210,7 @@ public final class ApiSelfTest {
         breaking(level);
         progress(level);
         SelfTestMachine.run(level, hooks);
+        SidedStorageSelfTest.run(level);
         SidePartSelfTest.run(level, hooks);
         blockLookup(level);
         SidedCraftingSelfTest.run(level.getServer());

@@ -27,6 +27,9 @@ import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -54,6 +57,11 @@ import team.reborn.energy.api.EnergyStorage;
 
 /** The Fabric 26.3 side of the BarelyCore API. Fabric registers immediately, in the order mods call. */
 public final class FabricPlatform implements Platform {
+    /** One fallback provider per lookup answers for every exposed block entity type, see {@link SidedExposures}. */
+    private static final SidedExposures<Storage<ItemVariant>> ITEM_EXPOSURES = new SidedExposures<>(ItemStorage.SIDED);
+    private static final SidedExposures<Storage<FluidVariant>> FLUID_EXPOSURES = new SidedExposures<>(FluidStorage.SIDED);
+    private static final SidedExposures<EnergyStorage> ENERGY_EXPOSURES = new SidedExposures<>(EnergyStorage.SIDED);
+
     @Override
     public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
             java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
@@ -209,28 +217,28 @@ public final class FabricPlatform implements Platform {
     @Override
     public <T extends BlockEntity> void exposeItems(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, ? extends Container> storage) {
-        ItemStorage.SIDED.registerForBlockEntity((entity, side) -> {
+        ITEM_EXPOSURES.add(type.get(), (entity, side) -> {
             Container container = storage.apply(entity, side);
             return container == null ? null : InventoryStorage.of(container, side);
-        }, type.get());
+        });
     }
 
     @Override
     public <T extends BlockEntity> void exposeFluids(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreTank> storage) {
-        FluidStorage.SIDED.registerForBlockEntity((entity, side) -> {
+        FLUID_EXPOSURES.add(type.get(), (entity, side) -> {
             BarelyCoreTank tank = storage.apply(entity, side);
             return tank == null ? null : tank.view(FabricStorageViews.Tank::new);
-        }, type.get());
+        });
     }
 
     @Override
     public <T extends BlockEntity> void exposeEnergy(Supplier<? extends BlockEntityType<T>> type,
             BiFunction<? super T, Direction, BarelyCoreBattery> storage) {
-        EnergyStorage.SIDED.registerForBlockEntity((entity, side) -> {
+        ENERGY_EXPOSURES.add(type.get(), (entity, side) -> {
             BarelyCoreBattery battery = storage.apply(entity, side);
             return battery == null ? null : battery.view(FabricStorageViews.Battery::new);
-        }, type.get());
+        });
     }
 
     @Override
