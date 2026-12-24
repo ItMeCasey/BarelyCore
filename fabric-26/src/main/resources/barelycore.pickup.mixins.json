@@ -6,7 +6,10 @@
     "AdvancementMixin",
     "CraftResultMixin",
     "FurnaceResultMixin",
-    "ItemPickupMixin"
+    "ItemPickupMixin",
+    "BreedingMixin",
+    "DeathDropsMixin",
+    "DropCaptureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

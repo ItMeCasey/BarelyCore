@@ -58,7 +58,8 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | A screen | `client.screen.CoreContainerScreen`, `CoreScreen` |
 | Buttons, text fields, sliders, dropdowns, lists, gauges, tabs | the classes in `client.widget` and `client` (`CoreButton`, `TextField`, `SearchBox`, ...) |
 | Register a screen, a key mapping, a client tick, entity renderer, model layer, block tint, HUD layer, client join and leave, resource reload, item tooltip | `client.BarelyCoreClient` (`screen`, `keyMapping`, `clientTick`, `entityRenderer`, `modelLayer`, `blockTint` on `26.x` / `blockColor` on `1.20.1`–`1.21.1`, `hudLayer`, `clientJoin`, `clientLeave`, `resourceReload`, `itemTooltip`) |
-| Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`) |
+| Register entities (attributes, spawn placements, spawn eggs) | `entity.BarelyCoreEntities` (`attributes`, `spawnPlacement`, `spawnEgg`); 26.x: data on an entity (`data`) and `onJoin`, `onInteract`, `onBred`, `onDrops` |
+| Add a loot table to another mod's or vanilla's table (26.x) | `loot.BarelyCoreLoot.addTable` |
 | Server and gameplay events (commands, server start/stop/tick, player join/leave/respawn/dimension change, datapack sync, reload listener, fall damage, right-click block/item, block break, block break after other mods (`blockBreakLate`), item picked up, crafted or smelted, advancement earned, living death) | `event.BarelyCoreEvents` |
 | Asking whether a player may break, place or use a block (claim and protection mods) | `event.BarelyCorePermissions` |
 | A block drawn from what its block entity holds (1.20.1 and newer) | `look.LookBlockEntity`, `look.BlockLook`, `client.BarelyCoreClient.blockLook` |

@@ -109,6 +109,26 @@ public final class NeoForgePlatform implements Platform {
     }
 
     @Override
+    public <T> com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T> entityData(String modId, String name,
+            com.mojang.serialization.Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> sync) {
+        var type = register(modId, net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.ATTACHMENT_TYPES, name,
+                id -> net.neoforged.neoforge.attachment.AttachmentType.<T>builder(() -> {
+                    throw new IllegalStateException("No default for " + id);
+                }).serialize(codec.fieldOf("value")).sync(sync).build());
+        return new com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T>() {
+            @Override
+            public T get(net.minecraft.world.entity.Entity entity) {
+                return entity.getExistingData(type.get()).orElse(null);
+            }
+
+            @Override
+            public void set(net.minecraft.world.entity.Entity entity, T value) {
+                entity.setData(type.get(), value);
+            }
+        };
+    }
+
+    @Override
     public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
             Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
             Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {

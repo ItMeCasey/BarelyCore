@@ -20,7 +20,13 @@ final class LimitedInventories {
         return new InvWrapper(container) {
             @Override
             public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                return limited(container, getStackInSlot(slot), stack, part -> super.insertItem(slot, part, simulate));
+                return changed(container, stack, simulate,
+                        limited(container, getStackInSlot(slot), stack, part -> super.insertItem(slot, part, simulate)));
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return taken(container, simulate, super.extractItem(slot, amount, simulate));
             }
         };
     }
@@ -29,9 +35,26 @@ final class LimitedInventories {
         return new SidedInvWrapper(container, side) {
             @Override
             public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                return limited(container, getStackInSlot(slot), stack, part -> super.insertItem(slot, part, simulate));
+                return changed(container, stack, simulate,
+                        limited(container, getStackInSlot(slot), stack, part -> super.insertItem(slot, part, simulate)));
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return taken(container, simulate, super.extractItem(slot, amount, simulate));
             }
         };
+    }
+
+    /** The loader's wrappers write to the container without telling it, and a machine that redraws on change stays stale. */
+    private static ItemStack changed(Container container, ItemStack offered, boolean simulate, ItemStack rest) {
+        if (!simulate && rest.getCount() < offered.getCount()) container.setChanged();
+        return rest;
+    }
+
+    private static ItemStack taken(Container container, boolean simulate, ItemStack out) {
+        if (!simulate && !out.isEmpty()) container.setChanged();
+        return out;
     }
 
     private static ItemStack limited(Container container, ItemStack held, ItemStack stack, Function<ItemStack, ItemStack> insert) {

@@ -112,6 +112,12 @@ public final class ForgePlatform implements Platform {
     private static final List<Consumer<net.minecraftforge.event.entity.SpawnPlacementRegisterEvent>> PLACEMENTS = new ArrayList<>();
 
     @Override
+    public <T> com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T> entityData(String modId, String name,
+            com.mojang.serialization.Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> sync) {
+        return ForgeEntityData.create(Identifier.fromNamespaceAndPath(modId, name), codec);
+    }
+
+    @Override
     public <T extends net.minecraft.world.entity.LivingEntity> void entityAttributes(
             Supplier<? extends net.minecraft.world.entity.EntityType<T>> type,
             Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder> attributes) {
