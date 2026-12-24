@@ -33,6 +33,7 @@ public final class ClientCompat {
     }
 
     /** A texture as a block face draws it: shaded, untinted, in the layer its transparency needs. */
+    @SuppressWarnings("deprecation") // NeoForge's replacement does not exist on the other loaders, and this class is shared
     public static net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo material(
             net.minecraft.client.resources.model.sprite.Material.Baked material) {
         var transparency = material.forceTranslucent() ? com.mojang.blaze3d.platform.Transparency.TRANSLUCENT

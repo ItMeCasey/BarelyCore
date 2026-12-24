@@ -149,6 +149,7 @@ public final class BarelyCoreNeoForge {
                 : new BarelyCoreFluidStack(resource.getFluid(), resource.getComponentsPatch(), amount);
     }
 
+    @SuppressWarnings("deprecation") // the callers of this storage pass no transaction, which is what the call is for
     private static Transaction open() {
         TransactionContext parent = Transaction.getCurrentOpenedTransaction();
         return parent == null ? Transaction.openRoot() : Transaction.open(parent);

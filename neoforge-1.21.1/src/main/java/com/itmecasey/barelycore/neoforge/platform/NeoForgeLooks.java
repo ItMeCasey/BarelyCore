@@ -37,6 +37,7 @@ import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import net.neoforged.neoforge.common.util.TriState;
 
 /** Loads what block looks use through a model of its own, then puts the look model in place of each block's own. */
+@SuppressWarnings("removal") // newer NeoForge picks the bus itself; the older 21.1 versions this build allows need it named
 @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class NeoForgeLooks {
     /** {@code assets/barelycore/models/block/look.json}, which only names the loader below. */

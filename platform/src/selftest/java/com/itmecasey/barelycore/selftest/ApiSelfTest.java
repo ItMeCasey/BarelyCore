@@ -70,6 +70,7 @@ public final class ApiSelfTest {
         SelfTestMachine.register(MOD_ID);
         SidedStorageSelfTest.register(MOD_ID);
         BarelyCoreEvents.serverStarted(server -> started = true);
+        com.itmecasey.barelycore.api.flora.BarelyCoreFlora.compostable(item, 1.0F);
         BarelyCoreEvents.serverTick(server -> ticked = true);
         BarelyCoreEvents.blockBreak((level, player, pos, state) -> denyBreak);
         BarelyCoreEvents.blockBreakLate((level, player, pos, state) -> {
@@ -205,6 +206,16 @@ public final class ApiSelfTest {
         SelfTest.check("api_advancement", earned == 1);
     }
 
+    private boolean composts(ServerLevel level) {
+        var pos = new BlockPos(0, level.getSeaLevel() + 12, 0);
+        var before = level.getBlockState(pos);
+        var empty = net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState();
+        level.setBlockAndUpdate(pos, empty);
+        var after = net.minecraft.world.level.block.ComposterBlock.insertItem(null, empty, level, new ItemStack(item.get()), pos);
+        level.setBlockAndUpdate(pos, before);
+        return after.getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1;
+    }
+
     @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public void run(ServerLevel level) {
         breaking(level);
@@ -219,6 +230,7 @@ public final class ApiSelfTest {
         configEntries();
         SelfTest.check("api_registration", BuiltInRegistries.ITEM.getValue(
                 Identifier.fromNamespaceAndPath(MOD_ID, "selftest_item")) == item.get());
+        SelfTest.check("api_compostable", composts(level));
         SelfTest.check("api_mod_lookup", BarelyCoreMods.isLoaded(MOD_ID) && !BarelyCoreMods.isLoaded("not_a_mod"));
         var pos = new BlockPos(0, level.getSeaLevel() + 8, 0);
         var previous = level.getBlockState(pos);

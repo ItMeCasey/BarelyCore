@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.api.flora;
 
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.barelycore.internal.Compostables;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.Map;
 import java.util.Objects;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -41,9 +41,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
  */
 public final class BarelyCoreFlora {
     private static final AtomicBoolean STRIP_HOOK_INSTALLED = new AtomicBoolean();
-    private static final AtomicBoolean COMPOST_HOOK_INSTALLED = new AtomicBoolean();
     private static final Map<Supplier<? extends Block>, Supplier<? extends Block>> STRIPPABLES = new ConcurrentHashMap<>();
-    private static final Map<Supplier<? extends ItemLike>, Float> COMPOSTABLES = new ConcurrentHashMap<>();
 
     private BarelyCoreFlora() { }
 
@@ -88,11 +86,7 @@ public final class BarelyCoreFlora {
     /** Registers an item as compostable with the given fill chance ({@code 0..1}). */
     public static void compostable(Supplier<? extends ItemLike> item, float chance) {
         Objects.requireNonNull(item, "item");
-        COMPOSTABLES.put(item, chance);
-        if (COMPOST_HOOK_INSTALLED.compareAndSet(false, true)) {
-            BarelyCoreEvents.serverStarted(server ->
-                    COMPOSTABLES.forEach((supplier, value) -> ComposterBlock.COMPOSTABLES.put(supplier.get().asItem(), value.floatValue())));
-        }
+        Compostables.add(item, chance);
     }
 
     /** Registers fire flammability odds for a block (no-op on loaders that handle it via block properties). */
@@ -193,6 +187,7 @@ public final class BarelyCoreFlora {
     }
 
     /** Registers a flower block with the given suspicious stew effect, optional potted block, item, and biome spawning. */
+    @SuppressWarnings("deprecation") // NeoForge's replacement does not exist on the other loaders, and this class is shared
     public static RegisteredFlower register(FlowerSpec spec, Holder<MobEffect> stewEffect, float stewDurationSeconds) {
         Objects.requireNonNull(spec, "spec");
         Objects.requireNonNull(stewEffect, "stewEffect");

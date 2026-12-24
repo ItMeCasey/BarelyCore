@@ -38,6 +38,7 @@ public final class NeoForgeOverlayHooks {
     }
 
     /** Reload listeners are added on the mod bus. */
+    @SuppressWarnings("removal") // newer NeoForge picks the bus itself; the older 21.1 versions this build allows need it named
     @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Reload {
         private Reload() {

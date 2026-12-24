@@ -39,9 +39,19 @@ public final class FloraCompat {
         return SoundEvents.METAL.breakSound().orElseThrow().value();
     }
 
-    /** MC 26.4+ replaced ComposterBlock.COMPOSTABLES with data-driven DataComponents.COMPOSTABLE. */
+    /** An item holds its compost chance as a component here, one of five the game names; the closest is used. */
     public static void registerCompostable(Item item, float chance) {
-        // No-op at runtime; set DataComponents.COMPOSTABLE on the item definition in 26.4+.
+        if (!(net.minecraft.core.registries.BuiltInRegistries.ITEM.wrapAsHolder(item) instanceof net.minecraft.core.Holder.Reference<Item> holder)
+                || !holder.areComponentsBound()) {
+            return;
+        }
+        var layers = chance <= 0.4F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW
+                : chance <= 0.575F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_LOW_MEDIUM
+                : chance <= 0.75F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM
+                : chance <= 0.925F ? net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH
+                : net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE;
+        holder.bindComponents(net.minecraft.core.component.DataComponentMap.builder().addAll(holder.components())
+                .set(net.minecraft.core.component.DataComponents.COMPOSTABLE, new net.minecraft.world.item.component.Compostable(layers)).build());
     }
 
     public static Block simplePlantBlock(BlockBehaviour.Properties properties) {

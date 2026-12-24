@@ -252,7 +252,7 @@ key, range, options, current value, `set`, `reset`) for a mod that wants its own
 - **Flora builders**: build specs with `TreeBuilder`, `CropBuilder`, `PlantBuilder`, or `FlowerBuilder` (default 32x32 templates including 3-color flowers, or plug in custom art via `TextureSource.png`/`file`/`resource`/`existing`). Emit resources/data/worldgen via `FloraAssets`, `FloraData`, and `FloraWorldgen`, and register runtime blocks, items, axe stripping, composting, flammability, and Fabric biome spawns via `BarelyCoreFlora.register(spec)`.
 - **Ores**: `OreWorldgen.create(spec)` emits stone/deepslate/nether/end targets, `placed_feature`, and NeoForge/Forge `underground_ores` biome modifiers; call `BarelyCoreFlora.registerOreSpawn(placedFeatureId, spawn)` for runtime Fabric registration.
 - **Version notes**:
-  - `BarelyCoreFlora.compostable` registers into `ComposterBlock.COMPOSTABLES` on `1.20.1`–`26.2`; on MC `26.3+` it is a runtime no-op because vanilla replaced that map with data-driven `DataComponents.COMPOSTABLE`.
+  - `BarelyCoreFlora.compostable` works on every loader from `1.20.1` on. On NeoForge `1.21.1`–`26.2` an entry in the `compostables` data map wins over it. On MC `26.3+` the game names five chances, and the closest one is used.
   - `FloraWorldgen` emits MC `26.3+` `worldgen/feature/` format (`below_trunk_provider`, string `would_survive`, `weighted_list` counts), which differs from `26.1.2`/`26.2` `configured_feature/`.
   - `fuel(item, ticks)` is not yet included (`FuelRegistryEvents` is absent on Fabric `26.3`).
   - `BarelyCoreClient.ItemTooltipListener` takes 3 args on `1.20.1` (no `Item.TooltipContext`) and 4 args on `1.21.1`+.

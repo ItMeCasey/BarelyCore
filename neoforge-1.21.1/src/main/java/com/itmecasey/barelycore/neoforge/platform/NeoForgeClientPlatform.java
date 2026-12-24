@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** The NeoForge client half: queues what mods register and hands it to the events that take it. */
+@SuppressWarnings("removal") // newer NeoForge picks the bus itself; the older 21.1 versions this build allows need it named
 @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class NeoForgeClientPlatform implements ClientPlatform {
     private static final List<Consumer<RegisterMenuScreensEvent>> SCREENS = new ArrayList<>();
@@ -147,6 +148,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         }
     }
 
+    @SuppressWarnings("removal") // newer NeoForge picks the bus itself; the older 21.1 versions this build allows need it named
     @EventBusSubscriber(modid = "barelycore", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
     public static final class GameEvents {
         @SubscribeEvent

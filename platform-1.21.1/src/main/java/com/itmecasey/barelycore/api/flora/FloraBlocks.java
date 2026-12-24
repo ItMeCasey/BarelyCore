@@ -100,6 +100,7 @@ public final class FloraBlocks {
     }
 
     /** Creates a {@link FlowerBlock} with the given suspicious stew effect, optional potted block, and {@link BlockItem}. */
+    @SuppressWarnings("deprecation") // NeoForge's replacement does not exist on the other loaders, and this class is shared
     public static FlowerBlocks createFlower(FlowerSpec spec, Holder<MobEffect> stewEffect, float stewDurationSeconds) {
         Objects.requireNonNull(spec, "spec");
         Objects.requireNonNull(stewEffect, "stewEffect");

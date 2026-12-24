@@ -59,6 +59,7 @@ final class LootReference {
             return 1;
         }
 
+        @SuppressWarnings("deprecation") // as the game's own nested tables do; NeoForge changes the loot of the outer table
         @Override
         public void createItemStack(Consumer<ItemStack> output, LootContext context) {
             context.getLevel().getServer().reloadableRegistries().getLootTable(table).getRandomItemsRaw(context, output);

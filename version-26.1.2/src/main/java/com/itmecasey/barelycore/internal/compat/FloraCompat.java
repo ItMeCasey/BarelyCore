@@ -40,6 +40,7 @@ public final class FloraCompat {
         return SoundEvents.METAL_BREAK;
     }
 
+    @SuppressWarnings("deprecation") // only NeoForge marks it, and NeoForge has its own list, which NeoForgeCompost fills
     public static void registerCompostable(Item item, float chance) {
         ComposterBlock.COMPOSTABLES.put(item, chance);
     }

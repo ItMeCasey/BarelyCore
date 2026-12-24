@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 final class SidedCraftingSelfTest {
     private SidedCraftingSelfTest() {}
 
+    @SuppressWarnings("deprecation") // NeoForge's replacement does not exist on the other loaders, and this class is shared
     static void run(MinecraftServer server) {
         var registries = server.registryAccess();
         var right = read(registries, "barelycore:shaped_sided", "[\"Y \", \" Y\"]", "minecraft:gold_ingot");

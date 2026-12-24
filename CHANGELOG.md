@@ -1,7 +1,8 @@
 # Changelog
 
-## 2026.12.32 (every 1.19.2, 1.19.4, 1.20.1 and 1.21.1 build, and Fabric and Forge 26.x)
+## 2026.12.32 (every build)
 
+- Fixed: `BarelyCoreFlora.compostable` had no effect on NeoForge for Minecraft 1.21.1, 26.1.2 and 26.2, and on any loader for 26.3 and 26.4.
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.
 
