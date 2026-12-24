@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (Fabric builds)
+
+- Fabric: `BarelyCoreStorages.exposeItems` on a container block entity (anything that extends `BaseContainerBlockEntity`) is answered by Core again, not by Fabric API's own unsided inventory view. Since 2026.12.30 Fabric API's container fallback was asked first, so a slot that limits an item with `Container.getMaxStackSize(ItemStack)` took a whole stack. Core now registers its provider for each block of an exposed type, still picking by block entity type, so two types on one block keep working.
+
 ## 2026.12.30 (every Fabric and Forge build, and NeoForge 1.20.1)
 
 - Fabric: `BarelyCoreStorages.exposeItems`, `exposeFluids`, `exposeEnergy`, `exposeFluidStorage` and `exposeEnergyStorage` now work when two block entity types share one block, such as the two halves of a tall station. Only the first type's storage was found before. A mod's own provider for the same block keeps working.
