@@ -41,7 +41,8 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'barelycore.selftest', 'true'
+            // the self test stops the server; the check that a client can join needs it to stay up
+            if (!System.getenv('IMC_GATE_PORT')) { systemProperty 'barelycore.selftest', 'true' }
         }
         gameTestServer {
             type = 'gameTestServer'

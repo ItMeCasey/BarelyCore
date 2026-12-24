@@ -59,6 +59,8 @@ minecraft {
         }
         server {
             args '--nogui'
+            // the self test stops the server; the check that a client can join needs it to stay up
+            if (!System.getenv('IMC_GATE_PORT')) { property 'barelycore.selftest', 'true' }
         }
         gameTestServer {
             property 'barelycore.selftest', 'true'
