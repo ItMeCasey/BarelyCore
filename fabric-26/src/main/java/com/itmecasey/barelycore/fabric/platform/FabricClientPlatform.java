@@ -61,6 +61,7 @@ public final class FabricClientPlatform implements ClientPlatform {
         MenuScreens.register(type.get(), factory);
     }
 
+    @SuppressWarnings("deprecation") // Minecraft's own call is private again on 26.4; this one works on every 26.x
     @Override
     public <T extends BlockEntity, S extends BlockEntityRenderState> void blockEntityRenderer(
             Supplier<? extends BlockEntityType<T>> type, BlockEntityRendererProvider<T, S> renderer) {
