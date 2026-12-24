@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.29 (every 26.1.2, 26.2, 26.3 and 26.4 build)
+
+- `BarelyCoreLoot.addTable` adds a mod's loot table to a table it does not own, such as grass or village chests.
+- `BarelyCoreEntities`: data kept on an entity (`data`), and listeners for an entity joining a world, a player using something on an entity, breeding and death drops.
+- `BarelyCoreEntities.naturalSpawn`: a mod adds its mob's natural spawns on Fabric.
+- On Forge, a machine is now told when a pipe puts an item in or takes one out.
+
 ## 2026.12.28 (every Fabric 1.20.1 to 26.4 build, Forge 1.21.1 and 26.x, NeoForge 1.21.1)
 
 - Pipes keep to a machine's own limit for an item (`Container.getMaxStackSize(stack)`), as hoppers do. On Forge, on NeoForge 1.21.1 and on Fabric 26.1.2 they could overfill a slot.

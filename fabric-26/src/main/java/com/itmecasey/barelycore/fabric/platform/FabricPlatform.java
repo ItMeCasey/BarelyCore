@@ -131,6 +131,10 @@ public final class FabricPlatform implements Platform {
             net.minecraft.world.level.levelgen.GenerationStep.Decoration step) {
         if (biomes.isEmpty()) return;
         ResourceKey<PlacedFeature> placedKey = ResourceKey.create(Registries.PLACED_FEATURE, placedFeatureId);
+        BiomeModifications.addFeature(biomeSelector(biomes), step, placedKey);
+    }
+
+    private static Predicate<BiomeSelectionContext> biomeSelector(List<String> biomes) {
         List<Predicate<BiomeSelectionContext>> predicates = new ArrayList<>(biomes.size());
         for (String entry : biomes) {
             if (entry.startsWith("#")) {
@@ -145,7 +149,14 @@ public final class FabricPlatform implements Platform {
         for (int i = 1; i < predicates.size(); i++) {
             selector = selector.or(predicates.get(i));
         }
-        BiomeModifications.addFeature(selector, step, placedKey);
+        return selector;
+    }
+
+    @Override
+    public <T extends net.minecraft.world.entity.Mob> void naturalSpawn(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            List<String> biomes, int weight, int minGroup, int maxGroup) {
+        if (biomes.isEmpty()) return;
+        BiomeModifications.addSpawn(biomeSelector(biomes), type.get().getCategory(), type.get(), weight, minGroup, maxGroup);
     }
 
     @Override
@@ -320,6 +331,25 @@ public final class FabricPlatform implements Platform {
         net.fabricmc.fabric.api.resource.v1.ResourceLoader
                 .get(net.minecraft.server.packs.PackType.SERVER_DATA)
                 .registerReloadListener(id, listener);
+    }
+
+    @Override
+    public <T> com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T> entityData(String modId, String name,
+            com.mojang.serialization.Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> sync) {
+        var type = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.<T>create(
+                Identifier.fromNamespaceAndPath(modId, name), builder -> builder.persistent(codec)
+                        .syncWith(sync, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all()));
+        return new com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T>() {
+            @Override
+            public T get(net.minecraft.world.entity.Entity entity) {
+                return entity.getAttached(type);
+            }
+
+            @Override
+            public void set(net.minecraft.world.entity.Entity entity, T value) {
+                entity.setAttached(type, value);
+            }
+        };
     }
 
     @Override

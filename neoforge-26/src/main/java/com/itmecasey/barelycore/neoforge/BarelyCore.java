@@ -22,6 +22,7 @@ public final class BarelyCore {
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerPayloads);
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerCapabilities);
         com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform.registerEntities(modBus);
+        com.itmecasey.barelycore.neoforge.platform.NeoForgeEntityEvents.install();
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new NeoForgeSelfTestHooks());
             com.itmecasey.barelycore.selftest.EntitySelfTest.register();

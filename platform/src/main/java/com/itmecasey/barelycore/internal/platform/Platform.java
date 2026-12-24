@@ -148,6 +148,13 @@ public interface Platform {
             net.minecraft.world.entity.SpawnPlacementType placement, net.minecraft.world.level.levelgen.Heightmap.Types heightmap,
             net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule);
 
+    <T> com.itmecasey.barelycore.api.entity.BarelyCoreEntities.Data<T> entityData(String modId, String name,
+            com.mojang.serialization.Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> sync);
+
+    /** Adds a natural spawn on loaders that require a runtime hook (Fabric). */
+    default <T extends net.minecraft.world.entity.Mob> void naturalSpawn(Supplier<net.minecraft.world.entity.EntityType<T>> type,
+            List<String> biomes, int weight, int minGroup, int maxGroup) { }
+
     final class Holder {
         private static final Platform INSTANCE = ServiceLoader.load(Platform.class, Platform.class.getClassLoader())
                 .findFirst().orElseThrow(() -> new IllegalStateException("Barely Core has no platform implementation"));

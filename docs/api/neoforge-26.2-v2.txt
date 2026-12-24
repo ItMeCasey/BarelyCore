@@ -695,8 +695,14 @@ public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends 
 public final class com.itmecasey.barelycore.api.config.ConfigEntry$Kind extends java.lang.Enum<com.itmecasey.barelycore.api.config.ConfigEntry$Kind> :: public static final com.itmecasey.barelycore.api.config.ConfigEntry$Kind STRING;
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.world.entity.LivingEntity> void attributes(java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<T>>, java.util.function.Supplier<net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder>);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.world.entity.Mob> void naturalSpawn(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>>, java.util.List<java.lang.String>, int, int, int);
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T extends net.minecraft.world.entity.Mob> void spawnPlacement(java.util.function.Supplier<net.minecraft.world.entity.EntityType<T>>, net.minecraft.world.entity.SpawnPlacementType, net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.world.entity.SpawnPlacements$SpawnPredicate<T>);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static <T> com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Data<T> data(java.lang.String, java.lang.String, com.mojang.serialization.Codec<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>);
 public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static java.util.function.Supplier<net.minecraft.world.item.Item> spawnEgg(java.lang.String, java.lang.String, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>>, int, int);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static void onBred(com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Breeding);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static void onDrops(com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Drops);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static void onInteract(com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Interaction);
+public final class com.itmecasey.barelycore.api.entity.BarelyCoreEntities :: public static void onJoin(java.util.function.Consumer<net.minecraft.world.entity.Entity>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void advancementEarned(java.util.function.BiConsumer<net.minecraft.server.level.ServerPlayer, net.minecraft.resources.Identifier>);
 public final class com.itmecasey.barelycore.api.event.BarelyCoreEvents :: public static void attackEntity(com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener);
@@ -726,12 +732,12 @@ public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: p
 public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: public static boolean mayPlace(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
 public final class com.itmecasey.barelycore.api.event.BarelyCorePermissions :: public static boolean mayUse(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora
-public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void addBiomeFeature(net.minecraft.resources.Identifier, java.util.List<java.lang.String>, net.minecraft.world.level.levelgen.GenerationStep$Decoration);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredCrop register(com.itmecasey.barelycore.api.flora.CropSpec);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredFlower register(com.itmecasey.barelycore.api.flora.FlowerSpec, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, float);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredPlant register(com.itmecasey.barelycore.api.flora.PlantSpec);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static com.itmecasey.barelycore.api.flora.BarelyCoreFlora$RegisteredTree register(com.itmecasey.barelycore.api.flora.TreeSpec);
+public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void addBiomeFeature(net.minecraft.resources.Identifier, java.util.List<java.lang.String>, net.minecraft.world.level.levelgen.GenerationStep$Decoration);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void compostable(java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike>, float);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void flammable(java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, int, int);
 public final class com.itmecasey.barelycore.api.flora.BarelyCoreFlora :: public static void registerOreSpawn(net.minecraft.resources.Identifier, com.itmecasey.barelycore.api.flora.BiomeSpawn);
@@ -1433,6 +1439,8 @@ public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends jav
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public net.minecraft.resources.Identifier model();
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public static com.itmecasey.barelycore.api.look.BlockLook$Model fromBottom(net.minecraft.resources.Identifier, net.minecraft.core.Direction);
 public final class com.itmecasey.barelycore.api.look.BlockLook$Model extends java.lang.Record implements com.itmecasey.barelycore.api.look.BlockLook$Piece :: public static com.itmecasey.barelycore.api.look.BlockLook$Model fromNorth(net.minecraft.resources.Identifier, net.minecraft.core.Direction);
+public final class com.itmecasey.barelycore.api.loot.BarelyCoreLoot
+public final class com.itmecasey.barelycore.api.loot.BarelyCoreLoot :: public static void addTable(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier);
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record :: public byte[] contents();
 public final class com.itmecasey.barelycore.api.material.MaterialAsset extends java.lang.Record :: public com.itmecasey.barelycore.api.material.MaterialAsset(java.lang.String, byte[]);
@@ -1879,6 +1887,15 @@ public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract boolean loaded();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public abstract void save();
 public interface com.itmecasey.barelycore.api.config.ConfigEntry$Backing :: public default void beforeChange();
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Breeding
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Breeding :: public abstract void bred(net.minecraft.world.entity.AgeableMob, net.minecraft.world.entity.Mob, net.minecraft.world.entity.Mob);
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Data<T>
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Data<T> :: public abstract T get(net.minecraft.world.entity.Entity);
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Data<T> :: public abstract void set(net.minecraft.world.entity.Entity, T);
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Drops
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Drops :: public abstract java.util.List<net.minecraft.world.entity.item.ItemEntity> drops(net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource, java.util.Collection<net.minecraft.world.entity.item.ItemEntity>);
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Interaction
+public interface com.itmecasey.barelycore.api.entity.BarelyCoreEntities$Interaction :: public abstract boolean interact(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.entity.Entity);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$AttackEntityListener :: public abstract boolean onAttack(net.minecraft.world.entity.player.Player, net.minecraft.world.entity.Entity);
 public interface com.itmecasey.barelycore.api.event.BarelyCoreEvents$BlockBreakListener
