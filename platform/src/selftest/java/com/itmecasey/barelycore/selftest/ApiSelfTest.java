@@ -205,6 +205,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_advancement", earned == 1);
     }
 
+    @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public void run(ServerLevel level) {
         breaking(level);
         progress(level);

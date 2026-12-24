@@ -36,12 +36,12 @@ final class ForgeFluids {
             }
             return new ForgeFlowingFluid(properties, new ForgeFlowingFluid.Properties(type).block(parts.block));
         });
-        parts.block = platform.register(modId, Registries.BLOCK, name, id -> new LiquidBlock(parts.fluid.get(),
+        parts.block = platform.register(modId, Registries.BLOCK, name, id -> new LiquidBlock(parts.fluid,
                 BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(ResourceKey.create(Registries.BLOCK, id))));
         Supplier<Item> bucket = null;
         if (withBucket) {
             bucket = platform.<Item, Item>register(modId, Registries.ITEM, name + "_bucket",
-                    id -> new BucketItem(parts.fluid.get(), new Item.Properties()
+                    id -> new BucketItem(parts.fluid, new Item.Properties()
                             .setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1).craftRemainder(Items.BUCKET)));
         }
         return new BarelyCoreFluid(parts.fluid, parts.fluid, parts.block, bucket);

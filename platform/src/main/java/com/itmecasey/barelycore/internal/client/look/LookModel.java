@@ -28,6 +28,7 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 /** The model of a block that draws whatever {@link BlockLook} its block entity gives. Each loader adds how it reads that. */
+@SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
 public abstract class LookModel implements BlockStateModel {
     /** Boxes are baked long after loading, on the chunk threads, where the model baker's own sharing is not allowed. */
     private static final ModelBaker.Interner NO_SHARING = new ModelBaker.Interner() {
