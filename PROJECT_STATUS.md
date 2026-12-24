@@ -139,7 +139,7 @@ Spend: none
 - [x] Loot additions, entity data and four entity listeners on NeoForge, Forge and Fabric 26.x, with server self test (w:3)
 - [ ] Seen on a real client: entity data reaching players on Forge (w:1)
 - [ ] The same on 1.21.1 and 1.20.1, when a mod needs it (w:3)
-- [ ] Released as 2026.12.29 on GitHub, Maven and CurseForge (w:1)
+- [x] Released as 2026.12.29 on GitHub (Latest), Maven and CurseForge (w:1)
 
 ## 26.4 screen factories
 - [x] Menus can share one screen factory on NeoForge, Forge and Fabric 26.4; fixture registers two, client run on each (w:1)
