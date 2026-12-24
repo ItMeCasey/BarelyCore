@@ -152,8 +152,8 @@ public final class FabricPlatform implements Platform {
     public <T extends BlockEntity> BlockEntityType<T> blockEntityType(
             java.util.function.BiFunction<BlockPos, net.minecraft.world.level.block.state.BlockState, ? extends T> factory,
             java.util.Set<net.minecraft.world.level.block.Block> blocks) {
-        return net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
-                .<T>create(factory::apply, blocks.toArray(net.minecraft.world.level.block.Block[]::new)).build();
+        return BlockEntityType.Builder
+                .<T>of(factory::apply, blocks.toArray(net.minecraft.world.level.block.Block[]::new)).build(null);
     }
 
     @Override
