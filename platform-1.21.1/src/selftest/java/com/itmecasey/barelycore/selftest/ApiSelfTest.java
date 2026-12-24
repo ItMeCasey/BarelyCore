@@ -71,6 +71,7 @@ public final class ApiSelfTest {
         SidedStorageSelfTest.register(MOD_ID);
         SidePartSelfTest.register(MOD_ID);
         BarelyCoreEvents.serverStarted(server -> started = true);
+        com.itmecasey.barelycore.api.flora.BarelyCoreFlora.flammable(() -> Blocks.SPONGE, 30, 60);
         com.itmecasey.barelycore.api.flora.BarelyCoreFlora.compostable(item, 1.0F);
         BarelyCoreEvents.serverTick(server -> ticked = true);
         BarelyCoreEvents.blockBreak((level, player, pos, state) -> denyBreak);
@@ -217,6 +218,16 @@ public final class ApiSelfTest {
         return after.getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1;
     }
 
+    /** Fire in the air stays only beside a block that burns. */
+    private static boolean burns(ServerLevel level, Block block) {
+        var pos = new BlockPos(0, level.getSeaLevel() + 12, 0);
+        var before = level.getBlockState(pos);
+        level.setBlockAndUpdate(pos, block.defaultBlockState());
+        boolean burns = Blocks.FIRE.defaultBlockState().canSurvive(level, pos.north());
+        level.setBlockAndUpdate(pos, before);
+        return burns;
+    }
+
     @SuppressWarnings("deprecation") // Forge's replacement does not exist on Fabric, and this class is shared
     public void run(ServerLevel level) {
         breaking(level);
@@ -233,6 +244,7 @@ public final class ApiSelfTest {
         SelfTest.check("api_registration", BuiltInRegistries.ITEM.get(
                 ResourceLocation.fromNamespaceAndPath(MOD_ID, "selftest_item")) == item.get());
         SelfTest.check("api_compostable", composts(level));
+        SelfTest.check("api_flammable", burns(level, Blocks.SPONGE) && !burns(level, Blocks.STONE));
         SelfTest.check("api_mod_lookup", BarelyCoreMods.isLoaded(MOD_ID) && !BarelyCoreMods.isLoaded("not_a_mod"));
         var pos = new BlockPos(0, level.getSeaLevel() + 8, 0);
         var previous = level.getBlockState(pos);

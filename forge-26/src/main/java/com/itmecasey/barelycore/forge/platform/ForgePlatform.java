@@ -592,4 +592,9 @@ public final class ForgePlatform implements Platform {
         entity.invalidateCaps();
         entity.reviveCaps();
     }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        Flammables.add(block, igniteOdds, burnOdds);
+    }
 }

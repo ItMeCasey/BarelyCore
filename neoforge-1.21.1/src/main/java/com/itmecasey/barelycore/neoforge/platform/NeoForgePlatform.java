@@ -482,4 +482,9 @@ public final class NeoForgePlatform implements Platform {
         var handler = stack.copy().getCapability(Capabilities.FluidHandler.ITEM);
         return handler == null ? null : BarelyCoreNeoForge.fluids(handler);
     }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        Flammables.add(block, igniteOdds, burnOdds);
+    }
 }

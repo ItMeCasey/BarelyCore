@@ -446,4 +446,9 @@ public final class NeoForgePlatform implements Platform {
     public void storagesChanged(BlockEntity entity) {
         if (entity.getLevel() != null) entity.getLevel().invalidateCapabilities(entity.getBlockPos());
     }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        Flammables.add(block, igniteOdds, burnOdds);
+    }
 }

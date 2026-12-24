@@ -62,7 +62,7 @@ public final class BarelyCoreFlora {
         if (STRIP_HOOK_INSTALLED.compareAndSet(false, true)) {
             BarelyCoreEvents.rightClickBlock((player, level, hand, hit) -> {
                 ItemStack stack = player.getItemInHand(hand);
-                if (!stack.is(ItemTags.AXES)) return InteractionResult.PASS;
+                if (!player.mayBuild() || !stack.is(ItemTags.AXES)) return InteractionResult.PASS;
                 BlockState state = level.getBlockState(hit.getBlockPos());
                 for (var entry : STRIPPABLES.entrySet()) {
                     if (state.is(entry.getKey().get())) {
@@ -95,7 +95,7 @@ public final class BarelyCoreFlora {
         }
     }
 
-    /** Registers fire flammability odds for a block (no-op on loaders that handle it via block properties). */
+    /** Makes a block catch fire and burn, with the odds Minecraft uses: planks are {@code 5, 20} and leaves {@code 30, 60}. */
     public static void flammable(Supplier<? extends Block> block, int igniteOdds, int burnOdds) {
         Objects.requireNonNull(block, "block");
         Platform.get().flammable(block, igniteOdds, burnOdds);

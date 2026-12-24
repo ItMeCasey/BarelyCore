@@ -8,6 +8,8 @@
 - Fixed: on Fabric, a container was still open on a side for which `exposeItems` returned null.
 - Fixed: on Fabric, exposing one storage of a block could push out a provider a mod registered itself for the same block.
 - Fixed: players on a server saw the wrong prediction when they used a mod's compostable item on a composter.
+- Fixed: `BarelyCoreFlora.flammable` had no effect on Forge and NeoForge, so mods' wood, leaves and plants never burned there.
+- Fixed: players in adventure mode could strip logs registered with `BarelyCoreFlora.strippable`.
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.
 

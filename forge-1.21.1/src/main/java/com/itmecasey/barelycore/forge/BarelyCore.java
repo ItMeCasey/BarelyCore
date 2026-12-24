@@ -34,6 +34,7 @@ public final class BarelyCore {
         ForgePlatform.install();
         com.itmecasey.barelycore.forge.platform.ForgePlatform.registerEntities(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ForgePlatform::buildChannels));
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(com.itmecasey.barelycore.forge.platform.Flammables::apply));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeClientPlatform.install(modBus);
             }

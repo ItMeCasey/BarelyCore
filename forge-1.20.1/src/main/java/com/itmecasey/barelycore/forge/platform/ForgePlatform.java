@@ -581,4 +581,9 @@ public final class ForgePlatform implements Platform {
         var handler = stack.copy().getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM, null).orElse(null);
         return handler == null ? null : BarelyCoreForge.fluids(handler);
     }
+
+    @Override
+    public void flammable(Supplier<? extends net.minecraft.world.level.block.Block> block, int igniteOdds, int burnOdds) {
+        Flammables.add(block, igniteOdds, burnOdds);
+    }
 }
