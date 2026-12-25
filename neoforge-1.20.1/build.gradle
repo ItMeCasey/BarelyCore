@@ -113,5 +113,8 @@ sourceSets.main.java.srcDir '../gui/src/rei/java'
 sourceSets.main.java.srcDir '../gui/src/reiforge/java'
 sourceSets.main.java.srcDir '../gui/src/emi/java'
 
+// The login read fix.
+sourceSets.main.java.srcDir '../forge-login/src/main/java'
+
 if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.20.1/src/dev/resources' }
 if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.20.1/src/dev/java' }

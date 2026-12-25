@@ -10,6 +10,7 @@
 - Fixed: players on a server saw the wrong prediction when they used a mod's compostable item on a composter.
 - Fixed: `BarelyCoreFlora.flammable` had no effect on Forge and NeoForge, so mods' wood, leaves and plants never burned there.
 - Fixed: players in adventure mode could strip logs registered with `BarelyCoreFlora.strippable`.
+- Fixed: joining a server could hang for 30 seconds and then disconnect on Fabric for Minecraft 1.19.2 to 1.20.1 and on Forge for Minecraft 1.19.2 and 1.19.4. Forge and NeoForge for 1.20.1 got this fix in 2026.12.9.
 - Fixed: a mixin configuration error in the log at startup.
 - Replaced calls that Minecraft has deprecated.
 

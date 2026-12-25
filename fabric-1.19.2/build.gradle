@@ -107,3 +107,7 @@ dependencies {
     modCompileOnly "curse.maven:modmenu-308702:4145207"
 }
 sourceSets.main.java.srcDir '../fabric-modmenu/src/main/java'
+
+// The login read fix.
+sourceSets.main.java.srcDir '../fabric-login/src/main/java'
+sourceSets.main.resources.srcDir '../fabric-login/src/main/resources'

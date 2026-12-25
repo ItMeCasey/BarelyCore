@@ -12,12 +12,12 @@ import java.lang.reflect.Method;
 import java.nio.channels.SelectionKey;
 
 /**
- * Fix for logins that hang for 30 seconds on Forge 47 and NeoForge 47.1.
+ * Fix for logins that hang for 30 seconds on Minecraft 1.19 to 1.20.1.
  *
- * <p>Both patch {@code Connection.setProtocol} to turn auto read on in a queued task. On the client, the task queued when
- * the channel becomes active can run after the login hello turned auto read off but before the {@code clearReadPending}
- * that doing so queued. That leaves the channel with auto read on and no read interest, and the task queued by the switch
- * to LOGIN does nothing because auto read is already on, so the server's first packet is never read.
+ * <p>{@code Connection.setProtocol} turns auto read on, on Forge 47 and NeoForge 47.1 in a queued task. On the client, the
+ * one from when the channel becomes active can run after the login hello turned auto read off but before the {@code clearReadPending}
+ * that doing so queued. That leaves the channel with auto read on and no read interest, and the switch to LOGIN does
+ * nothing because auto read is already on, so the server's first packet is never read.
  *
  * <p>The switch to LOGIN runs on the event loop after that clear, so a read issued from a task queued there restores the
  * read interest. On a channel that already has it, the read changes nothing.

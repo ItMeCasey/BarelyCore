@@ -71,6 +71,8 @@ Spend: none
 - [x] Forge 1.20.1 joins to a dedicated server, real 47.4.20 client with the reobfuscated jar: 40 of 40 with the fix (20 needed it), 4 of 20 stalled without it (w:2)
 - [x] NeoForge 1.20.1 joins, 47.1.106 dev client with the same mixin sources: 25 of 25 with the fix (11 needed it), 6 of 20 stalled without it (w:1)
 - [x] Merged and released for Forge and NeoForge 1.20.1 (w:1)
+- [x] The same fix on Fabric 1.19.2, 1.19.4 and 1.20.1 and Forge 1.19.2 and 1.19.4: a copy of the connect sequence stalled in 168 of 1116 connects without it and 0 of 3000 with it (w:1)
+- [ ] Those five builds joined a dedicated server in a real client (w:1)
 
 ## 2026.12.18
 - [x] Attack-entity event built on all 22 builds and released: GitHub, droplet Maven, CurseForge Beta (w:2)

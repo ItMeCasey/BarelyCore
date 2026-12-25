@@ -31,6 +31,7 @@
     ]
   },
   "mixins": [
+    "barelycore.login.mixins.json",
     "barelycore.restyle.mixins.json"
   ],
   "depends": {

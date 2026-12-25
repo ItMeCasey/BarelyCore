@@ -6,6 +6,9 @@
   "mixins": [
     "BaseContainerBlockEntityMixin"
   ],
+  "client": [
+    "ConnectionLoginReadMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }
