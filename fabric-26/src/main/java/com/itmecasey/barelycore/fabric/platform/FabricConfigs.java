@@ -39,7 +39,7 @@ final class FabricConfigs implements BarelyCoreConfigs.Builder {
     record Sync(String file, String text) implements CustomPacketPayload {
         static final Type<Sync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("barelycore", "config_sync"));
         static final StreamCodec<RegistryFriendlyByteBuf, Sync> CODEC = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8, Sync::file, ByteBufCodecs.STRING_UTF8, Sync::text, Sync::new);
+                ByteBufCodecs.STRING_UTF8, Sync::file, ByteBufCodecs.stringUtf8(262144), Sync::text, Sync::new);  // a whole settings file
 
         @Override
         public Type<Sync> type() {
