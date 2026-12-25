@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.33 (Fabric 1.21.1, 26.1.2, 26.2, 26.3 and 26.4)
+
+- Fixed: joining a server disconnected the player when a mod's server settings file was longer than 32,767 characters.
+
 ## 2026.12.32 (every build)
 
 - Fixed: `BarelyCoreFlora.compostable` had no effect on NeoForge for Minecraft 1.21.1, 26.1.2 and 26.2, and on any loader for 26.3 and 26.4.
