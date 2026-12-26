@@ -156,6 +156,7 @@ Spend: none
 - [x] Self test on all 22 builds with a clean server log (w:2)
 - [ ] Client start with a clean log on all 22 builds (w:2)
 - [x] Released as 2026.12.32 on GitHub, Maven and CurseForge (w:1)
+- [x] Released as 2026.12.33 (Fabric 1.21.1 and 26.x: long settings files reach joining players) on GitHub, Maven and CurseForge (w:1)
 
 ## 26.4 screen factories
 - [x] Menus can share one screen factory on NeoForge, Forge and Fabric 26.4; fixture registers two, client run on each (w:1)
