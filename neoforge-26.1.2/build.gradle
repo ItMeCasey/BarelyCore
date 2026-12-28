@@ -77,6 +77,10 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += '-parameters'
 }
 
+java {
+    withSourcesJar()
+}
+
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [
         minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,

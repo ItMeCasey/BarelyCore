@@ -76,6 +76,10 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += '-parameters'
 }
 
+java {
+    withSourcesJar()
+}
+
 // Fills in mods.toml and pack.mcmeta from gradle.properties. Forge jars need the pack.mcmeta.
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [

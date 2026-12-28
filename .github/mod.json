@@ -1,6 +1,7 @@
 {
   "id": "barelycore",
   "name": "Barely Core",
+  "maven_sources": true,
   "curseforge": {
     "project_id": 1870508,
     "requires_by_loader": {

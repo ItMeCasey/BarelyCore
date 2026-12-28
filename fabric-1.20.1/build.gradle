@@ -55,6 +55,10 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += '-parameters'
 }
 
+java {
+    withSourcesJar()
+}
+
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
