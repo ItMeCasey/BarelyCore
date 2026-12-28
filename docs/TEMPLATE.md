@@ -17,7 +17,7 @@ dependencies {
     implementation "com.itmecasey:barelycore:<mc>-<loader>-2026.12.36"
 }
 ```
-> On Fabric `1.19.2`–`1.21.1`, use `modImplementation`. On Forge/NeoForge `1.20.1`, use `implementation fg.deobf(...)`.
+> On Fabric `1.19.2`–`1.21.1`, use `modImplementation`. On Forge `1.19.x`–`1.20.1` and NeoForge `1.20.1`, use `implementation fg.deobf(...)`.
 
 ## 2. Mod Metadata
 - **NeoForge `26.x` (`META-INF/neoforge.mods.toml`)** — use `iconFile`, never `logoFile`:
@@ -47,7 +47,9 @@ public final class ExampleMod {
     public static final String MOD_ID = "examplemod";
 
     public static void init() {
-        BarelyCoreConfigs.register(MOD_ID, ExampleConfig::define);
+        var cfg = BarelyCoreConfigs.builder(MOD_ID, BarelyCoreConfigs.Side.SYNCED, MOD_ID + "-server.toml");
+        cfg.comment("Example integer setting").define("maxRange", 8, 1, 64);
+        cfg.register();
         BarelyCoreViewers.itemInfo(MOD_ID + ":example_block", "info." + MOD_ID + ".example_block");
     }
 }

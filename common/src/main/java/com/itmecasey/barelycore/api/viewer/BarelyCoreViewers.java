@@ -14,7 +14,7 @@ public final class BarelyCoreViewers {
     private BarelyCoreViewers() {
     }
 
-    /** Registers an info page describing one or more item/fluid ids (in {@code namespace:path} form). */
+    /** Registers an info page describing one or more item ids (in {@code namespace:path} form). */
     public static void info(ViewerInfo entry) {
         INFOS.add(Objects.requireNonNull(entry, "entry"));
     }
