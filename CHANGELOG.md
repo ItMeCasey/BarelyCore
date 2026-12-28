@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.36 (every build)
+
+- Added `BarelyCoreFlora.fuel(item, ticks)` on `26.x` (applies via `DataComponents.COOKING_FUEL` in `ItemComponentsMixin` on `26.3+`, where Fabric removed `FuelRegistryEvents`).
+- Added loader-neutral `BarelyCoreViewers` and `ViewerInfo` API in `common/` (shared across all 22 builds) for registering recipe-viewer info pages once.
+- Added `scripts/build_javadoc.py` to generate browsable HTML Javadoc for `com.itmecasey.barelycore.api.*`.
+
 ## 2026.12.35 (every build)
 
 - Added `KeyCodes`: version-safe keyboard checks (`isEscape`, `isEnter`, `isBackspace`, `isDelete`, `isTab`, `isSpace`, arrow/navigation keys, `isKey`, `codeOf`, `isDown`) and runtime GLFW ↔ SDL scancode translation (`isSdl`, `toLegacyGlfw`, `fromLegacyGlfw`) across all 22 builds.

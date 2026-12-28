@@ -1562,6 +1562,18 @@ public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.l
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TEXT;
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TEXT_MUTED;
 public final class com.itmecasey.barelycore.api.theme.Theme$Color extends java.lang.Enum<com.itmecasey.barelycore.api.theme.Theme$Color> :: public static final com.itmecasey.barelycore.api.theme.Theme$Color TRACK;
+public final class com.itmecasey.barelycore.api.viewer.BarelyCoreViewers
+public final class com.itmecasey.barelycore.api.viewer.BarelyCoreViewers :: public static java.util.List<com.itmecasey.barelycore.api.viewer.ViewerInfo> infos();
+public final class com.itmecasey.barelycore.api.viewer.BarelyCoreViewers :: public static void clear();
+public final class com.itmecasey.barelycore.api.viewer.BarelyCoreViewers :: public static void info(com.itmecasey.barelycore.api.viewer.ViewerInfo);
+public final class com.itmecasey.barelycore.api.viewer.BarelyCoreViewers :: public static void itemInfo(java.lang.String, java.lang.String...);
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public com.itmecasey.barelycore.api.viewer.ViewerInfo(java.util.List<java.lang.String>, java.util.List<java.lang.String>);
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public java.util.List<java.lang.String> descriptionKeys();
+public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public java.util.List<java.lang.String> targetIds();
 public interface com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Element
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget :: public abstract boolean acceptsGhost(net.minecraft.class_1799);

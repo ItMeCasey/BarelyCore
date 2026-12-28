@@ -56,6 +56,16 @@ public final class FloraCompat {
         components.set(net.minecraft.core.component.DataComponents.COMPOSTABLE, new net.minecraft.world.item.component.Compostable(layers));
     }
 
+    /** Sets the cooking fuel component with a constant burn time in ticks and 1.0x speed multiplier. */
+    public static void fuel(net.minecraft.core.component.DataComponentMap.Builder components, int ticks) {
+        components.set(
+                net.minecraft.core.component.DataComponents.COOKING_FUEL,
+                new net.minecraft.world.item.component.CookingFuel(
+                        new net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Constant(ticks),
+                        new net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat.Constant(1.0F)
+                ));
+    }
+
     public static Block simplePlantBlock(BlockBehaviour.Properties properties) {
         return new SimplePlantBlock(properties);
     }

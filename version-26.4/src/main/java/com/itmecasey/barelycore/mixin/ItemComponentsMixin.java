@@ -1,6 +1,7 @@
 package com.itmecasey.barelycore.mixin;
 
 import com.itmecasey.barelycore.internal.Compostables;
+import com.itmecasey.barelycore.internal.Fuels;
 import com.itmecasey.barelycore.internal.compat.FloraCompat;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
@@ -26,6 +27,12 @@ abstract class ItemComponentsMixin {
             DataComponentMap.Builder components = result.getReturnValue().get(key);
             if (components != null) {
                 FloraCompat.compostable(components, chance);
+            }
+        }));
+        Fuels.forEach((item, ticks) -> BuiltInRegistries.ITEM.getResourceKey(item).ifPresent(key -> {
+            DataComponentMap.Builder components = result.getReturnValue().get(key);
+            if (components != null) {
+                FloraCompat.fuel(components, ticks);
             }
         }));
     }

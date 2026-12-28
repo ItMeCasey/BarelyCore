@@ -3,6 +3,7 @@ package com.itmecasey.barelycore.api.flora;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.barelycore.internal.Compostables;
+import com.itmecasey.barelycore.internal.Fuels;
 import com.itmecasey.barelycore.internal.compat.FloraCompat;
 import com.itmecasey.barelycore.internal.platform.Platform;
 import java.util.Map;
@@ -87,6 +88,14 @@ public final class BarelyCoreFlora {
     public static void compostable(Supplier<? extends ItemLike> item, float chance) {
         Objects.requireNonNull(item, "item");
         Compostables.add(item, chance);
+    }
+
+    /**
+     * Registers an item as furnace fuel with the given burn time in ticks ({@code 200} = 1 item smelted).
+     * Applied via {@code DataComponents.COOKING_FUEL} on Minecraft 26.3+ (where Fabric removed {@code FuelRegistryEvents}).
+     */
+    public static void fuel(Supplier<? extends ItemLike> item, int ticks) {
+        Fuels.add(item, ticks);
     }
 
     /** Makes a block catch fire and burn, with the odds Minecraft uses: planks are {@code 5, 20} and leaves {@code 30, 60}. */
