@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.35 (every build)
+
+- Added `KeyCodes`: version-safe keyboard checks (`isEscape`, `isEnter`, `isBackspace`, `isDelete`, `isTab`, `isSpace`, arrow/navigation keys, `isKey`, `codeOf`, `isDown`) and runtime GLFW ↔ SDL scancode translation (`isSdl`, `toLegacyGlfw`, `fromLegacyGlfw`) across all 22 builds.
+- Expanded `ResourceIds` with `parse`, `namespaceOf`, `pathOf`, `withPath`, and `withPrefix`.
+- Added `docs/API_POLICY.md`, `docs/CORE_LINTER.md`, and a migration quick-reference table in `docs/USING.md`.
+- Suppressed `1.19.2`-only `Registry.BLOCK`/`FLUID`/`ITEM` deprecation warnings in `platform-1.19.2` (where `BuiltInRegistries` does not exist yet).
+
 ## 2026.12.34 (every build)
 
 - Expanded `MouseKey` with `MIDDLE` and `MouseKeys` with version-safe helpers: `leftButton()`, `rightButton()`, `middleButton()`, `isLeft(int)`, `isRight(int)`, `isMiddle(int)`, `isLeftDown()`, `isRightDown()`, `toLegacy(int)`, and `fromLegacy(int)`.

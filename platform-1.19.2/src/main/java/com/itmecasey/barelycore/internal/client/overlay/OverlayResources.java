@@ -242,6 +242,8 @@ public final class OverlayResources {
         return hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(target);
     }
 
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     private static Template parse(JsonObject json) {
         BlockPos position = null;
         if (json.has("position")) {

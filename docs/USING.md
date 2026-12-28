@@ -70,6 +70,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | An item drawn as another item, and whether a key is held while a screen is open | `client.ItemDrawing` |
 | Version-safe mouse buttons (26.3+ renumbered L/M/R to 1/2/3, and `isLeftPressed()` stays false while a screen is open) | `client.MouseKeys`, `client.MouseKey` (`of`, `isLeft`, `isRight`, `isMiddle`, `leftButton`, `rightButton`, `middleButton`, `isLeftDown`, `isRightDown`, `toLegacy`, `fromLegacy`) |
 | Version-safe keyboard keys & GLFW/SDL translation (26.3+ switched to SDL scancodes) | `client.KeyCodes` (`isSdl`, `codeOf`, `isKey`, `isEscape`, `isEnter`, `isBackspace`, `isDelete`, `isTab`, `isSpace`, `isLeft`/`Right`/`Up`/`Down`, `isHome`/`End`/`PageUp`/`PageDown`, `isDown(name)`, `toLegacyGlfw`, `fromLegacyGlfw`) |
+| Resource id parsing and transform helpers | `registration.ResourceIds` (`resource`, `parse`, `namespaceOf`, `pathOf`, `withPath`, `withPrefix`) |
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
 | Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |
 
@@ -258,3 +259,18 @@ key, range, options, current value, `set`, `reset`) for a mod that wants its own
   - `FloraWorldgen` emits MC `26.3+` `worldgen/feature/` format (`below_trunk_provider`, string `would_survive`, `weighted_list` counts), which differs from `26.1.2`/`26.2` `configured_feature/`.
   - `fuel(item, ticks)` is not yet included (`FuelRegistryEvents` is absent on Fabric `26.3`).
   - `BarelyCoreClient.ItemTooltipListener` takes 3 args on `1.20.1` (no `Item.TooltipContext`) and 4 args on `1.21.1`+.
+
+## Migrating from Architectury / Balm / Vanilla
+
+| Common task | Vanilla / Loader / Other library | BarelyCore |
+|---|---|---|
+| Packets | `SimpleChannel`, `CustomPacketPayload`, `NetworkManager` | `network.BarelyCorePayloads` |
+| Capabilities / transfer | `IItemHandler`, `IFluidHandler`, `IEnergyStorage`, Fabric Transfer | `storage.BarelyCoreStorages` + `compat.BarelyCoreTransfers` |
+| Registration | `DeferredRegister`, `RegistryObject`, `DeferredSupplier` | `registration.BarelyCoreRegistrations` + `ResourceIds` |
+| Configs & config UI | `ModConfigSpec`, `ForgeConfigSpec`, Cloth Config, Mod Menu | `config.BarelyCoreConfigs` + `BarelyCoreClient.configScreen` |
+| Menus & screens | `AbstractContainerScreen`, `Screen`, `IMenuTypeExtension` | `menu.BarelyCoreMenu`, `CoreContainerScreen`, `CoreScreen` |
+| Mouse input (26.3+) | `event.button() == 0/1`, `mouseHandler.isLeftPressed()` | `client.MouseKeys` (`of`, `isLeft`, `isRight`, `isLeftDown`, `toLegacy`) |
+| Keyboard input (26.3+) | raw GLFW `256`/`257`, `GLFW.GLFW_KEY_*` | `client.KeyCodes` (`isEscape`, `isEnter`, `isDown`, `toLegacyGlfw`) |
+| Events | `@SubscribeEvent`, `LifecycleEvent`, `CommandRegistrationCallback` | `event.BarelyCoreEvents` |
+
+See also: [API_POLICY.md](API_POLICY.md) (stability & versioning) and [CORE_LINTER.md](CORE_LINTER.md) (`check_core_usage.py`).

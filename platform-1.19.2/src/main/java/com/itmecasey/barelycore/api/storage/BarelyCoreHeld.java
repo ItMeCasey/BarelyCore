@@ -38,6 +38,8 @@ public final class BarelyCoreHeld {
         else stack.getOrCreateTag().putInt("barelycore:energy", amount);
     }
 
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     public static BarelyCoreFluidStack fluid(ItemStack stack) {
         var tag = stack.getTagElement("barelycore:fluid");
         if (tag == null) return BarelyCoreFluidStack.EMPTY;
@@ -49,6 +51,8 @@ public final class BarelyCoreHeld {
                 : new BarelyCoreFluidStack(fluid, tag.getCompound("tag"), amount);
     }
 
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     public static void setFluid(ItemStack stack, BarelyCoreFluidStack fluid) {
         if (fluid.isEmpty()) {
             stack.removeTagKey("barelycore:fluid");

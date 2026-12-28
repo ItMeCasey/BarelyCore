@@ -127,6 +127,8 @@ public final class WorldOverlayRenderer {
         stack.popPose();
     }
 
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     private static void item(PoseStack stack, MultiBufferSource buffers, BlockOverlays.Item item, Quaternion face, int layer) {
         Minecraft mc = Minecraft.getInstance();
         ItemStack shown = new ItemStack(Registry.ITEM.get(item.id()));

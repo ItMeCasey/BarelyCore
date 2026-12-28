@@ -87,6 +87,8 @@ public final class BarelyCoreTank implements BarelyCoreFluidStorage {
         return result;
     }
 
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     public void save(CompoundTag output, String key) {
         if (stack.isEmpty()) return;
         var child = new CompoundTag();
@@ -97,6 +99,8 @@ public final class BarelyCoreTank implements BarelyCoreFluidStorage {
     }
 
     /** Reads what {@link #save} wrote without running {@code onChange}. */
+    // BuiltInRegistries does not exist on 1.19.2; Registry is shared by Forge and Fabric here.
+    @SuppressWarnings("deprecation")
     public void load(CompoundTag input, String key) {
         var child = input.getCompound(key);
         var id = net.minecraft.resources.ResourceLocation.tryParse(child.getString("fluid"));

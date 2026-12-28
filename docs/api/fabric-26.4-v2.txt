@@ -1770,8 +1770,13 @@ public final class com.itmecasey.barelycore.api.registration.ResourceIds
 public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String blockTranslationKey(java.lang.String, java.lang.String);
 public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String fluidTranslationKey(java.lang.String, java.lang.String);
 public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String itemTranslationKey(java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String namespaceOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String parse(java.lang.String);
+public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String pathOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String resource(java.lang.String, java.lang.String);
 public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String tooltipTranslationKey(java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String withPath(java.lang.String, java.lang.String);
+public final class com.itmecasey.barelycore.api.registration.ResourceIds :: public static java.lang.String withPrefix(java.lang.String, java.lang.String);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreBattery implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreBattery implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage :: public com.itmecasey.barelycore.api.storage.BarelyCoreBattery(int, int, int, java.lang.Runnable);
 public final class com.itmecasey.barelycore.api.storage.BarelyCoreBattery implements com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage :: public int amount();
