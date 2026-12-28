@@ -425,6 +425,27 @@ public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public sta
 public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static boolean sneakHeld();
 public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static net.minecraft.class_1799 drawn(net.minecraft.class_1799);
 public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static synchronized void replace(java.util.function.Supplier<? extends net.minecraft.class_1792>, java.util.function.UnaryOperator<net.minecraft.class_1799>);
+public final class com.itmecasey.barelycore.api.client.KeyCodes
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isBackspace(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isDelete(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isDown(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isDown(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isEnd(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isEnter(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isEscape(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isHome(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isKey(int, java.lang.String);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isLeft(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isPageDown(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isPageUp(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isRight(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isSdl();
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isSpace(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isTab(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static boolean isUp(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static int codeOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static int fromLegacyGlfw(int);
+public final class com.itmecasey.barelycore.api.client.KeyCodes :: public static int toLegacyGlfw(int);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey>
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey[] values();

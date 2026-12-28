@@ -69,6 +69,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`, `addBiomeFeature`), `FloraBlocks` |
 | An item drawn as another item, and whether a key is held while a screen is open | `client.ItemDrawing` |
 | Version-safe mouse buttons (26.3+ renumbered L/M/R to 1/2/3, and `isLeftPressed()` stays false while a screen is open) | `client.MouseKeys`, `client.MouseKey` (`of`, `isLeft`, `isRight`, `isMiddle`, `leftButton`, `rightButton`, `middleButton`, `isLeftDown`, `isRightDown`, `toLegacy`, `fromLegacy`) |
+| Version-safe keyboard keys & GLFW/SDL translation (26.3+ switched to SDL scancodes) | `client.KeyCodes` (`isSdl`, `codeOf`, `isKey`, `isEscape`, `isEnter`, `isBackspace`, `isDelete`, `isTab`, `isSpace`, `isLeft`/`Right`/`Up`/`Down`, `isHome`/`End`/`PageUp`/`PageDown`, `isDown(name)`, `toLegacyGlfw`, `fromLegacyGlfw`) |
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
 | Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |
 
