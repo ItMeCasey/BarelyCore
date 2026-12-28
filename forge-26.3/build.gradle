@@ -65,6 +65,7 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs += '-parameters'
 }
 
 // Fills in mods.toml and pack.mcmeta from gradle.properties. Forge jars need the pack.mcmeta.
