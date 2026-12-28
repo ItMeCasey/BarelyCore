@@ -3,7 +3,7 @@
 ## 2026.12.36 (every build)
 
 - Added `BarelyCoreFlora.fuel(item, ticks)` (`platform/`); applied at runtime via `DataComponents.COOKING_FUEL` in `ItemComponentsMixin` on `26.3` and `26.4` (where Fabric removed `FuelRegistryEvents`). Not yet wired on `26.1.2`/`26.2` or `1.20.1`/`1.21.1`.
-- Added loader-neutral `BarelyCoreViewers` and `ViewerInfo` registry API in `common/` (shared across all 22 builds) for registering recipe-viewer info pages; viewer plugin consumers follow in the next update.
+- Added loader-neutral `BarelyCoreViewers` and `ViewerInfo` registry API in `common/` (shared across all 22 builds); `BarelyCoreJeiPlugin` automatically registers them with JEI and BEI across all versions.
 - Added `scripts/build_javadoc.py` to generate browsable HTML Javadoc for `com.itmecasey.barelycore.api.*`.
 
 ## 2026.12.35 (every build)

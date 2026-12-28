@@ -4,18 +4,26 @@ import com.itmecasey.barelycore.api.client.screen.CoreContainerScreen;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
 import com.itmecasey.barelycore.api.client.screen.GhostTarget;
 import com.itmecasey.barelycore.api.layout.Rect;
+import com.itmecasey.barelycore.api.viewer.BarelyCoreViewers;
+import com.itmecasey.barelycore.api.viewer.ViewerInfo;
 import com.itmecasey.barelycore.internal.ViewerDrops;
 import com.itmecasey.barelycore.internal.ViewerIds;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 
 /** Keeps JEI (and BEI, which runs JEI plugins) clear of side panels and lets it drag into filter slots. */
 @JeiPlugin
@@ -40,6 +48,25 @@ public class BarelyCoreJeiPlugin implements IModPlugin {
         });
         registration.addGhostIngredientHandler((Class) CoreContainerScreen.class, new Drag());
         registration.addGhostIngredientHandler((Class) CoreScreen.class, new Drag());
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        for (ViewerInfo info : BarelyCoreViewers.infos()) {
+            Component[] text = info.descriptionKeys().stream().map(Component::translatable).toArray(Component[]::new);
+            for (String rawId : info.targetIds()) {
+                Identifier id = Identifier.tryParse(rawId);
+                if (id == null) {
+                    continue;
+                }
+                BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> {
+                    ItemStack stack = new ItemStack(item);
+                    if (!stack.isEmpty()) {
+                        registration.addIngredientInfo(stack, VanillaTypes.ITEM_STACK, text);
+                    }
+                });
+            }
+        }
     }
 
     private static Rect2i box(Rect area) {

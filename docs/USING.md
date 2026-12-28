@@ -67,7 +67,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Overlays on blocks | `client.overlay.BlockOverlays` |
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `fuel` on `26.3+`, `registerOreSpawn`, `addBiomeFeature`), `FloraBlocks` |
-| Loader-neutral recipe viewer info page registry (viewer adapters pending) | `viewer.BarelyCoreViewers`, `viewer.ViewerInfo` |
+| Loader-neutral recipe viewer info page registry (displayed automatically in JEI and BEI) | `viewer.BarelyCoreViewers`, `viewer.ViewerInfo` |
 | An item drawn as another item, and whether a key is held while a screen is open | `client.ItemDrawing` |
 | Version-safe mouse buttons (26.3+ renumbered L/M/R to 1/2/3, and `isLeftPressed()` stays false while a screen is open) | `client.MouseKeys`, `client.MouseKey` (`of`, `isLeft`, `isRight`, `isMiddle`, `leftButton`, `rightButton`, `middleButton`, `isLeftDown`, `isRightDown`, `toLegacy`, `fromLegacy`) |
 | Version-safe keyboard keys & GLFW/SDL translation (26.3+ switched to SDL scancodes) | `client.KeyCodes` (`isSdl`, `codeOf`, `isKey`, `isEscape`, `isEnter`, `isBackspace`, `isDelete`, `isTab`, `isSpace`, `isLeft`/`Right`/`Up`/`Down`, `isHome`/`End`/`PageUp`/`PageDown`, `isDown(name)`, `toLegacyGlfw`, `fromLegacyGlfw`) |

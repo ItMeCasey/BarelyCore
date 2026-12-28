@@ -6,7 +6,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Loader-neutral registry for recipe viewer metadata (info pages, custom categories, ghost drops).
- * Mods register their entries once; viewer adapters consume {@link #infos()} when wired in.
+ * Mods register their entries once; {@code BarelyCoreJeiPlugin} registers them with JEI and BEI automatically.
  */
 public final class BarelyCoreViewers {
     private static final List<ViewerInfo> INFOS = new CopyOnWriteArrayList<>();
