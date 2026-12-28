@@ -1,14 +1,12 @@
 package com.itmecasey.barelycore.api.viewer;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Loader-neutral registry for recipe viewer metadata (info pages, custom categories, ghost drops).
- * Mods register their entries once; viewer adapters (BEI, JEI, REI, EMI) consume them without
- * requiring each mod to maintain four separate plugin implementations.
+ * Mods register their entries once; viewer adapters consume {@link #infos()} when wired in.
  */
 public final class BarelyCoreViewers {
     private static final List<ViewerInfo> INFOS = new CopyOnWriteArrayList<>();
@@ -28,7 +26,7 @@ public final class BarelyCoreViewers {
 
     /** Returns an unmodifiable snapshot of all registered info pages. */
     public static List<ViewerInfo> infos() {
-        return Collections.unmodifiableList(INFOS);
+        return List.copyOf(INFOS);
     }
 
     /** Removes all registered entries (intended for tests and reloads). */
