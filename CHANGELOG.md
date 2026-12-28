@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.34 (every build)
+
+- Expanded `MouseKey` with `MIDDLE` and `MouseKeys` with version-safe helpers: `leftButton()`, `rightButton()`, `middleButton()`, `isLeft(int)`, `isRight(int)`, `isMiddle(int)`, `isLeftDown()`, `isRightDown()`, `toLegacy(int)`, and `fromLegacy(int)`.
+- `MouseKeys` now resolves button numbers at runtime (`key.mouse.*`) so combined jars built against one Minecraft version work across versions, and `isLeftDown()` / `isRightDown()` read `MouseHandler.activeButton` on 26.3+ (where `isLeftPressed()` stays false while a screen is open, and 26.4 removed `isLeftPressed()` / `isRightPressed()`).
+- Tightened `GhostSlot`, `GhostFluidSlot`, `ItemGrid`, and `SideConfig` to ignore middle-clicks instead of treating only `MouseKey.OTHER` as unused.
+
 ## 2026.12.33 (Fabric 1.21.1, 26.1.2, 26.2, 26.3 and 26.4)
 
 - Fixed: joining a server disconnected the player when a mod's server settings file was longer than 32,767 characters.

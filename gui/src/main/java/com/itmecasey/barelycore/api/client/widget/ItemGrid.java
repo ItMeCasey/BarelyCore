@@ -120,7 +120,7 @@ public class ItemGrid extends CoreWidget implements HoverInfo {
             return true;
         }
         int cell = cell(x, y);
-        if (cell < 0 || key == MouseKey.OTHER) {
+        if (cell < 0 || (key != MouseKey.LEFT && key != MouseKey.RIGHT)) {
             return false;
         }
         int index = scroller.value() * columns + cell;

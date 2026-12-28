@@ -441,10 +441,21 @@ public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lan
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey valueOf(java.lang.String);
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static com.itmecasey.barelycore.api.client.MouseKey[] values();
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static final com.itmecasey.barelycore.api.client.MouseKey LEFT;
+public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static final com.itmecasey.barelycore.api.client.MouseKey MIDDLE;
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static final com.itmecasey.barelycore.api.client.MouseKey OTHER;
 public final class com.itmecasey.barelycore.api.client.MouseKey extends java.lang.Enum<com.itmecasey.barelycore.api.client.MouseKey> :: public static final com.itmecasey.barelycore.api.client.MouseKey RIGHT;
 public final class com.itmecasey.barelycore.api.client.MouseKeys
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static boolean isLeft(int);
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static boolean isLeftDown();
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static boolean isMiddle(int);
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static boolean isRight(int);
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static boolean isRightDown();
 public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static com.itmecasey.barelycore.api.client.MouseKey of(int);
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static int fromLegacy(int);
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static int leftButton();
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static int middleButton();
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static int rightButton();
+public final class com.itmecasey.barelycore.api.client.MouseKeys :: public static int toLegacy(int);
 public final class com.itmecasey.barelycore.api.client.Panels
 public final class com.itmecasey.barelycore.api.client.Panels :: public static final int BAR;
 public final class com.itmecasey.barelycore.api.client.Panels :: public static final int SLOT;

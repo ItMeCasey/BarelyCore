@@ -77,7 +77,7 @@ public class GhostSlot extends CoreWidget implements GhostTarget {
 
     @Override
     protected boolean click(double x, double y, MouseKey key) {
-        if (key == MouseKey.OTHER) {
+        if (key != MouseKey.LEFT && key != MouseKey.RIGHT) {
             return false;
         }
         press.run();

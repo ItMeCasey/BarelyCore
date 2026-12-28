@@ -79,7 +79,7 @@ public class GhostFluidSlot extends CoreWidget implements GhostTarget, HoverInfo
 
     @Override
     protected boolean click(double x, double y, MouseKey key) {
-        if (key == MouseKey.OTHER) {
+        if (key != MouseKey.LEFT && key != MouseKey.RIGHT) {
             return false;
         }
         press.run();

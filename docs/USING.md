@@ -68,6 +68,7 @@ On Fabric, add instead to `fabric.mod.json`: `"depends": { "barelycore": ">=2026
 | Material items, variants, animated effects, textures, tags, and ore worldgen | `material.MaterialItems`, `MaterialItem` (`withVariant`), `MaterialEffect`, `MaterialSprites` (`variantCount`, `png`, `pngTop`), `MaterialAssets`, `MaterialData`, `OreWorldgen` |
 | Custom trees, crops, plants, flowers (assets, data, worldgen, runtime blocks & spawning) | `flora.TreeBuilder`, `CropBuilder`, `PlantBuilder`, `FlowerBuilder`, `TextureSource`, `FloraAssets`, `FloraData`, `FloraWorldgen`, `BarelyCoreFlora` (`register`, `strippable`, `compostable`, `flammable`, `registerOreSpawn`, `addBiomeFeature`), `FloraBlocks` |
 | An item drawn as another item, and whether a key is held while a screen is open | `client.ItemDrawing` |
+| Version-safe mouse buttons (26.3+ renumbered L/M/R to 1/2/3, and `isLeftPressed()` stays false while a screen is open) | `client.MouseKeys`, `client.MouseKey` (`of`, `isLeft`, `isRight`, `isMiddle`, `leftButton`, `rightButton`, `middleButton`, `isLeftDown`, `isRightDown`, `toLegacy`, `fromLegacy`) |
 | Theme, icons | `theme.Theme`, `gui.Glyph` (see `docs/GLYPHS.md`) |
 | Which other mods are loaded and the game directory | `compat.BarelyCoreMods` (`isLoaded`, `gameDir`) |
 

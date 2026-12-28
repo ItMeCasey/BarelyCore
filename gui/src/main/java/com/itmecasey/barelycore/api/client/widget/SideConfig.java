@@ -163,7 +163,7 @@ public class SideConfig implements SidePanel.Content {
 
     @Override
     public boolean click(double x, double y, MouseKey key) {
-        if (key == MouseKey.OTHER) {
+        if (key != MouseKey.LEFT && key != MouseKey.RIGHT) {
             return false;
         }
         GlyphSidePanelLayout.Hit hit = layout().hit(x, y);
