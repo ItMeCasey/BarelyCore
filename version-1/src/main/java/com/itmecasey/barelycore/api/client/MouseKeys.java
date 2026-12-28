@@ -2,6 +2,7 @@ package com.itmecasey.barelycore.api.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Turns this version's button numbers into {@link MouseKey} and exposes version-safe mouse helpers.
@@ -69,16 +70,29 @@ public final class MouseKeys {
         return isMiddle(button) ? MouseKey.MIDDLE : MouseKey.OTHER;
     }
 
-    /** Whether the left mouse button is held down right now. */
+    /** Whether the left mouse button is held down right now, including while a screen is open. */
     public static boolean isLeftDown() {
-        Minecraft game = Minecraft.getInstance();
-        return game != null && game.mouseHandler != null && game.mouseHandler.isLeftPressed();
+        return isButtonDown(leftButton(), true);
     }
 
-    /** Whether the right mouse button is held down right now. */
+    /** Whether the right mouse button is held down right now, including while a screen is open. */
     public static boolean isRightDown() {
+        return isButtonDown(rightButton(), false);
+    }
+
+    private static boolean isButtonDown(int targetButton, boolean leftFallback) {
         Minecraft game = Minecraft.getInstance();
-        return game != null && game.mouseHandler != null && game.mouseHandler.isRightPressed();
+        if (game == null || game.mouseHandler == null) {
+            return false;
+        }
+        // On 1.19.2-1.21.1, MouseHandler.isLeftPressed()/isRightPressed() stay false while a screen is open.
+        if (game.getWindow() != null) {
+            long handle = game.getWindow().getWindow();
+            if (handle != 0L) {
+                return GLFW.glfwGetMouseButton(handle, targetButton) == GLFW.GLFW_PRESS;
+            }
+        }
+        return leftFallback ? game.mouseHandler.isLeftPressed() : game.mouseHandler.isRightPressed();
     }
 
     /** Converts this version's button number to legacy numbering (0 left, 1 right, 2 middle). */
