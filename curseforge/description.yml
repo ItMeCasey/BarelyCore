@@ -22,10 +22,11 @@ sections:
 - header: modders
   title: For modders
   text: |-
-    - **Write it once:** screens, menus, packets, configs, registration and events use the same code on every build.
+    - **Write it once:** screens, menus, packets, configs, registration, input (`MouseKeys`, `KeyCodes`) and events use the same code on every build.
     - **Storage:** items, fluids and energy that hoppers, pipes and other mods can reach.
-    - **Content helpers:** fluids, creative tabs, materials, ores, trees, crops and entities.
+    - **Content helpers:** fluids, creative tabs, materials, ores, trees, crops, fuel, entities and shared recipe-viewer info pages (`BarelyCoreViewers`).
     - **Claims:** ask whether a player may break, place or use a block before your mod does it.
+    - **IDE friendly:** ships real parameter names and source jars so hover docs and navigation work out of the box.
 
     The source and the guide are on [GitHub](https://github.com/ItMeCasey/BarelyCore).
 faq:

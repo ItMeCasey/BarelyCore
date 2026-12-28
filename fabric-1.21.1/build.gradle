@@ -59,6 +59,9 @@ tasks.withType(JavaCompile).configureEach {
 java {
     withSourcesJar()
 }
+tasks.matching { it.name == 'sourcesJar' }.configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
