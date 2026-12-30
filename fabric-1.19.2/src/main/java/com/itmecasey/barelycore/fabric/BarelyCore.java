@@ -17,6 +17,7 @@ public final class BarelyCore implements ModInitializer {
     public void onInitialize() {
         Registry.register(Registry.RECIPE_SERIALIZER,
                 Ids.of("barelycore", "shaped_sided"), SidedShapedRecipe.SERIALIZER);
+        com.itmecasey.barelycore.api.placement.PlacementRotationPayload.register();
         FabricEvents.install();
         if (Boolean.getBoolean("barelycore.selftest")) {
             var tests = new ApiSelfTest(new FabricSelfTestHooks());

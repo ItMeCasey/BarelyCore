@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.38 (every build)
+
+- Completed full Minecraft adapter coverage for the Wavefront `.obj` loader (`ObjResourceLoader`) and Ghost Placement Preview + Rotation API (`PlacementPreviews`, `PlacementRotationPayload`, `PlacementPreviewRenderer`, `WorldOverlayRenderer` hook, and loader init hooks) on **1.19.4** and **1.19.2** (Forge & Fabric). Every one of BarelyCore's 22 builds now ships both APIs end-to-end.
+
 ## 2026.12.37 (every build)
 
 - Added lightweight, self-contained Wavefront `.obj` + `.mtl` model loader in `common/` (`com.itmecasey.barelycore.api.model.*`) with `ObjLoaderDetection` auto-fallback (defers to `neoforge:obj`, `forge:obj`, and Fabric external loaders such as Special Model Loader), `#slot` and direct texture resolution (including chained `#a -> #b` with cycle detection), `flip_v`, smooth area-weighted vertex normals, automatic culling hints, and zero-allocation flat-array `ObjMesh`. Added `ObjResourceLoader` `ResourceManager` adapter in `platform/` (26.x `Identifier`), `platform-1.21.1/` (`ResourceLocation`), and `platform-1.20.1/` (`ResourceLocation`).

@@ -40,6 +40,7 @@ public final class WorldOverlayRenderer {
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
         Vec3 eye = camera.getPosition();
+        com.itmecasey.barelycore.internal.client.placement.PlacementPreviewRenderer.render(stack, buffers, eye);
         var entries = new ArrayList<>(BlockOverlays.visible(level, eye));
         entries.addAll(OverlayResources.visible(level, eye));
         if (entries.isEmpty()) return;

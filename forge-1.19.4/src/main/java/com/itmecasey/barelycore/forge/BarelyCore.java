@@ -30,6 +30,7 @@ public final class BarelyCore {
         var recipes = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "barelycore");
         recipes.register("shaped_sided", () -> SidedShapedRecipe.SERIALIZER);
         recipes.register(modBus);
+        com.itmecasey.barelycore.api.placement.PlacementRotationPayload.register();
         ForgeEvents.install(modBus);
         ForgeHeld.install();
         ForgePlatform.install();
@@ -37,6 +38,7 @@ public final class BarelyCore {
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ForgePlatform::buildChannels));
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeClientPlatform.install(modBus);
+            com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
             }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());
