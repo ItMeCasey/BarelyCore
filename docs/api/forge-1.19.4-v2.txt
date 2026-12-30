@@ -55,7 +55,15 @@ class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecas
 class com.itmecasey.barelycore.api.network.PayloadCodec$1 implements com.itmecasey.barelycore.api.network.PayloadCodec<T> :: public void encode(net.minecraft.network.FriendlyByteBuf, T);
 class com.itmecasey.barelycore.api.pipe.PipeBox$1
 class com.itmecasey.barelycore.api.pipe.PipeLayout$1
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Provider provider();
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public final boolean equals(java.lang.Object);
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public final int hashCode();
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public final java.lang.String toString();
+final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public net.minecraft.class_1799 stack();
 final class com.itmecasey.barelycore.api.flora.FloraIds
+final class com.itmecasey.barelycore.api.model.ObjModelLoader$FloatList
+final class com.itmecasey.barelycore.api.model.ObjModelLoader$RawFace
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public final boolean equals(java.lang.Object);
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public final int hashCode();
@@ -63,6 +71,23 @@ final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int x();
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int y();
 final class com.itmecasey.barelycore.api.pipe.PipeLayout$Cell extends java.lang.Record :: public int z();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public final boolean equals(java.lang.Object);
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public final int hashCode();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public final java.lang.String toString();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int x0();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int x1();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int y0();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int y1();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int z0();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$EdgeKey extends java.lang.Record :: public int z1();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public final boolean equals(java.lang.Object);
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public final int hashCode();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public final java.lang.String toString();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public int axis();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public int c1();
+final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$LineGroup extends java.lang.Record :: public int c2();
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton :: protected abstract void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.CoreButton extends net.minecraft.client.gui.components.AbstractButton :: protected abstract void press();
@@ -480,6 +505,10 @@ public final class com.itmecasey.barelycore.api.client.Themes :: public static j
 public final class com.itmecasey.barelycore.api.client.Themes :: public static net.minecraft.network.chat.Component name(com.itmecasey.barelycore.api.theme.Theme);
 public final class com.itmecasey.barelycore.api.client.Themes :: public static void cycle();
 public final class com.itmecasey.barelycore.api.client.Themes :: public static void select(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.model.ObjResourceLoader
+public final class com.itmecasey.barelycore.api.client.model.ObjResourceLoader :: public static boolean shouldUseFallback(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.model.ObjResourceLoader :: public static com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend detectBackend(java.lang.String);
+public final class com.itmecasey.barelycore.api.client.model.ObjResourceLoader :: public static com.itmecasey.barelycore.api.model.ObjMesh load(net.minecraft.class_3300, net.minecraft.class_2960, com.itmecasey.barelycore.api.model.ObjParseOptions);
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays :: public static java.util.List<com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Visible> visible(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.world.phys.Vec3);
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays :: public static void clear(net.minecraft.client.multiplayer.ClientLevel);
@@ -563,6 +592,39 @@ public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Vis
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Visible extends java.lang.Record :: public net.minecraft.core.BlockPos pos();
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Visible extends java.lang.Record :: public net.minecraft.core.Direction face();
 public final class com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Visible extends java.lang.Record :: public net.minecraft.world.phys.Vec3 offset();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec capture();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static int stepAndSync(int);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static net.minecraft.class_2350 applyRotation(net.minecraft.class_2350, int);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static void installClient();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static void registerBlock(java.util.function.Supplier<? extends net.minecraft.class_2248>, com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Provider);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static void registerHorizontal(java.util.function.Supplier<? extends net.minecraft.class_2248>, com.itmecasey.barelycore.api.placement.PlacementPreviewStyle, java.util.function.BiFunction<net.minecraft.class_2680, net.minecraft.class_2350, net.minecraft.class_2680>);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static void registerHorizontal(java.util.function.Supplier<? extends net.minecraft.class_2248>, com.itmecasey.barelycore.api.placement.PlacementPreviewStyle, java.util.function.BiFunction<net.minecraft.class_2680, net.minecraft.class_2350, net.minecraft.class_2680>, java.util.function.Function<net.minecraft.class_2350, net.minecraft.class_2350>);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews :: public static void unregister(net.minecraft.class_2248);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context(net.minecraft.class_1937, net.minecraft.class_1657, net.minecraft.class_1799, net.minecraft.class_2338, net.minecraft.class_2350, int);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public int rotationTurns();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public net.minecraft.class_1657 player();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public net.minecraft.class_1799 stack();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public net.minecraft.class_1937 level();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public net.minecraft.class_2338 pos();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context extends java.lang.Record :: public net.minecraft.class_2350 clickedFace();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec(net.minecraft.class_2338, java.util.List<net.minecraft.class_238>, net.minecraft.class_2350, com.itmecasey.barelycore.api.placement.PlacementPreviewStyle);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec(net.minecraft.class_2338, net.minecraft.class_2680, java.util.List<net.minecraft.class_238>, net.minecraft.class_2350, com.itmecasey.barelycore.api.placement.PlacementPreviewStyle);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec(net.minecraft.class_2338, net.minecraft.class_2680, java.util.List<net.minecraft.class_238>, net.minecraft.class_2350, net.minecraft.class_2350, com.itmecasey.barelycore.api.placement.PlacementPreviewStyle);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle style();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public java.util.List<net.minecraft.class_238> boxes();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public net.minecraft.class_2338 pos();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public net.minecraft.class_2350 arrowDirection();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public net.minecraft.class_2350 facing();
+public final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec extends java.lang.Record :: public net.minecraft.class_2680 state();
 public final class com.itmecasey.barelycore.api.client.tooltip.TooltipLines
 public final class com.itmecasey.barelycore.api.client.tooltip.TooltipLines :: public static java.util.List<net.minecraft.network.chat.Component> build(java.util.function.Consumer<com.itmecasey.barelycore.api.client.tooltip.TooltipLines$Lines>);
 public final class com.itmecasey.barelycore.api.client.tooltip.TooltipLines :: public static void detail(java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.network.chat.Component);
@@ -1384,6 +1446,86 @@ public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends ne
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D> :: public net.minecraft.world.inventory.MenuType<M> type();
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D> :: public static <M extends net.minecraft.world.inventory.AbstractContainerMenu, D> com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M, D> register(java.lang.String, java.lang.String, com.itmecasey.barelycore.api.network.PayloadCodec<D>, com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>);
 public final class com.itmecasey.barelycore.api.menu.BarelyCoreMenu<M extends net.minecraft.world.inventory.AbstractContainerMenu, D> :: public void open(net.minecraft.server.level.ServerPlayer, net.minecraft.network.chat.Component, D, net.minecraft.world.inventory.MenuConstructor);
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection :: public static boolean shouldUseFallback(java.lang.String, java.util.function.Predicate<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection :: public static com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend detect(java.lang.String, java.util.function.Predicate<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection :: public static final java.lang.String[] FABRIC_OBJ_LOADER_MODS;
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection :: public static java.lang.String nativeLoaderType(java.lang.String, java.util.function.Predicate<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend>
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public boolean usesBarelyCoreFallback();
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public java.lang.String wrapperLoaderType();
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend[] values();
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static final com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend BARELYCORE_BUILTIN;
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static final com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend FABRIC_EXTERNAL;
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static final com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend FORGE_BUILTIN;
+public final class com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend extends java.lang.Enum<com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend> :: public static final com.itmecasey.barelycore.api.model.ObjLoaderDetection$Backend NEOFORGE_BUILTIN;
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public boolean emissive();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public boolean isSlotReference();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjMaterial(java.lang.String, java.lang.String, int, boolean);
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public int colorArgb();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public java.lang.String diffuseMap();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public java.lang.String name();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public java.lang.String resolveTexture(java.util.Map<java.lang.String, java.lang.String>, java.util.function.Consumer<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public java.lang.String slotName();
+public final class com.itmecasey.barelycore.api.model.ObjMaterial extends java.lang.Record :: public static final com.itmecasey.barelycore.api.model.ObjMaterial DEFAULT;
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary :: public com.itmecasey.barelycore.api.model.ObjMaterial get(java.lang.String);
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary :: public com.itmecasey.barelycore.api.model.ObjMaterialLibrary merge(com.itmecasey.barelycore.api.model.ObjMaterialLibrary);
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary :: public java.util.Map<java.lang.String, com.itmecasey.barelycore.api.model.ObjMaterial> materials();
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary :: public static com.itmecasey.barelycore.api.model.ObjMaterialLibrary parse(java.lang.String, java.util.function.Consumer<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjMaterialLibrary :: public static final com.itmecasey.barelycore.api.model.ObjMaterialLibrary EMPTY;
+public final class com.itmecasey.barelycore.api.model.ObjMesh
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public boolean automaticCulling();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public boolean faceEmissive(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public boolean isEmpty();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float normalX(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float normalY(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float normalZ(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float posX(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float posY(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float posZ(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float u(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public float v(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int faceColor(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int faceCount();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int faceCull(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int faceVertexCount(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int quadVertex(int, int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public int vertexCount();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public java.lang.String faceMaterial(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public java.lang.String faceTexture(int);
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public java.util.List<java.lang.String> mtllibs();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public java.util.List<java.lang.String> warnings();
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final com.itmecasey.barelycore.api.model.ObjMesh EMPTY;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_DOWN;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_EAST;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_NONE;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_NORTH;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_SOUTH;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_UP;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public static final int CULL_WEST;
+public final class com.itmecasey.barelycore.api.model.ObjMesh :: public void forEachQuad(com.itmecasey.barelycore.api.model.ObjMesh$QuadConsumer);
+public final class com.itmecasey.barelycore.api.model.ObjModelLoader
+public final class com.itmecasey.barelycore.api.model.ObjModelLoader :: public static com.itmecasey.barelycore.api.model.ObjMesh parse(java.lang.String, java.util.function.Function<java.lang.String, java.lang.String>, com.itmecasey.barelycore.api.model.ObjParseOptions, java.util.function.Consumer<java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public boolean automaticCulling();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public boolean flipV();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public boolean smoothNormals();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjParseOptions withAutomaticCulling(boolean);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjParseOptions withFlipV(boolean);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjParseOptions withSmoothNormals(boolean);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjParseOptions withTextureSlots(java.util.Map<java.lang.String, java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public com.itmecasey.barelycore.api.model.ObjParseOptions(boolean, boolean, boolean, java.util.Map<java.lang.String, java.lang.String>);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public java.util.Map<java.lang.String, java.lang.String> textureSlots();
+public final class com.itmecasey.barelycore.api.model.ObjParseOptions extends java.lang.Record :: public static com.itmecasey.barelycore.api.model.ObjParseOptions defaults();
 public final class com.itmecasey.barelycore.api.network.BarelyCorePayloads
 public final class com.itmecasey.barelycore.api.network.BarelyCorePayloads :: public static <T extends com.itmecasey.barelycore.api.network.BarelyCorePayload> void optionalPlayToClient(com.itmecasey.barelycore.api.network.PayloadType<T>, com.itmecasey.barelycore.api.network.PayloadCodec<T>, java.util.function.BiConsumer<T, net.minecraft.world.entity.player.Player>);
 public final class com.itmecasey.barelycore.api.network.BarelyCorePayloads :: public static <T extends com.itmecasey.barelycore.api.network.BarelyCorePayload> void playToClient(com.itmecasey.barelycore.api.network.PayloadType<T>, com.itmecasey.barelycore.api.network.PayloadCodec<T>, java.util.function.BiConsumer<T, net.minecraft.world.entity.player.Player>);
@@ -1480,6 +1622,84 @@ public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends ja
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public final java.lang.String toString();
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int axis();
 public final class com.itmecasey.barelycore.api.pipe.PipeLayout$Piece extends java.lang.Record :: public int lane();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges :: public static java.util.List<com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge> silhouette(java.util.List<com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box>);
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box(double, double, double, double, double, double);
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double maxX();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double maxY();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double maxZ();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double minX();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double minY();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public double minZ();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Box extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge(float, float, float, float, float, float);
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float x0();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float x1();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float y0();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float y1();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float z0();
+public final class com.itmecasey.barelycore.api.placement.ModelOutlineEdges$Edge extends java.lang.Record :: public float z1();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewMode extends java.lang.Enum<com.itmecasey.barelycore.api.placement.PlacementPreviewMode>
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewMode extends java.lang.Enum<com.itmecasey.barelycore.api.placement.PlacementPreviewMode> :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewMode valueOf(java.lang.String);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewMode extends java.lang.Enum<com.itmecasey.barelycore.api.placement.PlacementPreviewMode> :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewMode[] values();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewMode extends java.lang.Enum<com.itmecasey.barelycore.api.placement.PlacementPreviewMode> :: public static final com.itmecasey.barelycore.api.placement.PlacementPreviewMode OUTLINE;
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewMode extends java.lang.Enum<com.itmecasey.barelycore.api.placement.PlacementPreviewMode> :: public static final com.itmecasey.barelycore.api.placement.PlacementPreviewMode TRANSLUCENT_GHOST;
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public boolean showArrow();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewMode mode();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withArrowColor(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withFillColor(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withLineColor(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withLineWidth(float);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withMode(com.itmecasey.barelycore.api.placement.PlacementPreviewMode);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withShowArrow(boolean);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle withoutArrow();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle(com.itmecasey.barelycore.api.placement.PlacementPreviewMode, int, int, int, float);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public com.itmecasey.barelycore.api.placement.PlacementPreviewStyle(com.itmecasey.barelycore.api.placement.PlacementPreviewMode, int, int, int, float, boolean);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public float lineWidth();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public int arrowColorArgb();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public int fillColorArgb();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public int lineColorArgb();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewStyle ghost();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewStyle outline();
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public static final com.itmecasey.barelycore.api.placement.PlacementPreviewStyle DEFAULT_GHOST;
+public final class com.itmecasey.barelycore.api.placement.PlacementPreviewStyle extends java.lang.Record :: public static final com.itmecasey.barelycore.api.placement.PlacementPreviewStyle DEFAULT_OUTLINE;
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public com.itmecasey.barelycore.api.network.PayloadType<? extends com.itmecasey.barelycore.api.network.BarelyCorePayload> type();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public com.itmecasey.barelycore.api.placement.PlacementRotationPayload(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public final boolean equals(java.lang.Object);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public final int hashCode();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public final java.lang.String toString();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public int turns();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public static final com.itmecasey.barelycore.api.network.PayloadCodec<com.itmecasey.barelycore.api.placement.PlacementRotationPayload> CODEC;
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public static final com.itmecasey.barelycore.api.network.PayloadType<com.itmecasey.barelycore.api.placement.PlacementRotationPayload> TYPE;
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public static net.minecraft.class_2350 applyFor(net.minecraft.class_1657, net.minecraft.class_2350);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationPayload extends java.lang.Record implements com.itmecasey.barelycore.api.network.BarelyCorePayload :: public static void register();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewMode effectiveMode(com.itmecasey.barelycore.api.placement.PlacementPreviewMode);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static com.itmecasey.barelycore.api.placement.PlacementPreviewMode globalModeOverride();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int clientRotation();
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int clockwise(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int counterClockwise(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int getServerRotation(java.util.UUID);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int normalize(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int rotateHorizontalIndex(int, int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int step(int, int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static int stepClient(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static void clearServerRotation(java.util.UUID);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static void setClientRotation(int);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static void setGlobalModeOverride(com.itmecasey.barelycore.api.placement.PlacementPreviewMode);
+public final class com.itmecasey.barelycore.api.placement.PlacementRotationState :: public static void setServerRotation(java.util.UUID, int);
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, ? extends T>, net.minecraft.world.level.block.Block...);
 public final class com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations :: public static <T, I extends T> java.util.function.Supplier<I> register(java.lang.String, net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>, java.lang.String, java.util.function.Function<net.minecraft.resources.ResourceLocation, ? extends I>);
@@ -1577,6 +1797,8 @@ public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.l
 public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public java.util.List<java.lang.String> descriptionKeys();
 public final class com.itmecasey.barelycore.api.viewer.ViewerInfo extends java.lang.Record :: public java.util.List<java.lang.String> targetIds();
 public interface com.itmecasey.barelycore.api.client.overlay.BlockOverlays$Element
+public interface com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Provider
+public interface com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Provider :: public abstract com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Spec resolve(com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Context);
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget :: public abstract boolean acceptsGhost(net.minecraft.world.item.ItemStack);
 public interface com.itmecasey.barelycore.api.client.screen.GhostTarget :: public abstract com.itmecasey.barelycore.api.layout.Rect ghostArea();
@@ -1675,6 +1897,8 @@ public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S
 public interface com.itmecasey.barelycore.api.inventory.MenuTransfers$Transfer<S> :: public abstract boolean move(S, int, int, boolean);
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D>
 public interface com.itmecasey.barelycore.api.menu.BarelyCoreMenu$Factory<M, D> :: public abstract M create(int, net.minecraft.world.entity.player.Inventory, D);
+public interface com.itmecasey.barelycore.api.model.ObjMesh$QuadConsumer
+public interface com.itmecasey.barelycore.api.model.ObjMesh$QuadConsumer :: public abstract void accept(int, int, int, java.lang.String, boolean);
 public interface com.itmecasey.barelycore.api.network.BarelyCorePayload
 public interface com.itmecasey.barelycore.api.network.BarelyCorePayload :: public abstract com.itmecasey.barelycore.api.network.PayloadType<? extends com.itmecasey.barelycore.api.network.BarelyCorePayload> type();
 public interface com.itmecasey.barelycore.api.network.PayloadCodec<T>

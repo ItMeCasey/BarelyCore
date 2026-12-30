@@ -3,6 +3,7 @@
 ## 2026.12.38 (every build)
 
 - Completed full Minecraft adapter coverage for the Wavefront `.obj` loader (`ObjResourceLoader`) and Ghost Placement Preview + Rotation API (`PlacementPreviews`, `PlacementRotationPayload`, `PlacementPreviewRenderer`, `WorldOverlayRenderer` hook, and loader init hooks) on **1.19.4** and **1.19.2** (Forge & Fabric). Every one of BarelyCore's 22 builds now ships both APIs end-to-end.
+- Updated `docs/api/*-v2.txt` for all 22 builds (+224 new public API lines each) so CI `api_check.py` passes cleanly.
 
 ## 2026.12.37 (every build)
 
