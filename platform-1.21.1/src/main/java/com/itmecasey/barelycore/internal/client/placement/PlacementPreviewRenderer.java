@@ -24,7 +24,27 @@ import org.joml.Matrix4f;
 
 /** Renders the active {@link PlacementPreviews} spec through MC 1.21.1's {@link MultiBufferSource}. */
 public final class PlacementPreviewRenderer {
+    private static final java.util.Map<List<AABB>, List<ModelOutlineEdges.Edge>> SILHOUETTE_CACHE =
+            new java.util.LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<List<AABB>, List<ModelOutlineEdges.Edge>> eldest) {
+                    return size() > 64;
+                }
+            };
+
     private PlacementPreviewRenderer() {}
+
+    private static List<ModelOutlineEdges.Edge> computeSilhouette(List<AABB> aabbs) {
+        List<ModelOutlineEdges.Edge> cached = SILHOUETTE_CACHE.get(aabbs);
+        if (cached != null) return cached;
+        List<ModelOutlineEdges.Box> boxes = new ArrayList<>(aabbs.size());
+        for (AABB box : aabbs) {
+            boxes.add(new ModelOutlineEdges.Box(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ));
+        }
+        List<ModelOutlineEdges.Edge> edges = ModelOutlineEdges.silhouette(boxes);
+        SILHOUETTE_CACHE.put(aabbs, edges);
+        return edges;
+    }
 
     public static void render(PoseStack poses, MultiBufferSource.BufferSource buffers, Vec3 camPos) {
         PlacementPreviews.Spec spec = PlacementPreviews.capture();
@@ -66,11 +86,7 @@ public final class PlacementPreviewRenderer {
             PoseStack.Pose pose = poses.last();
             int line = style.lineColorArgb();
             int la = (line >>> 24) & 0xFF, lr = (line >>> 16) & 0xFF, lg = (line >>> 8) & 0xFF, lb = line & 0xFF;
-            List<ModelOutlineEdges.Box> boxes = new ArrayList<>(spec.boxes().size());
-            for (AABB box : spec.boxes()) {
-                boxes.add(new ModelOutlineEdges.Box(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ));
-            }
-            for (ModelOutlineEdges.Edge e : ModelOutlineEdges.silhouette(boxes)) {
+            for (ModelOutlineEdges.Edge e : computeSilhouette(spec.boxes())) {
                 float nx = e.x1() - e.x0(), ny = e.y1() - e.y0(), nz = e.z1() - e.z0();
                 float len = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
                 if (len > 1.0e-6f) { nx /= len; ny /= len; nz /= len; }

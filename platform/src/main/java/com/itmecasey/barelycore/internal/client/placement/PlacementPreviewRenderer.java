@@ -41,6 +41,16 @@ public final class PlacementPreviewRenderer {
     private static final Direction[] CULL_DIRECTIONS = {
             Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null
     };
+    private static final java.util.Map<List<AABB>, List<ModelOutlineEdges.Edge>> SILHOUETTE_CACHE =
+            new java.util.LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<List<AABB>, List<ModelOutlineEdges.Edge>> eldest) {
+                    return size() > 64;
+                }
+            };
+    private static final List<BlockStateModelPart> SCRATCH_PARTS = new ArrayList<>();
+    private static final RandomSource SCRATCH_RANDOM = RandomSource.create(42L);
+    private static final QuadInstance SCRATCH_QUAD = new QuadInstance();
 
     private PlacementPreviewRenderer() {}
 
@@ -104,36 +114,44 @@ public final class PlacementPreviewRenderer {
     }
 
     private static List<ModelOutlineEdges.Edge> computeSilhouette(List<AABB> aabbs) {
+        List<ModelOutlineEdges.Edge> cached = SILHOUETTE_CACHE.get(aabbs);
+        if (cached != null) {
+            return cached;
+        }
         List<ModelOutlineEdges.Box> boxes = new ArrayList<>(aabbs.size());
         for (AABB b : aabbs) {
             boxes.add(new ModelOutlineEdges.Box(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ));
         }
-        return ModelOutlineEdges.silhouette(boxes);
+        List<ModelOutlineEdges.Edge> edges = ModelOutlineEdges.silhouette(boxes);
+        SILHOUETTE_CACHE.put(aabbs, edges);
+        return edges;
     }
 
-    @SuppressWarnings("deprecation") // Cross-loader vanilla BlockStateModelPart.getQuads(Direction)
+    @SuppressWarnings("deprecation") // Only cross-loader vanilla BlockStateModelPart.getQuads(Direction) method in 26.3
     private static void renderGhostBlockModel(PoseStack poses, SubmitNodeCollector collector,
                                               BlockState state, int tintArgb) {
         BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
         if (model == null) {
             return;
         }
-        List<BlockStateModelPart> parts = new ArrayList<>();
-        model.collectParts(RandomSource.create(42L), parts);
-        if (parts.isEmpty()) {
+        SCRATCH_PARTS.clear();
+        SCRATCH_RANDOM.setSeed(42L);
+        model.collectParts(SCRATCH_RANDOM, SCRATCH_PARTS);
+        if (SCRATCH_PARTS.isEmpty()) {
             return;
         }
-        QuadInstance quadInstance = new QuadInstance();
-        quadInstance.setColor(tintArgb);
-        quadInstance.setLightCoords(FULL_BRIGHT);
-        quadInstance.setOverlayCoords(OverlayTexture.NO_OVERLAY);
+        final List<BlockStateModelPart> parts = SCRATCH_PARTS;
+        SCRATCH_QUAD.setColor(tintArgb);
+        SCRATCH_QUAD.setLightCoords(FULL_BRIGHT);
+        SCRATCH_QUAD.setOverlayCoords(OverlayTexture.NO_OVERLAY);
 
         collector.submitCustomGeometry(poses, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), (pose, vc) -> {
-            for (BlockStateModelPart part : parts) {
+            for (int p = 0; p < parts.size(); p++) {
+                BlockStateModelPart part = parts.get(p);
                 for (Direction dir : CULL_DIRECTIONS) {
                     List<BakedQuad> quads = part.getQuads(dir);
                     for (int i = 0; i < quads.size(); i++) {
-                        vc.putBakedQuad(pose, quads.get(i), quadInstance);
+                        vc.putBakedQuad(pose, quads.get(i), SCRATCH_QUAD);
                     }
                 }
             }

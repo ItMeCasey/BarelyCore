@@ -38,6 +38,8 @@ public record PlacementRotationPayload(int turns) implements BarelyCorePayload {
         if (REGISTERED.compareAndSet(false, true)) {
             BarelyCorePayloads.playToServer(TYPE, CODEC, (payload, player) ->
                     PlacementRotationState.setServerRotation(player.getUUID(), payload.turns()));
+            com.itmecasey.barelycore.api.event.BarelyCoreEvents.playerLeave(player ->
+                    PlacementRotationState.clearServerRotation(player.getUUID()));
         }
     }
 
