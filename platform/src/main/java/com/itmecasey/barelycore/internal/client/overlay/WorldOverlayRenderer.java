@@ -48,6 +48,7 @@ public final class WorldOverlayRenderer {
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) return;
         var camera = levelState.cameraRenderState;
+        com.itmecasey.barelycore.internal.client.placement.PlacementPreviewRenderer.render(stack, collector, camera.pos);
         Canvas canvas = new Canvas(stack, collector, camera.pos, camera.orientation);
         var entries = new java.util.ArrayList<>(BlockOverlays.visible(level, camera.pos));
         entries.addAll(OverlayResources.visible(level, camera.pos));

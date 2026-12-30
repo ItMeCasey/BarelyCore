@@ -55,5 +55,8 @@
   "gui.barelycore.reset": "Reset",
   "gui.barelycore.items": "Items",
   "gui.barelycore.scroll": "Scroll bar",
-  "gui.barelycore.search": "Search"
+  "gui.barelycore.search": "Search",
+  "key.barelycore.placement_rotate_cw": "Rotate Placement Clockwise (Shift: CCW)",
+  "key.barelycore.placement_rotate_ccw": "Rotate Placement Counter-Clockwise",
+  "key.barelycore.placement_preview_mode": "Toggle Placement Preview Mode"
 }

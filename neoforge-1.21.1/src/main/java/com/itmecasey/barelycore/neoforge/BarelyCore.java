@@ -18,6 +18,7 @@ public final class BarelyCore {
         recipes.register("shaped_sided", () -> com.itmecasey.barelycore.internal.recipe.SidedShapedRecipe.SERIALIZER);
         recipes.register(modBus);
         com.itmecasey.barelycore.internal.HeldComponents.register();
+        com.itmecasey.barelycore.api.placement.PlacementRotationPayload.register();
         com.itmecasey.barelycore.neoforge.platform.NeoForgeEvents.install(modBus);
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerPayloads);
         modBus.addListener(com.itmecasey.barelycore.neoforge.platform.NeoForgePlatform::registerCapabilities);
