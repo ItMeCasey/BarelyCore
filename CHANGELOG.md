@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.37 (every build)
+
+- Added lightweight, self-contained Wavefront `.obj` + `.mtl` model loader in `common/` (`com.itmecasey.barelycore.api.model.*`) with `ObjLoaderDetection` auto-fallback (defers to `neoforge:obj`, `forge:obj`, and Fabric external loaders such as Special Model Loader), `#slot` and direct texture resolution (including chained `#a -> #b` with cycle detection), `flip_v`, smooth area-weighted vertex normals, automatic culling hints, and zero-allocation flat-array `ObjMesh`. Added `ObjResourceLoader` `ResourceManager` adapter in `platform/` (26.x `Identifier`), `platform-1.21.1/` (`ResourceLocation`), and `platform-1.20.1/` (`ResourceLocation`).
+- Added reusable Ghost Placement Preview + Rotation API across `common/`, `platform/` (26.x), `platform-1.21.1/`, and `platform-1.20.1/`:
+  - `TRANSLUCENT_GHOST` mode renders an actual dimmed/translucent version of the rotated textured `BlockState` model (falling back to boxes only when `state == null`).
+  - `OUTLINE` mode renders a connected-sides-only outer silhouette via `ModelOutlineEdges.silhouette(...)` with collinear edge merging and a 64-entry LRU cache.
+  - Customizable/removable directional arrow (`arrowDirection` / `arrowDirectionProvider`, `style.withoutArrow()`, `style.withShowArrow(false)`).
+  - Changeable keybinds (`R` / `Shift+R` rotate CW/CCW, optional unbound CCW & preview-mode toggle keys) and server-synced `PlacementRotationPayload` with disconnect cleanup on `BarelyCoreEvents.playerLeave`.
+  - Uses native `SubmitNodeCollector` on 26.x (zero per-frame allocations) and `MultiBufferSource` on 1.21.1/1.20.1.
+
 ## 2026.12.36 (every build)
 
 - Added `BarelyCoreFlora.fuel(item, ticks)` (`platform/`); applied at runtime via `DataComponents.COOKING_FUEL` in `ItemComponentsMixin` on `26.3` and `26.4` (where Fabric removed `FuelRegistryEvents`). Not yet wired on `26.1.2`/`26.2` or `1.20.1`/`1.21.1`.
