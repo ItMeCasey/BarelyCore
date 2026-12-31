@@ -47,6 +47,13 @@ public final class PlacementPreviewRenderer {
         return edges;
     }
 
+    // Shared across Fabric/Forge/NeoForge 1.20.1; Forge deprecates the 5-arg vanilla overload.
+    @SuppressWarnings("deprecation")
+    private static void renderBlock(BlockState state, PoseStack poses, VertexConsumer tinted) {
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
+                state, poses, type -> tinted, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+    }
+
     public static void render(PoseStack poses, MultiBufferSource.BufferSource buffers, Vec3 camPos) {
         PlacementPreviews.Spec spec = PlacementPreviews.capture();
         if (spec == null || spec.boxes().isEmpty()) {
@@ -72,8 +79,7 @@ public final class PlacementPreviewRenderer {
                 int tint = style.fillColorArgb();
                 VertexConsumer base = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
                 VertexConsumer tinted = new DimmedVertexConsumer(base, tint);
-                Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
-                        state, poses, type -> tinted, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                renderBlock(state, poses, tinted);
             } else {
                 VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
                 int fill = style.fillColorArgb();
