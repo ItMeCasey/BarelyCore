@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.39 (every build)
+
+- Fixed NeoForge client startup `NullPointerException` with `-PdevTools` by moving `PlacementPreviews.installClient()` out of `NeoForgeClientPlatform` static initializers into the `BarelyCore` mod constructors behind `Dist.CLIENT` (`neoforge-26.1.2`–`26.4` and `neoforge-1.21.1`).
+- Restored swapped intermediary/Mojmap lines in `docs/api/fabric-1.20.1-v2.txt`, `fabric-1.21.1-v2.txt`, `forge-1.19.2-v2.txt`, and `forge-1.19.4-v2.txt` so `api_check.py` passes cleanly.
+- Replaced deprecated `TextureAtlas.LOCATION_BLOCKS` with `InventoryMenu.BLOCK_ATLAS` and isolated the shared 5-arg `renderSingleBlock` overload in `PlacementPreviewRenderer` across `1.19.2`–`1.21.1`.
+
 ## 2026.12.38 (every build)
 
 - Completed full Minecraft adapter coverage for the Wavefront `.obj` loader (`ObjResourceLoader`) and Ghost Placement Preview + Rotation API (`PlacementPreviews`, `PlacementRotationPayload`, `PlacementPreviewRenderer`, `WorldOverlayRenderer` hook, and loader init hooks) on **1.19.4** and **1.19.2** (Forge & Fabric). Every one of BarelyCore's 22 builds now ships both APIs end-to-end.
