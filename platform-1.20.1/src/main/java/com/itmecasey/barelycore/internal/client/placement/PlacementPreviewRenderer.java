@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -70,7 +70,7 @@ public final class PlacementPreviewRenderer {
             BlockState state = spec.state();
             if (state != null) {
                 int tint = style.fillColorArgb();
-                VertexConsumer base = buffers.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+                VertexConsumer base = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
                 VertexConsumer tinted = new DimmedVertexConsumer(base, tint);
                 Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                         state, poses, type -> tinted, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
