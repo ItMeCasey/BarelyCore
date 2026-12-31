@@ -35,10 +35,6 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     private static final List<Consumer<net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.BlockTintSources>> BLOCK_TINTS = new ArrayList<>();
     private static final List<Consumer<net.neoforged.neoforge.client.event.RegisterGuiLayersEvent>> HUD_LAYERS = new ArrayList<>();
 
-    static {
-        com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
-    }
-
     @Override
     public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(Supplier<MenuType<M>> type,
             MenuScreens.ScreenConstructor<M, U> factory) {

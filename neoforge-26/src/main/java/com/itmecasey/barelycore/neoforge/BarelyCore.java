@@ -26,6 +26,9 @@ public final class BarelyCore {
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) ->
                 event.enqueueWork(com.itmecasey.barelycore.neoforge.platform.Flammables::apply));
         com.itmecasey.barelycore.neoforge.platform.NeoForgeEntityEvents.install();
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
+            com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
+        }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new NeoForgeSelfTestHooks());
             com.itmecasey.barelycore.selftest.EntitySelfTest.register();
