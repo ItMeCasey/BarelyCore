@@ -108,3 +108,6 @@ sourceSets.main.java.srcDir '../version-1.21.1/src/jei/java'
 
 if (project.hasProperty('devTools')) { sourceSets.main.resources.srcDir '../platform-1.21.1/src/dev/resources' }
 if (project.hasProperty('devTools')) { sourceSets.main.java.srcDir '../platform-1.21.1/src/dev/java' }
+
+// /config and /modconfig, the same on every 1.x Forge build.
+sourceSets.main.java.srcDir '../forge-command/src/main/java'

@@ -18,6 +18,10 @@ public final class DevHooks {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
                 if (System.getenv("BARELYCORE_CONNECT") != null) return;
+                if ("config-layout".equals(System.getenv("BARELYCORE_SHOTS"))) {
+                    com.itmecasey.barelycore.dev.LayoutTour.tick();
+                    return;
+                }
                 OverlayDemo.tick();
                 com.itmecasey.barelycore.dev.LivePreview.tick();
                 if (OverlayAcceptance.ready()) ShowcaseTour.tick();

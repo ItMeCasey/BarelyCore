@@ -27,6 +27,7 @@ public final class BarelyCore {
                 event.enqueueWork(com.itmecasey.barelycore.neoforge.platform.Flammables::apply));
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
+            com.itmecasey.barelycore.neoforge.client.NeoForgeConfigCommand.install();
         }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new NeoForgeSelfTestHooks());

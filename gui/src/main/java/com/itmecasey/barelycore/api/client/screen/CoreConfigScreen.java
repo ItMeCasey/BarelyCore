@@ -2,6 +2,10 @@ package com.itmecasey.barelycore.api.client.screen;
 
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.TextField;
+import com.itmecasey.barelycore.internal.config.ConfigPages;
+import com.itmecasey.barelycore.api.client.widget.ScrollArea;
+import com.itmecasey.barelycore.api.client.SearchBox;
+import com.itmecasey.barelycore.api.client.MouseKey;
 import com.itmecasey.barelycore.api.client.widget.CheckBox;
 import com.itmecasey.barelycore.api.client.widget.Dropdown;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
@@ -17,33 +21,54 @@ import com.itmecasey.barelycore.internal.config.ConfigText;
 import com.itmecasey.barelycore.internal.config.ConfigViews;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.Screen;
 
 /**
  * The screen of the values a mod defined through {@code BarelyCoreConfigs}: one control per value, grouped by section,
- * a page at a time. A change is written to the config file when it is made. A {@code SYNCED} value is the default for
- * new worlds on the title screen, the world's own in a single player world, and read only on someone else's server.
- * Open it from a mod's own button, or have the loader's Config button open it with
- * {@code BarelyCoreClient.configScreen}.
+ * a page at a time, with a list of the sections and a search box on the left. The window is as tall as the screen
+ * allows, and a section is only split over two pages when it is longer than one. A change is written to the config file
+ * when it is made. A {@code SYNCED} value is the default for new worlds on the title screen, the world's own in a single
+ * player world, and read only on someone else's server. Open it from a mod's own button, or have the loader's Config
+ * button open it with {@code BarelyCoreClient.configScreen}.
  */
 public class CoreConfigScreen extends CoreScreen {
     private static final int WIDTH = 320;
     private static final int HEIGHT = 208;
     private static final int MARGIN = 10;
     private static final int ROW = ConfigWidgets.ROW;
-    private static final int ROWS = 10;
+    private static final int TOP = 22;
+    private static final int BOTTOM = 26;
+    private static final int MIN_ROWS = 10;
+    /** Kept free around the window; also room for the column of buttons beside it. */
+    private static final int EDGE_X = 24;
+    private static final int EDGE_Y = 12;
+    private static final int CONTENT = 300;
+    private static final int SIDE_MIN = 80;
+    private static final int SIDE_MAX = 130;
+    private static final int GAP = 6;
+    private static final int CATEGORY = 12;
+    private static final int SEARCH = 18;
     private static final int CONTROL = 100;
     private static final int RESET = ConfigWidgets.RESET;
     private static final int SLIDER_SPAN = 200;
 
     private final Screen parent;
     private final String modId;
-    private final List<List<ConfigWidgets.Row>> pages = new ArrayList<>();
+    private final List<ConfigPages.Section<ConfigEntry>> sections;
+    private final List<ConfigPages.Section<ConfigEntry>> found = new ArrayList<>();
+    private List<List<ConfigPages.Line>> pages = List.of();
+    private final List<AbstractWidget> shown = new ArrayList<>();
     private final List<Runnable> refresh = new ArrayList<>();
+    private String query = "";
     private int page;
+    private int rows;
+    private int side;
 
     public CoreConfigScreen(Screen parent, String modId, Component title) {
         super(title, WIDTH, HEIGHT);
@@ -53,29 +78,18 @@ public class CoreConfigScreen extends CoreScreen {
         ConfigViews.Place place = minecraft.level == null ? ConfigViews.Place.MENU
                 : minecraft.getSingleplayerServer() == null ? ConfigViews.Place.SERVER : ConfigViews.Place.WORLD;
         Path game = minecraft.gameDirectory.toPath();
-        paginate(ConfigViews.of(modId, place, game, game.resolve("config")));
+        sections = sections(ConfigViews.of(modId, place, game, game.resolve("config")));
     }
 
-    private void paginate(List<ConfigViews.View> views) {
-        List<ConfigWidgets.Row> current = new ArrayList<>();
-        String shown = null;
+    /** Values under the same header together, the ones with no header first. */
+    private static List<ConfigPages.Section<ConfigEntry>> sections(List<ConfigViews.View> views) {
+        Map<String, List<ConfigEntry>> grouped = new LinkedHashMap<>();
+        grouped.put("", new ArrayList<>());
         for (ConfigViews.View view : views) {
-            String title = header(view);
-            boolean header = !title.isEmpty() && !title.equals(shown);
-            if (current.size() + (header ? 2 : 1) > ROWS) {
-                pages.add(current);
-                current = new ArrayList<>();
-                header = !title.isEmpty();
-            }
-            if (header) {
-                current.add(new ConfigWidgets.Row(title, null));
-            }
-            shown = title;
-            current.add(new ConfigWidgets.Row(null, view.entry()));
+            grouped.computeIfAbsent(header(view), title -> new ArrayList<>()).add(view.entry());
         }
-        if (!current.isEmpty()) {
-            pages.add(current);
-        }
+        return grouped.entrySet().stream().filter(group -> !group.getValue().isEmpty())
+                .map(group -> new ConfigPages.Section<>(group.getKey(), group.getValue())).toList();
     }
 
     private static String header(ConfigViews.View view) {
@@ -88,67 +102,169 @@ public class CoreConfigScreen extends CoreScreen {
         return section.isEmpty() ? scope : section + " (" + scope + ")";
     }
 
+    private static String category(ConfigPages.Section<ConfigEntry> section) {
+        return section.title().isEmpty() ? Component.translatable("gui.barelycore.config.general").getString()
+                : section.title();
+    }
+
+    @Override
+    protected void init() {
+        if (!sections.isEmpty()) {
+            int longest = sections.stream().mapToInt(section -> font.width(category(section))).max().orElse(0);
+            int room = width - 2 * EDGE_X - 2 * MARGIN - GAP;
+            side = Math.max(SIDE_MIN, Math.min(longest + 12, Math.min(SIDE_MAX, room - CONTENT)));
+            int fit = Math.max(1, (height - 2 * EDGE_Y - TOP - BOTTOM) / ROW);
+            rows = Math.min(fit, Math.max(MIN_ROWS, ConfigPages.lines(sections)));
+            setPanelSize(2 * MARGIN + side + GAP + Math.min(CONTENT, room - side), TOP + rows * ROW + BOTTOM);
+        }
+        super.init();
+    }
+
     @Override
     protected void initWidgets() {
+        shown.clear();
         refresh.clear();
-        if (pages.isEmpty()) {
-            addRenderableWidget(new TextButton(panelLeft() + panelWidth() - MARGIN - 52,
-                    panelTop() + panelHeight() - 18, 52, Component.translatable("gui.barelycore.close"), this::onClose));
+        int bottom = panelTop() + panelHeight() - 18;
+        addRenderableWidget(new TextButton(panelLeft() + panelWidth() - MARGIN - 52, bottom, 52,
+                Component.translatable("gui.barelycore.close"), this::onClose));
+        if (sections.isEmpty()) {
             return;
         }
+        SearchBox search = new SearchBox(panelLeft() + MARGIN, panelTop() + TOP, side, typed -> {
+            if (!typed.equals(query)) {
+                query = typed;
+                page = 0;
+                filter();
+                showPage();
+            }
+        });
+        search.setValue(query);
+        addRenderableWidget(search);
+        addRenderableWidget(new ScrollArea(panelLeft() + MARGIN, panelTop() + TOP + SEARCH, side,
+                rows * ROW - SEARCH, new Categories(), Component.translatable("gui.barelycore.config.categories")));
+        filter();
+        showPage();
+    }
+
+    private void filter() {
+        found.clear();
+        found.addAll(ConfigPages.search(sections, query, CoreConfigScreen::category,
+                entry -> ConfigWidgets.label(entry).getString()));
+        pages = ConfigPages.paginate(found, rows);
+    }
+
+    /** Swaps the rows for those of the current page; the search box and the section list stay as they are. */
+    private void showPage() {
+        if (shown.contains(getFocused())) {
+            setFocused(null);
+        }
+        shown.forEach(this::removeWidget);
+        shown.clear();
+        refresh.clear();
         page = Math.max(0, Math.min(page, pages.size() - 1));
-        int y = panelTop() + 22;
-        for (ConfigWidgets.Row row : pages.get(page)) {
-            if (row.header() != null) {
-                addRenderableWidget(new SectionHeader(panelLeft() + MARGIN, y + 2, panelWidth() - 2 * MARGIN,
-                        Component.literal(row.header())));
+        if (pages.isEmpty()) {
+            return;
+        }
+        int y = panelTop() + TOP;
+        for (ConfigPages.Line line : pages.get(page)) {
+            ConfigPages.Section<ConfigEntry> section = found.get(line.section());
+            if (line.entry() < 0) {
+                show(new SectionHeader(contentLeft(), y + 2, contentRight() - contentLeft(),
+                        Component.literal(section.title())));
             } else {
-                entryRow(row.entry(), y);
+                entryRow(section.values().get(line.entry()), y);
             }
             y += ROW;
         }
-        int bottom = panelTop() + panelHeight() - 18;
-        addRenderableWidget(GlyphButton.plain(panelLeft() + MARGIN, bottom, GlyphButton.SIZE, Glyph.ARROW_LEFT,
-                () -> false, () -> turn(-1), Component.translatable("gui.barelycore.previous")));
-        addRenderableWidget(GlyphButton.plain(panelLeft() + MARGIN + 66, bottom, GlyphButton.SIZE, Glyph.ARROW_RIGHT,
-                () -> false, () -> turn(1), Component.translatable("gui.barelycore.next")));
-        addRenderableWidget(new TextButton(panelLeft() + panelWidth() - MARGIN - 52, bottom, 52,
-                Component.translatable("gui.barelycore.close"), this::onClose));
+        if (pages.size() > 1) {
+            int bottom = panelTop() + panelHeight() - 18;
+            show(GlyphButton.plain(contentLeft(), bottom, GlyphButton.SIZE, Glyph.ARROW_LEFT,
+                    () -> false, () -> turn(-1), Component.translatable("gui.barelycore.previous")));
+            show(GlyphButton.plain(contentLeft() + 66, bottom, GlyphButton.SIZE, Glyph.ARROW_RIGHT,
+                    () -> false, () -> turn(1), Component.translatable("gui.barelycore.next")));
+        }
+    }
+
+    private <T extends AbstractWidget> T show(T widget) {
+        shown.add(widget);
+        return addRenderableWidget(widget);
     }
 
     private void turn(int by) {
         int next = page + by;
         if (next >= 0 && next < pages.size()) {
             page = next;
-            rebuildWidgets();
+            showPage();
+        }
+    }
+
+    private int contentLeft() {
+        return panelLeft() + MARGIN + side + GAP;
+    }
+
+    private int contentRight() {
+        return panelLeft() + panelWidth() - MARGIN;
+    }
+
+    /** The names of the sections; the ones on this page are marked, and a click goes to where one starts. */
+    private final class Categories implements ScrollArea.Content {
+        @Override
+        public int height() {
+            return found.size() * CATEGORY;
+        }
+
+        @Override
+        public void draw(Canvas canvas, int x, int y, int width, int mouseX, int mouseY) {
+            for (int i = 0; i < found.size(); i++) {
+                int index = i;
+                int top = y + i * CATEGORY;
+                boolean on = !pages.isEmpty() && pages.get(page).stream().anyMatch(line -> line.section() == index);
+                boolean hovered = mouseX >= x && mouseX < x + width && mouseY >= top && mouseY < top + CATEGORY;
+                if (on || hovered) {
+                    canvas.fill(x, top, x + width, top + CATEGORY, canvas.color(on ? Color.BUTTON : Color.HOVER));
+                }
+                canvas.text(Component.literal(category(found.get(i))), x + 3, top + 2,
+                        canvas.color(on ? Color.ACCENT : Color.TEXT));
+            }
+        }
+
+        @Override
+        public boolean click(double x, double y, MouseKey key) {
+            int index = (int) y / CATEGORY;
+            if (key != MouseKey.LEFT || y < 0 || index >= found.size()) {
+                return false;
+            }
+            page = ConfigPages.pageOf(pages, index);
+            showPage();
+            return true;
         }
     }
 
     private void entryRow(ConfigEntry entry, int y) {
-        int left = panelLeft() + MARGIN;
-        int resetX = panelLeft() + panelWidth() - MARGIN - RESET;
+        int left = contentLeft();
+        int resetX = contentRight() - RESET;
         int controlX = resetX - 4 - CONTROL;
         Component name = ConfigWidgets.label(entry);
         ConfigEntry.Kind kind = entry.kind();
         boolean toggle = kind == ConfigEntry.Kind.BOOLEAN;
         boolean editable = entry.editable();
         if (kind == ConfigEntry.Kind.BOOLEAN) {
-            addRenderableWidget(new CheckBox(left, y, () -> (Boolean) entry.value(),
+            show(new CheckBox(left, y, () -> (Boolean) entry.value(),
                     () -> entry.set(!(Boolean) entry.value()), name)).active = editable;
         } else if (kind == ConfigEntry.Kind.INT && (long) entry.max().intValue() - entry.min().intValue() <= SLIDER_SPAN) {
-            addRenderableWidget(new ValueSlider(controlX, y, CONTROL, entry.min().intValue(), entry.max().intValue(),
+            show(new ValueSlider(controlX, y, CONTROL, entry.min().intValue(), entry.max().intValue(),
                     () -> (Integer) entry.value(), entry::set, name)).active = editable;
         } else if (kind == ConfigEntry.Kind.ENUM) {
             List<Component> options = entry.options().stream()
                     .map(option -> (Component) Component.literal(ConfigText.humanize(option))).toList();
-            addRenderableWidget(new Dropdown(controlX, y, CONTROL, options,
+            show(new Dropdown(controlX, y, CONTROL, options,
                     () -> entry.options().indexOf(((Enum<?>) entry.value()).name()),
                     index -> entry.set(entry.options().get(index)), name)).active = editable;
         } else {
             text(entry, controlX, y, name, editable);
         }
-        addRenderableWidget(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, !toggle));
-        ConfigWidgets.ResetButton reset = addRenderableWidget(new ConfigWidgets.ResetButton(resetX, y, entry));
+        show(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, !toggle));
+        ConfigWidgets.ResetButton reset = show(new ConfigWidgets.ResetButton(resetX, y, entry));
         refresh.add(reset::sync);
         reset.sync();
     }
@@ -166,7 +282,7 @@ public class CoreConfigScreen extends CoreScreen {
                 : String.valueOf(entry.value()));
         field.setEditable(editable);
         field.active = editable;
-        addRenderableWidget(field);
+        show(field);
     }
 
     private static Object parse(ConfigEntry entry, String typed) {
@@ -193,7 +309,7 @@ public class CoreConfigScreen extends CoreScreen {
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
         if (pages.size() > 1) {
             Component count = Component.literal((page + 1) + " / " + pages.size());
-            canvas.text(count, panelLeft() + MARGIN + GlyphButton.SIZE + (54 - canvas.textWidth(count)) / 2 + 6,
+            canvas.text(count, contentLeft() + GlyphButton.SIZE + (54 - canvas.textWidth(count)) / 2 + 6,
                     panelTop() + panelHeight() - 16, canvas.color(Color.TEXT_MUTED));
         }
     }

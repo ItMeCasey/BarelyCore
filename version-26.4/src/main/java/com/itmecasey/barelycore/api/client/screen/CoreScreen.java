@@ -34,8 +34,8 @@ import net.minecraft.network.chat.Component;
  * popups, tooltips and title dragging as {@link CoreContainerScreen}.
  */
 public abstract class CoreScreen extends Screen implements SidePanelHost {
-    private final int panelWidth;
-    private final int panelHeight;
+    private int panelWidth;
+    private int panelHeight;
     private int left;
     private int top;
     private boolean hasSettings;
@@ -91,6 +91,12 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
 
     protected CoreScreen(Component title, int width, int height) {
         super(title);
+        this.panelWidth = width;
+        this.panelHeight = height;
+    }
+
+    /** For a screen sized to the window: call in {@code init()}, before {@code super.init()}. */
+    protected final void setPanelSize(int width, int height) {
         this.panelWidth = width;
         this.panelHeight = height;
     }

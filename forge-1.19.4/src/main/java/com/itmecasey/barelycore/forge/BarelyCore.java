@@ -39,6 +39,8 @@ public final class BarelyCore {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ForgeClientPlatform.install(modBus);
             com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
+            ForgeConfigCommand.install();
+            ForgeConfigCommand.install();
             }
         if (Boolean.getBoolean("barelycore.selftest")) {
             var apiTests = new ApiSelfTest(new ForgeSelfTestHooks());

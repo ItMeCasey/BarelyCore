@@ -9,6 +9,7 @@ public final class BarelyCoreClientInit implements ClientModInitializer {
         FabricClientPlatform.install();
         FabricLooks.install();
         com.itmecasey.barelycore.api.client.placement.PlacementPreviews.installClient();
+        FabricConfigCommand.install();
         installDevHooks();
     }
 

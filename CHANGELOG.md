@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027.1.1 (every build)
+
+- The config screen is as tall as the screen allows, has a list of sections on the left and a search box, and keeps each section on one page unless it is longer than a page.
+- `/config <mod>` (or `/modconfig <mod>`) opens the config screen of any mod that has one (on Fabric: Barely mods, and every mod Mod Menu has a screen for).
+- `CoreScreen.setPanelSize` for screens sized to the window.
+
 ## 2026.12.39 (every build)
 
 - Fixed NeoForge client startup `NullPointerException` with `-PdevTools` by moving `PlacementPreviews.installClient()` out of `NeoForgeClientPlatform` static initializers into the `BarelyCore` mod constructors behind `Dist.CLIENT` (`neoforge-26.1.2`–`26.4` and `neoforge-1.21.1`).
