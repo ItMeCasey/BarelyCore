@@ -49,7 +49,7 @@ public class CoreConfigScreen extends CoreScreen {
     private static final int EDGE_X = 24;
     private static final int EDGE_Y = 12;
     private static final int CONTENT = 300;
-    private static final int SIDE_MIN = 80;
+    private static final int SIDE_MIN = 64;
     private static final int SIDE_MAX = 130;
     private static final int GAP = 6;
     private static final int CATEGORY = 12;
@@ -243,7 +243,9 @@ public class CoreConfigScreen extends CoreScreen {
     private void entryRow(ConfigEntry entry, int y) {
         int left = contentLeft();
         int resetX = contentRight() - RESET;
-        int controlX = resetX - 4 - CONTROL;
+        // Narrower on a small window, to leave room for the name.
+        int control = Math.min(CONTROL, (contentRight() - left) * 2 / 5);
+        int controlX = resetX - 4 - control;
         Component name = ConfigWidgets.label(entry);
         ConfigEntry.Kind kind = entry.kind();
         boolean toggle = kind == ConfigEntry.Kind.BOOLEAN;
@@ -252,16 +254,16 @@ public class CoreConfigScreen extends CoreScreen {
             show(new CheckBox(left, y, () -> (Boolean) entry.value(),
                     () -> entry.set(!(Boolean) entry.value()), name)).active = editable;
         } else if (kind == ConfigEntry.Kind.INT && (long) entry.max().intValue() - entry.min().intValue() <= SLIDER_SPAN) {
-            show(new ValueSlider(controlX, y, CONTROL, entry.min().intValue(), entry.max().intValue(),
+            show(new ValueSlider(controlX, y, control, entry.min().intValue(), entry.max().intValue(),
                     () -> (Integer) entry.value(), entry::set, name)).active = editable;
         } else if (kind == ConfigEntry.Kind.ENUM) {
             List<Component> options = entry.options().stream()
                     .map(option -> (Component) Component.literal(ConfigText.humanize(option))).toList();
-            show(new Dropdown(controlX, y, CONTROL, options,
+            show(new Dropdown(controlX, y, control, options,
                     () -> entry.options().indexOf(((Enum<?>) entry.value()).name()),
                     index -> entry.set(entry.options().get(index)), name)).active = editable;
         } else {
-            text(entry, controlX, y, name, editable);
+            text(entry, controlX, y, control, name, editable);
         }
         show(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, !toggle));
         ConfigWidgets.ResetButton reset = show(new ConfigWidgets.ResetButton(resetX, y, entry));
@@ -270,8 +272,8 @@ public class CoreConfigScreen extends CoreScreen {
     }
 
     /** A text box for a string or a number; what is typed is taken once it is a value the entry allows. */
-    private void text(ConfigEntry entry, int x, int y, Component name, boolean editable) {
-        TextField field = new TextField(x, y, CONTROL, name, typed -> {
+    private void text(ConfigEntry entry, int x, int y, int width, Component name, boolean editable) {
+        TextField field = new TextField(x, y, width, name, typed -> {
             Object parsed = parse(entry, typed);
             if (parsed != null && entry.editable() && entry.accepts(parsed) && !parsed.equals(entry.value())) {
                 entry.set(parsed);

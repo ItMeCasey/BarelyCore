@@ -49,6 +49,10 @@ public final class ScreenMover {
         moving = false;
     }
 
+    public void untrack(Object widget) {
+        placed.remove(widget);
+    }
+
     public void track(Object widget) {
         if (widget instanceof LayoutElement element) {
             placed.add(element);

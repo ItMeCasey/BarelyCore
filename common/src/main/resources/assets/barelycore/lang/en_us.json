@@ -35,7 +35,6 @@
   "gui.barelycore.config.server": "Server",
   "gui.barelycore.config.general": "General",
   "gui.barelycore.config.categories": "Categories",
-  "commands.barelycore.config.none": "No config screen for %s",
   "gui.barelycore.appearance": "Barely GUI",
   "gui.barelycore.appearance.style": "Style",
   "gui.barelycore.appearance.style.barely": "Barely",

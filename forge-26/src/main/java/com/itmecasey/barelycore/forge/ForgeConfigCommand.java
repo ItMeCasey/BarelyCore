@@ -13,7 +13,7 @@ public final class ForgeConfigCommand {
 
     public static void install() {
         RegisterClientCommandsEvent.BUS.addListener((RegisterClientCommandsEvent event) -> ConfigCommand.register(
-                event.getDispatcher(), ForgeConfigCommand::targets, (source, message) -> source.sendFailure(message)));
+                event.getDispatcher(), ForgeConfigCommand::targets));
     }
 
     private static List<ConfigCommand.Target> targets() {

@@ -13,7 +13,7 @@ public final class NeoForgeConfigCommand {
 
     public static void install() {
         NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> ConfigCommand.register(
-                event.getDispatcher(), NeoForgeConfigCommand::targets, (source, message) -> source.sendFailure(message)));
+                event.getDispatcher(), NeoForgeConfigCommand::targets));
     }
 
     private static List<ConfigCommand.Target> targets() {

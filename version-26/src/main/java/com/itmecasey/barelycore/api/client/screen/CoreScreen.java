@@ -164,6 +164,12 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     }
 
     @Override
+    protected void removeWidget(GuiEventListener widget) {
+        mover.untrack(widget);
+        super.removeWidget(widget);
+    }
+
+    @Override
     protected <T extends Renderable> T addRenderableOnly(T renderable) {
         mover.track(renderable);
         return super.addRenderableOnly(renderable);

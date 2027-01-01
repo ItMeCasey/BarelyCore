@@ -19,7 +19,7 @@ public final class FabricConfigCommand {
 
     public static void install() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) -> ConfigCommand.register(dispatcher,
-                FabricConfigCommand::targets, (source, message) -> source.sendError(message)));
+                FabricConfigCommand::targets));
     }
 
     private static List<ConfigCommand.Target> targets() {

@@ -1,19 +1,19 @@
 package com.itmecasey.barelycore.internal;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 
 /**
  * The client commands {@code /config <mod>} and {@code /modconfig <mod>}: open the config screen of any mod that has
@@ -25,11 +25,10 @@ public final class ConfigCommand {
 
     private ConfigCommand() {}
 
-    public static <S> void register(CommandDispatcher<S> dispatcher, Supplier<List<Target>> targets,
-            BiConsumer<S, Component> failure) {
+    public static <S> void register(CommandDispatcher<S> dispatcher, Supplier<List<Target>> targets) {
         for (String command : List.of("config", "modconfig")) {
             dispatcher.register(LiteralArgumentBuilder.<S>literal(command).then(RequiredArgumentBuilder
-                    .<S, String>argument("mod", StringArgumentType.greedyString())
+                    .<S, Target>argument("mod", new Mod(targets))
                     .suggests((context, builder) -> {
                         targets.get().stream().map(Target::id)
                                 .filter(id -> id.startsWith(builder.getRemaining().toLowerCase(Locale.ROOT)))
@@ -37,19 +36,28 @@ public final class ConfigCommand {
                         return builder.buildFuture();
                     })
                     .executes(context -> {
-                        String typed = StringArgumentType.getString(context, "mod");
-                        Optional<Target> found = targets.get().stream()
-                                .filter(target -> plain(target.id()).equals(plain(typed))
-                                        || plain(target.name()).equals(plain(typed)))
-                                .findFirst();
-                        if (found.isEmpty()) {
-                            failure.accept(context.getSource(),
-                                    Component.translatable("commands.barelycore.config.none", typed));
-                            return 0;
-                        }
-                        open(found.get());
+                        open(context.getArgument("mod", Target.class));
                         return 1;
                     })));
+        }
+    }
+
+    /**
+     * The rest of the line, if it names a mod with a config screen. Anything else is not our command, so the loader
+     * sends it to the server: its own {@code /config showfile} keeps working.
+     */
+    private record Mod(Supplier<List<Target>> targets) implements ArgumentType<Target> {
+        @Override
+        public Target parse(StringReader reader) throws CommandSyntaxException {
+            String typed = plain(reader.getRemaining());
+            Optional<Target> found = targets.get().stream()
+                    .filter(target -> plain(target.id()).equals(typed) || plain(target.name()).equals(typed))
+                    .findFirst();
+            if (found.isEmpty()) {
+                throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().createWithContext(reader);
+            }
+            reader.setCursor(reader.getTotalLength());
+            return found.get();
         }
     }
 
