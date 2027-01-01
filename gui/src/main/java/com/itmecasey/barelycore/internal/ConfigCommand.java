@@ -5,7 +5,10 @@ import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -29,12 +32,6 @@ public final class ConfigCommand {
         for (String command : List.of("config", "modconfig")) {
             dispatcher.register(LiteralArgumentBuilder.<S>literal(command).then(RequiredArgumentBuilder
                     .<S, Target>argument("mod", new Mod(targets))
-                    .suggests((context, builder) -> {
-                        targets.get().stream().map(Target::id)
-                                .filter(id -> id.startsWith(builder.getRemaining().toLowerCase(Locale.ROOT)))
-                                .sorted().forEach(builder::suggest);
-                        return builder.buildFuture();
-                    })
                     .executes(context -> {
                         open(context.getArgument("mod", Target.class));
                         return 1;
@@ -58,6 +55,15 @@ public final class ConfigCommand {
             }
             reader.setCursor(reader.getTotalLength());
             return found.get();
+        }
+
+        // Here and not in suggests(): NeoForge 26.4 fails the login on a client command with its own provider.
+        @Override
+        public <C> CompletableFuture<Suggestions> listSuggestions(CommandContext<C> context, SuggestionsBuilder builder) {
+            targets.get().stream().map(Target::id)
+                    .filter(id -> id.startsWith(builder.getRemaining().toLowerCase(Locale.ROOT)))
+                    .sorted().forEach(builder::suggest);
+            return builder.buildFuture();
         }
     }
 
