@@ -61,6 +61,10 @@ final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$Held
 final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public final int hashCode();
 final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public final java.lang.String toString();
 final class com.itmecasey.barelycore.api.client.placement.PlacementPreviews$HeldEntry extends java.lang.Record :: public net.minecraft.world.item.ItemStack stack();
+final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Categories implements com.itmecasey.barelycore.api.client.widget.ScrollArea$Content
+final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Categories implements com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public boolean click(double, double, com.itmecasey.barelycore.api.client.MouseKey);
+final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Categories implements com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public int height();
+final class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen$Categories implements com.itmecasey.barelycore.api.client.widget.ScrollArea$Content :: public void draw(com.itmecasey.barelycore.api.client.Canvas, int, int, int, int, int);
 final class com.itmecasey.barelycore.api.flora.FloraIds
 final class com.itmecasey.barelycore.api.model.ObjModelLoader$FloatList
 final class com.itmecasey.barelycore.api.model.ObjModelLoader$RawFace
@@ -145,9 +149,11 @@ public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen exte
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected boolean wheelOnWidget(double, double, double);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected com.itmecasey.barelycore.api.client.screen.CoreScreen(net.minecraft.network.chat.Component, int, int);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected com.itmecasey.barelycore.api.client.widget.SidePanel$Content settings();
+public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected final void setPanelSize(int, int);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void drawBackground(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void drawPanel(com.itmecasey.barelycore.internal.GuiGraphics, int, int, float);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void initWidgets();
+public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void m_169411_(net.minecraft.client.gui.components.events.GuiEventListener);
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void m_7856_();
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: protected void updateWidgets();
 public abstract class com.itmecasey.barelycore.api.client.screen.CoreScreen extends com.itmecasey.barelycore.internal.PlainScreenBase implements com.itmecasey.barelycore.api.client.screen.SidePanelHost :: public boolean m_6348_(double, double, int);
@@ -196,6 +202,7 @@ public class com.itmecasey.barelycore.api.client.TextField extends net.minecraft
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void drawBackground(com.itmecasey.barelycore.api.client.Canvas, int, int, float);
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void initWidgets();
+public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void m_7856_();
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: protected void updateWidgets();
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: public com.itmecasey.barelycore.api.client.screen.CoreConfigScreen(net.minecraft.client.gui.screens.Screen, java.lang.String, net.minecraft.network.chat.Component);
 public class com.itmecasey.barelycore.api.client.screen.CoreConfigScreen extends com.itmecasey.barelycore.api.client.screen.CoreScreen :: public java.lang.String modId();
