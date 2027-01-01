@@ -47,8 +47,8 @@ Spend: none
 ## Config screen
 - [x] Config values listed with comment, translation key, range and setter on every loader (w:3)
 - [x] CoreConfigScreen from Core's widgets (w:3)
-- [~] `/config <mod>` command on all 22 builds: written; gates and release to do (w:2)
-- [~] Larger config screen with section list, search and whole-section pages: seen and approved by Casey on NeoForge 26.3; gates and release to do (w:3)
+- [x] `/config <mod>` command on all 22 builds, released as 2027.1.1 (w:2)
+- [x] Larger config screen with section list, search and whole-section pages: seen and approved by Casey on NeoForge 26.3, released as 2027.1.1 (w:3)
 - [x] Config button in the mod list: NeoForge, Forge, Mod Menu on Fabric (w:3)
 - [x] Self-test and API lists on all 22 builds; client screenshots on one build per loader and version family (w:3)
 - [x] Released as 2026.12.4 (w:1)
