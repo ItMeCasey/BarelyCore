@@ -163,6 +163,12 @@ public abstract class CoreScreen extends Screen implements SidePanelHost {
     }
 
     @Override
+    protected void removeWidget(GuiEventListener widget) {
+        mover.untrack(widget);
+        super.removeWidget(widget);
+    }
+
+    @Override
     protected void init() {
         mover.clear();
         ThemeStore.opened();

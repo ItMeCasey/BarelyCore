@@ -81,7 +81,9 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
         }
         int now = selected.getAsInt();
         if (now >= 0 && now < options.size()) {
+            canvas.enableScissor(x + 1, y, x + width - 11, y + height);
             canvas.text(options.get(now), x + 4, y + 2, canvas.color(Color.TEXT));
+            canvas.disableScissor();
         }
         // A small triangle that points down.
         for (int row = 0; row < 3; row++) {
@@ -99,8 +101,10 @@ public class Dropdown extends CoreWidget implements Popup, ExtraArea {
             if (list.contains(mouseX, mouseY) && mouseY >= y && mouseY < y + HEIGHT) {
                 canvas.fill(list.x() + 1, y, list.right() - 1, y + HEIGHT, canvas.color(Color.HOVER));
             }
+            canvas.enableScissor(list.x() + 1, y, list.right() - 1, y + HEIGHT);
             canvas.text(options.get(i), list.x() + 4, y + 2,
                     canvas.color(i == selected.getAsInt() ? Color.ACCENT : Color.TEXT));
+            canvas.disableScissor();
         }
         scroller().draw(canvas, list.right() - 1 - Scroller.WIDTH, list.y() + 1, list.height() - 2);
     }

@@ -250,6 +250,8 @@ public class CoreConfigScreen extends CoreScreen {
         ConfigEntry.Kind kind = entry.kind();
         boolean toggle = kind == ConfigEntry.Kind.BOOLEAN;
         boolean editable = entry.editable();
+        // First, so that a long checkbox name running under it cannot take its click.
+        ConfigWidgets.ResetButton reset = show(new ConfigWidgets.ResetButton(resetX, y, entry));
         if (kind == ConfigEntry.Kind.BOOLEAN) {
             show(new CheckBox(left, y, () -> (Boolean) entry.value(),
                     () -> entry.set(!(Boolean) entry.value()), name)).active = editable;
@@ -266,7 +268,6 @@ public class CoreConfigScreen extends CoreScreen {
             text(entry, controlX, y, control, name, editable);
         }
         show(new ConfigWidgets.RowLabel(left, y, controlX - 4 - left, entry, !toggle));
-        ConfigWidgets.ResetButton reset = show(new ConfigWidgets.ResetButton(resetX, y, entry));
         refresh.add(reset::sync);
         reset.sync();
     }
