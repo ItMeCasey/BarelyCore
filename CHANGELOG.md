@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.1.2 (Fabric builds)
+
+- Mods that depend on Barely Core now get the matching Team Reborn Energy library from it, so an old version declared by a mod no longer crashes the game at startup.
+
 ## 2027.1.1 (every build)
 
 - The config screen is as tall as the screen allows, has a list of sections on the left and a search box, and keeps each section on one page unless it is longer than a page.
