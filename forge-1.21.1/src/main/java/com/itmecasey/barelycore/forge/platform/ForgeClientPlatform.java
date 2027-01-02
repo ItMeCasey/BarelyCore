@@ -56,6 +56,10 @@ public final class ForgeClientPlatform implements ClientPlatform {
                 KEYS.forEach(event::register);
             }
         });
+        modBus.addListener((net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent event) -> {
+            event.register(com.itmecasey.barelycore.internal.tooltip.IconTitleComponent.class, c -> c);
+            event.register(com.itmecasey.barelycore.internal.tooltip.DividerComponent.class, c -> c);
+        });
         modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Block event) -> {
             synchronized (BLOCK_COLORS) {
                 BLOCK_COLORS.forEach(tint -> tint.accept(event));
@@ -72,12 +76,127 @@ public final class ForgeClientPlatform implements ClientPlatform {
                         .append(event.getItemStack(), context, event.getFlags(), event.getToolTip());
             }
         });
+        MinecraftForge.EVENT_BUS.addListener(
+                net.minecraftforge.eventbus.api.EventPriority.LOWEST,
+                (net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents event) ->
+                        gatherTooltipComponents(event));
+        MinecraftForge.EVENT_BUS.addListener(
+                net.minecraftforge.eventbus.api.EventPriority.LOWEST,
+                (net.minecraftforge.client.event.RenderTooltipEvent.Color event) ->
+                        tooltipColor(event));
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ScreenEvent.Init.Post event) -> {
             var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(event.getScreen());
             if (button != null) event.addListener(button);
         });
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) ->
                 Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance())));
+    }
+
+    private static boolean shouldStyleTooltipFrame() {
+        var look = com.itmecasey.barelycore.internal.AppearanceStore.get();
+        return com.itmecasey.barelycore.internal.tooltip.TooltipStyle.shouldStyleFrame(
+                look.restyleVanilla(), look.vanilla(), com.itmecasey.barelycore.api.compat.BarelyCoreMods::isLoaded);
+    }
+
+    private static Integer rarityRgb(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty() || stack.getRarity() == net.minecraft.world.item.Rarity.COMMON) {
+            return null;
+        }
+        var color = stack.getHoverName().getStyle().getColor();
+        return color == null ? null : color.getValue();
+    }
+
+    private static void gatherTooltipComponents(
+            net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents event) {
+        if (!shouldStyleTooltipFrame()) {
+            return;
+        }
+        var stack = event.getItemStack();
+        var elements = event.getTooltipElements();
+        if (stack.isEmpty() || elements.isEmpty()) {
+            return;
+        }
+        var first = elements.get(0).left();
+        if (first.isEmpty()) {
+            return;
+        }
+        net.minecraft.network.chat.Component title = first.get() instanceof net.minecraft.network.chat.Component component
+                ? component
+                : stack.getHoverName();
+        var theme = com.itmecasey.barelycore.api.client.Themes.current();
+        int panelColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.PANEL);
+        int textColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.TEXT);
+        int mutedColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.TEXT_MUTED);
+        boolean lightPanel = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.isLightColor(panelColor);
+        Integer rarity = rarityRgb(stack);
+        int titleColor = rarity != null ? (0xFF000000 | rarity) : textColor;
+        if (lightPanel) {
+            title = recolorForLight(title, panelColor, textColor, mutedColor);
+            titleColor = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.readableTextColor(
+                    panelColor, textColor, mutedColor, rarity);
+        }
+        elements.set(0, com.mojang.datafixers.util.Either.right(
+                new com.itmecasey.barelycore.internal.tooltip.IconTitleComponent(stack, title, titleColor, !lightPanel)));
+        while (elements.size() > 1 && elements.get(1).left()
+                .map(text -> text.getString().isEmpty()).orElse(false)) {
+            elements.remove(1);
+        }
+        if (elements.size() > 1) {
+            if (lightPanel) {
+                for (int i = 1; i < elements.size(); i++) {
+                    var left = elements.get(i).left();
+                    if (left.isPresent() && left.get() instanceof net.minecraft.network.chat.Component line) {
+                        elements.set(i, com.mojang.datafixers.util.Either.left(
+                                recolorForLight(line, panelColor, textColor, mutedColor)));
+                    }
+                }
+            }
+            int border = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
+                    theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.BORDER), rarity);
+            int maxWidth = 0;
+            var font = Minecraft.getInstance().font;
+            for (var el : elements) {
+                if (el.left().isPresent()) {
+                    maxWidth = Math.max(maxWidth, font.width(el.left().get()));
+                } else if (el.right().isPresent() && el.right().get() instanceof com.itmecasey.barelycore.internal.tooltip.IconTitleComponent ic) {
+                    maxWidth = Math.max(maxWidth, ic.getWidth(font));
+                }
+            }
+            elements.add(1, com.mojang.datafixers.util.Either.right(
+                    new com.itmecasey.barelycore.internal.tooltip.DividerComponent(
+                            com.itmecasey.barelycore.internal.tooltip.TooltipStyle.dividerColor(border), maxWidth)));
+        }
+    }
+
+    private static void tooltipColor(net.minecraftforge.client.event.RenderTooltipEvent.Color event) {
+        if (!shouldStyleTooltipFrame()) {
+            return;
+        }
+        var theme = com.itmecasey.barelycore.api.client.Themes.current();
+        var look = com.itmecasey.barelycore.internal.AppearanceStore.get();
+        int bgStart = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundColor(
+                theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.PANEL), look.opacity());
+        int bgEnd = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundEndColor(bgStart);
+        int borderStart = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
+                theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.BORDER), rarityRgb(event.getItemStack()));
+        int borderEnd = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderEndColor(borderStart);
+        event.setBackgroundStart(bgStart);
+        event.setBackgroundEnd(bgEnd);
+        event.setBorderStart(borderStart);
+        event.setBorderEnd(borderEnd);
+    }
+
+    private static net.minecraft.network.chat.Component recolorForLight(
+            net.minecraft.network.chat.Component component, int panelColor, int textColor, int mutedColor) {
+        var style = component.getStyle();
+        Integer srcRgb = style.getColor() == null ? null : style.getColor().getValue();
+        int fixed = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.readableTextColor(
+                panelColor, textColor, mutedColor, srcRgb);
+        var copy = component.plainCopy().setStyle(style.withColor(fixed & 0xFFFFFF));
+        for (var sibling : component.getSiblings()) {
+            copy.append(recolorForLight(sibling, panelColor, textColor, mutedColor));
+        }
+        return copy;
     }
 
     @Override
