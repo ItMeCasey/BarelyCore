@@ -135,6 +135,7 @@ public final class ThemeStore {
 
     public static void select(String id) {
         selected = base(id).id();
+        ThemeArt.clear();
         VanillaRestyle.changed();
         try {
             Path file = file();

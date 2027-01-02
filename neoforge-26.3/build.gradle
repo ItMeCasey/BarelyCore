@@ -111,10 +111,18 @@ tasks.withType(Test).configureEach {
 // Recipe viewers: compile only; -PdevMods=jei,rei,emi puts them in the dev client.
 def devMods = (project.findProperty('devMods') ?: '').toString()
 repositories {
+    maven { name = 'ItMeCasey Maven'; url = 'https://itmecasey.com/maven'; content { includeGroup 'com.itmecasey' } }
+    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
     maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
     maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
 }
 dependencies {
+    if (devMods.contains("orangepeel")) runtimeOnly "com.itmecasey:orangepeel:26.3-neoforge-2026.12.1"
+    if (devMods.contains("legendarytooltips")) {
+        runtimeOnly "maven.modrinth:legendary-tooltips:xCAAlTwR"
+        runtimeOnly "maven.modrinth:iceberg:cMrzvYxJ"
+        runtimeOnly "maven.modrinth:prism-lib:Gq0e9n8N"
+    }
     compileOnly "curse.maven:jei-238222:9453343"
     if (devMods.contains("jei")) localRuntime "curse.maven:jei-238222:9453343"
     compileOnly "curse.maven:roughly-enough-items-310111:9090699"

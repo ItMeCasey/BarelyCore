@@ -187,7 +187,8 @@ public final class VanillaRestyle {
             return false;
         }
         try {
-            GuiSprites.write(sprite, paint.paint(Canvases.image("minecraft:textures/gui/sprites/" + name + ".png")));
+            ThemeImage source = Canvases.image("minecraft:textures/gui/sprites/" + name + ".png");
+            GuiSprites.write(sprite, paint.paint(source));
             return true;
         } catch (IOException ignored) {
             // MC 1.21.1 and earlier do not have tooltip/background or tooltip/frame sprites.
@@ -247,57 +248,65 @@ public final class VanillaRestyle {
         return name.startsWith("slider_handle") ? out : VanillaArt.forWhiteText(out, brightest);
     }
 
-    /** Repaints the vanilla tooltip background sprite with the theme's darkened translucent vertical gradient. */
+    /**
+     * Repaints the vanilla tooltip background sprite using the active theme's panel interior
+     * (without the theme's horizontal corner trim lines, which MC's 9-slice draws inside the bottom text area).
+     */
     private static ThemeImage tooltipBackground(ThemeImage in) {
+        int[] box = opaqueBounds(in);
+        int x0 = box[0], y0 = box[1], x1 = box[2], y1 = box[3];
+        int bw = x1 - x0 + 1;
+        int bh = y1 - y0 + 1;
         Theme theme = ThemeStore.current();
         Appearance look = AppearanceStore.get();
-        int top = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundColor(
-                theme.color(Color.PANEL), look.opacity());
-        int bottom = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundEndColor(top);
+        int clamped = Math.max(0, Math.min(100, look.opacity()));
+        int targetAlpha = 0xD8 + (int) Math.round((0xFF - 0xD8) * (clamped / 100.0));
+        // Sample the active theme's panel texture strictly inside its middle (no top/bottom/corner trim lines).
+        int sampleW = Math.max(8, bw);
+        int sampleH = Math.max(8, bh);
+        ThemeImage panel = ThemeArt.panelImage(sampleW + 16, sampleH + 16);
+        int border = 0xFF000000 | (theme.color(Color.BORDER) & 0xFFFFFF);
         ThemeImage out = ThemeImage.blank(in.width(), in.height());
-        int h = Math.max(1, in.height() - 1);
-        for (int y = 0; y < in.height(); y++) {
-            int grad = lerpColor(top, bottom, y / (double) h);
-            for (int x = 0; x < in.width(); x++) {
-                int srcAlpha = (in.pixels()[y * in.width() + x] >>> 24) & 0xFF;
-                if (srcAlpha == 0) {
-                    continue;
+        for (int y = 0; y < bh; y++) {
+            for (int x = 0; x < bw; x++) {
+                boolean isEdge = x == 0 || x == bw - 1 || y == 0 || y == bh - 1;
+                if (isEdge) {
+                    out.pixels()[(y0 + y) * in.width() + (x0 + x)] = border;
+                } else {
+                    int pixel = panel.pixels()[(y + 8) * (sampleW + 16) + (x + 8)];
+                    int a = (((pixel >>> 24) & 0xFF) * targetAlpha) / 255;
+                    out.pixels()[(y0 + y) * in.width() + (x0 + x)] = (a << 24) | (pixel & 0xFFFFFF);
                 }
-                int a = (((grad >>> 24) & 0xFF) * srcAlpha) / 255;
-                out.pixels()[y * in.width() + x] = (a << 24) | (grad & 0xFFFFFF);
             }
         }
         return out;
     }
 
-    /** Repaints the vanilla tooltip frame sprite with the theme border vertical gradient, keeping original alpha. */
+    /**
+     * Clears the vanilla tooltip frame sprite so MC's 9-slice frame does not cut a misplaced bar across the text;
+     * the theme's own border and corners are drawn as part of {@link #tooltipBackground}.
+     */
     private static ThemeImage tooltipFrame(ThemeImage in) {
-        Theme theme = ThemeStore.current();
-        int top = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
-                theme.color(Color.BORDER), null);
-        int bottom = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderEndColor(top);
-        ThemeImage out = ThemeImage.blank(in.width(), in.height());
-        int h = Math.max(1, in.height() - 1);
-        for (int y = 0; y < in.height(); y++) {
-            int grad = lerpColor(top, bottom, y / (double) h);
-            for (int x = 0; x < in.width(); x++) {
-                int srcAlpha = (in.pixels()[y * in.width() + x] >>> 24) & 0xFF;
-                if (srcAlpha == 0) {
-                    continue;
-                }
-                out.pixels()[y * in.width() + x] = (srcAlpha << 24) | (grad & 0xFFFFFF);
-            }
-        }
-        return out;
+        return ThemeImage.blank(in.width(), in.height());
     }
 
-    private static int lerpColor(int a, int b, double t) {
-        int aa = (a >>> 24) & 0xFF, ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
-        int ba = (b >>> 24) & 0xFF, br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
-        return ((aa + (int) Math.round((ba - aa) * t)) << 24)
-                | ((ar + (int) Math.round((br - ar) * t)) << 16)
-                | ((ag + (int) Math.round((bg - ag) * t)) << 8)
-                | (ab + (int) Math.round((bb - ab) * t));
+    /** Finds the tight bounding box {@code [minX, minY, maxX, maxY]} of non-transparent pixels in a sprite. */
+    private static int[] opaqueBounds(ThemeImage in) {
+        int minX = in.width(), minY = in.height(), maxX = -1, maxY = -1;
+        for (int y = 0; y < in.height(); y++) {
+            for (int x = 0; x < in.width(); x++) {
+                if (((in.pixels()[y * in.width() + x] >>> 24) & 0xFF) != 0) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+        if (maxX < minX || maxY < minY) {
+            return new int[]{0, 0, in.width() - 1, in.height() - 1};
+        }
+        return new int[]{minX, minY, maxX, maxY};
     }
 
     private static VanillaArt.Look look() {

@@ -15,6 +15,7 @@ public final class DevHooks {
 
     public static void install() {
         com.itmecasey.barelycore.dev.ShowcaseTour.defineConfig();
+        TooltipDemo.install();
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
                 if (System.getenv("BARELYCORE_CONNECT") != null) return;

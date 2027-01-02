@@ -153,6 +153,22 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     public static void options(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
         var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(event.getScreen());
         if (button != null) event.addListener(button);
+        VanillaContainerChrome.init(event);
+    }
+
+    @SubscribeEvent
+    public static void containerMousePressed(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+        VanillaContainerChrome.mousePressed(event);
+    }
+
+    @SubscribeEvent
+    public static void containerMouseDragged(net.neoforged.neoforge.client.event.ScreenEvent.MouseDragged.Pre event) {
+        VanillaContainerChrome.mouseDragged(event);
+    }
+
+    @SubscribeEvent
+    public static void containerMouseReleased(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre event) {
+        VanillaContainerChrome.mouseReleased(event);
     }
 
     @SubscribeEvent
@@ -217,21 +233,54 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         net.minecraft.network.chat.Component title = first.get() instanceof net.minecraft.network.chat.Component component
                 ? component
                 : stack.getStyledHoverName();
+        var theme = com.itmecasey.barelycore.api.client.Themes.current();
+        int panelColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.PANEL);
+        int textColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.TEXT);
+        int mutedColor = theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.TEXT_MUTED);
+        boolean lightPanel = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.isLightColor(panelColor);
+        Integer rarity = rarityRgb(stack);
+        int titleColor = rarity != null ? (0xFF000000 | rarity) : textColor;
+        if (lightPanel) {
+            title = recolorForLight(title, panelColor, textColor, mutedColor);
+            titleColor = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.readableTextColor(
+                    panelColor, textColor, mutedColor, rarity);
+        }
         elements.set(0, com.mojang.datafixers.util.Either.right(
-                new com.itmecasey.barelycore.internal.tooltip.IconTitleComponent(stack, title)));
+                new com.itmecasey.barelycore.internal.tooltip.IconTitleComponent(stack, title, titleColor, !lightPanel)));
         // Drop vanilla's blank spacer line right under the item name so there is no gap above the divider.
         while (elements.size() > 1 && elements.get(1).left()
                 .map(text -> text.getString().isEmpty()).orElse(false)) {
             elements.remove(1);
         }
         if (elements.size() > 1) {
+            if (lightPanel) {
+                for (int i = 1; i < elements.size(); i++) {
+                    var left = elements.get(i).left();
+                    if (left.isPresent() && left.get() instanceof net.minecraft.network.chat.Component line) {
+                        elements.set(i, com.mojang.datafixers.util.Either.left(
+                                recolorForLight(line, panelColor, textColor, mutedColor)));
+                    }
+                }
+            }
             int border = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
-                    com.itmecasey.barelycore.api.client.Themes.current()
-                            .color(com.itmecasey.barelycore.api.theme.Theme.Color.BORDER),
-                    rarityRgb(stack));
+                    theme.color(com.itmecasey.barelycore.api.theme.Theme.Color.BORDER), rarity);
             elements.add(1, com.mojang.datafixers.util.Either.right(
                     new com.itmecasey.barelycore.internal.tooltip.DividerComponent(
                             com.itmecasey.barelycore.internal.tooltip.TooltipStyle.dividerColor(border))));
         }
+    }
+
+    /** Recursively recolors a component tree (including siblings) and removes drop shadow for readable light-mode text. */
+    private static net.minecraft.network.chat.Component recolorForLight(
+            net.minecraft.network.chat.Component component, int panelColor, int textColor, int mutedColor) {
+        var style = component.getStyle();
+        Integer srcRgb = style.getColor() == null ? null : style.getColor().getValue();
+        int fixed = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.readableTextColor(
+                panelColor, textColor, mutedColor, srcRgb);
+        var copy = component.plainCopy().setStyle(style.withColor(fixed & 0xFFFFFF).withShadowColor(0));
+        for (var sibling : component.getSiblings()) {
+            copy.append(recolorForLight(sibling, panelColor, textColor, mutedColor));
+        }
+        return copy;
     }
 }

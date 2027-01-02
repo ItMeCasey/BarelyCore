@@ -7,7 +7,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 
 /** Thin horizontal divider that automatically stretches to the final tooltip box width. */
 public final class DividerComponent implements ClientTooltipComponent, TooltipComponent {
-    private static final int HEIGHT = 5;
+    private static final int HEIGHT = 3;
     private final int color;
 
     public DividerComponent(int color) {
@@ -27,7 +27,7 @@ public final class DividerComponent implements ClientTooltipComponent, TooltipCo
     @Override
     public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
         if (width > 0) {
-            int lineY = y + 2;
+            int lineY = y + 1;
             graphics.fill(x, lineY, x + width, lineY + 1, color);
         }
     }

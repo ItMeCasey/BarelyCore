@@ -97,4 +97,14 @@ public final class GuiGraphics {
         Screen screen = Minecraft.getInstance().screen;
         if (screen != null) screen.renderTooltip(pose, lines, Optional.empty(), x, y);
     }
+
+    public void renderTooltip(Font font, List<Component> lines, Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> image, int x, int y) {
+        Screen screen = Minecraft.getInstance().screen;
+        if (screen != null) screen.renderTooltip(pose, lines, image, x, y);
+    }
+
+    public void renderTooltip(Font font, ItemStack stack, int x, int y) {
+        Screen screen = Minecraft.getInstance().screen;
+        if (screen != null) screen.renderTooltip(pose, stack, x, y);
+    }
 }

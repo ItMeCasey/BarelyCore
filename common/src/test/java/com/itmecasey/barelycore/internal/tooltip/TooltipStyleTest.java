@@ -30,6 +30,15 @@ class TooltipStyleTest {
     }
 
     @Test
+    void readableTextAdaptsToLightPanelsWhileKeepingAccents() {
+        assertTrue(TooltipStyle.isLightColor(0xFFE6E6EF));
+        assertFalse(TooltipStyle.isLightColor(0xFF1A1830));
+        assertEquals(0xFF1A1830, TooltipStyle.readableTextColor(0xFFE6E6EF, 0xFF1A1830, 0xFF5A5A76, null));
+        assertEquals(0xFF5A5A76, TooltipStyle.readableTextColor(0xFFE6E6EF, 0xFF1A1830, 0xFF5A5A76, 0xAAAAAA));
+        assertEquals(0xFF00AA00, TooltipStyle.readableTextColor(0xFFE6E6EF, 0xFF1A1830, 0xFF5A5A76, 0x00AA00));
+    }
+
+    @Test
     void backgroundClampsOpacityAndDarkensPanel() {
         int low = TooltipStyle.backgroundColor(0xFF1A1830, -50);
         int high = TooltipStyle.backgroundColor(0xFF1A1830, 150);
