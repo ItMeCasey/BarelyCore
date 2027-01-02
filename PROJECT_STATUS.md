@@ -53,6 +53,7 @@ Spend: none
 - [x] Self-test and API lists on all 22 builds; client screenshots on one build per loader and version family (w:3)
 - [x] Released as 2026.12.4 (w:1)
 - [~] Leggings, boots and battery glyphs, released as 2026.12.6 (w:1)
+- [ ] Render bounded INT and DOUBLE entries as sliders in CoreConfigScreen (w:2)
 
 ## Player appearance and synced configs
 - [x] Config screen: synced values editable from the title screen (new worlds) and per world (w:4)
