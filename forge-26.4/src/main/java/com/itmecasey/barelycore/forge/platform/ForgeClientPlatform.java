@@ -116,7 +116,7 @@ public final class ForgeClientPlatform implements ClientPlatform {
             event.register(com.itmecasey.barelycore.internal.tooltip.DividerComponent.class, c -> c);
         });
         net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents.BUS.addListener(
-                net.minecraftforge.eventbus.api.priority.EventPriority.LOWEST,
+                net.minecraftforge.eventbus.api.listener.Priority.LOWEST,
                 (net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents event) ->
                         gatherTooltipComponents(event));
     }
@@ -131,7 +131,7 @@ public final class ForgeClientPlatform implements ClientPlatform {
         if (stack.isEmpty() || stack.getRarity() == net.minecraft.world.item.Rarity.COMMON) {
             return null;
         }
-        var color = stack.getRarity().getStyleModifier().apply(net.minecraft.network.chat.Style.EMPTY).getColor();
+        var color = stack.getStyledHoverName().getStyle().getColor();
         return color == null ? null : color.getValue();
     }
 

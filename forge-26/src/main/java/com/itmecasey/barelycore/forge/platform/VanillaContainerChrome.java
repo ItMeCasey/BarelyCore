@@ -115,24 +115,35 @@ final class VanillaContainerChrome {
         event.addListener(closeButton);
     }
 
+    private static boolean doubleClick(double x, double y) {
+        long now = System.currentTimeMillis();
+        boolean isDouble = now - lastClickTime < 280 && Math.abs(x - lastClickX) < 6 && Math.abs(y - lastClickY) < 6;
+        lastClickTime = isDouble ? 0L : now;
+        lastClickX = x;
+        lastClickY = y;
+        return isDouble;
+    }
+
+    private static long lastClickTime;
+    private static double lastClickX;
+    private static double lastClickY;
+
     static void mousePressed(ScreenEvent.MouseButtonPressed.Pre event) {
         if (!active(event.getScreen()) || !MouseKeys.isLeft(event.getButton())) {
             return;
         }
         ScreenMover mover = MOVERS.get(event.getScreen());
         if (mover != null && mover.onTitleBar(event.getMouseX(), event.getMouseY())) {
-            mover.press(event.getMouseX(), event.getMouseY(), event.isDoubleClick());
+            mover.press(event.getMouseX(), event.getMouseY(), doubleClick(event.getMouseX(), event.getMouseY()));
         }
     }
 
-    static void mouseDragged(ScreenEvent.MouseDragged.Pre event) {
+    static boolean mouseDragged(ScreenEvent.MouseDragged.Pre event) {
         if (!active(event.getScreen())) {
-            return;
+            return false;
         }
         ScreenMover mover = MOVERS.get(event.getScreen());
-        if (mover != null && mover.drag(event.getMouseX(), event.getMouseY())) {
-            event.setCanceled(true);
-        }
+        return mover != null && mover.drag(event.getMouseX(), event.getMouseY());
     }
 
     static void mouseReleased(ScreenEvent.MouseButtonReleased.Pre event) {

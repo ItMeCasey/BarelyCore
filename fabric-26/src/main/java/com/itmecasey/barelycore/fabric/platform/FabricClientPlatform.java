@@ -46,7 +46,7 @@ public final class FabricClientPlatform implements ClientPlatform {
             if (button != null) net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(button);
             VanillaContainerChrome.init(screen);
         });
-        net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback.EVENT.register(component -> {
+        net.fabricmc.fabric.api.client.item.v1.ClientTooltipComponentCallback.EVENT.register(component -> {
             if (component instanceof com.itmecasey.barelycore.internal.tooltip.IconTitleComponent icon) {
                 return icon;
             }
