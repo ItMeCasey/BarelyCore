@@ -52,6 +52,7 @@ public final class VanillaRestyle {
     private static boolean busy;
     private static Object atlasDone;
     private static boolean atlasOurs;
+    private static boolean tooltipAtlasOurs;
     private static long containerDrawn = System.nanoTime() - LABELS_FOLLOW - 1;
 
     private VanillaRestyle() {
@@ -155,8 +156,13 @@ public final class VanillaRestyle {
             sprite("container/crafter/disabled_slot", on ? in -> VanillaArt.recolor(in, look()) : in -> in);
             boolean styleTooltip = on && com.itmecasey.barelycore.internal.tooltip.TooltipStyle.shouldStyleFrame(
                     true, false, com.itmecasey.barelycore.api.compat.BarelyCoreMods::isLoaded);
-            sprite(TOOLTIP_BACKGROUND, styleTooltip ? VanillaRestyle::tooltipBackground : in -> in);
-            sprite(TOOLTIP_FRAME, styleTooltip ? VanillaRestyle::tooltipFrame : in -> in);
+            if (styleTooltip || tooltipAtlasOurs) {
+                boolean updated = tooltipSprite(TOOLTIP_BACKGROUND,
+                        styleTooltip ? VanillaRestyle::tooltipBackground : in -> in);
+                updated |= tooltipSprite(TOOLTIP_FRAME,
+                        styleTooltip ? VanillaRestyle::tooltipFrame : in -> in);
+                tooltipAtlasOurs = styleTooltip && updated;
+            }
             for (String side : List.of("top", "bottom")) {
                 for (String state : List.of("selected", "unselected")) {
                     for (int i = 1; i <= 7; i++) {
@@ -173,6 +179,23 @@ public final class VanillaRestyle {
 
     private interface Paint {
         ThemeImage paint(ThemeImage in);
+    }
+
+    private static boolean tooltipSprite(String name, Paint paint) {
+        Object sprite = GuiSprites.sprite(name);
+        if (sprite == null) {
+            return false;
+        }
+        try {
+            GuiSprites.write(sprite, paint.paint(Canvases.image("minecraft:textures/gui/sprites/" + name + ".png")));
+            return true;
+        } catch (IOException ignored) {
+            // MC 1.21.1 and earlier do not have tooltip/background or tooltip/frame sprites.
+            return false;
+        } catch (RuntimeException e) {
+            LoggerFactory.getLogger("barelycore").warn("Could not restyle {}", name, e);
+            return false;
+        }
     }
 
     private static void sprite(String name, Paint paint) {

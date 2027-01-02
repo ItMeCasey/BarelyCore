@@ -5,7 +5,7 @@ import java.util.function.Predicate;
 
 /**
  * Pure Java decisions for BarelyCore's two-layer tooltip styling:
- * content (icon header + auto-width divider) and frame (theme backdrop + rarity border).
+ * content (icon header + auto-width rarity divider) and frame (theme backdrop + border).
  */
 public final class TooltipStyle {
     /** Mods that replace the vanilla tooltip frame; Core yields its frame skin automatically when any is loaded. */

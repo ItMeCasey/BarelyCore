@@ -181,7 +181,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     private static boolean shouldStyleTooltipFrame() {
         var look = com.itmecasey.barelycore.internal.AppearanceStore.get();
         return com.itmecasey.barelycore.internal.tooltip.TooltipStyle.shouldStyleFrame(
-                look.restyleVanilla(), look.vanilla(), id -> net.neoforged.fml.ModList.get().isLoaded(id));
+                look.restyleVanilla(), look.vanilla(), com.itmecasey.barelycore.api.compat.BarelyCoreMods::isLoaded);
     }
 
     private static Integer rarityRgb(net.minecraft.world.item.ItemStack stack) {
