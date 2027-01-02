@@ -105,6 +105,6 @@ public final class GuiGraphics {
 
     public void renderTooltip(Font font, ItemStack stack, int x, int y) {
         Screen screen = Minecraft.getInstance().screen;
-        if (screen != null) screen.renderTooltip(pose, stack, x, y);
+        if (screen != null) screen.renderTooltip(pose, screen.getTooltipFromItem(stack), stack.getTooltipImage(), x, y);
     }
 }
