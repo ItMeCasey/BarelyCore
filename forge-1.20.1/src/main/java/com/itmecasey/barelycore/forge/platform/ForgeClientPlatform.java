@@ -90,7 +90,11 @@ public final class ForgeClientPlatform implements ClientPlatform {
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ScreenEvent.Init.Post event) -> {
             var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(event.getScreen());
             if (button != null) event.addListener(button);
+            VanillaContainerChrome.init(event);
         });
+        MinecraftForge.EVENT_BUS.addListener(VanillaContainerChrome::mousePressed);
+        MinecraftForge.EVENT_BUS.addListener(VanillaContainerChrome::mouseDragged);
+        MinecraftForge.EVENT_BUS.addListener(VanillaContainerChrome::mouseReleased);
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) Events.CLIENT_TICK.forEach(listener -> listener.accept(Minecraft.getInstance()));
         });

@@ -168,6 +168,26 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         }
 
         @SubscribeEvent
+        public static void screenInit(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post event) {
+            VanillaContainerChrome.init(event);
+        }
+
+        @SubscribeEvent
+        public static void containerMousePressed(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+            VanillaContainerChrome.mousePressed(event);
+        }
+
+        @SubscribeEvent
+        public static void containerMouseDragged(net.neoforged.neoforge.client.event.ScreenEvent.MouseDragged.Pre event) {
+            VanillaContainerChrome.mouseDragged(event);
+        }
+
+        @SubscribeEvent
+        public static void containerMouseReleased(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonReleased.Pre event) {
+            VanillaContainerChrome.mouseReleased(event);
+        }
+
+        @SubscribeEvent
         public static void itemTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
             for (Object raw : Events.ITEM_TOOLTIP) {
                 ((com.itmecasey.barelycore.api.client.BarelyCoreClient.ItemTooltipListener) raw)
