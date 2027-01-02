@@ -8,6 +8,7 @@ import com.itmecasey.barelycore.internal.FluidLooks;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,6 +17,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
@@ -182,6 +184,20 @@ public final class Canvas {
     public void tooltip(List<Component> lines, int mouseX, int mouseY) {
         if (!lines.isEmpty()) {
             graphics.setComponentTooltipForNextFrame(font(), lines, mouseX, mouseY);
+        }
+    }
+
+    /** Shows a tooltip with an optional graphic component (e.g. bundle contents or mod bars) after everything else. */
+    public void tooltip(List<Component> lines, Optional<TooltipComponent> image, int mouseX, int mouseY) {
+        if (!lines.isEmpty()) {
+            graphics.setTooltipForNextFrame(font(), lines, image, mouseX, mouseY);
+        }
+    }
+
+    /** Shows a full vanilla-parity item tooltip (lines, image, mod components, and theme/mod frame hooks). */
+    public void itemTooltip(ItemStack stack, int mouseX, int mouseY) {
+        if (stack != null && !stack.isEmpty()) {
+            graphics.setTooltipForNextFrame(font(), stack, mouseX, mouseY);
         }
     }
 }

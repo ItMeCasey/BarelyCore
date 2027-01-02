@@ -40,6 +40,8 @@ public final class VanillaRestyle {
             "brewing_stand/brew_progress", "brewing_stand/bubbles", "anvil/error", "smithing/error", "grindstone/error",
             "cartography_table/error", "villager/out_of_stock", "villager/trade_arrow",
             "villager/trade_arrow_out_of_stock");
+    private static final String TOOLTIP_BACKGROUND = "tooltip/background";
+    private static final String TOOLTIP_FRAME = "tooltip/frame";
 
     private enum State { PLAIN, REPAINTED }
 
@@ -151,6 +153,10 @@ public final class VanillaRestyle {
                 sprite("container/" + name, on ? in -> VanillaArt.overlays(in, 0, 0, in.height()) : in -> in);
             }
             sprite("container/crafter/disabled_slot", on ? in -> VanillaArt.recolor(in, look()) : in -> in);
+            boolean styleTooltip = on && com.itmecasey.barelycore.internal.tooltip.TooltipStyle.shouldStyleFrame(
+                    true, false, com.itmecasey.barelycore.api.compat.BarelyCoreMods::isLoaded);
+            sprite(TOOLTIP_BACKGROUND, styleTooltip ? VanillaRestyle::tooltipBackground : in -> in);
+            sprite(TOOLTIP_FRAME, styleTooltip ? VanillaRestyle::tooltipFrame : in -> in);
             for (String side : List.of("top", "bottom")) {
                 for (String state : List.of("selected", "unselected")) {
                     for (int i = 1; i <= 7; i++) {
@@ -216,6 +222,59 @@ public final class VanillaRestyle {
         ThemeImage out = track ? ThemeArt.fieldImage(width, height) : ThemeArt.buttonImage(width, height, hovered);
         double brightest = name.equals("button_disabled") ? READABLE / 2 : hovered ? READABLE * 1.2 : READABLE;
         return name.startsWith("slider_handle") ? out : VanillaArt.forWhiteText(out, brightest);
+    }
+
+    /** Repaints the vanilla tooltip background sprite with the theme's darkened translucent vertical gradient. */
+    private static ThemeImage tooltipBackground(ThemeImage in) {
+        Theme theme = ThemeStore.current();
+        Appearance look = AppearanceStore.get();
+        int top = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundColor(
+                theme.color(Color.PANEL), look.opacity());
+        int bottom = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.backgroundEndColor(top);
+        ThemeImage out = ThemeImage.blank(in.width(), in.height());
+        int h = Math.max(1, in.height() - 1);
+        for (int y = 0; y < in.height(); y++) {
+            int grad = lerpColor(top, bottom, y / (double) h);
+            for (int x = 0; x < in.width(); x++) {
+                int srcAlpha = (in.pixels()[y * in.width() + x] >>> 24) & 0xFF;
+                if (srcAlpha == 0) {
+                    continue;
+                }
+                int a = (((grad >>> 24) & 0xFF) * srcAlpha) / 255;
+                out.pixels()[y * in.width() + x] = (a << 24) | (grad & 0xFFFFFF);
+            }
+        }
+        return out;
+    }
+
+    /** Repaints the vanilla tooltip frame sprite with the theme border vertical gradient, keeping original alpha. */
+    private static ThemeImage tooltipFrame(ThemeImage in) {
+        Theme theme = ThemeStore.current();
+        int top = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
+                theme.color(Color.BORDER), null);
+        int bottom = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderEndColor(top);
+        ThemeImage out = ThemeImage.blank(in.width(), in.height());
+        int h = Math.max(1, in.height() - 1);
+        for (int y = 0; y < in.height(); y++) {
+            int grad = lerpColor(top, bottom, y / (double) h);
+            for (int x = 0; x < in.width(); x++) {
+                int srcAlpha = (in.pixels()[y * in.width() + x] >>> 24) & 0xFF;
+                if (srcAlpha == 0) {
+                    continue;
+                }
+                out.pixels()[y * in.width() + x] = (srcAlpha << 24) | (grad & 0xFFFFFF);
+            }
+        }
+        return out;
+    }
+
+    private static int lerpColor(int a, int b, double t) {
+        int aa = (a >>> 24) & 0xFF, ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
+        int ba = (b >>> 24) & 0xFF, br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
+        return ((aa + (int) Math.round((ba - aa) * t)) << 24)
+                | ((ar + (int) Math.round((br - ar) * t)) << 16)
+                | ((ag + (int) Math.round((bg - ag) * t)) << 8)
+                | (ab + (int) Math.round((bb - ab) * t));
     }
 
     private static VanillaArt.Look look() {

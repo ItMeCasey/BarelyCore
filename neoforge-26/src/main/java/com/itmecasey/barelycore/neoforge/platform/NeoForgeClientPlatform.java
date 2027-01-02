@@ -177,4 +177,61 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
                     .append(event.getItemStack(), event.getContext(), event.getFlags(), event.getToolTip());
         }
     }
+
+    private static boolean shouldStyleTooltipFrame() {
+        var look = com.itmecasey.barelycore.internal.AppearanceStore.get();
+        return com.itmecasey.barelycore.internal.tooltip.TooltipStyle.shouldStyleFrame(
+                look.restyleVanilla(), look.vanilla(), id -> net.neoforged.fml.ModList.get().isLoaded(id));
+    }
+
+    private static Integer rarityRgb(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty() || stack.getRarity() == net.minecraft.world.item.Rarity.COMMON) {
+            return null;
+        }
+        var color = net.minecraft.network.chat.Style.EMPTY.applyFormat(stack.getRarity().color()).getColor();
+        return color == null ? null : color.getValue();
+    }
+
+    @SubscribeEvent
+    public static void tooltipComponentFactories(
+            net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(com.itmecasey.barelycore.internal.tooltip.IconTitleComponent.class, c -> c);
+        event.register(com.itmecasey.barelycore.internal.tooltip.DividerComponent.class, c -> c);
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public static void gatherTooltipComponents(
+            net.neoforged.neoforge.client.event.RenderTooltipEvent.GatherComponents event) {
+        if (!shouldStyleTooltipFrame()) {
+            return;
+        }
+        var stack = event.getItemStack();
+        var elements = event.getTooltipElements();
+        if (stack.isEmpty() || elements.isEmpty()) {
+            return;
+        }
+        var first = elements.get(0).left();
+        if (first.isEmpty()) {
+            return;
+        }
+        net.minecraft.network.chat.Component title = first.get() instanceof net.minecraft.network.chat.Component component
+                ? component
+                : stack.getStyledHoverName();
+        elements.set(0, com.mojang.datafixers.util.Either.right(
+                new com.itmecasey.barelycore.internal.tooltip.IconTitleComponent(stack, title)));
+        // Drop vanilla's blank spacer line right under the item name so there is no gap above the divider.
+        while (elements.size() > 1 && elements.get(1).left()
+                .map(text -> text.getString().isEmpty()).orElse(false)) {
+            elements.remove(1);
+        }
+        if (elements.size() > 1) {
+            int border = com.itmecasey.barelycore.internal.tooltip.TooltipStyle.borderColor(
+                    com.itmecasey.barelycore.api.client.Themes.current()
+                            .color(com.itmecasey.barelycore.api.theme.Theme.Color.BORDER),
+                    rarityRgb(stack));
+            elements.add(1, com.mojang.datafixers.util.Either.right(
+                    new com.itmecasey.barelycore.internal.tooltip.DividerComponent(
+                            com.itmecasey.barelycore.internal.tooltip.TooltipStyle.dividerColor(border))));
+        }
+    }
 }
