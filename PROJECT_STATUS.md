@@ -58,8 +58,9 @@ Spend: none
 ## Themed tooltips & vanilla container chrome (2027-01-02)
 - [x] `TooltipStyle` pure-Java helper and unit tests in `common/` (yields automatically to `legendarytooltips`, `obscure_tooltips`, `tooltipoverhaul`, plus light-mode text contrast) (w:2)
 - [x] `Canvas.tooltip(lines, image, x, y)` and `Canvas.itemTooltip(stack, x, y)` across all 22 builds (w:3)
-- [x] `VanillaRestyle` theme panel tooltips (`tooltip/background` interior + 1px border, `tooltip/frame` cleared) with `IconTitleComponent` + auto-width `DividerComponent` and light-mode contrast/shadow fix on NeoForge 26.x (w:4)
-- [x] `VanillaContainerChrome` + `ContainerChromeAccessor` (Theme/Mode button, Close button, draggable title bar) on NeoForge 26.x; accessor present on all 4 version layers (w:3)
+- [x] `VanillaRestyle` theme panel tooltips (`tooltip/background` interior + 1px border, `tooltip/frame` cleared) across all `26.x` builds (safely skipped pre-`1.21.2`) (w:3)
+- [x] `IconTitleComponent` + `DividerComponent` + recursive `recolorForLight` wired on NeoForge `26.x`, Forge `26.x`, NeoForge/Forge `1.21.1`, and Forge/NeoForge `1.20.1` (+ per-item `RenderTooltipEvent.Color` rarity frame on `1.21.1`/`1.20.1`); Fabric `26.x`/`1.21.1`/`1.20.1` register `ClientTooltipComponentCallback` / `TooltipComponentCallback` (w:4)
+- [x] `VanillaContainerChrome` (Theme/Mode button, Close button, draggable title bar) + `ContainerChromeAccessor` across all 22 builds (w:4)
 - [x] Live verified on NeoForge 26.3 with OrangePeel (from ItMeCasey Maven) and Legendary Tooltips + Iceberg + Prism (from Modrinth Maven) (w:2)
 - [x] All 22 builds pass `modflow lint` with 0 problems; all 22 `docs/api/*-v2.txt` updated (w:3)
 
