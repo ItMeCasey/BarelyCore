@@ -44,6 +44,16 @@ public final class FabricClientPlatform implements ClientPlatform {
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             var button = com.itmecasey.barelycore.internal.AppearanceEntry.buttonFor(screen);
             if (button != null) net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(button);
+            VanillaContainerChrome.init(screen);
+        });
+        net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback.EVENT.register(component -> {
+            if (component instanceof com.itmecasey.barelycore.internal.tooltip.IconTitleComponent icon) {
+                return icon;
+            }
+            if (component instanceof com.itmecasey.barelycore.internal.tooltip.DividerComponent divider) {
+                return divider;
+            }
+            return null;
         });
     }
 
