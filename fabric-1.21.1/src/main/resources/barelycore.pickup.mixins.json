@@ -12,7 +12,8 @@
   "client": [
     "BlockElementMixin",
     "BlockElementReaderMixin",
-    "BlockModelMixin"
+    "BlockModelMixin",
+    "FabricTooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

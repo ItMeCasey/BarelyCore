@@ -12,6 +12,9 @@
     "DeathDropsMixin",
     "DropCaptureMixin"
   ],
+  "client": [
+    "FabricTooltipMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
