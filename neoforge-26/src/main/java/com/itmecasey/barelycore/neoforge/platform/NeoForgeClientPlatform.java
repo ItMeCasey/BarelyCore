@@ -188,7 +188,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         if (stack.isEmpty() || stack.getRarity() == net.minecraft.world.item.Rarity.COMMON) {
             return null;
         }
-        var color = net.minecraft.network.chat.Style.EMPTY.applyFormat(stack.getRarity().color()).getColor();
+        var color = stack.getRarity().getStyleModifier().apply(net.minecraft.network.chat.Style.EMPTY).getColor();
         return color == null ? null : color.getValue();
     }
 
