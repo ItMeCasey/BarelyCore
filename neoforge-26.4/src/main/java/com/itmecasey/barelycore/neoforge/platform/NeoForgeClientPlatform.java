@@ -260,7 +260,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         elements.set(0, com.mojang.datafixers.util.Either.right(
                 new com.itmecasey.barelycore.internal.tooltip.IconTitleComponent(stack, title, titleColor, !lightPanel)));
         while (elements.size() > 1 && elements.get(1).left()
-                .map(text -> text.getString().isEmpty()).orElse(false)) {
+                .map(text -> text.getString(1).isEmpty()).orElse(false)) {
             elements.remove(1);
         }
         if (elements.size() > 1) {
