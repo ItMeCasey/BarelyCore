@@ -444,6 +444,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void ima
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void item(net.minecraft.class_1799, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemDecorations(net.minecraft.class_1799, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemIn(net.minecraft.class_1799, int, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemTooltip(net.minecraft.class_1799, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void nextLayer();
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void outline(int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void shadowText(net.minecraft.class_2561, int, int, int);
@@ -451,6 +452,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void sma
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void text(net.minecraft.class_2561, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void texture(java.lang.String, java.lang.String, int, int, int, int, int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.class_2561>, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.class_2561>, java.util.Optional<net.minecraft.class_5632>, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void widget(net.minecraft.class_339, int, int);
 public final class com.itmecasey.barelycore.api.client.ItemDrawing
 public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static boolean held(net.minecraft.class_304);

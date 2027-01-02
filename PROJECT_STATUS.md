@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2027-01-01
+Updated: 2027-01-02
 Summary: 2026.12.2 is released with the Core 2 API on 22 builds; 2026.12.3 adds 16 glyphs; 2026.12.4 adds the config screen hook; 2026.12.6 adds 3 glyphs; 2026.12.7 adds the ColorWheel widget; 2026.12.8 adds player GUI appearance settings and fixes synced values in the config screen; 2026.12.9 fixes the 1.20.1 login stall; 2026.12.10 fixes the NeoForge 26.x iconFile warning and ships the mod list icon on all remaining builds; 2026.12.11 adds ItemStack fluid probing, custom storage capability views, and the shared tinted bucket model; 2026.12.12 adds upgraded material art/variants/effects, flora and ore worldgen builders, BarelyCoreEntities, and new gameplay/client events across 1.20.1, 1.21.1, and 26.x.
 Spend: none
 
@@ -54,6 +54,14 @@ Spend: none
 - [x] Released as 2026.12.4 (w:1)
 - [~] Leggings, boots and battery glyphs, released as 2026.12.6 (w:1)
 - [ ] Render bounded INT and DOUBLE entries as sliders in CoreConfigScreen (w:2)
+
+## Themed tooltips & vanilla container chrome (2027-01-02)
+- [x] `TooltipStyle` pure-Java helper and unit tests in `common/` (yields automatically to `legendarytooltips`, `obscure_tooltips`, `tooltipoverhaul`, plus light-mode text contrast) (w:2)
+- [x] `Canvas.tooltip(lines, image, x, y)` and `Canvas.itemTooltip(stack, x, y)` across all 22 builds (w:3)
+- [x] `VanillaRestyle` theme panel tooltips (`tooltip/background` interior + 1px border, `tooltip/frame` cleared) with `IconTitleComponent` + auto-width `DividerComponent` and light-mode contrast/shadow fix on NeoForge 26.x (w:4)
+- [x] `VanillaContainerChrome` + `ContainerChromeAccessor` (Theme/Mode button, Close button, draggable title bar) on NeoForge 26.x; accessor present on all 4 version layers (w:3)
+- [x] Live verified on NeoForge 26.3 with OrangePeel (from ItMeCasey Maven) and Legendary Tooltips + Iceberg + Prism (from Modrinth Maven) (w:2)
+- [x] All 22 builds pass `modflow lint` with 0 problems; all 22 `docs/api/*-v2.txt` updated (w:3)
 
 ## Player appearance and synced configs
 - [x] Config screen: synced values editable from the title screen (new worlds) and per world (w:4)

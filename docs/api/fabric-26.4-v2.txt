@@ -496,6 +496,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void ima
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void item(net.minecraft.world.item.ItemStack, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemDecorations(net.minecraft.world.item.ItemStack, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemIn(net.minecraft.world.item.ItemStack, int, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void itemTooltip(net.minecraft.world.item.ItemStack, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void nextLayer();
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void outline(int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void shadowText(net.minecraft.network.chat.Component, int, int, int);
@@ -503,6 +504,7 @@ public final class com.itmecasey.barelycore.api.client.Canvas :: public void sma
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void text(net.minecraft.network.chat.Component, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void texture(java.lang.String, java.lang.String, int, int, int, int, int, int, int, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.network.chat.Component>, int, int);
+public final class com.itmecasey.barelycore.api.client.Canvas :: public void tooltip(java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int);
 public final class com.itmecasey.barelycore.api.client.Canvas :: public void widget(net.minecraft.client.gui.components.AbstractWidget, int, int);
 public final class com.itmecasey.barelycore.api.client.ItemDrawing
 public final class com.itmecasey.barelycore.api.client.ItemDrawing :: public static boolean held(net.minecraft.client.KeyMapping);
